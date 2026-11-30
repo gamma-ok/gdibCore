@@ -20,37 +20,50 @@ public class CorePlugin extends JavaPlugin {
 
             getLogger().info("Initializing gdibCore...");
 
-            // 1. Initialize the central context.
+            // 1. Initialize the central context and shared services.
             context = new CoreContext(this);
 
             getLogger().info("Shared services initialized.");
             getLogger().info("Module manager initialized.");
 
             // 2. Register available modules.
-            context.getModuleManager().registerModule(
-                    new TabModule()
-            );
+            registerModules();
 
-            getLogger().info("Registered module: TAB");
-
-            // 3. Enable all registered modules.
+            // 3. Enable modules according to the global configuration.
             context.getModuleManager().enableAll();
 
-            getLogger().info("All modules have been processed.");
+            getLogger().info("Module initialization completed.");
             getLogger().info(
-                    "gdibCore has been enabled successfully!"
+                "Enabled modules: "
+                    + context.getModuleManager().getEnabledModuleCount()
+                    + "/"
+                    + context.getModuleManager().getModuleCount()
+            );
+
+            getLogger().info(
+                "gdibCore has been enabled successfully!"
             );
 
         } catch (Exception exception) {
 
             getLogger().severe(
-                    "An error occurred while initializing gdibCore."
+                "An error occurred while initializing gdibCore."
             );
 
             exception.printStackTrace();
 
             getServer().getPluginManager().disablePlugin(this);
         }
+    }
+
+    private void registerModules() {
+
+        // TAB
+        context.getModuleManager().registerModule(
+            new TabModule()
+        );
+
+        // Future modules will be registered here.
     }
 
     @Override
@@ -65,13 +78,13 @@ public class CorePlugin extends JavaPlugin {
                 context.shutdown();
 
                 getLogger().info(
-                        "Core context shut down successfully."
+                    "Core context shut down successfully."
                 );
 
             } catch (Exception exception) {
 
                 getLogger().severe(
-                        "An error occurred while shutting down gdibCore."
+                    "An error occurred while shutting down gdibCore."
                 );
 
                 exception.printStackTrace();
@@ -89,7 +102,7 @@ public class CorePlugin extends JavaPlugin {
 
         if (context == null) {
             throw new IllegalStateException(
-                    "gdibCore has not been initialized."
+                "gdibCore has not been initialized."
             );
         }
 

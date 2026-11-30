@@ -12,6 +12,24 @@ messages:
   prefix: "&b&lGD&f&lIB &8» &7"
   no-permission: "&cYou do not have permission to execute this action."
 
+# ==========================================
+#              MODULES
+# ==========================================
+
+tab-system:
+  enabled: true
+
+# Future modules:
+# clan-system:
+#   enabled: true
+#
+# combatlog-system:
+#   enabled: true
+
+# ==========================================
+#              STORAGE
+# ==========================================
+
 storage:
   type: SQLITE
 

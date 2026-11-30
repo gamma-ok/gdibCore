@@ -3,6 +3,7 @@ tab:
 
 header-footer:
   enabled: true
+
   designs:
     default:
       header:
@@ -10,6 +11,7 @@ header-footer:
         - "&b&lGDIB NETWORK"
         - "&7Welcome to our network!"
         - ""
+
       footer:
         - ""
         - "&7Online players: &a%online_players%"
@@ -18,5 +20,62 @@ header-footer:
 
 layout:
   enabled: false
+  columns: 4
+  direction: COLUMNS
+  default-skin: "default"
+  remaining-players-text: "&7And %remaining% more..."
+
+  slots:
+    1:
+      text: "&b&lGDIB NETWORK"
+    2:
+      text: "&7Welcome to our server"
+    3:
+      texture: "server_icon"
+
+  textures:
+    server_icon:
+      value: "TEXTURE_VALUE"
+      signature: "TEXTURE_SIGNATURE"
+
+  groups:
+    OWNER:
+      start-slot: 4
+      end-slot: 8
+      priority: 100
+      permission: "gdib.tab.owner"
+
+    ADMIN:
+      start-slot: 9
+      end-slot: 15
+      priority: 80
+      permission: "gdib.tab.admin"
+
+    MOD:
+      start-slot: 16
+      end-slot: 25
+      priority: 60
+      permission: "gdib.tab.mod"
+
+    DEFAULT:
+      start-slot: 26
+      end-slot: 80
+      priority: 10
+      permission: "gdib.tab.default"
+
+    _DEFAULT_:
+      start-slot: 26
+      end-slot: 80
+      priority: -1
+
+mineskin:
+  enabled: false
+  api-key: ""
+  poll-interval-seconds: 2
+  max-poll-attempts: 30
+
+  skins:
+    server_icon:
+      url: "https://example.com/skin.png"
 
 update-interval: 500

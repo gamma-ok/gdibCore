@@ -20,6 +20,7 @@ public final class TabLayoutConfig {
 	private final TabConfig tabConfig;
 
 	private boolean enabled;
+	private int columns;
 	private TabLayoutDirection direction;
 	private String defaultSkin;
 	private String remainingPlayersText;
@@ -37,6 +38,12 @@ public final class TabLayoutConfig {
 		FileConfiguration config = tabConfig.getConfiguration();
 
 		enabled = config.getBoolean("layout.enabled", false);
+
+		columns = config.getInt("layout.columns", 4);
+
+		if (columns < 1 || columns > 4) {
+			throw new IllegalArgumentException("TAB layout columns must be between 1 and 4.");
+		}
 
 		direction = TabLayoutDirection.fromString(config.getString("layout.direction", "COLUMNS"));
 
@@ -109,6 +116,10 @@ public final class TabLayoutConfig {
 
 	public boolean isEnabled() {
 		return enabled;
+	}
+
+	public int getColumns() {
+		return columns;
 	}
 
 	public TabLayoutDirection getDirection() {

@@ -1,8 +1,7 @@
 package me.gdib.core.kernel;
-
 import me.gdib.core.kernel.event.ModuleStateChangeEvent;
 import me.gdib.core.common.event.EventBus;
-
+import me.gdib.core.common.config.CoreConfig;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
@@ -98,6 +97,20 @@ public final class ModuleManager {
             );
         }
 
+        ModuleDescriptor descriptor = module.getDescriptor();
+
+        CoreConfig coreConfig = context.getService(CoreConfig.class);
+
+        if (!coreConfig.isModuleEnabled(
+                name,
+                descriptor.isEnabledByDefault()
+        )) {
+
+            throw new IllegalStateException(
+                "Module '" + name + "' is disabled in config.yml."
+            );
+        }
+
         ModuleState currentState = states.get(name);
 
         if (currentState == ModuleState.ENABLED) {
@@ -115,8 +128,6 @@ public final class ModuleManager {
         try {
 
             changeState(name, ModuleState.LOADING);
-
-            ModuleDescriptor descriptor = module.getDescriptor();
 
             // Enable dependencies first.
             for (String dependency : descriptor.getDependencies()) {
@@ -252,11 +263,25 @@ public final class ModuleManager {
         // Validate the dependency graph before enabling modules.
         validateDependencies();
 
+        CoreConfig coreConfig = context.getService(CoreConfig.class);
+
         for (Map.Entry<String, Module> entry : modules.entrySet()) {
 
             String name = entry.getKey();
 
-            if (!entry.getValue().getDescriptor().isEnabledByDefault()) {
+            ModuleDescriptor descriptor = entry.getValue().getDescriptor();
+
+            boolean enabled = coreConfig.isModuleEnabled(
+                name,
+                descriptor.isEnabledByDefault()
+            );
+
+            if (!enabled) {
+
+                context.getPlugin().getLogger().info(
+                    "Module skipped (disabled in config.yml): " + name
+                );
+
                 continue;
             }
 

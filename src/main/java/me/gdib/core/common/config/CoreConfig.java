@@ -65,6 +65,39 @@ public final class CoreConfig {
         );
     }
 
+    /**
+     * Checks whether a module is enabled in the global configuration.
+     *
+     * Example:
+     * Module "tab" -> tab-system.enabled
+     *
+     * If the option does not exist, the descriptor's default value is used.
+     */
+    public boolean isModuleEnabled(
+        String moduleName,
+        boolean defaultValue
+    ) {
+
+        Objects.requireNonNull(
+            moduleName,
+            "Module name cannot be null"
+        );
+
+        String normalizedName = moduleName.trim().toLowerCase(
+            java.util.Locale.ROOT
+        );
+
+        if (normalizedName.isEmpty()) {
+            throw new IllegalArgumentException(
+                "Module name cannot be empty"
+            );
+        }
+
+        String path = normalizedName + "-system.enabled";
+
+        return configuration.getBoolean(path, defaultValue);
+    }
+
     public FileConfiguration getConfiguration() {
         return configuration;
     }

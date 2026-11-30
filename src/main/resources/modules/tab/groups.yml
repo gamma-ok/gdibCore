@@ -1,0 +1,50 @@
+# =========================================================
+# DEFAULT GROUP
+# Properties inherited by all groups unless overridden.
+# =========================================================
+
+_DEFAULT_:
+  tabprefix: "%luckperms-prefix%"
+  tabsuffix: "%luckperms-suffix%"
+  customtabname: "%condition:nick%"
+  tagprefix: "%luckperms-prefix%"
+  tagsuffix: "%luckperms-suffix%"
+
+
+# =========================================================
+# GLOBAL GROUPS
+# Only configured properties override the defaults.
+# =========================================================
+
+Owner:
+  tabprefix: "&0&l[&a&lOwner&0&l] &a"
+  tagprefix: "&2&lOwner &a"
+
+VIP:
+  tabprefix: "&6&l[VIP] &e"
+  tagprefix: "&6&lVIP &e"
+
+Player:
+  tabprefix: "&7"
+  tagprefix: "&7"
+
+
+# =========================================================
+# PER-WORLD OVERRIDES
+# These properties take priority over global group settings.
+# =========================================================
+
+per-world:
+
+  world:
+    _DEFAULT_:
+      tabprefix: "&a"
+      tagprefix: "&a"
+
+    Owner:
+      tabprefix: "&2&l[OWNER] &a"
+
+  world_nether:
+    _DEFAULT_:
+      tabprefix: "&c"
+      tagprefix: "&c"
