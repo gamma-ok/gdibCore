@@ -4,48 +4,44 @@ import java.util.Objects;
 
 public final class TabLayoutSlot {
 
-    private final int position;
-    private final String text;
-    private final String texture;
+	private final int position;
+	private final String display;
+	private final String skin;
+	private final boolean center;
 
-    public TabLayoutSlot(
-            int position,
-            String text,
-            String texture
-    ) {
-        if (position < 1 || position > 80) {
-            throw new IllegalArgumentException(
-                    "TAB slot position must be between 1 and 80."
-            );
-        }
+	public TabLayoutSlot(int position, String display, String skin, boolean center) {
 
-        this.position = position;
+		if (position < 1 || position > 80) {
+			throw new IllegalArgumentException("TAB slot position must be between 1 and 80.");
+		}
 
-        this.text = Objects.requireNonNull(
-                text,
-                "Slot text cannot be null"
-        );
+		this.position = position;
+		this.display = Objects.requireNonNull(display, "Slot display cannot be null");
+		this.skin = skin;
+		this.center = center;
+	}
 
-        this.texture = texture;
-    }
+	public int getPosition() {
+		return position;
+	}
 
-    public int getPosition() {
-        return position;
-    }
+	public String getDisplay() {
+		return display;
+	}
 
-    public String getText() {
-        return text;
-    }
+	public String getSkin() {
+		return skin;
+	}
 
-    public String getTexture() {
-        return texture;
-    }
+	public boolean isCentered() {
+		return center;
+	}
 
-    public boolean hasTexture() {
-        return texture != null && !texture.isBlank();
-    }
+	public boolean hasSkin() {
+		return skin != null && !skin.isBlank();
+	}
 
-    public boolean hasText() {
-        return !text.isBlank();
-    }
+	public boolean hasDisplay() {
+		return !display.isBlank();
+	}
 }

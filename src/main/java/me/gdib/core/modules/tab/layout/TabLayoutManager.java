@@ -2,12 +2,14 @@ package me.gdib.core.modules.tab.layout;
 
 import java.util.Collections;
 import java.util.LinkedHashMap;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 
 import me.gdib.core.modules.tab.layout.config.TabLayoutConfig;
 import me.gdib.core.modules.tab.layout.model.TabLayoutGroup;
 import me.gdib.core.modules.tab.layout.model.TabLayoutSlot;
+import me.gdib.core.modules.tab.layout.model.TabLayoutSlotRange;
 
 public final class TabLayoutManager {
 
@@ -25,7 +27,13 @@ public final class TabLayoutManager {
 	public void refresh() {
 		Map<Integer, TabLayoutSlot> newSlots = new LinkedHashMap<>();
 
-		for (TabLayoutSlot slot : config.getSlots()) {
+		for (TabLayoutSlot slot : config.getFixedSlots()) {
+
+			if (!isValidPosition(slot.getPosition())) {
+				throw new IllegalArgumentException(
+						"Fixed TAB slot " + slot.getPosition() + " exceeds the configured capacity.");
+			}
+
 			if (newSlots.putIfAbsent(slot.getPosition(), slot) != null) {
 				throw new IllegalArgumentException("Duplicate TAB layout position: " + slot.getPosition());
 			}
@@ -34,10 +42,18 @@ public final class TabLayoutManager {
 		Map<String, TabLayoutGroup> newGroups = new LinkedHashMap<>();
 
 		for (TabLayoutGroup group : config.getGroups()) {
-			String key = group.getName().toLowerCase(java.util.Locale.ROOT);
+
+			String key = group.getName().toLowerCase(Locale.ROOT);
 
 			if (newGroups.putIfAbsent(key, group) != null) {
 				throw new IllegalArgumentException("Duplicate TAB layout group: " + group.getName());
+			}
+
+			for (TabLayoutSlotRange range : group.getRanges()) {
+				if (!isValidPosition(range.getStartSlot()) || !isValidPosition(range.getEndSlot())) {
+					throw new IllegalArgumentException("TAB group '" + group.getName()
+							+ "' contains a range outside the " + "configured slot-count.");
+				}
 			}
 		}
 
@@ -53,6 +69,14 @@ public final class TabLayoutManager {
 		return config;
 	}
 
+	public int getSlotCount() {
+		return config.getSlotCount();
+	}
+
+	public boolean isValidPosition(int position) {
+		return position >= 1 && position <= config.getSlotCount();
+	}
+
 	public TabLayoutSlot getSlot(int position) {
 		return slots.get(position);
 	}
@@ -62,13 +86,14 @@ public final class TabLayoutManager {
 			return null;
 		}
 
-		return groups.get(name.toLowerCase(java.util.Locale.ROOT));
+		return groups.get(name.toLowerCase(Locale.ROOT));
 	}
 
 	public TabLayoutGroup getGroupForSlot(int position) {
 		TabLayoutGroup selectedGroup = null;
 
 		for (TabLayoutGroup group : groups.values()) {
+
 			if (!group.containsSlot(position)) {
 				continue;
 			}
@@ -89,7 +114,7 @@ public final class TabLayoutManager {
 		return groups;
 	}
 
-	public int getSlotCount() {
+	public int getFixedSlotCount() {
 		return slots.size();
 	}
 

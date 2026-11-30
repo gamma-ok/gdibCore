@@ -52,6 +52,14 @@
 			<version>4.0.0</version>
 		</dependency>
 
+		<!-- LuckPerms API (Optional integration) -->
+		<dependency>
+			<groupId>net.luckperms</groupId>
+			<artifactId>api</artifactId>
+			<version>5.5</version>
+			<scope>provided</scope>
+		</dependency>
+
 		<dependency>
 			<groupId>me.gdib</groupId>
 			<artifactId>gdibspigot</artifactId>

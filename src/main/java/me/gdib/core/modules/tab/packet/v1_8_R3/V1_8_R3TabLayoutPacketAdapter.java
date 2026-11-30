@@ -10,29 +10,25 @@ import me.gdib.core.modules.tab.packet.TabLayoutPacketAdapter;
 
 public final class V1_8_R3TabLayoutPacketAdapter implements TabLayoutPacketAdapter {
 
-    private final V1_8_R3TabLayoutController controller;
+	private final V1_8_R3TabLayoutController controller;
 
-    public V1_8_R3TabLayoutPacketAdapter(
-            V1_8_R3TabLayoutController controller) {
+	public V1_8_R3TabLayoutPacketAdapter(V1_8_R3TabLayoutController controller) {
 
-        this.controller = Objects.requireNonNull(
-                controller,
-                "controller cannot be null"
-        );
-    }
+		this.controller = Objects.requireNonNull(controller, "controller cannot be null");
+	}
 
-    @Override
-    public void updateLayout(Player player, List<TabLayoutEntry> entries) {
-        Objects.requireNonNull(player, "player cannot be null");
-        Objects.requireNonNull(entries, "entries cannot be null");
+	@Override
+	public void updateLayout(Player player, List<TabLayoutEntry> entries) {
+		Objects.requireNonNull(player, "player cannot be null");
+		Objects.requireNonNull(entries, "entries cannot be null");
 
-        controller.update(player, entries);
-    }
+		controller.update(player, entries);
+	}
 
-    @Override
-    public void clearLayout(Player player) {
-        Objects.requireNonNull(player, "player cannot be null");
+	@Override
+	public void clearLayout(Player player) {
+		Objects.requireNonNull(player, "player cannot be null");
 
-        controller.clear(player);
-    }
+		controller.clear(player);
+	}
 }

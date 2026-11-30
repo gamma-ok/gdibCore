@@ -9,106 +9,101 @@ import me.gdib.core.modules.tab.layout.model.TabPlayerAssignment;
 
 public final class TabPlayerAssignmentManager {
 
-    private final Map<UUID, TabPlayerAssignment> assignments;
-    private final Map<Integer, UUID> occupiedSlots;
+	private final Map<UUID, TabPlayerAssignment> assignments;
+	private final Map<Integer, UUID> occupiedSlots;
 
-    public TabPlayerAssignmentManager() {
-        this.assignments = new LinkedHashMap<>();
-        this.occupiedSlots = new LinkedHashMap<>();
-    }
+	public TabPlayerAssignmentManager() {
+		this.assignments = new LinkedHashMap<>();
+		this.occupiedSlots = new LinkedHashMap<>();
+	}
 
-    public boolean assign(UUID playerId, int slot) {
-        if (playerId == null) {
-            throw new IllegalArgumentException(
-                    "Player UUID cannot be null."
-            );
-        }
+	public boolean assign(UUID playerId, int slot) {
+		if (playerId == null) {
+			throw new IllegalArgumentException("Player UUID cannot be null.");
+		}
 
-        // Validate the requested position.
-        TabPlayerAssignment assignment =
-                new TabPlayerAssignment(playerId, slot);
+		// Validate the requested position.
+		TabPlayerAssignment assignment = new TabPlayerAssignment(playerId, slot);
 
-        // Check whether another player occupies this position.
-        UUID occupant = occupiedSlots.get(slot);
+		// Check whether another player occupies this position.
+		UUID occupant = occupiedSlots.get(slot);
 
-        if (occupant != null && !occupant.equals(playerId)) {
-            return false;
-        }
+		if (occupant != null && !occupant.equals(playerId)) {
+			return false;
+		}
 
-        // Remove the player's previous assignment, if any.
-        TabPlayerAssignment previous = assignments.get(playerId);
+		// Remove the player's previous assignment, if any.
+		TabPlayerAssignment previous = assignments.get(playerId);
 
-        if (previous != null) {
-            occupiedSlots.remove(previous.getSlot());
-        }
+		if (previous != null) {
+			occupiedSlots.remove(previous.getSlot());
+		}
 
-        // Register the new assignment.
-        assignments.put(playerId, assignment);
-        occupiedSlots.put(slot, playerId);
+		// Register the new assignment.
+		assignments.put(playerId, assignment);
+		occupiedSlots.put(slot, playerId);
 
-        return true;
-    }
+		return true;
+	}
 
-    public boolean unassign(UUID playerId) {
-        if (playerId == null) {
-            return false;
-        }
+	public boolean unassign(UUID playerId) {
+		if (playerId == null) {
+			return false;
+		}
 
-        TabPlayerAssignment assignment = assignments.remove(playerId);
+		TabPlayerAssignment assignment = assignments.remove(playerId);
 
-        if (assignment == null) {
-            return false;
-        }
+		if (assignment == null) {
+			return false;
+		}
 
-        occupiedSlots.remove(assignment.getSlot());
+		occupiedSlots.remove(assignment.getSlot());
 
-        return true;
-    }
+		return true;
+	}
 
-    public boolean unassignSlot(int slot) {
-        UUID playerId = occupiedSlots.remove(slot);
+	public boolean unassignSlot(int slot) {
+		UUID playerId = occupiedSlots.remove(slot);
 
-        if (playerId == null) {
-            return false;
-        }
+		if (playerId == null) {
+			return false;
+		}
 
-        assignments.remove(playerId);
+		assignments.remove(playerId);
 
-        return true;
-    }
+		return true;
+	}
 
-    public TabPlayerAssignment getAssignment(UUID playerId) {
-        if (playerId == null) {
-            return null;
-        }
+	public TabPlayerAssignment getAssignment(UUID playerId) {
+		if (playerId == null) {
+			return null;
+		}
 
-        return assignments.get(playerId);
-    }
+		return assignments.get(playerId);
+	}
 
-    public UUID getPlayerAtSlot(int slot) {
-        return occupiedSlots.get(slot);
-    }
+	public UUID getPlayerAtSlot(int slot) {
+		return occupiedSlots.get(slot);
+	}
 
-    public boolean isPlayerAssigned(UUID playerId) {
-        return playerId != null && assignments.containsKey(playerId);
-    }
+	public boolean isPlayerAssigned(UUID playerId) {
+		return playerId != null && assignments.containsKey(playerId);
+	}
 
-    public boolean isSlotOccupied(int slot) {
-        return occupiedSlots.containsKey(slot);
-    }
+	public boolean isSlotOccupied(int slot) {
+		return occupiedSlots.containsKey(slot);
+	}
 
-    public Map<UUID, TabPlayerAssignment> getAssignments() {
-        return Collections.unmodifiableMap(
-                new LinkedHashMap<>(assignments)
-        );
-    }
+	public Map<UUID, TabPlayerAssignment> getAssignments() {
+		return Collections.unmodifiableMap(new LinkedHashMap<>(assignments));
+	}
 
-    public int getAssignmentCount() {
-        return assignments.size();
-    }
+	public int getAssignmentCount() {
+		return assignments.size();
+	}
 
-    public void clear() {
-        assignments.clear();
-        occupiedSlots.clear();
-    }
+	public void clear() {
+		assignments.clear();
+		occupiedSlots.clear();
+	}
 }

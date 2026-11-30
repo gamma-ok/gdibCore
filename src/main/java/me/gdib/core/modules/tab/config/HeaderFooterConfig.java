@@ -14,111 +14,87 @@ import me.gdib.core.modules.tab.headerfooter.HeaderFooterDesign;
 
 public final class HeaderFooterConfig {
 
-    private final ModuleConfig moduleConfig;
+	private final ModuleConfig moduleConfig;
 
-    private boolean enabled;
+	private boolean enabled;
 
-    private Map<String, HeaderFooterDesign> designs;
+	private Map<String, HeaderFooterDesign> designs;
 
-    public HeaderFooterConfig(ModuleContext context) {
-        Objects.requireNonNull(
-                context,
-                "Module context cannot be null"
-        );
+	public HeaderFooterConfig(ModuleContext context) {
+		Objects.requireNonNull(context, "Module context cannot be null");
 
-        this.moduleConfig = context.getModuleConfig();
+		this.moduleConfig = context.getModuleConfig();
 
-        this.designs = Collections.emptyMap();
+		this.designs = Collections.emptyMap();
 
-        load();
-    }
+		load();
+	}
 
-    public void load() {
-        FileConfiguration configuration =
-                Objects.requireNonNull(
-                        moduleConfig.getConfig(),
-                        "TAB configuration cannot be null"
-                );
+	public void load() {
+		FileConfiguration configuration = Objects.requireNonNull(moduleConfig.getConfig(),
+				"TAB configuration cannot be null");
 
-        boolean loadedEnabled = configuration.getBoolean(
-                "header-footer.enabled",
-                true
-        );
+		boolean loadedEnabled = configuration.getBoolean("header-footer.enabled", true);
 
-        ConfigurationSection designsSection =
-                configuration.getConfigurationSection(
-                        "header-footer.designs"
-                );
+		ConfigurationSection designsSection = configuration.getConfigurationSection("header-footer.designs");
 
-        Map<String, HeaderFooterDesign> loadedDesigns =
-                new LinkedHashMap<>();
+		Map<String, HeaderFooterDesign> loadedDesigns = new LinkedHashMap<>();
 
-        if (designsSection != null) {
+		if (designsSection != null) {
 
-            for (String designName : designsSection.getKeys(false)) {
+			for (String designName : designsSection.getKeys(false)) {
 
-                ConfigurationSection designSection =
-                        designsSection.getConfigurationSection(designName);
+				ConfigurationSection designSection = designsSection.getConfigurationSection(designName);
 
-                if (designSection == null) {
-                    continue;
-                }
+				if (designSection == null) {
+					continue;
+				}
 
-                String displayCondition =
-                        designSection.getString("display-condition");
+				String displayCondition = designSection.getString("display-condition");
 
-                var header = designSection.getStringList("header");
-                var footer = designSection.getStringList("footer");
+				var header = designSection.getStringList("header");
+				var footer = designSection.getStringList("footer");
 
-                HeaderFooterDesign design = new HeaderFooterDesign(
-                        designName,
-                        displayCondition,
-                        header,
-                        footer
-                );
+				HeaderFooterDesign design = new HeaderFooterDesign(designName, displayCondition, header, footer);
 
-                loadedDesigns.put(designName, design);
-            }
-        }
+				loadedDesigns.put(designName, design);
+			}
+		}
 
-        if (!loadedDesigns.containsKey("default")) {
-            throw new IllegalArgumentException(
-                    "Header/Footer configuration must contain a default design."
-            );
-        }
+		if (!loadedDesigns.containsKey("default")) {
+			throw new IllegalArgumentException("Header/Footer configuration must contain a default design.");
+		}
 
-        this.enabled = loadedEnabled;
+		this.enabled = loadedEnabled;
 
-        this.designs = Collections.unmodifiableMap(
-                loadedDesigns
-        );
-    }
+		this.designs = Collections.unmodifiableMap(loadedDesigns);
+	}
 
-    public boolean isEnabled() {
-        return enabled;
-    }
+	public boolean isEnabled() {
+		return enabled;
+	}
 
-    public HeaderFooterDesign getDefaultDesign() {
-        return designs.get("default");
-    }
+	public HeaderFooterDesign getDefaultDesign() {
+		return designs.get("default");
+	}
 
-    public HeaderFooterDesign getDesign(String name) {
-        Objects.requireNonNull(name, "Design name cannot be null");
+	public HeaderFooterDesign getDesign(String name) {
+		Objects.requireNonNull(name, "Design name cannot be null");
 
-        return designs.get(name);
-    }
+		return designs.get(name);
+	}
 
-    public Map<String, HeaderFooterDesign> getDesigns() {
-        return designs;
-    }
+	public Map<String, HeaderFooterDesign> getDesigns() {
+		return designs;
+	}
 
-    public boolean hasDesign(String name) {
-        Objects.requireNonNull(name, "Design name cannot be null");
+	public boolean hasDesign(String name) {
+		Objects.requireNonNull(name, "Design name cannot be null");
 
-        return designs.containsKey(name);
-    }
+		return designs.containsKey(name);
+	}
 
-    public int getDesignCount() {
-        return designs.size();
-    }
+	public int getDesignCount() {
+		return designs.size();
+	}
 }

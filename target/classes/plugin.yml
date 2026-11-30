@@ -4,3 +4,7 @@ main: me.gdib.core.CorePlugin
 author: gdib
 description: Core Plugin (All-in-One)
 load: POSTWORLD
+
+softdepend:
+  - LuckPerms
+  - PlaceholderAPI

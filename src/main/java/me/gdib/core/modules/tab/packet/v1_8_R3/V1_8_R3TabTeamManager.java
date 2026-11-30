@@ -14,9 +14,9 @@ import net.minecraft.server.v1_8_R3.PacketPlayOutScoreboardTeam;
 public final class V1_8_R3TabTeamManager {
 
     /*
-     * Viewer UUID -> Position -> Profile name
+     * Viewer UUID -> Position -> Team state
      */
-    private final Map<UUID, Map<Integer, String>> registeredTeams =
+    private final Map<UUID, Map<Integer, TeamState>> registeredTeams =
             new LinkedHashMap<>();
 
     private final V1_8_R3TabTeamPacketFactory packetFactory;
@@ -39,12 +39,33 @@ public final class V1_8_R3TabTeamManager {
     }
 
     /**
-     * Creates and registers a team for a TAB position.
+     * Creates and registers a team with empty prefix and suffix.
+     *
+     * Preserves compatibility with existing calls.
      */
     public void register(
             Player viewer,
             int position,
             String profileName
+    ) {
+        register(
+                viewer,
+                position,
+                profileName,
+                "",
+                ""
+        );
+    }
+
+    /**
+     * Creates and registers a team with custom properties.
+     */
+    public void register(
+            Player viewer,
+            int position,
+            String profileName,
+            String prefix,
+            String suffix
     ) {
         ensureMainThread();
 
@@ -59,10 +80,11 @@ public final class V1_8_R3TabTeamManager {
 
         validatePosition(position);
         validateProfileName(profileName);
+        validateTeamProperties(prefix, suffix);
 
         UUID viewerId = viewer.getUniqueId();
 
-        Map<Integer, String> viewerTeams =
+        Map<Integer, TeamState> viewerTeams =
                 registeredTeams.computeIfAbsent(
                         viewerId,
                         key -> new LinkedHashMap<>()
@@ -79,12 +101,81 @@ public final class V1_8_R3TabTeamManager {
                 packetFactory.createTeamPacket(
                         viewerId,
                         position,
-                        profileName
+                        profileName,
+                        prefix,
+                        suffix
                 );
 
         packetSender.send(viewer, packet);
 
-        viewerTeams.put(position, profileName);
+        viewerTeams.put(
+                position,
+                new TeamState(profileName, prefix, suffix)
+        );
+    }
+
+    /**
+     * Updates the prefix and suffix of an existing team.
+     *
+     * Does nothing when the properties have not changed.
+     */
+    public void updateProperties(
+            Player viewer,
+            int position,
+            String prefix,
+            String suffix
+    ) {
+        ensureMainThread();
+
+        Objects.requireNonNull(
+                viewer,
+                "Viewer cannot be null"
+        );
+
+        validatePosition(position);
+        validateTeamProperties(prefix, suffix);
+
+        if (!viewer.isOnline()) {
+            return;
+        }
+
+        UUID viewerId = viewer.getUniqueId();
+
+        Map<Integer, TeamState> viewerTeams =
+                registeredTeams.get(viewerId);
+
+        if (viewerTeams == null) {
+            throw new IllegalStateException(
+                    "No teams are registered for this viewer."
+            );
+        }
+
+        TeamState current = viewerTeams.get(position);
+
+        if (current == null) {
+            throw new IllegalStateException(
+                    "No team is registered at position "
+                    + position + "."
+            );
+        }
+
+        if (current.prefix.equals(prefix)
+                && current.suffix.equals(suffix)) {
+            return;
+        }
+
+        PacketPlayOutScoreboardTeam packet =
+                packetFactory.createUpdateTeamPacket(
+                        viewerId,
+                        position,
+                        prefix,
+                        suffix
+                );
+
+        packetSender.send(viewer, packet);
+
+        current.prefix = prefix;
+        current.suffix = suffix;
     }
 
     /**
@@ -105,7 +196,7 @@ public final class V1_8_R3TabTeamManager {
 
         UUID viewerId = viewer.getUniqueId();
 
-        Map<Integer, String> viewerTeams =
+        Map<Integer, TeamState> viewerTeams =
                 registeredTeams.get(viewerId);
 
         if (viewerTeams == null
@@ -147,7 +238,10 @@ public final class V1_8_R3TabTeamManager {
     /**
      * Removes all registered teams for a viewer UUID.
      */
-    public void clear(UUID viewerId, Player viewer) {
+    public void clear(
+            UUID viewerId,
+            Player viewer
+    ) {
         ensureMainThread();
 
         Objects.requireNonNull(
@@ -166,7 +260,7 @@ public final class V1_8_R3TabTeamManager {
             );
         }
 
-        Map<Integer, String> viewerTeams =
+        Map<Integer, TeamState> viewerTeams =
                 registeredTeams.remove(viewerId);
 
         if (viewerTeams == null || !viewer.isOnline()) {
@@ -203,10 +297,11 @@ public final class V1_8_R3TabTeamManager {
             int position
     ) {
         ensureMainThread();
+
         validateViewerId(viewerId);
         validatePosition(position);
 
-        Map<Integer, String> viewerTeams =
+        Map<Integer, TeamState> viewerTeams =
                 registeredTeams.get(viewerId);
 
         return viewerTeams != null
@@ -218,43 +313,95 @@ public final class V1_8_R3TabTeamManager {
             int position
     ) {
         ensureMainThread();
+
         validateViewerId(viewerId);
         validatePosition(position);
 
-        Map<Integer, String> viewerTeams =
-                registeredTeams.get(viewerId);
+        TeamState state = getTeamState(viewerId, position);
 
-        return viewerTeams == null
-                ? null
-                : viewerTeams.get(position);
+        return state == null ? null : state.profileName;
     }
 
-    public Map<Integer, String> getRegisteredTeams(UUID viewerId) {
+    public String getPrefix(
+            UUID viewerId,
+            int position
+    ) {
         ensureMainThread();
+
+        validateViewerId(viewerId);
+        validatePosition(position);
+
+        TeamState state = getTeamState(viewerId, position);
+
+        return state == null ? null : state.prefix;
+    }
+
+    public String getSuffix(
+            UUID viewerId,
+            int position
+    ) {
+        ensureMainThread();
+
+        validateViewerId(viewerId);
+        validatePosition(position);
+
+        TeamState state = getTeamState(viewerId, position);
+
+        return state == null ? null : state.suffix;
+    }
+
+    /**
+     * Returns a snapshot of the registered profile names.
+     *
+     * Preserves compatibility with existing synchronizers.
+     */
+    public Map<Integer, String> getRegisteredTeams(
+            UUID viewerId
+    ) {
+        ensureMainThread();
+
         validateViewerId(viewerId);
 
-        Map<Integer, String> viewerTeams =
+        Map<Integer, TeamState> viewerTeams =
                 registeredTeams.get(viewerId);
 
         if (viewerTeams == null) {
             return Collections.emptyMap();
         }
 
-        return Collections.unmodifiableMap(
-                new LinkedHashMap<>(viewerTeams)
+        Map<Integer, String> result = new LinkedHashMap<>();
+
+        viewerTeams.forEach(
+                (position, state) ->
+                        result.put(position, state.profileName)
         );
+
+        return Collections.unmodifiableMap(result);
     }
 
     public int getTeamCount(UUID viewerId) {
         ensureMainThread();
+
         validateViewerId(viewerId);
 
-        Map<Integer, String> viewerTeams =
+        Map<Integer, TeamState> viewerTeams =
                 registeredTeams.get(viewerId);
 
         return viewerTeams == null
                 ? 0
                 : viewerTeams.size();
+    }
+
+    private TeamState getTeamState(
+            UUID viewerId,
+            int position
+    ) {
+        Map<Integer, TeamState> viewerTeams =
+                registeredTeams.get(viewerId);
+
+        return viewerTeams == null
+                ? null
+                : viewerTeams.get(position);
     }
 
     private void validateViewerId(UUID viewerId) {
@@ -285,12 +432,61 @@ public final class V1_8_R3TabTeamManager {
         }
     }
 
+    private void validateTeamProperties(
+            String prefix,
+            String suffix
+    ) {
+        Objects.requireNonNull(
+                prefix,
+                "Prefix cannot be null"
+        );
+
+        Objects.requireNonNull(
+                suffix,
+                "Suffix cannot be null"
+        );
+
+        if (prefix.length() > 16) {
+            throw new IllegalArgumentException(
+                    "Team prefix cannot exceed 16 characters."
+            );
+        }
+
+        if (suffix.length() > 16) {
+            throw new IllegalArgumentException(
+                    "Team suffix cannot exceed 16 characters."
+            );
+        }
+    }
+
     private void ensureMainThread() {
         if (!Bukkit.isPrimaryThread()) {
             throw new IllegalStateException(
                     "TAB team management must run "
                     + "on the main server thread."
             );
+        }
+    }
+
+    /**
+     * Internal state of a registered team.
+     */
+    private static final class TeamState {
+
+        private final String profileName;
+
+        private String prefix;
+
+        private String suffix;
+
+        private TeamState(
+                String profileName,
+                String prefix,
+                String suffix
+        ) {
+            this.profileName = profileName;
+            this.prefix = prefix;
+            this.suffix = suffix;
         }
     }
 }

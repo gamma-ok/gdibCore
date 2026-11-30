@@ -15,166 +15,169 @@ import net.minecraft.server.v1_8_R3.EntityPlayer;
 
 public final class V1_8_R3TabLayoutTeamSynchronizer {
 
-    private final V1_8_R3TabTeamManager teamManager;
+	private final V1_8_R3TabTeamManager teamManager;
 
-    private final V1_8_R3TabFakeEntryManager fakeEntryManager;
+	private final V1_8_R3TabFakeEntryManager fakeEntryManager;
 
-    public V1_8_R3TabLayoutTeamSynchronizer(
-            V1_8_R3TabTeamManager teamManager,
-            V1_8_R3TabFakeEntryManager fakeEntryManager
-    ) {
-        this.teamManager = Objects.requireNonNull(
-                teamManager,
-                "TeamManager cannot be null"
-        );
+	private final V1_8_R3TabTeamPropertiesProvider propertiesProvider;
 
-        this.fakeEntryManager = Objects.requireNonNull(
-                fakeEntryManager,
-                "FakeEntryManager cannot be null"
-        );
-    }
+	/**
+	 * Backwards-compatible constructor.
+	 *
+	 * Uses empty properties until a provider is configured.
+	 */
+	public V1_8_R3TabLayoutTeamSynchronizer(V1_8_R3TabTeamManager teamManager,
+			V1_8_R3TabFakeEntryManager fakeEntryManager) {
+		this(teamManager, fakeEntryManager, (viewer, target) -> V1_8_R3TabTeamProperties.EMPTY);
+	}
 
-    /**
-     * Synchronizes team membership for real and fake TAB entries.
-     *
-     * Must be called after fake entries have been synchronized.
-     */
-    public void synchronize(
-            Player viewer,
-            Iterable<TabLayoutEntry> layoutEntries
-    ) {
-        ensureMainThread();
+	public V1_8_R3TabLayoutTeamSynchronizer(V1_8_R3TabTeamManager teamManager,
+			V1_8_R3TabFakeEntryManager fakeEntryManager, V1_8_R3TabTeamPropertiesProvider propertiesProvider) {
+		this.teamManager = Objects.requireNonNull(teamManager, "TeamManager cannot be null");
 
-        Objects.requireNonNull(
-                viewer,
-                "Viewer cannot be null"
-        );
+		this.fakeEntryManager = Objects.requireNonNull(fakeEntryManager, "FakeEntryManager cannot be null");
 
-        Objects.requireNonNull(
-                layoutEntries,
-                "Layout entries cannot be null"
-        );
+		this.propertiesProvider = Objects.requireNonNull(propertiesProvider, "PropertiesProvider cannot be null");
+	}
 
-        if (!viewer.isOnline()) {
-            return;
-        }
+	/**
+	 * Synchronizes team membership and properties for real and fake TAB entries.
+	 *
+	 * Must run after fake entries have been synchronized.
+	 */
+	public void synchronize(Player viewer, Iterable<TabLayoutEntry> layoutEntries) {
+		ensureMainThread();
 
-        UUID viewerId = viewer.getUniqueId();
+		Objects.requireNonNull(viewer, "Viewer cannot be null");
 
-        // 1. Build the desired position-to-profile mapping.
-        Map<Integer, String> desiredTeams = new TreeMap<>();
+		Objects.requireNonNull(layoutEntries, "Layout entries cannot be null");
 
-        for (TabLayoutEntry entry : layoutEntries) {
+		if (!viewer.isOnline()) {
+			return;
+		}
 
-            Objects.requireNonNull(
-                    entry,
-                    "Layout cannot contain null entries"
-            );
+		UUID viewerId = viewer.getUniqueId();
 
-            String profileName = resolveProfileName(
-                    viewer,
-                    entry
-            );
+		Map<Integer, DesiredTeam> desiredTeams = new TreeMap<>();
 
-            if (profileName == null) {
-                continue;
-            }
+		// 1. Build the desired team assignments.
+		for (TabLayoutEntry entry : layoutEntries) {
 
-            String previous = desiredTeams.put(
-                    entry.getPosition(),
-                    profileName
-            );
+			Objects.requireNonNull(entry, "Layout cannot contain null entries");
 
-            if (previous != null) {
-                throw new IllegalArgumentException(
-                        "Duplicate layout position: "
-                        + entry.getPosition()
-                );
-            }
-        }
+			String profileName = resolveProfileName(viewer, entry);
 
-        // 2. Retrieve the current team assignments.
-        Map<Integer, String> currentTeams =
-                teamManager.getRegisteredTeams(viewerId);
+			if (profileName == null) {
+				continue;
+			}
 
-        // 3. Remove obsolete or modified teams.
-        for (Map.Entry<Integer, String> current :
-                currentTeams.entrySet()) {
+			V1_8_R3TabTeamProperties properties = resolveProperties(viewer, entry);
 
-            int position = current.getKey();
+			DesiredTeam previous = desiredTeams.put(entry.getPosition(), new DesiredTeam(profileName, properties));
 
-            String desiredName = desiredTeams.get(position);
+			if (previous != null) {
+				throw new IllegalArgumentException("Duplicate layout position: " + entry.getPosition());
+			}
+		}
 
-            if (desiredName == null
-                    || !desiredName.equals(current.getValue())) {
+		// 2. Retrieve current team assignments.
+		Map<Integer, String> currentTeams = teamManager.getRegisteredTeams(viewerId);
 
-                teamManager.unregister(
-                        viewer,
-                        position
-                );
-            }
-        }
+		// 3. Remove obsolete or replaced teams.
+		for (Map.Entry<Integer, String> current : currentTeams.entrySet()) {
 
-        // 4. Register missing team assignments.
-        Map<Integer, String> updatedTeams =
-                teamManager.getRegisteredTeams(viewerId);
+			int position = current.getKey();
 
-        for (Map.Entry<Integer, String> desired :
-                desiredTeams.entrySet()) {
+			DesiredTeam desired = desiredTeams.get(position);
 
-            int position = desired.getKey();
+			if (desired == null || !desired.profileName.equals(current.getValue())) {
 
-            if (updatedTeams.containsKey(position)) {
-                continue;
-            }
+				teamManager.unregister(viewer, position);
+			}
+		}
 
-            teamManager.register(
-                    viewer,
-                    position,
-                    desired.getValue()
-            );
-        }
-    }
+		// 4. Synchronize missing and existing teams.
+		Map<Integer, String> updatedTeams = teamManager.getRegisteredTeams(viewerId);
 
-    /**
-     * Resolves the profile name associated with an entry.
-     *
-     * Real players use their actual Minecraft profile name.
-     * Fake entries use their registered EntityPlayer profile name.
-     */
-    private String resolveProfileName(
-            Player viewer,
-            TabLayoutEntry entry
-    ) {
-        if (entry.isPlayer()) {
+		for (Map.Entry<Integer, DesiredTeam> desired : desiredTeams.entrySet()) {
 
-            Player target = Bukkit.getPlayer(
-                    entry.getPlayerId()
-            );
+			int position = desired.getKey();
 
-            if (target == null || !target.isOnline()) {
-                return null;
-            }
+			DesiredTeam desiredTeam = desired.getValue();
 
-            return target.getName();
-        }
+			String currentProfile = updatedTeams.get(position);
 
-        EntityPlayer fakePlayer = fakeEntryManager.get(
-                viewer.getUniqueId(),
-                entry.getPosition()
-        );
+			// Register missing teams.
+			if (currentProfile == null) {
 
-        return fakePlayer == null
-                ? null
-                : fakePlayer.getName();
-    }
+				teamManager.register(viewer, position, desiredTeam.profileName, desiredTeam.properties.getPrefix(),
+						desiredTeam.properties.getSuffix());
 
-    private void ensureMainThread() {
-        if (!Bukkit.isPrimaryThread()) {
-            throw new IllegalStateException(
-                    "TAB team synchronization must run "
-                    + "on the main server thread."
-            );
-        }
-    }
+				continue;
+			}
+
+			// Update existing team properties.
+			teamManager.updateProperties(viewer, position, desiredTeam.properties.getPrefix(),
+					desiredTeam.properties.getSuffix());
+		}
+	}
+
+	/**
+	 * Resolves properties for a layout entry.
+	 *
+	 * Fake entries never receive player tag properties.
+	 */
+	private V1_8_R3TabTeamProperties resolveProperties(Player viewer, TabLayoutEntry entry) {
+		if (!entry.isPlayer()) {
+			return V1_8_R3TabTeamProperties.EMPTY;
+		}
+
+		Player target = Bukkit.getPlayer(entry.getPlayerId());
+
+		if (target == null || !target.isOnline()) {
+			return V1_8_R3TabTeamProperties.EMPTY;
+		}
+
+		V1_8_R3TabTeamProperties properties = propertiesProvider.resolve(viewer, target);
+
+		return Objects.requireNonNull(properties, "PropertiesProvider cannot return null");
+	}
+
+	/**
+	 * Resolves the profile name associated with an entry.
+	 */
+	private String resolveProfileName(Player viewer, TabLayoutEntry entry) {
+		if (entry.isPlayer()) {
+
+			Player target = Bukkit.getPlayer(entry.getPlayerId());
+
+			if (target == null || !target.isOnline()) {
+				return null;
+			}
+
+			return target.getName();
+		}
+
+		EntityPlayer fakePlayer = fakeEntryManager.get(viewer.getUniqueId(), entry.getPosition());
+
+		return fakePlayer == null ? null : fakePlayer.getName();
+	}
+
+	private void ensureMainThread() {
+		if (!Bukkit.isPrimaryThread()) {
+			throw new IllegalStateException("TAB team synchronization must run " + "on the main server thread.");
+		}
+	}
+
+	private static final class DesiredTeam {
+
+		private final String profileName;
+
+		private final V1_8_R3TabTeamProperties properties;
+
+		private DesiredTeam(String profileName, V1_8_R3TabTeamProperties properties) {
+			this.profileName = profileName;
+			this.properties = properties;
+		}
+	}
 }

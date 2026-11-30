@@ -1,84 +1,124 @@
 package me.gdib.core.modules.tab.layout.model;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.List;
 import java.util.Objects;
 
 public final class TabLayoutGroup {
 
-    private final String name;
-    private final int startSlot;
-    private final int endSlot;
-    private final int priority;
-    private final String permission;
+	private final String name;
+	private final List<TabLayoutSlotRange> ranges;
+	private final int priority;
+	private final String permission;
 
-    public TabLayoutGroup(
-            String name,
-            int startSlot,
-            int endSlot,
-            int priority,
-            String permission
-    ) {
-        this.name = Objects.requireNonNull(
-                name,
-                "Group name cannot be null"
-        ).trim();
+	public TabLayoutGroup(String name, List<TabLayoutSlotRange> ranges, int priority, String permission) {
 
-        if (this.name.isEmpty()) {
-            throw new IllegalArgumentException(
-                    "Group name cannot be empty."
-            );
-        }
+		this.name = Objects.requireNonNull(name, "Group name cannot be null").trim();
 
-        if (startSlot < 1 || endSlot > 80 || startSlot > endSlot) {
-            throw new IllegalArgumentException(
-                    "Invalid TAB group slot range: "
-                    + startSlot + "-" + endSlot
-            );
-        }
+		if (this.name.isEmpty()) {
+			throw new IllegalArgumentException("Group name cannot be empty.");
+		}
 
-        this.startSlot = startSlot;
-        this.endSlot = endSlot;
-        this.priority = priority;
+		Objects.requireNonNull(ranges, "Group ranges cannot be null");
 
-        this.permission = permission == null
-                ? null
-                : permission.trim();
+		if (ranges.isEmpty()) {
+			throw new IllegalArgumentException("A layout group must contain at least one slot range.");
+		}
 
-        if (this.permission != null && this.permission.isEmpty()) {
-            throw new IllegalArgumentException(
-                    "Group permission cannot be empty."
-            );
-        }
-    }
+		List<TabLayoutSlotRange> validatedRanges = new ArrayList<>(ranges);
 
-    public String getName() {
-        return name;
-    }
+		if (validatedRanges.contains(null)) {
+			throw new IllegalArgumentException("Group ranges cannot contain null values.");
+		}
 
-    public int getStartSlot() {
-        return startSlot;
-    }
+		validatedRanges.sort(Comparator.comparingInt(TabLayoutSlotRange::getStartSlot));
 
-    public int getEndSlot() {
-        return endSlot;
-    }
+		for (int i = 1; i < validatedRanges.size(); i++) {
 
-    public int getPriority() {
-        return priority;
-    }
+			TabLayoutSlotRange previous = validatedRanges.get(i - 1);
+			TabLayoutSlotRange current = validatedRanges.get(i);
 
-    public String getPermission() {
-        return permission;
-    }
+			if (previous.overlaps(current)) {
+				throw new IllegalArgumentException("Overlapping ranges in group " + this.name);
+			}
+		}
 
-    public boolean hasPermission() {
-        return permission != null;
-    }
+		this.ranges = Collections.unmodifiableList(validatedRanges);
+		this.priority = priority;
 
-    public boolean containsSlot(int slot) {
-        return slot >= startSlot && slot <= endSlot;
-    }
+		this.permission = permission == null ? null : permission.trim();
 
-    public int getCapacity() {
-        return endSlot - startSlot + 1;
-    }
+		if (this.permission != null && this.permission.isEmpty()) {
+			throw new IllegalArgumentException("Group permission cannot be empty.");
+		}
+	}
+
+	/**
+	 * Backwards-compatible constructor for a single range.
+	 */
+	public TabLayoutGroup(String name, int startSlot, int endSlot, int priority, String permission) {
+		this(name, Collections.singletonList(new TabLayoutSlotRange(startSlot, endSlot)), priority, permission);
+	}
+
+	public String getName() {
+		return name;
+	}
+
+	public List<TabLayoutSlotRange> getRanges() {
+		return ranges;
+	}
+
+	public int getPriority() {
+		return priority;
+	}
+
+	public String getPermission() {
+		return permission;
+	}
+
+	public boolean hasPermission() {
+		return permission != null;
+	}
+
+	public boolean containsSlot(int slot) {
+
+		for (TabLayoutSlotRange range : ranges) {
+			if (range.contains(slot)) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	public int getCapacity() {
+
+		int capacity = 0;
+
+		for (TabLayoutSlotRange range : ranges) {
+			capacity += range.getCapacity();
+		}
+
+		return capacity;
+	}
+
+	/**
+	 * @deprecated Use getRanges() because a group can have multiple independent
+	 *             ranges.
+	 */
+	@Deprecated
+	public int getStartSlot() {
+		return ranges.get(0).getStartSlot();
+	}
+
+	/**
+	 * @deprecated Use getRanges() because a group can have multiple independent
+	 *             ranges.
+	 */
+	@Deprecated
+	public int getEndSlot() {
+		return ranges.get(ranges.size() - 1).getEndSlot();
+	}
 }

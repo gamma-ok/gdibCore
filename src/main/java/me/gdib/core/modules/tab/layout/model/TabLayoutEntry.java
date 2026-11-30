@@ -14,8 +14,10 @@ public final class TabLayoutEntry {
 	private final UUID playerId;
 	private final String text;
 	private final TabSkinTexture texture;
+	private final boolean centered;
 
-	private TabLayoutEntry(int position, Type type, UUID playerId, String text, TabSkinTexture texture) {
+	private TabLayoutEntry(int position, Type type, UUID playerId, String text, TabSkinTexture texture,
+			boolean centered) {
 		if (position < 1 || position > 80) {
 			throw new IllegalArgumentException("Layout position must be between 1 and 80.");
 		}
@@ -26,13 +28,13 @@ public final class TabLayoutEntry {
 		this.playerId = playerId;
 		this.text = text;
 		this.texture = texture;
+		this.centered = centered;
 
 		validate();
 	}
 
 	private void validate() {
 		switch (type) {
-
 		case PLAYER:
 			Objects.requireNonNull(playerId, "Player UUID cannot be null");
 			break;
@@ -56,19 +58,27 @@ public final class TabLayoutEntry {
 	}
 
 	public static TabLayoutEntry player(int position, UUID playerId) {
-		return new TabLayoutEntry(position, Type.PLAYER, playerId, null, null);
+		return new TabLayoutEntry(position, Type.PLAYER, playerId, null, null, false);
 	}
 
 	public static TabLayoutEntry text(int position, String text) {
-		return new TabLayoutEntry(position, Type.TEXT, null, text, null);
+		return text(position, text, false);
+	}
+
+	public static TabLayoutEntry text(int position, String text, boolean centered) {
+		return new TabLayoutEntry(position, Type.TEXT, null, text, null, centered);
 	}
 
 	public static TabLayoutEntry customHead(int position, String text, TabSkinTexture texture) {
-		return new TabLayoutEntry(position, Type.CUSTOM_HEAD, null, text, texture);
+		return customHead(position, text, texture, false);
+	}
+
+	public static TabLayoutEntry customHead(int position, String text, TabSkinTexture texture, boolean centered) {
+		return new TabLayoutEntry(position, Type.CUSTOM_HEAD, null, text, texture, centered);
 	}
 
 	public static TabLayoutEntry reserved(int position) {
-		return new TabLayoutEntry(position, Type.RESERVED, null, null, null);
+		return new TabLayoutEntry(position, Type.RESERVED, null, null, null, false);
 	}
 
 	public int getPosition() {
@@ -89,6 +99,10 @@ public final class TabLayoutEntry {
 
 	public TabSkinTexture getTexture() {
 		return texture;
+	}
+
+	public boolean isCentered() {
+		return centered;
 	}
 
 	public boolean isPlayer() {

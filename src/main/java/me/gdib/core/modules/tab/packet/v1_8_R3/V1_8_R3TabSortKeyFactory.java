@@ -7,48 +7,106 @@ import java.util.UUID;
 
 public final class V1_8_R3TabSortKeyFactory {
 
-	private static final int MAX_POSITION = 80;
+    private static final int MAX_POSITION = 80;
 
-	private static final String TEAM_PREFIX = "g";
+    private static final String TEAM_PREFIX = "g";
 
-	/**
-	 * Generates a unique, position-ordered team identifier for a specific viewer.
-	 *
-	 * Maximum length: 16 characters.
-	 */
-	public String createTeamName(UUID viewerId, int position) {
-		Objects.requireNonNull(viewerId, "Viewer UUID cannot be null");
+    private static final String PRESENTATION_TEAM_PREFIX = "p";
 
-		validatePosition(position);
+    /**
+     * Generates a unique, position-ordered team identifier
+     * for a specific viewer.
+     *
+     * Maximum length: 16 characters.
+     */
+    public String createTeamName(UUID viewerId, int position) {
+        Objects.requireNonNull(
+                viewerId,
+                "Viewer UUID cannot be null"
+        );
 
-		String positionCode = String.format(Locale.ROOT, "%02d", position);
+        validatePosition(position);
 
-		String uniqueHash = generateHash(viewerId + ":gdib-tab:" + position);
+        String positionCode = String.format(
+                Locale.ROOT,
+                "%02d",
+                position
+        );
 
-		return TEAM_PREFIX + positionCode + uniqueHash.substring(0, 13);
-	}
+        String uniqueHash = generateHash(
+                viewerId + ":gdib-tab:" + position
+        );
 
-	/**
-	 * Generates a deterministic identifier for a TAB entry.
-	 */
-	public String createEntryIdentifier(UUID viewerId, int position) {
-		Objects.requireNonNull(viewerId, "Viewer UUID cannot be null");
+        return TEAM_PREFIX
+                + positionCode
+                + uniqueHash.substring(0, 13);
+    }
 
-		validatePosition(position);
+    /**
+     * Generates a deterministic identifier for a TAB entry.
+     */
+    public String createEntryIdentifier(
+            UUID viewerId,
+            int position
+    ) {
+        Objects.requireNonNull(
+                viewerId,
+                "Viewer UUID cannot be null"
+        );
 
-		return "entry-" + generateHash(viewerId + ":gdib-entry:" + position).substring(0, 13);
-	}
+        validatePosition(position);
 
-	private String generateHash(String value) {
+        return "entry-"
+                + generateHash(
+                        viewerId + ":gdib-entry:" + position
+                ).substring(0, 13);
+    }
 
-		UUID hash = UUID.nameUUIDFromBytes(value.getBytes(StandardCharsets.UTF_8));
+    /**
+     * Generates a unique team identifier for player presentation.
+     *
+     * The identifier is specific to the viewer and target player.
+     *
+     * Maximum length: 16 characters.
+     */
+    public String createPresentationTeamName(
+            UUID viewerId,
+            UUID targetPlayerId
+    ) {
+        Objects.requireNonNull(
+                viewerId,
+                "Viewer UUID cannot be null"
+        );
 
-		return hash.toString().replace("-", "");
-	}
+        Objects.requireNonNull(
+                targetPlayerId,
+                "Target player UUID cannot be null"
+        );
 
-	private void validatePosition(int position) {
-		if (position < 1 || position > MAX_POSITION) {
-			throw new IllegalArgumentException("TAB position must be between 1 and 80.");
-		}
-	}
+        String uniqueHash = generateHash(
+                viewerId
+                        + ":gdib-presentation:"
+                        + targetPlayerId
+        );
+
+        return PRESENTATION_TEAM_PREFIX
+                + uniqueHash.substring(0, 15);
+    }
+
+    private String generateHash(String value) {
+
+        UUID hash = UUID.nameUUIDFromBytes(
+                value.getBytes(StandardCharsets.UTF_8)
+        );
+
+        return hash.toString().replace("-", "");
+    }
+
+    private void validatePosition(int position) {
+        if (position < 1 || position > MAX_POSITION) {
+            throw new IllegalArgumentException(
+                    "TAB position must be between 1 and 80."
+            );
+        }
+    }
 }
