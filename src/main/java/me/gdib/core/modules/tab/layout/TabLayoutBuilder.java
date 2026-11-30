@@ -11,7 +11,6 @@ import java.util.UUID;
 
 import org.bukkit.entity.Player;
 
-import me.gdib.core.modules.tab.layout.model.TabLayoutDirection;
 import me.gdib.core.modules.tab.layout.model.TabLayoutEntry;
 import me.gdib.core.modules.tab.layout.model.TabLayoutSlot;
 import me.gdib.core.modules.tab.layout.model.TabSkinTexture;
@@ -19,9 +18,7 @@ import me.gdib.core.modules.tab.skin.TabSkinTextureService;
 
 public final class TabLayoutBuilder {
 
-	private static final int ROWS = 20;
-	private static final int MAX_COLUMNS = 4;
-	private static final int MAX_SLOTS = ROWS * MAX_COLUMNS;
+	private static final String REMAINING_PLAYERS_TEXT = "&7And %remaining% more...";
 
 	private final TabLayoutManager layoutManager;
 	private final TabPlayerGroupAutoAssignmentManager groupAssignmentManager;
@@ -29,6 +26,7 @@ public final class TabLayoutBuilder {
 
 	public TabLayoutBuilder(TabLayoutManager layoutManager, TabPlayerGroupAutoAssignmentManager groupAssignmentManager,
 			TabSkinTextureService textureService) {
+
 		this.layoutManager = Objects.requireNonNull(layoutManager, "TabLayoutManager cannot be null");
 
 		this.groupAssignmentManager = Objects.requireNonNull(groupAssignmentManager,
@@ -38,71 +36,60 @@ public final class TabLayoutBuilder {
 	}
 
 	public List<TabLayoutEntry> build(Collection<? extends Player> onlinePlayers) {
+
 		Objects.requireNonNull(onlinePlayers, "Online players cannot be null");
 
 		if (!layoutManager.isEnabled()) {
 			return Collections.emptyList();
 		}
 
-		int columns = layoutManager.getConfig().getColumns();
-		int capacity = columns * ROWS;
+		int capacity = layoutManager.getSlotCount();
 
 		// Store entries using their final physical TAB positions.
 		Map<Integer, TabLayoutEntry> entries = new TreeMap<>();
 
-		// 1. Add configured custom slots.
+		// 1. Add configured fixed slots.
 		for (TabLayoutSlot slot : layoutManager.getSlots().values()) {
 
-			if (slot.getPosition() > capacity) {
+			int position = slot.getPosition();
+
+			if (!layoutManager.isValidPosition(position)) {
 				continue;
 			}
 
-			int position = toPhysicalPosition(slot.getPosition());
+			String display = slot.hasDisplay() ? slot.getDisplay() : null;
 
-			if (slot.hasTexture()) {
+			if (slot.hasSkin()) {
 
-				// Try the configured texture first.
-				TabSkinTexture texture = textureService.getTexture(slot.getTexture());
-
-				// Use the default skin as a fallback.
-				if (texture == null) {
-
-					String defaultSkin = layoutManager.getConfig().getDefaultSkin();
-
-					if (defaultSkin != null && !defaultSkin.isBlank()) {
-						texture = textureService.getTexture(defaultSkin);
-					}
-				}
+				// Resolve the configured skin.
+				TabSkinTexture texture = textureService.getTexture(slot.getSkin());
 
 				if (texture != null) {
 
-					entries.put(position,
-							TabLayoutEntry.customHead(position, slot.hasText() ? slot.getText() : null, texture));
+					entries.put(position, TabLayoutEntry.customHead(position, display, texture));
 
-				} else if (slot.hasText()) {
-
-					entries.put(position, TabLayoutEntry.text(position, slot.getText()));
+					continue;
 				}
+			}
 
-			} else if (slot.hasText()) {
+			// If the skin does not exist, display the text instead.
+			if (display != null) {
 
-				entries.put(position, TabLayoutEntry.text(position, slot.getText()));
+				entries.put(position, TabLayoutEntry.text(position, display));
 			}
 		}
 
 		// 2. Calculate manual and automatic player assignments.
 		Map<Integer, UUID> playerAssignments = groupAssignmentManager.calculateAssignments(onlinePlayers);
 
-		// 3. Add assigned players without overriding custom slots.
+		// 3. Add assigned players without overriding fixed slots.
 		for (Map.Entry<Integer, UUID> assignment : playerAssignments.entrySet()) {
 
-			int logicalPosition = assignment.getKey();
+			int position = assignment.getKey();
 
-			if (logicalPosition < 1 || logicalPosition > capacity) {
+			if (!layoutManager.isValidPosition(position)) {
 				continue;
 			}
-
-			int position = toPhysicalPosition(logicalPosition);
 
 			if (entries.containsKey(position)) {
 				continue;
@@ -120,8 +107,7 @@ public final class TabLayoutBuilder {
 
 			if (availablePosition != -1) {
 
-				String remainingText = layoutManager.getConfig().getRemainingPlayersText().replace("%remaining%",
-						String.valueOf(remainingPlayers));
+				String remainingText = REMAINING_PLAYERS_TEXT.replace("%remaining%", String.valueOf(remainingPlayers));
 
 				if (!remainingText.isBlank()) {
 
@@ -140,31 +126,8 @@ public final class TabLayoutBuilder {
 		return Collections.unmodifiableList(new ArrayList<>(entries.values()));
 	}
 
-	private int toPhysicalPosition(int logicalPosition) {
-
-		int columns = layoutManager.getConfig().getColumns();
-		int capacity = columns * ROWS;
-
-		if (logicalPosition < 1 || logicalPosition > capacity) {
-			throw new IllegalArgumentException("TAB position must be between 1 and " + capacity + ".");
-		}
-
-		TabLayoutDirection direction = layoutManager.getConfig().getDirection();
-
-		if (direction == TabLayoutDirection.COLUMNS) {
-			return logicalPosition;
-		}
-
-		// Convert row-major positions into column-major positions.
-		int zeroBasedPosition = logicalPosition - 1;
-
-		int row = zeroBasedPosition / columns;
-		int column = zeroBasedPosition % columns;
-
-		return (column * ROWS) + row + 1;
-	}
-
 	private int findAvailablePosition(Map<Integer, TabLayoutEntry> entries, int capacity) {
+
 		for (int position = 1; position <= capacity; position++) {
 
 			if (!entries.containsKey(position)) {

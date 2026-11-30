@@ -9,12 +9,12 @@ me\gdib\core\modules\tab\skin\MineSkinResponseParser.class
 me\gdib\core\modules\tab\layout\TabPlayerAutoAssignmentManager.class
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabPlayerInfoManager.class
 me\gdib\core\kernel\ServiceRegistry.class
+me\gdib\core\modules\tab\placeholder\TabPlaceholderService.class
 me\gdib\core\modules\tab\layout\TabPlayerGroupResolver.class
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabPresentationTeamSynchronizer.class
 me\gdib\core\modules\tab\headerfooter\HeaderFooterListener.class
 me\gdib\core\modules\tab\skin\TabSkinTextureService.class
 me\gdib\core\modules\tab\layout\model\TabSkinTexture.class
-me\gdib\core\modules\tab\headerfooter\HeaderFooterDesign.class
 me\gdib\core\modules\tab\layout\TabPlayerGroupAssignmentManager.class
 me\gdib\core\modules\tab\presentation\integration\LuckPermsGroupProvider.class
 me\gdib\core\common\command\CommandManager.class
@@ -32,6 +32,7 @@ me\gdib\core\modules\tab\skin\MineSkinConfig.class
 me\gdib\core\modules\tab\packet\TabPacketAdapter.class
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3PacketSender.class
 me\gdib\core\kernel\Module.class
+me\gdib\core\modules\tab\presentation\TabDisplayNameResolver.class
 me\gdib\core\modules\tab\layout\config\TabLayoutConfig.class
 me\gdib\core\kernel\event\ModuleStateChangeEvent.class
 me\gdib\core\modules\tab\group\manager\TabGroupResolver.class
@@ -84,6 +85,7 @@ me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabLayoutController.class
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabLayoutFactory.class
 me\gdib\core\common\storage\StorageInitializer$1.class
 me\gdib\core\common\storage\StorageManager.class
+me\gdib\core\modules\tab\layout\centering\MinecraftFontWidthCalculator.class
 me\gdib\core\kernel\ModuleManager.class
 me\gdib\core\modules\tab\TabModule.class
 me\gdib\core\modules\tab\headerfooter\HeaderFooterService.class
@@ -111,6 +113,7 @@ me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabTeamProperties.class
 me\gdib\core\modules\tab\layout\model\TabLayoutDirection.class
 me\gdib\core\modules\tab\presentation\TabGroupMembershipProvider.class
 me\gdib\core\common\permission\PermissionManager.class
+me\gdib\core\modules\tab\layout\model\TabLayoutSlotRange.class
 me\gdib\core\modules\tab\group\manager\TabGroupManager.class
 me\gdib\core\kernel\ModuleConfig.class
 me\gdib\core\common\message\MessageManager.class

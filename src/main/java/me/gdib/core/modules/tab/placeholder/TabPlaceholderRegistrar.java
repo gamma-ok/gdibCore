@@ -7,52 +7,38 @@ import me.gdib.core.common.player.PlayerManager;
 
 public final class TabPlaceholderRegistrar {
 
-    private final PlaceholderManager placeholderManager;
-    private final PlayerManager playerManager;
+	private final PlaceholderManager placeholderManager;
+	private final PlayerManager playerManager;
 
-    private boolean registered;
+	private boolean registered;
 
-    public TabPlaceholderRegistrar(
-            PlaceholderManager placeholderManager,
-            PlayerManager playerManager
-    ) {
-        this.placeholderManager = Objects.requireNonNull(
-                placeholderManager,
-                "PlaceholderManager cannot be null"
-        );
+	public TabPlaceholderRegistrar(PlaceholderManager placeholderManager, PlayerManager playerManager) {
+		this.placeholderManager = Objects.requireNonNull(placeholderManager, "PlaceholderManager cannot be null");
 
-        this.playerManager = Objects.requireNonNull(
-                playerManager,
-                "PlayerManager cannot be null"
-        );
-    }
+		this.playerManager = Objects.requireNonNull(playerManager, "PlayerManager cannot be null");
+	}
 
-    public void register() {
-        if (registered) {
-            return;
-        }
+	public void register() {
+		if (registered) {
+			return;
+		}
 
-        placeholderManager.register(
-                "online_players",
-                player -> String.valueOf(
-                        playerManager.getOnlineCount()
-                )
-        );
+		placeholderManager.register("online_players", player -> String.valueOf(playerManager.getOnlineCount()));
 
-        registered = true;
-    }
+		registered = true;
+	}
 
-    public void unregister() {
-        if (!registered) {
-            return;
-        }
+	public void unregister() {
+		if (!registered) {
+			return;
+		}
 
-        placeholderManager.unregister("online_players");
+		placeholderManager.unregister("online_players");
 
-        registered = false;
-    }
+		registered = false;
+	}
 
-    public boolean isRegistered() {
-        return registered;
-    }
+	public boolean isRegistered() {
+		return registered;
+	}
 }

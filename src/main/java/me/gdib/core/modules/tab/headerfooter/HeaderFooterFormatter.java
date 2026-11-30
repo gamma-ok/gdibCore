@@ -6,59 +6,50 @@ import java.util.Objects;
 
 import org.bukkit.entity.Player;
 
-import me.gdib.core.common.placeholder.PlaceholderManager;
 import me.gdib.core.common.text.TextFormatter;
 import me.gdib.core.modules.tab.animation.TabPlaceholderResolver;
+import me.gdib.core.modules.tab.placeholder.TabPlaceholderService;
 
 public final class HeaderFooterFormatter {
 
-    private final TabPlaceholderResolver animationResolver;
-    private final PlaceholderManager placeholderManager;
-    private final TextFormatter textFormatter;
+	private final TabPlaceholderResolver animationResolver;
+	private final TabPlaceholderService placeholderService;
+	private final TextFormatter textFormatter;
 
-    public HeaderFooterFormatter(
-            TabPlaceholderResolver animationResolver,
-            PlaceholderManager placeholderManager,
-            TextFormatter textFormatter
-    ) {
-        this.animationResolver = Objects.requireNonNull(
-                animationResolver,
-                "Animation resolver cannot be null"
-        );
+	public HeaderFooterFormatter(TabPlaceholderResolver animationResolver, TabPlaceholderService placeholderService,
+			TextFormatter textFormatter) {
+		this.animationResolver = Objects.requireNonNull(animationResolver, "Animation resolver cannot be null");
 
-        this.placeholderManager = Objects.requireNonNull(
-                placeholderManager,
-                "Placeholder manager cannot be null"
-        );
+		this.placeholderService = Objects.requireNonNull(placeholderService, "Placeholder service cannot be null");
 
-        this.textFormatter = Objects.requireNonNull(
-                textFormatter,
-                "Text formatter cannot be null"
-        );
-    }
+		this.textFormatter = Objects.requireNonNull(textFormatter, "Text formatter cannot be null");
+	}
 
-    public List<String> formatLines(Player player, List<String> lines) {
-        Objects.requireNonNull(player, "Player cannot be null");
-        Objects.requireNonNull(lines, "Lines cannot be null");
+	public List<String> formatLines(Player player, List<String> lines) {
 
-        List<String> formattedLines = new ArrayList<>(lines.size());
+		Objects.requireNonNull(player, "Player cannot be null");
+		Objects.requireNonNull(lines, "Lines cannot be null");
 
-        for (String line : lines) {
-            String formatted = animationResolver.resolve(line);
+		List<String> formattedLines = new ArrayList<>(lines.size());
 
-            formatted = placeholderManager.parse(player, formatted);
+		for (String line : lines) {
 
-            formatted = textFormatter.colorize(formatted);
+			String formatted = animationResolver.resolve(line);
 
-            formattedLines.add(formatted);
-        }
+			formatted = placeholderService.parse(player, formatted);
 
-        return List.copyOf(formattedLines);
-    }
+			formatted = textFormatter.colorize(formatted);
 
-    public String formatLine(Player player, String line) {
-        Objects.requireNonNull(line, "Line cannot be null");
+			formattedLines.add(formatted);
+		}
 
-        return formatLines(player, List.of(line)).get(0);
-    }
+		return List.copyOf(formattedLines);
+	}
+
+	public String formatLine(Player player, String line) {
+
+		Objects.requireNonNull(line, "Line cannot be null");
+
+		return formatLines(player, List.of(line)).get(0);
+	}
 }

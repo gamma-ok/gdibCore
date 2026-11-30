@@ -1,42 +1,30 @@
-# ==========================================================
-# gdibCore - TAB Presentation Groups
-# ==========================================================
+# Default settings for all groups.
+# Groups inherit these properties unless overridden.
+_DEFAULT_:
+  tabprefix: "%luckperms_prefix%"
+  tagprefix: "%luckperms_prefix%"
+  customtabname: "%player_name%"
+  tabsuffix: "%luckperms_suffix%"
+  tagsuffix: "%luckperms_suffix%"
 
-groups:
-  _DEFAULT_:
-    tabprefix: "%luckperms-prefix%"
-    tabsuffix: "%luckperms-suffix%"
-    customtabname: "%player_name%"
-    tagprefix: "%luckperms-prefix%"
-    tagsuffix: "%luckperms-suffix%"
+# Specific groups
+owner:
+  tabprefix: "&8[&5&lOwner&8] &5"
+  tagprefix: "&5&lOwner &5"
+  customtabname: "%essentials_nick%"
+  tabsuffix: "&eTest1"
+  tagsuffix: "&bTest2"
 
-  OWNER:
-    tabprefix: "&0&l[&a&lOwner&0&l] &a"
-    tabsuffix: ""
-    customtabname: "%player_name%"
-    tagprefix: "&2&lOwner &a"
-    tagsuffix: ""
-  ADMIN:
-    tabprefix: "&c&l[ADMIN] &c"
-    tagprefix: "&c&lADMIN &c"
-  VIP:
-    tabprefix: "&6&l[VIP] &e"
-    tagprefix: "&6&lVIP &e"
-  PLAYER:
-    tabprefix: "&7"
-    tagprefix: "&7"
+vip:
+  tabprefix: "&8[&a&lVIP&8] &a"
+  tagprefix: "&a&lVip &a"
+  customtabname: "%essentials_nick%"
+  tabsuffix: "&eTest1"
+  tagsuffix: "&bTest2"
 
-per-world:
-  world:
-    _DEFAULT_:
-      tabprefix: "&a"
-      tagprefix: "&a"
-    OWNER:
-      tabprefix: "&2&l[OWNER] &a"
-
-  world_nether:
-    _DEFAULT_:
-      tabprefix: "&c"
-      tagprefix: "&c"
-    VIP:
-      tabprefix: "&4&l[VIP] &c"
+usuario:
+  tabprefix: "&8[&7Usuario&8] &7"
+  tagprefix: "&7 "
+  customtabname: "%essentials_nick%"
+  tabsuffix: "&eTest1"
+  tagsuffix: "&bTest2"

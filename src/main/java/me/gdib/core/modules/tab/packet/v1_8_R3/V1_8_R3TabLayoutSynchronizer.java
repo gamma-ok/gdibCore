@@ -29,6 +29,7 @@ public final class V1_8_R3TabLayoutSynchronizer {
 
 	public V1_8_R3TabLayoutSynchronizer(V1_8_R3TabFakeEntryManager fakeEntryManager,
 			V1_8_R3TabPacketFactory packetFactory, V1_8_R3PacketSender packetSender) {
+
 		this.fakeEntryManager = Objects.requireNonNull(fakeEntryManager, "FakeEntryManager cannot be null");
 
 		this.packetFactory = Objects.requireNonNull(packetFactory, "PacketFactory cannot be null");
@@ -43,6 +44,7 @@ public final class V1_8_R3TabLayoutSynchronizer {
 	 * @param layoutEntries desired layout entries
 	 */
 	public void synchronize(Player viewer, List<TabLayoutEntry> layoutEntries) {
+
 		ensureMainThread();
 
 		Objects.requireNonNull(viewer, "Viewer cannot be null");
@@ -66,6 +68,7 @@ public final class V1_8_R3TabLayoutSynchronizer {
 			}
 
 			if (desiredEntries.put(entry.getPosition(), entry) != null) {
+
 				throw new IllegalArgumentException("Duplicate layout position: " + entry.getPosition());
 			}
 		}
@@ -95,6 +98,7 @@ public final class V1_8_R3TabLayoutSynchronizer {
 
 		// 2. Remove outdated entries from the client.
 		if (!removedPlayers.isEmpty()) {
+
 			packetSender.send(viewer, packetFactory.createRemovePacket(removedPlayers));
 		}
 
@@ -131,13 +135,17 @@ public final class V1_8_R3TabLayoutSynchronizer {
 
 		// 5. Register new entries on the client.
 		if (!addedPlayers.isEmpty()) {
+
 			packetSender.send(viewer, packetFactory.createAddPacket(addedPlayers));
 		}
 
 		// 6. Save the new synchronization state.
 		if (updatedEntries.isEmpty()) {
+
 			synchronizedEntries.remove(viewerId);
+
 		} else {
+
 			synchronizedEntries.put(viewerId, updatedEntries);
 		}
 	}
@@ -146,6 +154,7 @@ public final class V1_8_R3TabLayoutSynchronizer {
 	 * Removes all fake entries belonging to a viewer.
 	 */
 	public void clear(Player viewer) {
+
 		ensureMainThread();
 
 		Objects.requireNonNull(viewer, "Viewer cannot be null");
@@ -159,6 +168,7 @@ public final class V1_8_R3TabLayoutSynchronizer {
 	 * The packet is sent only when the viewer is online.
 	 */
 	public void clear(UUID viewerId, Player viewer) {
+
 		ensureMainThread();
 
 		Objects.requireNonNull(viewerId, "Viewer UUID cannot be null");
@@ -174,6 +184,7 @@ public final class V1_8_R3TabLayoutSynchronizer {
 		synchronizedEntries.remove(viewerId);
 
 		if (!removedPlayers.isEmpty() && viewer.isOnline()) {
+
 			packetSender.send(viewer, packetFactory.createRemovePacket(removedPlayers));
 		}
 	}
@@ -184,15 +195,18 @@ public final class V1_8_R3TabLayoutSynchronizer {
 	 * No packet is sent because the player is offline.
 	 */
 	public void forget(UUID viewerId) {
+
 		ensureMainThread();
 
 		Objects.requireNonNull(viewerId, "Viewer UUID cannot be null");
 
 		fakeEntryManager.clear(viewerId);
+
 		synchronizedEntries.remove(viewerId);
 	}
 
 	public boolean isSynchronized(UUID viewerId) {
+
 		ensureMainThread();
 
 		Objects.requireNonNull(viewerId, "Viewer UUID cannot be null");
@@ -201,6 +215,7 @@ public final class V1_8_R3TabLayoutSynchronizer {
 	}
 
 	public int getSynchronizedEntryCount(UUID viewerId) {
+
 		ensureMainThread();
 
 		Objects.requireNonNull(viewerId, "Viewer UUID cannot be null");
@@ -224,6 +239,7 @@ public final class V1_8_R3TabLayoutSynchronizer {
 		}
 
 		if (entry.isCustomHead()) {
+
 			appendValue(signature, entry.getTexture().getValue());
 
 			appendValue(signature, entry.getTexture().getSignature());
@@ -233,6 +249,7 @@ public final class V1_8_R3TabLayoutSynchronizer {
 	}
 
 	private void appendValue(StringBuilder builder, String value) {
+
 		if (value == null) {
 			builder.append("-1:");
 			return;
@@ -242,6 +259,7 @@ public final class V1_8_R3TabLayoutSynchronizer {
 	}
 
 	private void ensureMainThread() {
+
 		if (!Bukkit.isPrimaryThread()) {
 			throw new IllegalStateException("TAB layout synchronization must run " + "on the main server thread.");
 		}

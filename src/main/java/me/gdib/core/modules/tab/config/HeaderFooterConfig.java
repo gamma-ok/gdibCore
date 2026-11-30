@@ -1,16 +1,12 @@
 package me.gdib.core.modules.tab.config;
 
-import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.Map;
+import java.util.List;
 import java.util.Objects;
 
-import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.FileConfiguration;
 
-import me.gdib.core.kernel.ModuleContext;
 import me.gdib.core.kernel.ModuleConfig;
-import me.gdib.core.modules.tab.headerfooter.HeaderFooterDesign;
+import me.gdib.core.kernel.ModuleContext;
 
 public final class HeaderFooterConfig {
 
@@ -18,14 +14,16 @@ public final class HeaderFooterConfig {
 
 	private boolean enabled;
 
-	private Map<String, HeaderFooterDesign> designs;
+	private List<String> header;
+	private List<String> footer;
 
 	public HeaderFooterConfig(ModuleContext context) {
 		Objects.requireNonNull(context, "Module context cannot be null");
 
 		this.moduleConfig = context.getModuleConfig();
 
-		this.designs = Collections.emptyMap();
+		this.header = List.of();
+		this.footer = List.of();
 
 		load();
 	}
@@ -36,65 +34,32 @@ public final class HeaderFooterConfig {
 
 		boolean loadedEnabled = configuration.getBoolean("header-footer.enabled", true);
 
-		ConfigurationSection designsSection = configuration.getConfigurationSection("header-footer.designs");
+		List<String> loadedHeader = configuration.getStringList("header-footer.header");
 
-		Map<String, HeaderFooterDesign> loadedDesigns = new LinkedHashMap<>();
+		List<String> loadedFooter = configuration.getStringList("header-footer.footer");
 
-		if (designsSection != null) {
-
-			for (String designName : designsSection.getKeys(false)) {
-
-				ConfigurationSection designSection = designsSection.getConfigurationSection(designName);
-
-				if (designSection == null) {
-					continue;
-				}
-
-				String displayCondition = designSection.getString("display-condition");
-
-				var header = designSection.getStringList("header");
-				var footer = designSection.getStringList("footer");
-
-				HeaderFooterDesign design = new HeaderFooterDesign(designName, displayCondition, header, footer);
-
-				loadedDesigns.put(designName, design);
-			}
+		if (loadedHeader.stream().anyMatch(Objects::isNull)) {
+			throw new IllegalArgumentException("Header cannot contain null values.");
 		}
 
-		if (!loadedDesigns.containsKey("default")) {
-			throw new IllegalArgumentException("Header/Footer configuration must contain a default design.");
+		if (loadedFooter.stream().anyMatch(Objects::isNull)) {
+			throw new IllegalArgumentException("Footer cannot contain null values.");
 		}
 
 		this.enabled = loadedEnabled;
-
-		this.designs = Collections.unmodifiableMap(loadedDesigns);
+		this.header = List.copyOf(loadedHeader);
+		this.footer = List.copyOf(loadedFooter);
 	}
 
 	public boolean isEnabled() {
 		return enabled;
 	}
 
-	public HeaderFooterDesign getDefaultDesign() {
-		return designs.get("default");
+	public List<String> getHeader() {
+		return header;
 	}
 
-	public HeaderFooterDesign getDesign(String name) {
-		Objects.requireNonNull(name, "Design name cannot be null");
-
-		return designs.get(name);
-	}
-
-	public Map<String, HeaderFooterDesign> getDesigns() {
-		return designs;
-	}
-
-	public boolean hasDesign(String name) {
-		Objects.requireNonNull(name, "Design name cannot be null");
-
-		return designs.containsKey(name);
-	}
-
-	public int getDesignCount() {
-		return designs.size();
+	public List<String> getFooter() {
+		return footer;
 	}
 }

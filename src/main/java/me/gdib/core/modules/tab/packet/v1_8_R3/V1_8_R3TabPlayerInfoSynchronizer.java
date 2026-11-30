@@ -7,25 +7,20 @@ import java.util.UUID;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
-import me.gdib.core.common.text.TextFormatter;
-import me.gdib.core.modules.tab.presentation.TabPresentationGroupResolver;
-import me.gdib.core.modules.tab.presentation.TabPresentationProperties;
+import me.gdib.core.modules.tab.presentation.TabDisplayNameResolver;
 import me.gdib.core.modules.tab.presentation.TabPresentationSynchronizer;
 
 public final class V1_8_R3TabPlayerInfoSynchronizer implements TabPresentationSynchronizer {
 
 	private final V1_8_R3TabPlayerInfoManager playerInfoManager;
-	private final TabPresentationGroupResolver groupResolver;
-	private final TextFormatter textFormatter;
+	private final TabDisplayNameResolver displayNameResolver;
 
 	public V1_8_R3TabPlayerInfoSynchronizer(V1_8_R3TabPlayerInfoManager playerInfoManager,
-			TabPresentationGroupResolver groupResolver, TextFormatter textFormatter) {
+			TabDisplayNameResolver displayNameResolver) {
 
 		this.playerInfoManager = Objects.requireNonNull(playerInfoManager, "playerInfoManager");
 
-		this.groupResolver = Objects.requireNonNull(groupResolver, "groupResolver");
-
-		this.textFormatter = Objects.requireNonNull(textFormatter, "textFormatter");
+		this.displayNameResolver = Objects.requireNonNull(displayNameResolver, "displayNameResolver");
 	}
 
 	@Override
@@ -48,7 +43,7 @@ public final class V1_8_R3TabPlayerInfoSynchronizer implements TabPresentationSy
 
 		UUID viewerId = viewer.getUniqueId();
 
-		// Limpiar referencias a jugadores que ya no están conectados.
+		// Limpiar referencias a jugadores desconectados.
 		Map<UUID, String> registered = playerInfoManager.getRegisteredNames(viewerId);
 
 		for (UUID targetId : registered.keySet()) {
@@ -66,17 +61,12 @@ public final class V1_8_R3TabPlayerInfoSynchronizer implements TabPresentationSy
 	}
 
 	private void synchronizeTarget(Player viewer, Player target) {
-		TabPresentationProperties properties = groupResolver.resolveProperties(target);
 
-		String tabPrefix = properties.getTabPrefix();
-		String tabSuffix = properties.getTabSuffix();
-		String customTabName = properties.getCustomTabName();
+		String displayName = displayNameResolver.resolve(target);
 
-		boolean hasCustomPresentation = tabPrefix != null || tabSuffix != null || customTabName != null;
-
-		// Si no hay personalización, restaurar el nombre original
-		// únicamente cuando existía una personalización anterior.
-		if (!hasCustomPresentation) {
+		// Sin personalización, restaurar el nombre original
+		// únicamente si anteriormente se había registrado.
+		if (displayName == null) {
 			if (playerInfoManager.isRegistered(viewer.getUniqueId(), target.getUniqueId())) {
 
 				playerInfoManager.restoreDisplayName(viewer, target);
@@ -84,13 +74,6 @@ public final class V1_8_R3TabPlayerInfoSynchronizer implements TabPresentationSy
 
 			return;
 		}
-
-		String displayName = (tabPrefix != null ? tabPrefix : "")
-				+ (customTabName != null && !customTabName.isEmpty()
-				        ? customTabName
-				                : target.getName()) + (tabSuffix != null ? tabSuffix : "");
-
-		displayName = textFormatter.format(displayName);
 
 		playerInfoManager.updateDisplayName(viewer, target, displayName);
 	}

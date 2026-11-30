@@ -1,0 +1,43 @@
+ServerName:
+  change-interval: 150
+  texts:
+  - "&b&lGDIB STUDIOS"
+  - "&f&lG&b&lDIB STUDIOS"
+  - "&b&lG&f&lD&b&lIB STUDIOS"
+  - "&b&lGD&f&lI&b&lB STUDIOS"
+  - "&b&lGDI&f&lB &b&lSTUDIOS"
+  - "&b&lGDIB&f&l &b&lSTUDIOS"
+  - "&b&lGDIB &f&lS&b&lTUDIOS"
+  - "&b&lGDIB S&f&lT&b&lUDIOS"
+  - "&b&lGDIB ST&f&lU&b&lDIOS"
+  - "&b&lGDIB STU&f&lD&b&lIOS"
+  - "&b&lGDIB STUD&f&lI&b&lOS"
+  - "&b&lGDIB STUDI&f&lO&b&lS"
+  - "&b&lGDIB STUDIO&f&lS"
+  - "&b&lGDIB STUDIOS"
+  - "&f&lGDIB STUDIOS"
+  - "&b&lGDIB STUDIOS"
+  - "&f&lGDIB STUDIOS"
+  - "&b&lGDIB STUDIOS"
+  - "&f&lGDIB STUDIOS"
+
+LabelTitles:
+  change-interval: 8000
+  texts:
+  - "&9&l&nDiscord&r &7┃ &7Store &7┃ &7Help"
+  - "&7Discord&r &7┃ &a&l&nStore&r &7┃ &7Help"
+  - "&7Discord&r &7┃ &7Store &7┃ &c&l&nHelp&r"
+
+InfoText:
+  change-interval: 8000
+  texts:
+  - "&fJoin our Discord and stay up to date!"
+  - "&fCheck out our official resources page!"
+  - "&fNeed assistance? Check our commands!"
+
+InfoLink:
+  change-interval: 8000
+  texts:
+  - "&9dsc.gg/gdib"
+  - "&abuiltbybit.com/gdib"
+  - "&c/help or /discord"

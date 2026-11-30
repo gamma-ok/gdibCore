@@ -7,9 +7,8 @@ public final class TabLayoutSlot {
 	private final int position;
 	private final String display;
 	private final String skin;
-	private final boolean center;
 
-	public TabLayoutSlot(int position, String display, String skin, boolean center) {
+	public TabLayoutSlot(int position, String display, String skin) {
 
 		if (position < 1 || position > 80) {
 			throw new IllegalArgumentException("TAB slot position must be between 1 and 80.");
@@ -18,7 +17,6 @@ public final class TabLayoutSlot {
 		this.position = position;
 		this.display = Objects.requireNonNull(display, "Slot display cannot be null");
 		this.skin = skin;
-		this.center = center;
 	}
 
 	public int getPosition() {
@@ -31,10 +29,6 @@ public final class TabLayoutSlot {
 
 	public String getSkin() {
 		return skin;
-	}
-
-	public boolean isCentered() {
-		return center;
 	}
 
 	public boolean hasSkin() {

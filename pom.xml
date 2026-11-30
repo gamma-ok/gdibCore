@@ -25,6 +25,11 @@
 			<id>spigot-repo</id>
 			<url>https://hub.spigotmc.org/nexus/content/repositories/snapshots/</url>
 		</repository>
+
+		<repository>
+			<id>placeholderapi</id>
+			<url>https://repo.helpch.at/releases</url>
+		</repository>
 	</repositories>
 
 	<!-- Dependencies -->
@@ -57,6 +62,14 @@
 			<groupId>net.luckperms</groupId>
 			<artifactId>api</artifactId>
 			<version>5.5</version>
+			<scope>provided</scope>
+		</dependency>
+
+		<!-- PlaceholderAPI (Optional integration) -->
+		<dependency>
+			<groupId>me.clip</groupId>
+			<artifactId>placeholderapi</artifactId>
+			<version>2.11.6</version>
 			<scope>provided</scope>
 		</dependency>
 

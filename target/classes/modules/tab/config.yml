@@ -1,81 +1,57 @@
-tab:
-  enabled: true
-
 header-footer:
   enabled: true
 
-  designs:
-    default:
-      header:
-        - ""
-        - "&b&lGDIB NETWORK"
-        - "&7Welcome to our network!"
-        - ""
+  header:
+    - ""
+    - "%animation:ServerName%"
+    - "&7There are &f%online_players% &7players online!"
+    - ""
 
-      footer:
-        - ""
-        - "&7Online players: &a%online_players%"
-        - "&7play.gdib.net"
-        - ""
+  footer:
+    - ""
+    - "%animation:LabelTitles%"
+    - ""
+    - "%animation:InfoText%"
+    - "%animation:InfoLink%"
+    - ""
+
+belowname-objective:
+  enabled: true
+  value: "&c❤ %health%"
 
 layout:
   enabled: false
-  columns: 4
-  direction: COLUMNS
-  default-skin: "default"
-  remaining-players-text: "&7And %remaining% more..."
+  slot-count: 80
 
-  slots:
-    1:
-      text: "&b&lGDIB NETWORK"
-    2:
-      text: "&7Welcome to our server"
-    3:
-      texture: "server_icon"
+  fixed-slots:
+    "43":
+      display: "&b&lYour Statistics"
+      skin: "server_icon"
 
-  textures:
-    server_icon:
-      value: "TEXTURE_VALUE"
-      signature: "TEXTURE_SIGNATURE"
+    "44":
+      display: "&7 Kills: &f0"
+      skin: ""
+
+    "45":
+      display: "&7 Deaths: &f0"
+      skin: ""
+
+    "52":
+      display: "&b&lServer Information"
+      skin: "vip_head"
+
+    "53":
+      display: "&7 TPS: &f%server_tps%"
+      skin: ""
 
   groups:
-    OWNER:
-      start-slot: 4
-      end-slot: 8
+    staff:
+      permission: "gdib.tab.staff"
       priority: 100
-      permission: "gdib.tab.owner"
+      slots:
+        - "1-20"
 
-    ADMIN:
-      start-slot: 9
-      end-slot: 15
-      priority: 80
-      permission: "gdib.tab.admin"
-
-    MOD:
-      start-slot: 16
-      end-slot: 25
-      priority: 60
-      permission: "gdib.tab.mod"
-
-    DEFAULT:
-      start-slot: 26
-      end-slot: 80
+    players:
       priority: 10
-      permission: "gdib.tab.default"
-
-    _DEFAULT_:
-      start-slot: 26
-      end-slot: 80
-      priority: -1
-
-mineskin:
-  enabled: false
-  api-key: ""
-  poll-interval-seconds: 2
-  max-poll-attempts: 30
-
-  skins:
-    server_icon:
-      url: "https://example.com/skin.png"
-
-update-interval: 500
+      slots:
+        - "21-40"

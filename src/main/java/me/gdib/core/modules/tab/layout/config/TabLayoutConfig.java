@@ -27,15 +27,18 @@ public final class TabLayoutConfig {
 	private List<TabLayoutGroup> groups;
 
 	public TabLayoutConfig(TabConfig tabConfig) {
+
 		this.tabConfig = Objects.requireNonNull(tabConfig, "TabConfig cannot be null");
 
 		load();
 	}
 
 	public void load() {
+
 		FileConfiguration config = tabConfig.getConfiguration();
 
 		enabled = config.getBoolean("layout.enabled", false);
+
 		slotCount = config.getInt("layout.slot-count", 80);
 
 		if (slotCount < 1 || slotCount > 80) {
@@ -49,6 +52,7 @@ public final class TabLayoutConfig {
 	}
 
 	private List<TabLayoutSlot> loadFixedSlots(FileConfiguration config) {
+
 		List<TabLayoutSlot> result = new ArrayList<>();
 
 		ConfigurationSection section = config.getConfigurationSection("layout.fixed-slots");
@@ -81,16 +85,17 @@ public final class TabLayoutConfig {
 			String path = "layout.fixed-slots." + key;
 
 			String display = config.getString(path + ".display", "");
-			String skin = config.getString(path + ".skin", "");
-			boolean center = config.getBoolean(path + ".center", false);
 
-			result.add(new TabLayoutSlot(position, display, skin, center));
+			String skin = config.getString(path + ".skin", "");
+
+			result.add(new TabLayoutSlot(position, display, skin));
 		}
 
 		return Collections.unmodifiableList(result);
 	}
 
 	private List<TabLayoutGroup> loadGroups(FileConfiguration config) {
+
 		List<TabLayoutGroup> result = new ArrayList<>();
 
 		ConfigurationSection section = config.getConfigurationSection("layout.groups");
@@ -112,6 +117,7 @@ public final class TabLayoutConfig {
 			String path = "layout.groups." + name;
 
 			int priority = config.getInt(path + ".priority", 0);
+
 			String permission = config.getString(path + ".permission", null);
 
 			List<String> configuredRanges = config.getStringList(path + ".slots");
@@ -134,6 +140,7 @@ public final class TabLayoutConfig {
 	}
 
 	private TabLayoutSlotRange parseRange(String groupName, String configuredRange) {
+
 		if (configuredRange == null || configuredRange.isBlank()) {
 			throw new IllegalArgumentException("Empty slot range in TAB group '" + groupName + "'.");
 		}
@@ -146,6 +153,7 @@ public final class TabLayoutConfig {
 		}
 
 		try {
+
 			int startSlot = Integer.parseInt(parts[0].trim());
 			int endSlot = Integer.parseInt(parts[1].trim());
 
@@ -157,13 +165,16 @@ public final class TabLayoutConfig {
 			return new TabLayoutSlotRange(startSlot, endSlot);
 
 		} catch (NumberFormatException exception) {
+
 			throw new IllegalArgumentException(
 					"Invalid slot range '" + configuredRange + "' in TAB group '" + groupName + "'.", exception);
 		}
 	}
 
 	private void validatePositions() {
+
 		for (TabLayoutGroup group : groups) {
+
 			for (TabLayoutSlotRange range : group.getRanges()) {
 
 				if (range.getEndSlot() > slotCount) {
@@ -191,11 +202,13 @@ public final class TabLayoutConfig {
 	}
 
 	public TabLayoutGroup getGroup(String name) {
+
 		if (name == null) {
 			return null;
 		}
 
 		for (TabLayoutGroup group : groups) {
+
 			if (group.getName().equalsIgnoreCase(name)) {
 				return group;
 			}
@@ -205,7 +218,9 @@ public final class TabLayoutConfig {
 	}
 
 	public TabLayoutSlot getSlot(int position) {
+
 		for (TabLayoutSlot slot : fixedSlots) {
+
 			if (slot.getPosition() == position) {
 				return slot;
 			}
@@ -215,8 +230,7 @@ public final class TabLayoutConfig {
 	}
 
 	/*
-	 * Temporary compatibility methods. They will no longer be needed after
-	 * TabLayoutBuilder is migrated to the new configuration structure.
+	 * Temporary compatibility methods.
 	 */
 
 	@Deprecated
