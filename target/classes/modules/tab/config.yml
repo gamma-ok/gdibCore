@@ -24,20 +24,77 @@ layout:
   slot-count: 80
 
   fixed-slots:
-    "43":
+    "44":
       display: "&b&lYour Statistics"
 
-    "44":
-      display: "&7 Kills: &f0"
-
     "45":
-      display: "&7 Deaths: &f0"
+      display: "&7Kills: &f%kills%"
+
+    "46":
+      display: "&7Deaths: &f%deaths%"
+
+    "47":
+      display: "&7Streak: &f%streak%"
+
+    "48":
+      display: "&7KDR: &f%kdr%"
+
+    "49":
+      display: "&7Assists: &f%assists%"
 
     "52":
       display: "&b&lServer Information"
 
     "53":
-      display: "&7 TPS: &f%server_tps%"
+      display: "&7TPS: &f%server_tps%"
+
+    "54":
+      display: "&7Ram: &f%memory-used%/%memory-max% MB"
+
+    "55":
+      display: "&7Uptime: &f%server_uptime%"
+
+    "56":
+      display: "&7Online: &f%online%"
+
+    "57":
+      display: "&7Ping: &f%ping%"
+
+    "64":
+      display: "&b&lStore Sale"
+
+    "65":
+      display: "&7Up to &f30% OFF &7right"
+
+    "66":
+      display: "&7now at a special"
+
+    "67":
+      display: "&7limited-time price."
+
+    "68":
+      display: "&7Don't miss out!"
+
+    "69":
+      display: "&fstore.gdib.me"
+
+    "72":
+      display: "&b&lEvents"
+
+    "73":
+      display: "&7Join our Discord for"
+
+    "74":
+      display: "&7the latest updates,"
+
+    "75":
+      display: "&7news & announcements!"
+
+    "76":
+      display: "&7Stay in the loop:"
+
+    "77":
+      display: "&fdsc.gg/gdib"
 
   groups:
     staff:
