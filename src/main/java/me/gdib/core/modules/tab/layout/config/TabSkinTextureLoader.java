@@ -10,18 +10,18 @@ import java.util.Set;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.FileConfiguration;
 
-import me.gdib.core.modules.tab.config.TabConfig;
+import me.gdib.core.modules.tab.config.TabSkinsConfig;
 import me.gdib.core.modules.tab.layout.TabSkinTextureManager;
 import me.gdib.core.modules.tab.layout.model.TabSkinTexture;
 
 public final class TabSkinTextureLoader {
 
-	private final TabConfig tabConfig;
+	private final TabSkinsConfig skinsConfig;
 	private final TabSkinTextureManager textureManager;
 	private final Set<String> loadedIdentifiers;
 
-	public TabSkinTextureLoader(TabConfig tabConfig, TabSkinTextureManager textureManager) {
-		this.tabConfig = Objects.requireNonNull(tabConfig, "TabConfig cannot be null");
+	public TabSkinTextureLoader(TabSkinsConfig skinsConfig, TabSkinTextureManager textureManager) {
+		this.skinsConfig = Objects.requireNonNull(skinsConfig, "TabSkinsConfig cannot be null");
 
 		this.textureManager = Objects.requireNonNull(textureManager, "TabSkinTextureManager cannot be null");
 
@@ -30,35 +30,37 @@ public final class TabSkinTextureLoader {
 
 	public void load() {
 
-		FileConfiguration config = tabConfig.getConfiguration();
-
-		ConfigurationSection section = config.getConfigurationSection("layout.textures");
+		FileConfiguration config = skinsConfig.getConfiguration();
 
 		Map<String, TabSkinTexture> texturesToRegister = new LinkedHashMap<>();
 
-		if (section != null) {
+		// Read skin identifiers directly from the root of skins.yml.
+		for (String identifier : config.getKeys(false)) {
 
-			// Validate and collect all textures before modifying the manager.
-			for (String identifier : section.getKeys(false)) {
+			ConfigurationSection section = config.getConfigurationSection(identifier);
 
-				String value = section.getString(identifier + ".value");
-				String signature = section.getString(identifier + ".signature");
-
-				if (value == null || value.isBlank()) {
-					throw new IllegalArgumentException(
-							"Missing texture value at: layout.textures." + identifier + ".value");
-				}
-
-				TabSkinTexture texture = new TabSkinTexture(value, signature, TabSkinTexture.Source.CUSTOM);
-
-				texturesToRegister.put(identifier, texture);
+			// Ignore entries that are not configuration sections.
+			if (section == null) {
+				continue;
 			}
+
+			String value = section.getString("value");
+			String signature = section.getString("signature");
+
+			// Ignore default or incomplete entries.
+			if (value == null || value.isBlank()) {
+				continue;
+			}
+
+			TabSkinTexture texture = new TabSkinTexture(value, signature, TabSkinTexture.Source.CUSTOM);
+
+			texturesToRegister.put(identifier, texture);
 		}
 
 		// Remove textures previously loaded from this configuration.
 		unregisterPreviousTextures();
 
-		// Register the validated textures.
+		// Register the new textures.
 		for (Map.Entry<String, TabSkinTexture> entry : texturesToRegister.entrySet()) {
 
 			textureManager.registerOrReplace(entry.getKey(), entry.getValue());

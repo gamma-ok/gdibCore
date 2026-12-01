@@ -19,6 +19,7 @@ import me.gdib.core.modules.tab.animation.TabPlaceholderResolver;
 
 import me.gdib.core.modules.tab.config.HeaderFooterConfig;
 import me.gdib.core.modules.tab.config.TabConfig;
+import me.gdib.core.modules.tab.config.TabSkinsConfig;
 
 import me.gdib.core.modules.tab.headerfooter.HeaderFooterFormatter;
 import me.gdib.core.modules.tab.headerfooter.HeaderFooterListener;
@@ -84,6 +85,7 @@ public final class TabModule extends AbstractModule {
 
 	// General configuration.
 	private TabConfig tabConfig;
+	private TabSkinsConfig skinsConfig;
 
 	// Shared services.
 	private PlayerManager playerManager;
@@ -177,18 +179,21 @@ public final class TabModule extends AbstractModule {
 		// 1. Load general TAB configuration.
 		tabConfig = new TabConfig(context);
 
-		// 2. Obtain shared services.
+		// 2. Load TAB skins configuration.
+		skinsConfig = new TabSkinsConfig(context);
+
+		// 3. Obtain shared services.
 		placeholderManager = context.getService(PlaceholderManager.class);
 		playerManager = context.getService(PlayerManager.class);
 
-		// 3. Initialize presentation groups.
+		// 4. Initialize presentation groups.
 		initializePresentationGroups(context);
 
-		// 4. Register TAB internal placeholders.
+		// 5. Register TAB internal placeholders.
 		placeholderRegistrar = new TabPlaceholderRegistrar(placeholderManager, playerManager);
 		placeholderRegistrar.register();
 
-		// 5. Initialize the shared placeholder service.
+		// 6. Initialize the shared placeholder service.
 		tabPlaceholderService = new TabPlaceholderService(placeholderManager);
 
 		if (tabPlaceholderService.isPlaceholderApiEnabled()) {
@@ -197,23 +202,23 @@ public final class TabModule extends AbstractModule {
 			context.getPlugin().getLogger().info("PlaceholderAPI not detected. Using internal placeholders only.");
 		}
 
-		// 6. Initialize the shared display name resolver.
+		// 7. Initialize the shared display name resolver.
 		TextFormatter textFormatter = context.getService(TextFormatter.class);
 
 		displayNameResolver = new TabDisplayNameResolver(presentationGroupResolver, tabPlaceholderService,
 				textFormatter);
 
-		// 7. Initialize animations.
+		// 8. Initialize animations.
 		animationManager = new TabAnimationManager(context);
 
 		TabAnimationLoader animationLoader = new TabAnimationLoader(context, animationManager);
 		animationLoader.load();
 		animationManager.startAll();
 
-		// 8. Initialize Header and Footer packet adapter.
+		// 9. Initialize Header and Footer packet adapter.
 		packetAdapter = new V1_8_R3TabPacketAdapter();
 
-		// 9. Load Header and Footer configuration.
+		// 10. Load Header and Footer configuration.
 		headerFooterConfig = new HeaderFooterConfig(context);
 
 		if (headerFooterConfig.isEnabled()) {
@@ -222,7 +227,7 @@ public final class TabModule extends AbstractModule {
 			context.getPlugin().getLogger().info("Header and Footer are disabled.");
 		}
 
-		// 10. Initialize custom Layout if enabled.
+		// 11. Initialize custom Layout if enabled.
 		layoutConfig = new TabLayoutConfig(tabConfig);
 
 		if (layoutConfig.isEnabled()) {
@@ -231,10 +236,10 @@ public final class TabModule extends AbstractModule {
 			initializeStandalonePresentation(context);
 		}
 
-		// 11. PlayerInfo must work with or without Layout.
+		// 12. PlayerInfo must work with or without Layout.
 		initializePlayerInfoPresentation(context);
 
-		// 12. Initialize BelowName objective independently of Layout.
+		// 13. Initialize BelowName objective independently of Layout.
 		initializeBelowNameObjective(context);
 
 		context.getPlugin().getLogger().info("TAB module initialized successfully.");
@@ -404,8 +409,22 @@ public final class TabModule extends AbstractModule {
 
 		// 6. Initialize texture management.
 		textureManager = new TabSkinTextureManager();
-		textureLoader = new TabSkinTextureLoader(tabConfig, textureManager);
+		textureLoader = new TabSkinTextureLoader(skinsConfig, textureManager);
 		textureLoader.load();
+		
+		// NUEVO ------------
+		
+		context.getPlugin().getLogger().info(
+			    "[gdibCore] Loaded custom textures: "
+			    + textureLoader.getLoadedTextureCount()
+			);
+
+			context.getPlugin().getLogger().info(
+			    "[gdibCore] server_icon registered: "
+			    + textureManager.contains("server_icon")
+			);
+			
+		// --------------------
 
 		// 7. Initialize optional MineSkin integration.
 		mineSkinConfig = new MineSkinConfig(tabConfig);
@@ -700,6 +719,8 @@ public final class TabModule extends AbstractModule {
 		playerManager = null;
 		placeholderManager = null;
 		tabConfig = null;
+		
+		skinsConfig = null;
 
 		context.getPlugin().getLogger().info("TAB module disabled successfully.");
 

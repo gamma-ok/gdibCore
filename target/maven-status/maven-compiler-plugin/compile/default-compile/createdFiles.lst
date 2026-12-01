@@ -37,6 +37,7 @@ me\gdib\core\modules\tab\layout\config\TabLayoutConfig.class
 me\gdib\core\modules\tab\belowname\BelowNameObjectiveListener.class
 me\gdib\core\kernel\event\ModuleStateChangeEvent.class
 me\gdib\core\modules\tab\group\manager\TabGroupResolver.class
+me\gdib\core\modules\tab\config\TabSkinsConfig.class
 me\gdib\core\modules\tab\layout\listener\TabLayoutListener.class
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabLayoutTeamSynchronizer.class
 me\gdib\core\common\placeholder\PlaceholderManager.class
