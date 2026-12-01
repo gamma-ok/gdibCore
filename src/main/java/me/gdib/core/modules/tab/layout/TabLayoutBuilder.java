@@ -8,134 +8,105 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.TreeMap;
 import java.util.UUID;
-import org.bukkit.Bukkit;
 
 import org.bukkit.entity.Player;
 
 import me.gdib.core.modules.tab.layout.model.TabLayoutEntry;
 import me.gdib.core.modules.tab.layout.model.TabLayoutSlot;
-import me.gdib.core.modules.tab.layout.model.TabSkinTexture;
-import me.gdib.core.modules.tab.skin.TabSkinTextureService;
 
 public final class TabLayoutBuilder {
 
-	private static final String REMAINING_PLAYERS_TEXT = "&7And %remaining% more...";
+    private static final String REMAINING_PLAYERS_TEXT = "&7And %remaining% more...";
 
-	private final TabLayoutManager layoutManager;
-	private final TabPlayerGroupAutoAssignmentManager groupAssignmentManager;
-	private final TabSkinTextureService textureService;
+    private final TabLayoutManager layoutManager;
+    private final TabPlayerGroupAutoAssignmentManager groupAssignmentManager;
 
-	public TabLayoutBuilder(TabLayoutManager layoutManager, TabPlayerGroupAutoAssignmentManager groupAssignmentManager,
-			TabSkinTextureService textureService) {
+    public TabLayoutBuilder(TabLayoutManager layoutManager,
+            TabPlayerGroupAutoAssignmentManager groupAssignmentManager) {
 
-		this.layoutManager = Objects.requireNonNull(layoutManager, "TabLayoutManager cannot be null");
+        this.layoutManager = Objects.requireNonNull(layoutManager, "TabLayoutManager cannot be null");
+        this.groupAssignmentManager = Objects.requireNonNull(groupAssignmentManager,
+                "TabPlayerGroupAutoAssignmentManager cannot be null");
+    }
 
-		this.groupAssignmentManager = Objects.requireNonNull(groupAssignmentManager,
-				"TabPlayerGroupAutoAssignmentManager cannot be null");
+    public List<TabLayoutEntry> build(Collection<? extends Player> onlinePlayers) {
 
-		this.textureService = Objects.requireNonNull(textureService, "TabSkinTextureService cannot be null");
-	}
+        Objects.requireNonNull(onlinePlayers, "Online players cannot be null");
 
-	public List<TabLayoutEntry> build(Collection<? extends Player> onlinePlayers) {
+        if (!layoutManager.isEnabled()) {
+            return Collections.emptyList();
+        }
 
-		Objects.requireNonNull(onlinePlayers, "Online players cannot be null");
+        int capacity = layoutManager.getSlotCount();
 
-		if (!layoutManager.isEnabled()) {
-			return Collections.emptyList();
-		}
+        // Store entries using their final physical TAB positions.
+        Map<Integer, TabLayoutEntry> entries = new TreeMap<>();
 
-		int capacity = layoutManager.getSlotCount();
+        // 1. Add configured fixed text slots.
+        for (TabLayoutSlot slot : layoutManager.getSlots().values()) {
 
-		// Store entries using their final physical TAB positions.
-		Map<Integer, TabLayoutEntry> entries = new TreeMap<>();
+            int position = slot.getPosition();
 
-		// 1. Add configured fixed slots.
-		for (TabLayoutSlot slot : layoutManager.getSlots().values()) {
+            if (!layoutManager.isValidPosition(position)) {
+                continue;
+            }
 
-			int position = slot.getPosition();
+            String display = slot.hasDisplay() ? slot.getDisplay() : null;
 
-			if (!layoutManager.isValidPosition(position)) {
-				continue;
-			}
+            if (display != null) {
+                entries.put(position, TabLayoutEntry.text(position, display));
+            }
+        }
 
-			String display = slot.hasDisplay() ? slot.getDisplay() : null;
+        // 2. Calculate manual and automatic player assignments.
+        Map<Integer, UUID> playerAssignments = groupAssignmentManager.calculateAssignments(onlinePlayers);
 
-			if (slot.hasSkin()) {
+        // 3. Add assigned players without overriding fixed slots.
+        for (Map.Entry<Integer, UUID> assignment : playerAssignments.entrySet()) {
 
-				// Resolve the configured skin.
-				TabSkinTexture texture = textureService.getTexture(slot.getSkin());
+            int position = assignment.getKey();
 
-				if (texture != null) {
+            if (!layoutManager.isValidPosition(position) || entries.containsKey(position)) {
+                continue;
+            }
 
-					entries.put(position, TabLayoutEntry.customHead(position, display, texture));
+            entries.put(position, TabLayoutEntry.player(position, assignment.getValue()));
+        }
 
-					continue;
-				}
-			}
+        // 4. Display the remaining players message when possible.
+        int remainingPlayers = groupAssignmentManager.getUnassignedPlayerCount(onlinePlayers);
 
-			// If the skin does not exist, display the text instead.
-			if (display != null) {
+        if (remainingPlayers > 0) {
 
-				entries.put(position, TabLayoutEntry.text(position, display));
-			}
-		}
+            int availablePosition = findAvailablePosition(entries, capacity);
 
-		// 2. Calculate manual and automatic player assignments.
-		Map<Integer, UUID> playerAssignments = groupAssignmentManager.calculateAssignments(onlinePlayers);
+            if (availablePosition != -1) {
 
-		// 3. Add assigned players without overriding fixed slots.
-		for (Map.Entry<Integer, UUID> assignment : playerAssignments.entrySet()) {
+                String remainingText = REMAINING_PLAYERS_TEXT.replace("%remaining%", String.valueOf(remainingPlayers));
 
-			int position = assignment.getKey();
+                if (!remainingText.isBlank()) {
+                    entries.put(availablePosition, TabLayoutEntry.text(availablePosition, remainingText));
+                }
+            }
+        }
 
-			if (!layoutManager.isValidPosition(position)) {
-				continue;
-			}
+        // 5. Fill every remaining position with a reserved entry.
+        for (int position = 1; position <= capacity; position++) {
+            entries.putIfAbsent(position, TabLayoutEntry.reserved(position));
+        }
 
-			if (entries.containsKey(position)) {
-				continue;
-			}
+        // 6. Return an immutable, position-ordered result.
+        return Collections.unmodifiableList(new ArrayList<>(entries.values()));
+    }
 
-			entries.put(position, TabLayoutEntry.player(position, assignment.getValue()));
-		}
+    private int findAvailablePosition(Map<Integer, TabLayoutEntry> entries, int capacity) {
 
-		// 4. Display the remaining players message when possible.
-		int remainingPlayers = groupAssignmentManager.getUnassignedPlayerCount(onlinePlayers);
+        for (int position = 1; position <= capacity; position++) {
+            if (!entries.containsKey(position)) {
+                return position;
+            }
+        }
 
-		if (remainingPlayers > 0) {
-
-			int availablePosition = findAvailablePosition(entries, capacity);
-
-			if (availablePosition != -1) {
-
-				String remainingText = REMAINING_PLAYERS_TEXT.replace("%remaining%", String.valueOf(remainingPlayers));
-
-				if (!remainingText.isBlank()) {
-
-					entries.put(availablePosition, TabLayoutEntry.text(availablePosition, remainingText));
-				}
-			}
-		}
-
-		// 5. Fill every remaining position with a reserved entry.
-		for (int position = 1; position <= capacity; position++) {
-
-			entries.putIfAbsent(position, TabLayoutEntry.reserved(position));
-		}
-
-		// 6. Return an immutable, position-ordered result.
-		return Collections.unmodifiableList(new ArrayList<>(entries.values()));
-	}
-
-	private int findAvailablePosition(Map<Integer, TabLayoutEntry> entries, int capacity) {
-
-		for (int position = 1; position <= capacity; position++) {
-
-			if (!entries.containsKey(position)) {
-				return position;
-			}
-		}
-
-		return -1;
-	}
+        return -1;
+    }
 }

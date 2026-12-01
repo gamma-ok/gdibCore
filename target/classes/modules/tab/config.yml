@@ -26,23 +26,18 @@ layout:
   fixed-slots:
     "43":
       display: "&b&lYour Statistics"
-      skin: "server_icon"
 
     "44":
       display: "&7 Kills: &f0"
-      skin: ""
 
     "45":
       display: "&7 Deaths: &f0"
-      skin: ""
 
     "52":
       display: "&b&lServer Information"
-      skin: "vip_head"
 
     "53":
       display: "&7 TPS: &f%server_tps%"
-      skin: ""
 
   groups:
     staff:

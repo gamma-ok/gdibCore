@@ -86,9 +86,7 @@ public final class TabLayoutConfig {
 
 			String display = config.getString(path + ".display", "");
 
-			String skin = config.getString(path + ".skin", "");
-
-			result.add(new TabLayoutSlot(position, display, skin));
+			result.add(new TabLayoutSlot(position, display));
 		}
 
 		return Collections.unmodifiableList(result);

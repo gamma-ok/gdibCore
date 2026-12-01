@@ -1,13 +1,10 @@
 package me.gdib.core.modules.tab.packet.v1_8_R3;
 
 import java.nio.charset.StandardCharsets;
-import java.util.Objects;
 import java.util.UUID;
+import java.util.Objects;
 
 import com.mojang.authlib.GameProfile;
-import com.mojang.authlib.properties.Property;
-
-import me.gdib.core.modules.tab.layout.model.TabSkinTexture;
 
 public final class V1_8_R3TabProfileFactory {
 
@@ -28,35 +25,6 @@ public final class V1_8_R3TabProfileFactory {
 		String profileName = generateProfileName(uuid);
 
 		return new GameProfile(uuid, profileName);
-	}
-
-	/**
-	 * Creates a fake GameProfile containing a custom skin texture.
-	 *
-	 * @param identifier unique identifier for the entry
-	 * @param texture    custom skin texture
-	 * @return generated GameProfile containing the texture
-	 */
-	public GameProfile createProfile(String identifier, TabSkinTexture texture) {
-		Objects.requireNonNull(texture, "TabSkinTexture cannot be null");
-
-		if (texture.getValue() == null || texture.getValue().isBlank()) {
-			throw new IllegalArgumentException("Texture value cannot be empty.");
-		}
-
-		GameProfile profile = createProfile(identifier);
-
-		if (texture.getSignature() != null && !texture.getSignature().isBlank()) {
-
-			profile.getProperties().put("textures",
-					new Property("textures", texture.getValue(), texture.getSignature()));
-
-		} else {
-
-			profile.getProperties().put("textures", new Property("textures", texture.getValue()));
-		}
-
-		return profile;
 	}
 
 	/**

@@ -19,7 +19,6 @@ import me.gdib.core.modules.tab.animation.TabPlaceholderResolver;
 
 import me.gdib.core.modules.tab.config.HeaderFooterConfig;
 import me.gdib.core.modules.tab.config.TabConfig;
-import me.gdib.core.modules.tab.config.TabSkinsConfig;
 
 import me.gdib.core.modules.tab.headerfooter.HeaderFooterFormatter;
 import me.gdib.core.modules.tab.headerfooter.HeaderFooterListener;
@@ -34,10 +33,8 @@ import me.gdib.core.modules.tab.layout.TabPlayerAssignmentManager;
 import me.gdib.core.modules.tab.layout.TabPlayerGroupAssignmentManager;
 import me.gdib.core.modules.tab.layout.TabPlayerGroupAutoAssignmentManager;
 import me.gdib.core.modules.tab.layout.TabPlayerGroupResolver;
-import me.gdib.core.modules.tab.layout.TabSkinTextureManager;
 
 import me.gdib.core.modules.tab.layout.config.TabLayoutConfig;
-import me.gdib.core.modules.tab.layout.config.TabSkinTextureLoader;
 import me.gdib.core.modules.tab.layout.listener.TabLayoutListener;
 
 import me.gdib.core.modules.tab.packet.TabLayoutPacketAdapter;
@@ -61,12 +58,6 @@ import me.gdib.core.modules.tab.presentation.config.TabGroupsConfig;
 import me.gdib.core.modules.tab.presentation.integration.LuckPermsGroupProviderFactory;
 import me.gdib.core.modules.tab.presentation.listener.TabPresentationListener;
 
-import me.gdib.core.modules.tab.skin.MineSkinApiClient;
-import me.gdib.core.modules.tab.skin.MineSkinConfig;
-import me.gdib.core.modules.tab.skin.MineSkinResponseParser;
-import me.gdib.core.modules.tab.skin.MineSkinService;
-import me.gdib.core.modules.tab.skin.MineSkinSkinLoader;
-import me.gdib.core.modules.tab.skin.TabSkinTextureService;
 
 import me.gdib.core.modules.tab.belowname.BelowNameObjectiveManager;
 import me.gdib.core.modules.tab.belowname.BelowNameObjectiveUpdater;
@@ -85,7 +76,6 @@ public final class TabModule extends AbstractModule {
 
 	// General configuration.
 	private TabConfig tabConfig;
-	private TabSkinsConfig skinsConfig;
 
 	// Shared services.
 	private PlayerManager playerManager;
@@ -128,18 +118,6 @@ public final class TabModule extends AbstractModule {
 	private BelowNameObjectiveUpdater belowNameObjectiveUpdater;
 	private BelowNameObjectiveListener belowNameObjectiveListener;
 
-	// Textures.
-	private TabSkinTextureManager textureManager;
-	private TabSkinTextureLoader textureLoader;
-	private TabSkinTextureService textureService;
-
-	// MineSkin.
-	private MineSkinConfig mineSkinConfig;
-	private MineSkinApiClient mineSkinApiClient;
-	private MineSkinResponseParser mineSkinResponseParser;
-	private MineSkinService mineSkinService;
-	private MineSkinSkinLoader mineSkinSkinLoader;
-
 	// Layout builder and packet adapter.
 	private TabLayoutBuilder layoutBuilder;
 	private TabLayoutPacketAdapter layoutPacketAdapter;
@@ -178,9 +156,6 @@ public final class TabModule extends AbstractModule {
 
 		// 1. Load general TAB configuration.
 		tabConfig = new TabConfig(context);
-
-		// 2. Load TAB skins configuration.
-		skinsConfig = new TabSkinsConfig(context);
 
 		// 3. Obtain shared services.
 		placeholderManager = context.getService(PlaceholderManager.class);
@@ -407,69 +382,27 @@ public final class TabModule extends AbstractModule {
 		groupAutoAssignmentManager = new TabPlayerGroupAutoAssignmentManager(layoutManager, assignmentManager,
 				groupResolver);
 
-		// 6. Initialize texture management.
-		textureManager = new TabSkinTextureManager();
-		textureLoader = new TabSkinTextureLoader(skinsConfig, textureManager);
-		textureLoader.load();
-		
-		// NUEVO ------------
-		
-		context.getPlugin().getLogger().info(
-			    "[gdibCore] Loaded custom textures: "
-			    + textureLoader.getLoadedTextureCount()
-			);
+		// 6. Initialize Layout builder.
+		layoutBuilder = new TabLayoutBuilder(layoutManager, groupAutoAssignmentManager);
 
-			context.getPlugin().getLogger().info(
-			    "[gdibCore] server_icon registered: "
-			    + textureManager.contains("server_icon")
-			);
-			
-		// --------------------
-
-		// 7. Initialize optional MineSkin integration.
-		mineSkinConfig = new MineSkinConfig(tabConfig);
-
-		if (mineSkinConfig.isEnabled()) {
-
-			mineSkinApiClient = new MineSkinApiClient();
-			mineSkinResponseParser = new MineSkinResponseParser();
-
-			mineSkinService = new MineSkinService(mineSkinApiClient, mineSkinResponseParser, textureManager,
-					mineSkinConfig);
-			mineSkinSkinLoader = new MineSkinSkinLoader(tabConfig, mineSkinConfig, mineSkinService);
-			mineSkinSkinLoader.load();
-
-			context.getPlugin().getLogger().info("MineSkin integration initialized.");
-
-		} else {
-
-			context.getPlugin().getLogger().info("MineSkin integration is disabled.");
-		}
-
-		// 8. Initialize texture service.
-		textureService = new TabSkinTextureService(textureManager, mineSkinService);
-
-		// 9. Initialize Layout builder.
-		layoutBuilder = new TabLayoutBuilder(layoutManager, groupAutoAssignmentManager, textureService);
-
-		// 10. Initialize version-specific Layout packet adapter with presentation group
+		// 7. Initialize version-specific Layout packet adapter with presentation group
 		// properties.
 		layoutPacketAdapter = new V1_8_R3TabLayoutFactory().createAdapter((viewer, target) -> {
 
 			return resolveLayoutTeamProperties(context, target);
 		});
 
-		// 11. Initialize Layout updater.
+		// 8. Initialize Layout updater.
 		layoutUpdater = new TabLayoutUpdater(context, layoutBuilder, layoutPacketAdapter, playerManager);
 
-		// 12. Initialize Layout listener.
+		// 9. Initialize Layout listener.
 		layoutListener = new TabLayoutListener(context, layoutUpdater);
 
-		// 13. Register events and start automatic updates.
+		// 10. Register events and start automatic updates.
 		layoutListener.register();
 		layoutUpdater.start(LAYOUT_UPDATE_INTERVAL);
 
-		// 14. Update players already online.
+		// 11. Update players already online.
 		layoutUpdater.updateAll();
 
 		context.getPlugin().getLogger().info("TAB Layout initialized successfully.");
@@ -631,36 +564,7 @@ public final class TabModule extends AbstractModule {
 		layoutPacketAdapter = null;
 		layoutBuilder = null;
 
-		// 8. Stop MineSkin skin loader.
-		if (mineSkinSkinLoader != null) {
-			mineSkinSkinLoader.unload();
-			mineSkinSkinLoader = null;
-		}
-
-		// 9. Shutdown MineSkin service.
-		if (mineSkinService != null) {
-			mineSkinService.shutdown();
-			mineSkinService = null;
-		}
-
-		mineSkinApiClient = null;
-		mineSkinResponseParser = null;
-		mineSkinConfig = null;
-
-		// 10. Unload configured textures.
-		if (textureLoader != null) {
-			textureLoader.unload();
-			textureLoader = null;
-		}
-
-		if (textureManager != null) {
-			textureManager.clear();
-			textureManager = null;
-		}
-
-		textureService = null;
-
-		// 11. Release Layout assignment components.
+		// 8. Release Layout assignment components.
 		groupAutoAssignmentManager = null;
 		groupResolver = null;
 		groupAssignmentManager = null;
@@ -668,31 +572,31 @@ public final class TabModule extends AbstractModule {
 		layoutManager = null;
 		layoutConfig = null;
 
-		// 12. Stop Header and Footer listener.
+		// 9. Stop Header and Footer listener.
 		if (headerFooterListener != null) {
 			headerFooterListener.unregister();
 			headerFooterListener = null;
 		}
 
-		// 13. Stop Header and Footer updater.
+		// 10. Stop Header and Footer updater.
 		if (headerFooterUpdater != null) {
 			headerFooterUpdater.stop();
 			headerFooterUpdater = null;
 		}
 
-		// 14. Stop animations.
+		// 11. Stop animations.
 		if (animationManager != null) {
 			animationManager.stopAll();
 			animationManager = null;
 		}
 
-		// 15. Unregister TAB internal placeholders.
+		// 12. Unregister TAB internal placeholders.
 		if (placeholderRegistrar != null) {
 			placeholderRegistrar.unregister();
 			placeholderRegistrar = null;
 		}
 
-		// 16. Release presentation groups.
+		// 13. Release presentation groups.
 		if (presentationAssignmentManager != null) {
 			presentationAssignmentManager.clear();
 			presentationAssignmentManager = null;
@@ -707,20 +611,19 @@ public final class TabModule extends AbstractModule {
 			groupsConfig = null;
 		}
 
-		// 17. Release Header and Footer references.
+		// 14. Release Header and Footer references.
 		headerFooterService = null;
 		headerFooterFormatter = null;
 		headerFooterManager = null;
 		headerFooterConfig = null;
 		packetAdapter = null;
 
-		// 18. Release shared references.
+		// 15. Release shared references.
 		tabPlaceholderService = null;
 		playerManager = null;
 		placeholderManager = null;
 		tabConfig = null;
 		
-		skinsConfig = null;
 
 		context.getPlugin().getLogger().info("TAB module disabled successfully.");
 

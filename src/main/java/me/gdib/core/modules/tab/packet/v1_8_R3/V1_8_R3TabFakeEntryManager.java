@@ -9,7 +9,6 @@ import org.bukkit.entity.Player;
 import com.mojang.authlib.GameProfile;
 
 import me.gdib.core.modules.tab.layout.model.TabLayoutEntry;
-import me.gdib.core.modules.tab.layout.model.TabSkinTexture;
 
 import net.minecraft.server.v1_8_R3.EntityPlayer;
 
@@ -38,7 +37,7 @@ public final class V1_8_R3TabFakeEntryManager {
 	/**
 	 * Creates and registers a fake TAB entry.
 	 *
-	 * Only TEXT and CUSTOM_HEAD entries are supported.
+	 * Only TEXT and RESERVED entries are supported.
 	 */
 	public EntityPlayer create(Player viewer, TabLayoutEntry entry) {
 		Objects.requireNonNull(viewer, "Viewer cannot be null");
@@ -59,18 +58,7 @@ public final class V1_8_R3TabFakeEntryManager {
 
 		String identifier = createIdentifier(viewerId, position);
 
-		GameProfile profile;
-
-		if (entry.isCustomHead()) {
-
-			TabSkinTexture texture = Objects.requireNonNull(entry.getTexture(), "Custom head texture cannot be null");
-
-			profile = profileFactory.createProfile(identifier, texture);
-
-		} else {
-
-			profile = profileFactory.createProfile(identifier);
-		}
+		GameProfile profile = profileFactory.createProfile(identifier);
 
 		// 1. Create the fake player entity.
 		EntityPlayer fakePlayer = fakePlayerFactory.create(viewer, profile);

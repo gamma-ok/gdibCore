@@ -1,5 +1,4 @@
 # Default settings for all groups.
-# Groups inherit these properties unless overridden.
 _DEFAULT_:
   tabprefix: "%luckperms_prefix%"
   tagprefix: "%luckperms_prefix%"
@@ -9,22 +8,22 @@ _DEFAULT_:
 
 # Specific groups
 owner:
-  tabprefix: "&8[&5&lOwner&8] &5"
-  tagprefix: "&5&lOwner &5"
-  customtabname: "%essentials_nick%"
-  tabsuffix: "&eTest1"
-  tagsuffix: "&bTest2"
+  tabprefix: "&8[&4Owner&8] &4"
+  tagprefix: "&4Owner &8┃ &4"
+  customtabname: "%essentials_nickname%"
+  tabsuffix: "&c Σ"
+  tagsuffix: "&c σ"
 
 vip:
-  tabprefix: "&8[&a&lVIP&8] &a"
-  tagprefix: "&a&lVip &a"
-  customtabname: "%essentials_nick%"
-  tabsuffix: "&eTest1"
-  tagsuffix: "&bTest2"
+  tabprefix: "&8[&aVIP&8] &a"
+  tagprefix: "&aVIP &8┃ &a"
+  customtabname: "%essentials_nickname%"
+  tabsuffix: "&e ✮"
+  tagsuffix: "&e ✰"
 
 usuario:
   tabprefix: "&8[&7Usuario&8] &7"
-  tagprefix: "&7 "
-  customtabname: "%essentials_nick%"
-  tabsuffix: "&eTest1"
-  tagsuffix: "&bTest2"
+  tagprefix: "&7"
+  customtabname: "%essentials_nickname%"
+  tabsuffix: ""
+  tagsuffix: ""

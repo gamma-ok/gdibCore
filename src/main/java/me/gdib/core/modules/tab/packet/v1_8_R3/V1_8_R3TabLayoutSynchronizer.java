@@ -234,15 +234,8 @@ public final class V1_8_R3TabLayoutSynchronizer {
 
 		signature.append(entry.getType().name());
 
-		if (entry.isText() || entry.isCustomHead()) {
+		if (entry.isText()) {
 			appendValue(signature, entry.getText());
-		}
-
-		if (entry.isCustomHead()) {
-
-			appendValue(signature, entry.getTexture().getValue());
-
-			appendValue(signature, entry.getTexture().getSignature());
 		}
 
 		return signature.toString();
