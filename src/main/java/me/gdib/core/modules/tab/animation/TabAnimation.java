@@ -5,56 +5,48 @@ import java.util.Objects;
 
 public final class TabAnimation {
 
-    private final String name;
-    private final long changeInterval;
-    private final List<String> texts;
+	private final String name;
+	private final long changeInterval;
+	private final List<String> texts;
 
-    public TabAnimation(String name, long changeInterval, List<String> texts) {
-        Objects.requireNonNull(name, "Animation name cannot be null");
-        Objects.requireNonNull(texts, "Animation texts cannot be null");
+	public TabAnimation(String name, long changeInterval, List<String> texts) {
+		Objects.requireNonNull(name, "Animation name cannot be null");
+		Objects.requireNonNull(texts, "Animation texts cannot be null");
 
-        if (name.isBlank()) {
-            throw new IllegalArgumentException(
-                    "Animation name cannot be empty."
-            );
-        }
+		if (name.isBlank()) {
+			throw new IllegalArgumentException("Animation name cannot be empty.");
+		}
 
-        if (changeInterval < 50) {
-            throw new IllegalArgumentException(
-                    "Animation interval must be at least 50 milliseconds."
-            );
-        }
+		if (changeInterval < 50) {
+			throw new IllegalArgumentException("Animation interval must be at least 50 milliseconds.");
+		}
 
-        if (texts.isEmpty()) {
-            throw new IllegalArgumentException(
-                    "Animation must contain at least one text."
-            );
-        }
+		if (texts.isEmpty()) {
+			throw new IllegalArgumentException("Animation must contain at least one text.");
+		}
 
-        if (texts.stream().anyMatch(Objects::isNull)) {
-            throw new IllegalArgumentException(
-                    "Animation texts cannot contain null values."
-            );
-        }
+		if (texts.stream().anyMatch(Objects::isNull)) {
+			throw new IllegalArgumentException("Animation texts cannot contain null values.");
+		}
 
-        this.name = name;
-        this.changeInterval = changeInterval;
-        this.texts = List.copyOf(texts);
-    }
+		this.name = name;
+		this.changeInterval = changeInterval;
+		this.texts = List.copyOf(texts);
+	}
 
-    public String getName() {
-        return name;
-    }
+	public String getName() {
+		return name;
+	}
 
-    public long getChangeInterval() {
-        return changeInterval;
-    }
+	public long getChangeInterval() {
+		return changeInterval;
+	}
 
-    public List<String> getTexts() {
-        return texts;
-    }
+	public List<String> getTexts() {
+		return texts;
+	}
 
-    public int getTextCount() {
-        return texts.size();
-    }
+	public int getTextCount() {
+		return texts.size();
+	}
 }

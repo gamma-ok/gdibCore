@@ -15,9 +15,10 @@ public final class V1_8_R3TabPresentationFactory {
 	 */
 
 	public TabPresentationSynchronizer createSynchronizer(TabPresentationGroupResolver groupResolver,
-			TabPlaceholderService placeholderService) {
+			TabPlaceholderService placeholderService, TextFormatter textFormatter) {
 		Objects.requireNonNull(groupResolver, "groupResolver");
 		Objects.requireNonNull(placeholderService, "placeholderService");
+		Objects.requireNonNull(textFormatter, "textFormatter");
 
 		V1_8_R3PacketSender packetSender = new V1_8_R3PacketSender();
 
@@ -28,7 +29,8 @@ public final class V1_8_R3TabPresentationFactory {
 		V1_8_R3TabPresentationTeamManager teamManager = new V1_8_R3TabPresentationTeamManager(packetFactory,
 				packetSender);
 
-		return new V1_8_R3TabPresentationTeamSynchronizer(teamManager, groupResolver, placeholderService);
+		return new V1_8_R3TabPresentationTeamSynchronizer(teamManager, groupResolver, placeholderService,
+				textFormatter);
 	}
 
 	/**

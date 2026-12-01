@@ -1,7 +1,7 @@
 package me.gdib.core.modules.tab.presentation;
 
-import java.util.Collection;
 import java.util.Objects;
+import java.util.UUID;
 
 import org.bukkit.entity.Player;
 
@@ -10,105 +10,96 @@ import me.gdib.core.kernel.ModuleContext;
 
 public final class TabPresentationUpdater {
 
-    private final ModuleContext context;
+	private final ModuleContext context;
 
-    private final TabPresentationSynchronizer synchronizer;
+	private final TabPresentationSynchronizer synchronizer;
 
-    private int taskId = -1;
+	private int taskId = -1;
 
-    public TabPresentationUpdater(
-            ModuleContext context,
-            TabPresentationSynchronizer synchronizer
-    ) {
-        this.context = Objects.requireNonNull(
-                context,
-                "ModuleContext cannot be null"
-        );
+	public TabPresentationUpdater(ModuleContext context, TabPresentationSynchronizer synchronizer) {
+		this.context = Objects.requireNonNull(context, "ModuleContext cannot be null");
 
-        this.synchronizer = Objects.requireNonNull(
-                synchronizer,
-                "Synchronizer cannot be null"
-        );
-    }
+		this.synchronizer = Objects.requireNonNull(synchronizer, "Synchronizer cannot be null");
+	}
 
-    public void start(long updateIntervalMillis) {
+	public void start(long updateIntervalMillis) {
 
-        if (updateIntervalMillis < 50) {
-            throw new IllegalArgumentException(
-                    "Update interval must be at least 50 milliseconds."
-            );
-        }
+		if (updateIntervalMillis < 50) {
+			throw new IllegalArgumentException("Update interval must be at least 50 milliseconds.");
+		}
 
-        if (isRunning()) {
-            return;
-        }
+		if (isRunning()) {
+			return;
+		}
 
-        long intervalTicks = Math.max(
-                1L,
-                (updateIntervalMillis + 49L) / 50L
-        );
+		long intervalTicks = Math.max(1L, (updateIntervalMillis + 49L) / 50L);
 
-        taskId = context.runTimer(
-                this::updateAll,
-                intervalTicks,
-                intervalTicks
-        );
-    }
+		taskId = context.runTimer(this::updateAll, intervalTicks, intervalTicks);
+	}
 
-    public void stop() {
+	public void stop() {
 
-        if (taskId == -1) {
-            return;
-        }
+		if (taskId == -1) {
+			return;
+		}
 
-        context.cancelTask(taskId);
-        taskId = -1;
-    }
+		context.cancelTask(taskId);
+		taskId = -1;
+	}
 
-    public void updateAll() {
-        synchronizer.synchronize();
-    }
+	public void updateAll() {
+		synchronizer.synchronize();
+	}
 
-    public void updatePlayer(Player player) {
-        Objects.requireNonNull(
-                player,
-                "Player cannot be null"
-        );
+	public void updatePlayer(Player player) {
+		Objects.requireNonNull(player, "Player cannot be null");
 
-        if (!player.isOnline()) {
-            return;
-        }
+		if (!player.isOnline()) {
+			return;
+		}
 
-        synchronizer.synchronize(player);
-    }
+		synchronizer.synchronize(player);
+	}
 
-    public void clearPlayer(Player player) {
-        Objects.requireNonNull(
-                player,
-                "Player cannot be null"
-        );
+	public void clearPlayer(Player player) {
+		Objects.requireNonNull(player, "Player cannot be null");
 
-        synchronizer.clear(player);
-    }
+		synchronizer.clear(player);
+	}
 
-    public void forgetPlayer(java.util.UUID playerId) {
-        Objects.requireNonNull(
-                playerId,
-                "Player UUID cannot be null"
-        );
+	public void forgetPlayer(UUID playerId) {
+		Objects.requireNonNull(playerId, "Player UUID cannot be null");
 
-        synchronizer.forget(playerId);
-    }
+		synchronizer.forget(playerId);
+	}
 
-    public boolean isRunning() {
+	/**
+	 * Marks a player as joining. Must be called from the join event, before the
+	 * server sends the player's ADD_PLAYER packets.
+	 */
+	public void markJoining(UUID playerId) {
+		Objects.requireNonNull(playerId, "Player UUID cannot be null");
 
-        if (taskId == -1) {
-            return false;
-        }
+		synchronizer.markJoining(playerId);
+	}
 
-        SchedulerManager schedulerManager =
-                context.getService(SchedulerManager.class);
+	/**
+	 * Marks the end of the join started with {@link #markJoining(UUID)}.
+	 */
+	public void completeJoin(UUID playerId) {
+		Objects.requireNonNull(playerId, "Player UUID cannot be null");
 
-        return schedulerManager.isActive(taskId);
-    }
+		synchronizer.completeJoin(playerId);
+	}
+
+	public boolean isRunning() {
+
+		if (taskId == -1) {
+			return false;
+		}
+
+		SchedulerManager schedulerManager = context.getService(SchedulerManager.class);
+
+		return schedulerManager.isActive(taskId);
+	}
 }

@@ -1,9 +1,12 @@
 package me.gdib.core.modules.tab.layout;
 
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
@@ -23,6 +26,7 @@ public final class TabPlayerGroupAutoAssignmentManager {
 
 	public TabPlayerGroupAutoAssignmentManager(TabLayoutManager layoutManager,
 			TabPlayerAssignmentManager assignmentManager, TabPlayerGroupResolver groupResolver) {
+
 		this.layoutManager = Objects.requireNonNull(layoutManager, "TabLayoutManager cannot be null");
 
 		this.assignmentManager = Objects.requireNonNull(assignmentManager, "TabPlayerAssignmentManager cannot be null");
@@ -31,6 +35,7 @@ public final class TabPlayerGroupAutoAssignmentManager {
 	}
 
 	public Map<Integer, UUID> calculateAssignments(Collection<? extends Player> onlinePlayers) {
+
 		Objects.requireNonNull(onlinePlayers, "Online players cannot be null");
 
 		Map<Integer, UUID> result = new LinkedHashMap<>();
@@ -42,6 +47,7 @@ public final class TabPlayerGroupAutoAssignmentManager {
 		Set<Player> uniquePlayers = new LinkedHashSet<>();
 
 		for (Player player : onlinePlayers) {
+
 			if (player != null && player.isOnline()) {
 				uniquePlayers.add(player);
 			}
@@ -62,7 +68,11 @@ public final class TabPlayerGroupAutoAssignmentManager {
 			manuallyAssignedPlayers.add(playerId);
 		}
 
-		// 2. Resolve groups and assign remaining players.
+		// 2. Collect remaining players and their LuckPerms weights.
+		List<Player> playersToAssign = new ArrayList<>();
+
+		Map<UUID, Integer> playerWeights = new LinkedHashMap<>();
+
 		for (Player player : uniquePlayers) {
 
 			UUID playerId = player.getUniqueId();
@@ -71,13 +81,29 @@ public final class TabPlayerGroupAutoAssignmentManager {
 				continue;
 			}
 
+			playersToAssign.add(player);
+
+			// Calculate each player's weight only once.
+			playerWeights.put(playerId, groupResolver.getLuckPermsWeight(player));
+		}
+
+		// 3. Sort by LuckPerms weight (highest first).
+		// UUID provides a deterministic tie-breaker.
+		playersToAssign.sort(Comparator.comparingInt((Player player) -> playerWeights.get(player.getUniqueId()))
+				.reversed().thenComparing(player -> player.getUniqueId().toString()));
+
+		// 4. Resolve each player's section and assign available positions.
+		for (Player player : playersToAssign) {
+
+			UUID playerId = player.getUniqueId();
+
 			TabLayoutGroup group = groupResolver.resolve(player);
 
 			if (group == null) {
 				continue;
 			}
 
-			// 3. Search available positions across all group ranges.
+			// 5. Search available positions across all group ranges.
 			for (TabLayoutSlotRange range : group.getRanges()) {
 
 				boolean assigned = false;
@@ -114,7 +140,9 @@ public final class TabPlayerGroupAutoAssignmentManager {
 	}
 
 	private boolean isOnline(Set<Player> onlinePlayers, UUID playerId) {
+
 		for (Player player : onlinePlayers) {
+
 			if (player.getUniqueId().equals(playerId)) {
 				return true;
 			}
@@ -124,11 +152,13 @@ public final class TabPlayerGroupAutoAssignmentManager {
 	}
 
 	public int getUnassignedPlayerCount(Collection<? extends Player> onlinePlayers) {
+
 		Objects.requireNonNull(onlinePlayers, "Online players cannot be null");
 
 		int onlineCount = 0;
 
 		for (Player player : onlinePlayers) {
+
 			if (player != null && player.isOnline()) {
 				onlineCount++;
 			}

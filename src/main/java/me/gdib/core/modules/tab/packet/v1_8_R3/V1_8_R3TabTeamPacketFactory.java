@@ -91,12 +91,12 @@ public final class V1_8_R3TabTeamPacketFactory {
 	/**
 	 * Mode 0: creates a presentation team containing one player.
 	 */
-	public PacketPlayOutScoreboardTeam createPresentationTeamPacket(UUID viewerId, UUID targetPlayerId,
+	public PacketPlayOutScoreboardTeam createPresentationTeamPacket(UUID targetPlayerId, int luckPermsWeight,
 			String profileName, String prefix, String suffix) {
 		validateProfileName(profileName);
 		validateTeamProperties(prefix, suffix);
 
-		ScoreboardTeam team = createPresentationTeam(viewerId, targetPlayerId, prefix, suffix);
+		ScoreboardTeam team = createPresentationTeam(targetPlayerId, luckPermsWeight, prefix, suffix);
 
 		team.getPlayerNameSet().add(profileName);
 
@@ -106,18 +106,19 @@ public final class V1_8_R3TabTeamPacketFactory {
 	/**
 	 * Mode 2: updates an existing presentation team's properties.
 	 */
-	public PacketPlayOutScoreboardTeam createUpdatePresentationTeamPacket(UUID viewerId, UUID targetPlayerId,
+	public PacketPlayOutScoreboardTeam createUpdatePresentationTeamPacket(UUID targetPlayerId, int luckPermsWeight,
 			String prefix, String suffix) {
 		validateTeamProperties(prefix, suffix);
 
-		return new PacketPlayOutScoreboardTeam(createPresentationTeam(viewerId, targetPlayerId, prefix, suffix), 2);
+		return new PacketPlayOutScoreboardTeam(createPresentationTeam(targetPlayerId, luckPermsWeight, prefix, suffix),
+				2);
 	}
 
 	/**
 	 * Mode 1: removes an entire presentation team.
 	 */
-	public PacketPlayOutScoreboardTeam createRemovePresentationTeamPacket(UUID viewerId, UUID targetPlayerId) {
-		return new PacketPlayOutScoreboardTeam(createPresentationTeam(viewerId, targetPlayerId, "", ""), 1);
+	public PacketPlayOutScoreboardTeam createRemovePresentationTeamPacket(UUID targetPlayerId, int luckPermsWeight) {
+		return new PacketPlayOutScoreboardTeam(createPresentationTeam(targetPlayerId, luckPermsWeight, "", ""), 1);
 	}
 
 	// =====================================================
@@ -132,8 +133,9 @@ public final class V1_8_R3TabTeamPacketFactory {
 		return createTeam(teamName, prefix, suffix);
 	}
 
-	private ScoreboardTeam createPresentationTeam(UUID viewerId, UUID targetPlayerId, String prefix, String suffix) {
-		String teamName = sortKeyFactory.createPresentationTeamName(viewerId, targetPlayerId);
+	private ScoreboardTeam createPresentationTeam(UUID targetPlayerId, int luckPermsWeight, String prefix,
+			String suffix) {
+		String teamName = sortKeyFactory.createPresentationTeamName(targetPlayerId, luckPermsWeight);
 
 		return createTeam(teamName, prefix, suffix);
 	}

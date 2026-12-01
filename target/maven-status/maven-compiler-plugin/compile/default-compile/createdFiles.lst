@@ -34,6 +34,7 @@ me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3PacketSender.class
 me\gdib\core\kernel\Module.class
 me\gdib\core\modules\tab\presentation\TabDisplayNameResolver.class
 me\gdib\core\modules\tab\layout\config\TabLayoutConfig.class
+me\gdib\core\modules\tab\belowname\BelowNameObjectiveListener.class
 me\gdib\core\kernel\event\ModuleStateChangeEvent.class
 me\gdib\core\modules\tab\group\manager\TabGroupResolver.class
 me\gdib\core\modules\tab\layout\listener\TabLayoutListener.class
@@ -74,6 +75,7 @@ me\gdib\core\modules\tab\group\loader\TabGroupLoader.class
 me\gdib\core\modules\tab\presentation\integration\LuckPermsGroupProviderFactory.class
 me\gdib\core\modules\tab\group\format\TabGroupFormatter.class
 me\gdib\core\modules\tab\animation\TabAnimation.class
+me\gdib\core\modules\tab\belowname\packet\v1_8_R3\V1_8_R3BelowNamePacketAdapter.class
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabTeamPacketFactory.class
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabDisplayNameApplier.class
 me\gdib\core\common\storage\StorageType.class
@@ -94,6 +96,7 @@ me\gdib\core\modules\tab\skin\MineSkinApiClient.class
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabPlayerInfoSynchronizer.class
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabTeamPropertiesProvider.class
 me\gdib\core\common\command\CommandContext.class
+me\gdib\core\modules\tab\belowname\config\BelowNameObjectiveConfig.class
 me\gdib\core\CorePlugin.class
 me\gdib\core\modules\tab\config\HeaderFooterConfig.class
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabDisplayNameFactory.class
@@ -110,9 +113,11 @@ me\gdib\core\modules\tab\group\model\TabGroup.class
 me\gdib\core\modules\tab\layout\TabSkinTextureManager.class
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabTeamManager$TeamState.class
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabTeamProperties.class
+me\gdib\core\modules\tab\belowname\BelowNameObjectiveUpdater.class
 me\gdib\core\modules\tab\layout\model\TabLayoutDirection.class
 me\gdib\core\modules\tab\presentation\TabGroupMembershipProvider.class
 me\gdib\core\common\permission\PermissionManager.class
+me\gdib\core\modules\tab\belowname\BelowNameObjectiveManager.class
 me\gdib\core\modules\tab\layout\model\TabLayoutSlotRange.class
 me\gdib\core\modules\tab\group\manager\TabGroupManager.class
 me\gdib\core\kernel\ModuleConfig.class

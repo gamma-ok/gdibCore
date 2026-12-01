@@ -1,9 +1,9 @@
 package me.gdib.core.modules.tab.presentation;
 
-import java.util.HashSet;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Objects;
-import java.util.Set;
+import java.util.UUID;
 
 import org.bukkit.entity.Player;
 
@@ -14,7 +14,9 @@ public final class TabPresentationGroupResolver {
 	private static final String DEFAULT_GROUP = "_DEFAULT_";
 
 	private final TabGroupsConfig groupsConfig;
+
 	private final TabPresentationGroupAssignmentManager assignmentManager;
+
 	private final TabGroupMembershipProvider membershipProvider;
 
 	public TabPresentationGroupResolver(TabGroupsConfig groupsConfig,
@@ -30,15 +32,17 @@ public final class TabPresentationGroupResolver {
 	/**
 	 * Resolves the effective presentation group.
 	 *
-	 * Priority: 1. Manual assignment. 2. LuckPerms inherited groups in YAML order.
-	 * 3. _DEFAULT_.
+	 * Priority: 1. Manual assignment. 2. Highest LuckPerms group weight. 3.
+	 * _DEFAULT_ fallback.
 	 */
 	public TabPresentationGroup resolve(Player player) {
 
 		Objects.requireNonNull(player, "Player cannot be null");
 
-		// 1. Manual assignment.
-		String assignedGroup = assignmentManager.getAssignedGroup(player.getUniqueId());
+		// 1. Manual assignment has priority.
+		UUID playerId = player.getUniqueId();
+
+		String assignedGroup = assignmentManager.getAssignedGroup(playerId);
 
 		if (assignedGroup != null) {
 
@@ -49,31 +53,43 @@ public final class TabPresentationGroupResolver {
 			}
 		}
 
-		// 2. Groups provided by LuckPerms.
+		// 2. Resolve the highest-weight LuckPerms group.
 		if (membershipProvider != null) {
 
-			Set<String> playerGroups = membershipProvider.getGroups(player);
+			Map<String, Integer> playerGroups = membershipProvider.getGroupsWithWeights(player);
 
 			if (playerGroups != null && !playerGroups.isEmpty()) {
 
-				Set<String> normalizedGroups = new HashSet<>();
+				TabPresentationGroup selectedGroup = null;
 
-				for (String group : playerGroups) {
+				int highestWeight = Integer.MIN_VALUE;
 
-					if (group != null) {
-						normalizedGroups.add(normalizeName(group));
-					}
-				}
+				for (Map.Entry<String, Integer> entry : playerGroups.entrySet()) {
 
-				for (TabPresentationGroup group : groupsConfig.getOrderedGroups()) {
+					String groupName = entry.getKey();
 
-					if (isDefaultGroup(group.getName())) {
+					if (groupName == null) {
 						continue;
 					}
 
-					if (normalizedGroups.contains(normalizeName(group.getName()))) {
-						return group;
+					TabPresentationGroup group = groupsConfig.getGroup(groupName);
+
+					if (group == null || isDefaultGroup(group.getName())) {
+						continue;
 					}
+
+					int weight = entry.getValue() != null ? entry.getValue() : 0;
+
+					if (selectedGroup == null || weight > highestWeight || (weight == highestWeight
+							&& compareGroupNames(group.getName(), selectedGroup.getName()) < 0)) {
+
+						selectedGroup = group;
+						highestWeight = weight;
+					}
+				}
+
+				if (selectedGroup != null) {
+					return selectedGroup;
 				}
 			}
 		}
@@ -131,10 +147,43 @@ public final class TabPresentationGroupResolver {
 	}
 
 	private boolean isDefaultGroup(String groupName) {
+
 		return DEFAULT_GROUP.equalsIgnoreCase(groupName);
 	}
 
-	private String normalizeName(String name) {
-		return name.toLowerCase(Locale.ROOT);
+	private int compareGroupNames(String first, String second) {
+
+		return first.toLowerCase(Locale.ROOT).compareTo(second.toLowerCase(Locale.ROOT));
+	}
+
+	/**
+	 * Returns the highest LuckPerms weight inherited by the player.
+	 *
+	 * This value is independent of manual presentation assignments.
+	 */
+	public int getLuckPermsWeight(Player player) {
+
+		Objects.requireNonNull(player, "Player cannot be null");
+
+		if (membershipProvider == null) {
+			return 0;
+		}
+
+		Map<String, Integer> playerGroups = membershipProvider.getGroupsWithWeights(player);
+
+		if (playerGroups == null || playerGroups.isEmpty()) {
+			return 0;
+		}
+
+		int highestWeight = 0;
+
+		for (Integer weight : playerGroups.values()) {
+
+			if (weight != null && weight > highestWeight) {
+				highestWeight = weight;
+			}
+		}
+
+		return highestWeight;
 	}
 }

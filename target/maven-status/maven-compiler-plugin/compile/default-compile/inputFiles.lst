@@ -35,6 +35,11 @@ C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\tab\a
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\tab\animation\TabAnimationLoader.java
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\tab\animation\TabAnimationManager.java
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\tab\animation\TabPlaceholderResolver.java
+C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\tab\belowname\BelowNameObjectiveListener.java
+C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\tab\belowname\BelowNameObjectiveManager.java
+C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\tab\belowname\BelowNameObjectiveUpdater.java
+C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\tab\belowname\config\BelowNameObjectiveConfig.java
+C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\tab\belowname\packet\v1_8_R3\V1_8_R3BelowNamePacketAdapter.java
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\tab\config\HeaderFooterConfig.java
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\tab\config\TabConfig.java
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\tab\group\config\TabGroupConfig.java

@@ -1,56 +1,50 @@
 package me.gdib.core.modules.tab.presentation.integration;
 
 import java.util.Collections;
-import java.util.LinkedHashSet;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.Objects;
-import java.util.Set;
 
 import org.bukkit.entity.Player;
 
 import net.luckperms.api.LuckPerms;
-import net.luckperms.api.model.user.User;
 import net.luckperms.api.model.group.Group;
+import net.luckperms.api.model.user.User;
 import net.luckperms.api.query.QueryOptions;
 
 import me.gdib.core.modules.tab.presentation.TabGroupMembershipProvider;
 
-public final class LuckPermsGroupProvider
-        implements TabGroupMembershipProvider {
+public final class LuckPermsGroupProvider implements TabGroupMembershipProvider {
 
-    private final LuckPerms luckPerms;
+	private final LuckPerms luckPerms;
 
-    public LuckPermsGroupProvider(LuckPerms luckPerms) {
+	public LuckPermsGroupProvider(LuckPerms luckPerms) {
 
-        this.luckPerms = Objects.requireNonNull(
-                luckPerms,
-                "LuckPerms cannot be null"
-        );
-    }
+		this.luckPerms = Objects.requireNonNull(luckPerms, "LuckPerms cannot be null");
+	}
 
-    @Override
-    public Set<String> getGroups(Player player) {
+	@Override
+	public Map<String, Integer> getGroupsWithWeights(Player player) {
 
-        Objects.requireNonNull(
-                player,
-                "Player cannot be null"
-        );
+		Objects.requireNonNull(player, "Player cannot be null");
 
-        User user = luckPerms.getUserManager()
-                .getUser(player.getUniqueId());
+		User user = luckPerms.getUserManager().getUser(player.getUniqueId());
 
-        if (user == null) {
-            return Collections.emptySet();
-        }
+		if (user == null) {
+			return Collections.emptyMap();
+		}
 
-        QueryOptions queryOptions =
-                luckPerms.getContextManager().getQueryOptions(player);
+		QueryOptions queryOptions = luckPerms.getContextManager().getQueryOptions(player);
 
-        Set<String> groups = new LinkedHashSet<>();
+		Map<String, Integer> groups = new LinkedHashMap<>();
 
-        for (Group group : user.getInheritedGroups(queryOptions)) {
-            groups.add(group.getName());
-        }
+		for (Group group : user.getInheritedGroups(queryOptions)) {
 
-        return Collections.unmodifiableSet(groups);
-    }
+			int weight = group.getWeight().orElse(0);
+
+			groups.put(group.getName(), weight);
+		}
+
+		return Collections.unmodifiableMap(groups);
+	}
 }
