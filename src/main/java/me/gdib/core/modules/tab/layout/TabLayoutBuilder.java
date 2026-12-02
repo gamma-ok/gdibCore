@@ -13,100 +13,108 @@ import org.bukkit.entity.Player;
 
 import me.gdib.core.modules.tab.layout.model.TabLayoutEntry;
 import me.gdib.core.modules.tab.layout.model.TabLayoutSlot;
+import me.gdib.core.modules.tab.placeholder.TabPlaceholderService;
 
 public final class TabLayoutBuilder {
 
-    private static final String REMAINING_PLAYERS_TEXT = "&7And %remaining% more...";
+	private static final String REMAINING_PLAYERS_TEXT = "&7And %remaining% more...";
 
-    private final TabLayoutManager layoutManager;
-    private final TabPlayerGroupAutoAssignmentManager groupAssignmentManager;
+	private final TabLayoutManager layoutManager;
+	private final TabPlayerGroupAutoAssignmentManager groupAssignmentManager;
+	private final TabPlaceholderService placeholderService;
 
-    public TabLayoutBuilder(TabLayoutManager layoutManager,
-            TabPlayerGroupAutoAssignmentManager groupAssignmentManager) {
+	public TabLayoutBuilder(TabLayoutManager layoutManager, TabPlayerGroupAutoAssignmentManager groupAssignmentManager,
+			TabPlaceholderService placeholderService) {
 
-        this.layoutManager = Objects.requireNonNull(layoutManager, "TabLayoutManager cannot be null");
-        this.groupAssignmentManager = Objects.requireNonNull(groupAssignmentManager,
-                "TabPlayerGroupAutoAssignmentManager cannot be null");
-    }
+		this.layoutManager = Objects.requireNonNull(layoutManager, "TabLayoutManager cannot be null");
 
-    public List<TabLayoutEntry> build(Collection<? extends Player> onlinePlayers) {
+		this.groupAssignmentManager = Objects.requireNonNull(groupAssignmentManager,
+				"TabPlayerGroupAutoAssignmentManager cannot be null");
 
-        Objects.requireNonNull(onlinePlayers, "Online players cannot be null");
+		this.placeholderService = Objects.requireNonNull(placeholderService, "TabPlaceholderService cannot be null");
+	}
 
-        if (!layoutManager.isEnabled()) {
-            return Collections.emptyList();
-        }
+	public List<TabLayoutEntry> build(Collection<? extends Player> onlinePlayers, Player viewer) {
 
-        int capacity = layoutManager.getSlotCount();
+		Objects.requireNonNull(onlinePlayers, "Online players cannot be null");
+		Objects.requireNonNull(viewer, "Viewer cannot be null");
 
-        // Store entries using their final physical TAB positions.
-        Map<Integer, TabLayoutEntry> entries = new TreeMap<>();
+		if (!layoutManager.isEnabled()) {
+			return Collections.emptyList();
+		}
 
-        // 1. Add configured fixed text slots.
-        for (TabLayoutSlot slot : layoutManager.getSlots().values()) {
+		int capacity = layoutManager.getSlotCount();
 
-            int position = slot.getPosition();
+		Map<Integer, TabLayoutEntry> entries = new TreeMap<>();
 
-            if (!layoutManager.isValidPosition(position)) {
-                continue;
-            }
+		// 1. Add configured fixed text slots.
+		// Placeholders are parsed using the player viewing the TAB.
+		for (TabLayoutSlot slot : layoutManager.getSlots().values()) {
 
-            String display = slot.hasDisplay() ? slot.getDisplay() : null;
+			int position = slot.getPosition();
 
-            if (display != null) {
-                entries.put(position, TabLayoutEntry.text(position, display));
-            }
-        }
+			if (!layoutManager.isValidPosition(position)) {
+				continue;
+			}
 
-        // 2. Calculate manual and automatic player assignments.
-        Map<Integer, UUID> playerAssignments = groupAssignmentManager.calculateAssignments(onlinePlayers);
+			String display = slot.hasDisplay() ? slot.getDisplay() : null;
 
-        // 3. Add assigned players without overriding fixed slots.
-        for (Map.Entry<Integer, UUID> assignment : playerAssignments.entrySet()) {
+			if (display != null) {
+				display = placeholderService.parse(viewer, display);
+				entries.put(position, TabLayoutEntry.text(position, display));
+			}
+		}
 
-            int position = assignment.getKey();
+		// 2. Calculate manual and automatic player assignments.
+		Map<Integer, UUID> playerAssignments = groupAssignmentManager.calculateAssignments(onlinePlayers);
 
-            if (!layoutManager.isValidPosition(position) || entries.containsKey(position)) {
-                continue;
-            }
+		// 3. Add assigned players without overriding fixed slots.
+		for (Map.Entry<Integer, UUID> assignment : playerAssignments.entrySet()) {
 
-            entries.put(position, TabLayoutEntry.player(position, assignment.getValue()));
-        }
+			int position = assignment.getKey();
 
-        // 4. Display the remaining players message when possible.
-        int remainingPlayers = groupAssignmentManager.getUnassignedPlayerCount(onlinePlayers);
+			if (!layoutManager.isValidPosition(position) || entries.containsKey(position)) {
+				continue;
+			}
 
-        if (remainingPlayers > 0) {
+			entries.put(position, TabLayoutEntry.player(position, assignment.getValue()));
+		}
 
-            int availablePosition = findAvailablePosition(entries, capacity);
+		// 4. Display the remaining players message when possible.
+		int remainingPlayers = groupAssignmentManager.getUnassignedPlayerCount(onlinePlayers);
 
-            if (availablePosition != -1) {
+		if (remainingPlayers > 0) {
 
-                String remainingText = REMAINING_PLAYERS_TEXT.replace("%remaining%", String.valueOf(remainingPlayers));
+			int availablePosition = findAvailablePosition(entries, capacity);
 
-                if (!remainingText.isBlank()) {
-                    entries.put(availablePosition, TabLayoutEntry.text(availablePosition, remainingText));
-                }
-            }
-        }
+			if (availablePosition != -1) {
 
-        // 5. Fill every remaining position with a reserved entry.
-        for (int position = 1; position <= capacity; position++) {
-            entries.putIfAbsent(position, TabLayoutEntry.reserved(position));
-        }
+				String remainingText = REMAINING_PLAYERS_TEXT.replace("%remaining%", String.valueOf(remainingPlayers));
 
-        // 6. Return an immutable, position-ordered result.
-        return Collections.unmodifiableList(new ArrayList<>(entries.values()));
-    }
+				remainingText = placeholderService.parse(viewer, remainingText);
 
-    private int findAvailablePosition(Map<Integer, TabLayoutEntry> entries, int capacity) {
+				if (!remainingText.isBlank()) {
+					entries.put(availablePosition, TabLayoutEntry.text(availablePosition, remainingText));
+				}
+			}
+		}
 
-        for (int position = 1; position <= capacity; position++) {
-            if (!entries.containsKey(position)) {
-                return position;
-            }
-        }
+		// 5. Fill every remaining position with a reserved entry.
+		for (int position = 1; position <= capacity; position++) {
+			entries.putIfAbsent(position, TabLayoutEntry.reserved(position));
+		}
 
-        return -1;
-    }
+		return Collections.unmodifiableList(new ArrayList<>(entries.values()));
+	}
+
+	private int findAvailablePosition(Map<Integer, TabLayoutEntry> entries, int capacity) {
+
+		for (int position = 1; position <= capacity; position++) {
+			if (!entries.containsKey(position)) {
+				return position;
+			}
+		}
+
+		return -1;
+	}
 }

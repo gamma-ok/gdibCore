@@ -58,7 +58,6 @@ import me.gdib.core.modules.tab.presentation.config.TabGroupsConfig;
 import me.gdib.core.modules.tab.presentation.integration.LuckPermsGroupProviderFactory;
 import me.gdib.core.modules.tab.presentation.listener.TabPresentationListener;
 
-
 import me.gdib.core.modules.tab.belowname.BelowNameObjectiveManager;
 import me.gdib.core.modules.tab.belowname.BelowNameObjectiveUpdater;
 import me.gdib.core.modules.tab.belowname.BelowNameObjectiveListener;
@@ -383,7 +382,7 @@ public final class TabModule extends AbstractModule {
 				groupResolver);
 
 		// 6. Initialize Layout builder.
-		layoutBuilder = new TabLayoutBuilder(layoutManager, groupAutoAssignmentManager);
+		layoutBuilder = new TabLayoutBuilder(layoutManager, groupAutoAssignmentManager, tabPlaceholderService);
 
 		// 7. Initialize version-specific Layout packet adapter with presentation group
 		// properties.
@@ -623,7 +622,6 @@ public final class TabModule extends AbstractModule {
 		playerManager = null;
 		placeholderManager = null;
 		tabConfig = null;
-		
 
 		context.getPlugin().getLogger().info("TAB module disabled successfully.");
 

@@ -56,24 +56,27 @@ public final class TabLayoutUpdater {
 	}
 
 	public void updateAll() {
+
 		Collection<Player> onlinePlayers = playerManager.getOnlinePlayers();
 
 		if (onlinePlayers.isEmpty()) {
 			return;
 		}
 
-		List<TabLayoutEntry> entries = layoutBuilder.build(onlinePlayers);
-
 		for (Player player : onlinePlayers) {
+
 			if (player == null || !player.isOnline()) {
 				continue;
 			}
+
+			List<TabLayoutEntry> entries = layoutBuilder.build(onlinePlayers, player);
 
 			packetAdapter.updateLayout(player, entries);
 		}
 	}
 
 	public void updatePlayer(Player player) {
+
 		Objects.requireNonNull(player, "player cannot be null");
 
 		if (!player.isOnline()) {
@@ -81,7 +84,8 @@ public final class TabLayoutUpdater {
 		}
 
 		Collection<Player> onlinePlayers = playerManager.getOnlinePlayers();
-		List<TabLayoutEntry> entries = layoutBuilder.build(onlinePlayers);
+
+		List<TabLayoutEntry> entries = layoutBuilder.build(onlinePlayers, player);
 
 		packetAdapter.updateLayout(player, entries);
 	}
