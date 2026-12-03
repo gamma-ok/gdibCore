@@ -46,19 +46,19 @@ layout:
       display: "&b&lServer Information"
 
     "53":
-      display: "&7TPS: &f%server_tps%"
+      display: "&7TPS: &f%server_tps_1%"
 
     "54":
-      display: "&7Ram: &f%memory-used%/%memory-max% MB"
+      display: "&7Ram: &f%server_ram_used%/%server_ram_max% MB"
 
     "55":
       display: "&7Uptime: &f%server_uptime%"
 
     "56":
-      display: "&7Online: &f%online%"
+      display: "&7Online: &f%server_online%"
 
     "57":
-      display: "&7Ping: &f%ping%"
+      display: "&7Ping: &f%player_ping% ms"
 
     "64":
       display: "&b&lStore Sale"

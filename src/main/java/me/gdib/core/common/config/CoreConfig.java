@@ -6,99 +6,73 @@ import org.bukkit.configuration.file.FileConfiguration;
 
 public final class CoreConfig {
 
-    private final ConfigManager configManager;
-    private FileConfiguration configuration;
+	private final ConfigManager configManager;
+	private FileConfiguration configuration;
 
-    public CoreConfig(ConfigManager configManager) {
+	public CoreConfig(ConfigManager configManager) {
 
-        this.configManager = Objects.requireNonNull(
-            configManager,
-            "ConfigManager cannot be null"
-        );
+		this.configManager = Objects.requireNonNull(configManager, "ConfigManager cannot be null");
 
-        load();
-    }
+		load();
+	}
 
-    public void load() {
+	public void load() {
 
-        this.configuration = Objects.requireNonNull(
-            configManager.loadConfig("config.yml"),
-            "Configuration cannot be null"
-        );
-    }
+		this.configuration = Objects.requireNonNull(configManager.loadConfig("config.yml"),
+				"Configuration cannot be null");
+	}
 
-    public void reload() {
+	public void reload() {
 
-        configManager.reloadConfig("config.yml");
+		configManager.reloadConfig("config.yml");
 
-        this.configuration = Objects.requireNonNull(
-            configManager.getConfig("config.yml"),
-            "Configuration cannot be null"
-        );
-    }
+		this.configuration = Objects.requireNonNull(configManager.getConfig("config.yml"),
+				"Configuration cannot be null");
+	}
 
-    public void save() {
-        configManager.saveConfig("config.yml");
-    }
+	public void save() {
+		configManager.saveConfig("config.yml");
+	}
 
-    public String getPrefix() {
+	public String getPrefix() {
 
-        return configuration.getString(
-            "messages.prefix",
-            "&b&lGD&f&lIB &8» &7"
-        );
-    }
+		return configuration.getString("messages.prefix", "&b&lGD&f&lIB &8» &7");
+	}
 
-    public String getNoPermissionMessage() {
+	public String getNoPermissionMessage() {
 
-        return configuration.getString(
-            "messages.no-permission",
-            "&cYou do not have permission to execute this action."
-        );
-    }
+		return configuration.getString("messages.no-permission",
+				"&cYou do not have permission to execute this action.");
+	}
 
-    public boolean isDebugEnabled() {
+	public boolean isDebugEnabled() {
 
-        return configuration.getBoolean(
-            "settings.debug",
-            false
-        );
-    }
+		return configuration.getBoolean("settings.debug", false);
+	}
 
-    /**
-     * Checks whether a module is enabled in the global configuration.
-     *
-     * Example:
-     * Module "tab" -> tab-system.enabled
-     *
-     * If the option does not exist, the descriptor's default value is used.
-     */
-    public boolean isModuleEnabled(
-        String moduleName,
-        boolean defaultValue
-    ) {
+	/**
+	 * Checks whether a module is enabled in the global configuration.
+	 *
+	 * Example: Module "tab" -> modules.tab
+	 *
+	 * If the option does not exist, the descriptor's default value is used.
+	 */
+	public boolean isModuleEnabled(String moduleName, boolean defaultValue) {
 
-        Objects.requireNonNull(
-            moduleName,
-            "Module name cannot be null"
-        );
+		Objects.requireNonNull(moduleName, "Module name cannot be null");
 
-        String normalizedName = moduleName.trim().toLowerCase(
-            java.util.Locale.ROOT
-        );
+		String normalizedName = moduleName.trim().toLowerCase(java.util.Locale.ROOT);
 
-        if (normalizedName.isEmpty()) {
-            throw new IllegalArgumentException(
-                "Module name cannot be empty"
-            );
-        }
+		if (normalizedName.isEmpty()) {
+			throw new IllegalArgumentException("Module name cannot be empty");
+		}
 
-        String path = normalizedName + "-system.enabled";
+		String path = "modules." + normalizedName;
 
-        return configuration.getBoolean(path, defaultValue);
-    }
+		return configuration.getBoolean(path, defaultValue);
+	}
 
-    public FileConfiguration getConfiguration() {
-        return configuration;
-    }
+	public FileConfiguration getConfiguration() {
+		return configuration;
+	}
 }

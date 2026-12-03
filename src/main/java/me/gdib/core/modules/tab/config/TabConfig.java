@@ -1,3 +1,4 @@
+
 package me.gdib.core.modules.tab.config;
 
 import java.util.Objects;
@@ -13,9 +14,8 @@ public final class TabConfig {
 
 	private FileConfiguration configuration;
 
-	private boolean enabled;
-
 	public TabConfig(ModuleContext context) {
+
 		Objects.requireNonNull(context, "Module context cannot be null");
 
 		this.moduleConfig = context.getModuleConfig();
@@ -24,18 +24,15 @@ public final class TabConfig {
 	}
 
 	public void load() {
-		configuration = Objects.requireNonNull(moduleConfig.getConfig(), "TAB configuration cannot be null");
 
-		enabled = configuration.getBoolean("tab.enabled", true);
+		configuration = Objects.requireNonNull(moduleConfig.getConfig(), "TAB configuration cannot be null");
 	}
 
 	public void reload() {
-		moduleConfig.reload();
-		load();
-	}
 
-	public boolean isEnabled() {
-		return enabled;
+		moduleConfig.reload();
+
+		load();
 	}
 
 	public FileConfiguration getConfiguration() {

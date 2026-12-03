@@ -4,30 +4,27 @@
 # ==========================================
 
 settings:
-  # Enable additional debug messages.
   debug: false
 
 messages:
-  # General prefix used by gdibCore.
   prefix: "&b&lGD&f&lIB &8» &7"
   no-permission: "&cYou do not have permission to execute this action."
 
 # ==========================================
-#              MODULES
+#                  MODULES
 # ==========================================
 
-tab-system:
-  enabled: true
-
-# Future modules:
-# clan-system:
-#   enabled: true
-#
-# combatlog-system:
-#   enabled: true
+modules:
+  tab: true
 
 # ==========================================
-#              STORAGE
+#        LIGHTWEIGHT MODULE SETTINGS
+# ==========================================
+
+# Future lightweight modules will be configured here.
+
+# ==========================================
+#                  STORAGE
 # ==========================================
 
 storage:

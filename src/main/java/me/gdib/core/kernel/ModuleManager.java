@@ -1,4 +1,5 @@
 package me.gdib.core.kernel;
+
 import me.gdib.core.kernel.event.ModuleStateChangeEvent;
 import me.gdib.core.common.event.EventBus;
 import me.gdib.core.common.config.CoreConfig;
@@ -16,607 +17,511 @@ import java.util.HashMap;
 
 public final class ModuleManager {
 
-    private final Map<String, Module> modules;
-    private final Map<String, ModuleState> states;
-    private final CoreContext context;
-    private final Map<String, ModuleContext> contexts;
+	private final Map<String, Module> modules;
+	private final Map<String, ModuleState> states;
+	private final CoreContext context;
+	private final Map<String, ModuleContext> contexts;
 
-    public ModuleManager(CoreContext context) {
+	public ModuleManager(CoreContext context) {
 
-        this.context = Objects.requireNonNull(
-                context,
-                "CoreContext cannot be null"
-        );
+		this.context = Objects.requireNonNull(context, "CoreContext cannot be null");
 
-        this.modules = new LinkedHashMap<>();
-        this.states = new LinkedHashMap<>();
-        this.contexts = new HashMap<>();
-    }
+		this.modules = new LinkedHashMap<>();
+		this.states = new LinkedHashMap<>();
+		this.contexts = new HashMap<>();
+	}
 
-    // =========================================================
-    // MODULE REGISTRATION
-    // =========================================================
+	// =========================================================
+	// MODULE REGISTRATION
+	// =========================================================
 
-    public void registerModule(Module module) {
+	public void registerModule(Module module) {
 
-        Objects.requireNonNull(module, "Module cannot be null");
+		Objects.requireNonNull(module, "Module cannot be null");
 
-        ModuleDescriptor descriptor = Objects.requireNonNull(
-                module.getDescriptor(),
-                "Module descriptor cannot be null"
-        );
+		ModuleDescriptor descriptor = Objects.requireNonNull(module.getDescriptor(),
+				"Module descriptor cannot be null");
 
-        String name = descriptor.getName();
+		String name = descriptor.getName();
 
-        if (findRegisteredModuleName(name) != null) {
-            throw new IllegalStateException(
-                    "A module with the same name already exists: " + name
-            );
-        }
+		if (findRegisteredModuleName(name) != null) {
+			throw new IllegalStateException("A module with the same name already exists: " + name);
+		}
 
-        ModuleContext moduleContext = new ModuleContext(context, descriptor);
+		ModuleContext moduleContext = new ModuleContext(context, descriptor);
 
-        modules.put(name, module);
-        states.put(name, ModuleState.UNLOADED);
-        contexts.put(name, moduleContext);
+		modules.put(name, module);
+		states.put(name, ModuleState.UNLOADED);
+		contexts.put(name, moduleContext);
 
-        context.getPlugin().getLogger().info(
-                "Module registered: " + name
-        );
-    }
+		context.getPlugin().getLogger().info("Module registered: " + name);
+	}
 
-    // =========================================================
-    // MODULE ENABLEMENT
-    // =========================================================
+	// =========================================================
+	// MODULE ENABLEMENT
+	// =========================================================
 
-    public void enableModule(String name) throws Exception {
+	public void enableModule(String name) throws Exception {
 
-        String registeredName = findRegisteredModuleName(name);
+		String registeredName = findRegisteredModuleName(name);
 
-        if (registeredName == null) {
-            throw new IllegalArgumentException(
-                    "Module is not registered: " + name
-            );
-        }
+		if (registeredName == null) {
+			throw new IllegalArgumentException("Module is not registered: " + name);
+		}
 
-        Set<String> enabling = new LinkedHashSet<>();
+		Set<String> enabling = new LinkedHashSet<>();
 
-        enableModule(registeredName, enabling);
-    }
+		enableModule(registeredName, enabling);
+	}
 
-    private void enableModule(
-            String name,
-            Set<String> enabling
-    ) throws Exception {
+	private void enableModule(String name, Set<String> enabling) throws Exception {
 
-        Module module = modules.get(name);
+		Module module = modules.get(name);
 
-        if (module == null) {
-            throw new IllegalArgumentException(
-                    "Module is not registered: " + name
-            );
-        }
+		if (module == null) {
+			throw new IllegalArgumentException("Module is not registered: " + name);
+		}
 
-        ModuleDescriptor descriptor = module.getDescriptor();
+		ModuleDescriptor descriptor = module.getDescriptor();
 
-        CoreConfig coreConfig = context.getService(CoreConfig.class);
+		CoreConfig coreConfig = context.getService(CoreConfig.class);
 
-        if (!coreConfig.isModuleEnabled(
-                name,
-                descriptor.isEnabledByDefault()
-        )) {
+		if (!coreConfig.isModuleEnabled(name, descriptor.isEnabledByDefault())) {
 
-            throw new IllegalStateException(
-                "Module '" + name + "' is disabled in config.yml."
-            );
-        }
+			throw new IllegalStateException("Module '" + name + "' is disabled in config.yml.");
+		}
 
-        ModuleState currentState = states.get(name);
+		ModuleState currentState = states.get(name);
 
-        if (currentState == ModuleState.ENABLED) {
-            return;
-        }
+		if (currentState == ModuleState.ENABLED) {
+			return;
+		}
 
-        if (currentState == ModuleState.LOADING || enabling.contains(name)) {
-            throw new IllegalStateException(
-                    "Circular module dependency detected: " + name
-            );
-        }
+		if (currentState == ModuleState.LOADING || enabling.contains(name)) {
+			throw new IllegalStateException("Circular module dependency detected: " + name);
+		}
 
-        enabling.add(name);
+		enabling.add(name);
 
-        try {
+		try {
 
-            changeState(name, ModuleState.LOADING);
+			changeState(name, ModuleState.LOADING);
 
-            // Enable dependencies first.
-            for (String dependency : descriptor.getDependencies()) {
+			// Enable dependencies first.
+			for (String dependency : descriptor.getDependencies()) {
 
-                String registeredDependency =
-                        findRegisteredModuleName(dependency);
+				String registeredDependency = findRegisteredModuleName(dependency);
 
-                if (registeredDependency == null) {
-                    throw new IllegalStateException(
-                            "Missing dependency '" + dependency
-                                    + "' required by module '" + name + "'"
-                    );
-                }
+				if (registeredDependency == null) {
+					throw new IllegalStateException(
+							"Missing dependency '" + dependency + "' required by module '" + name + "'");
+				}
 
-                enableModule(registeredDependency, enabling);
-            }
+				enableModule(registeredDependency, enabling);
+			}
 
-            // Enable current module.
-            module.onEnable(contexts.get(name));
+			// Enable current module.
+			module.onEnable(contexts.get(name));
 
-            changeState(name, ModuleState.ENABLED);
+			changeState(name, ModuleState.ENABLED);
 
-            context.getPlugin().getLogger().info(
-                    "Module enabled: " + name
-            );
+			context.getPlugin().getLogger().info("Module enabled: " + name);
 
-        } catch (Exception exception) {
+		} catch (Exception exception) {
 
-            // Clean up resources created during initialization.
-            cleanupModuleResources(name);
+			// Clean up resources created during initialization.
+			cleanupModuleResources(name);
 
-            changeState(name, ModuleState.FAILED);
+			changeState(name, ModuleState.FAILED);
 
-            context.getPlugin().getLogger().severe(
-                    "Failed to enable module: " + name
-            );
+			context.getPlugin().getLogger().severe("Failed to enable module: " + name);
 
-            throw exception;
+			throw exception;
 
-        } finally {
+		} finally {
 
-            enabling.remove(name);
-        }
-    }
+			enabling.remove(name);
+		}
+	}
 
-    // =========================================================
-    // MODULE DISABLEMENT
-    // =========================================================
+	// =========================================================
+	// MODULE DISABLEMENT
+	// =========================================================
 
-    public void disableModule(String name) {
+	public void disableModule(String name) {
 
-        String registeredName = findRegisteredModuleName(name);
+		String registeredName = findRegisteredModuleName(name);
 
-        if (registeredName == null) {
-            throw new IllegalArgumentException(
-                    "Module is not registered: " + name
-            );
-        }
+		if (registeredName == null) {
+			throw new IllegalArgumentException("Module is not registered: " + name);
+		}
 
-        Set<String> processed = new LinkedHashSet<>();
+		Set<String> processed = new LinkedHashSet<>();
 
-        disableModule(registeredName, processed);
-    }
+		disableModule(registeredName, processed);
+	}
 
-    private void disableModule(
-            String name,
-            Set<String> processed
-    ) {
+	private void disableModule(String name, Set<String> processed) {
 
-        if (!processed.add(name)) {
-            return;
-        }
+		if (!processed.add(name)) {
+			return;
+		}
 
-        // Disable active dependents first.
-        for (Map.Entry<String, Module> entry : modules.entrySet()) {
+		// Disable active dependents first.
+		for (Map.Entry<String, Module> entry : modules.entrySet()) {
 
-            String dependentName = entry.getKey();
+			String dependentName = entry.getKey();
 
-            if (states.get(dependentName) != ModuleState.ENABLED) {
-                continue;
-            }
+			if (states.get(dependentName) != ModuleState.ENABLED) {
+				continue;
+			}
 
-            List<String> dependencies =
-                    entry.getValue().getDescriptor().getDependencies();
+			List<String> dependencies = entry.getValue().getDescriptor().getDependencies();
 
-            boolean dependsOnModule = dependencies.stream()
-                    .anyMatch(dependency -> dependency.equalsIgnoreCase(name));
+			boolean dependsOnModule = dependencies.stream().anyMatch(dependency -> dependency.equalsIgnoreCase(name));
 
-            if (dependsOnModule) {
-                disableModule(dependentName, processed);
-            }
-        }
+			if (dependsOnModule) {
+				disableModule(dependentName, processed);
+			}
+		}
 
-        if (states.get(name) != ModuleState.ENABLED) {
-            return;
-        }
+		if (states.get(name) != ModuleState.ENABLED) {
+			return;
+		}
 
-        try {
+		try {
 
-            ModuleContext moduleContext = contexts.get(name);
+			ModuleContext moduleContext = contexts.get(name);
 
-            modules.get(name).onDisable(moduleContext);
+			modules.get(name).onDisable(moduleContext);
 
-            changeState(name, ModuleState.DISABLED);
+			changeState(name, ModuleState.DISABLED);
 
-            context.getPlugin().getLogger().info(
-                    "Module disabled: " + name
-            );
+			context.getPlugin().getLogger().info("Module disabled: " + name);
 
-        } catch (Exception exception) {
+		} catch (Exception exception) {
 
-            changeState(name, ModuleState.FAILED);
+			changeState(name, ModuleState.FAILED);
 
-            context.getPlugin().getLogger().severe(
-                    "Failed to disable module: " + name
-            );
+			context.getPlugin().getLogger().severe("Failed to disable module: " + name);
 
-            exception.printStackTrace();
+			exception.printStackTrace();
 
-        } finally {
+		} finally {
 
-            // Always clean up module resources.
-            cleanupModuleResources(name);
-        }
-    }
+			// Always clean up module resources.
+			cleanupModuleResources(name);
+		}
+	}
 
-    // =========================================================
-    // GLOBAL MODULE MANAGEMENT
-    // =========================================================
+	// =========================================================
+	// GLOBAL MODULE MANAGEMENT
+	// =========================================================
 
-    public void enableAll() {
+	public void enableAll() {
 
-        // Validate the dependency graph before enabling modules.
-        validateDependencies();
+		// Validate the dependency graph before enabling modules.
+		validateDependencies();
 
-        CoreConfig coreConfig = context.getService(CoreConfig.class);
+		CoreConfig coreConfig = context.getService(CoreConfig.class);
 
-        for (Map.Entry<String, Module> entry : modules.entrySet()) {
+		for (Map.Entry<String, Module> entry : modules.entrySet()) {
 
-            String name = entry.getKey();
+			String name = entry.getKey();
 
-            ModuleDescriptor descriptor = entry.getValue().getDescriptor();
+			ModuleDescriptor descriptor = entry.getValue().getDescriptor();
 
-            boolean enabled = coreConfig.isModuleEnabled(
-                name,
-                descriptor.isEnabledByDefault()
-            );
+			boolean enabled = coreConfig.isModuleEnabled(name, descriptor.isEnabledByDefault());
 
-            if (!enabled) {
+			if (!enabled) {
 
-                context.getPlugin().getLogger().info(
-                    "Module skipped (disabled in config.yml): " + name
-                );
+				context.getPlugin().getLogger().info("Module skipped (disabled in config.yml): " + name);
 
-                continue;
-            }
+				continue;
+			}
 
-            try {
+			try {
 
-                enableModule(name);
+				enableModule(name);
 
-            } catch (Exception exception) {
+			} catch (Exception exception) {
 
-                context.getPlugin().getLogger().severe(
-                        "Could not enable module " + name
-                                + ": " + exception.getMessage()
-                );
-            }
-        }
-    }
+				context.getPlugin().getLogger()
+						.severe("Could not enable module " + name + ": " + exception.getMessage());
+			}
+		}
+	}
 
-    public void disableAll() {
+	public void disableAll() {
 
-        List<String> names = new ArrayList<>(modules.keySet());
+		List<String> names = new ArrayList<>(modules.keySet());
 
-        Collections.reverse(names);
+		Collections.reverse(names);
 
-        for (String name : names) {
-            disableModule(name);
-        }
-    }
+		for (String name : names) {
+			disableModule(name);
+		}
+	}
 
-    // =========================================================
-    // MODULE RETRIEVAL
-    // =========================================================
+	// =========================================================
+	// MODULE RETRIEVAL
+	// =========================================================
 
-    public Optional<Module> getModule(String name) {
+	public Optional<Module> getModule(String name) {
 
-        String registeredName = findRegisteredModuleName(name);
+		String registeredName = findRegisteredModuleName(name);
 
-        if (registeredName == null) {
-            return Optional.empty();
-        }
+		if (registeredName == null) {
+			return Optional.empty();
+		}
 
-        return Optional.ofNullable(modules.get(registeredName));
-    }
+		return Optional.ofNullable(modules.get(registeredName));
+	}
 
-    public ModuleState getState(String name) {
+	public ModuleState getState(String name) {
 
-        String registeredName = findRegisteredModuleName(name);
+		String registeredName = findRegisteredModuleName(name);
 
-        if (registeredName == null) {
-            throw new IllegalArgumentException(
-                    "Module is not registered: " + name
-            );
-        }
+		if (registeredName == null) {
+			throw new IllegalArgumentException("Module is not registered: " + name);
+		}
 
-        return states.get(registeredName);
-    }
+		return states.get(registeredName);
+	}
 
-    public Map<String, Module> getModules() {
-        return Collections.unmodifiableMap(modules);
-    }
+	public Map<String, Module> getModules() {
+		return Collections.unmodifiableMap(modules);
+	}
 
-    public int getModuleCount() {
-        return modules.size();
-    }
+	public int getModuleCount() {
+		return modules.size();
+	}
 
-    // =========================================================
-    // DEPENDENCY VALIDATION
-    // =========================================================
+	// =========================================================
+	// DEPENDENCY VALIDATION
+	// =========================================================
 
-    public void validateDependencies() {
+	public void validateDependencies() {
 
-        Set<String> visited = new HashSet<>();
-        Set<String> visiting = new LinkedHashSet<>();
+		Set<String> visited = new HashSet<>();
+		Set<String> visiting = new LinkedHashSet<>();
 
-        for (String name : modules.keySet()) {
-            validateModule(name, visited, visiting);
-        }
+		for (String name : modules.keySet()) {
+			validateModule(name, visited, visiting);
+		}
 
-        context.getPlugin().getLogger().info(
-                "Module dependencies validated successfully."
-        );
-    }
+		context.getPlugin().getLogger().info("Module dependencies validated successfully.");
+	}
 
-    private void validateModule(
-            String name,
-            Set<String> visited,
-            Set<String> visiting
-    ) {
+	private void validateModule(String name, Set<String> visited, Set<String> visiting) {
 
-        if (visited.contains(name)) {
-            return;
-        }
+		if (visited.contains(name)) {
+			return;
+		}
 
-        if (!visiting.add(name)) {
-            throw new IllegalStateException(
-                    "Circular module dependency detected: "
-                            + String.join(" -> ", visiting)
-                            + " -> " + name
-            );
-        }
+		if (!visiting.add(name)) {
+			throw new IllegalStateException(
+					"Circular module dependency detected: " + String.join(" -> ", visiting) + " -> " + name);
+		}
 
-        Module module = modules.get(name);
+		Module module = modules.get(name);
 
-        if (module == null) {
-            throw new IllegalStateException(
-                    "Module is not registered: " + name
-            );
-        }
+		if (module == null) {
+			throw new IllegalStateException("Module is not registered: " + name);
+		}
 
-        for (String dependency : module.getDescriptor().getDependencies()) {
+		for (String dependency : module.getDescriptor().getDependencies()) {
 
-            String registeredDependency =
-                    findRegisteredModuleName(dependency);
+			String registeredDependency = findRegisteredModuleName(dependency);
 
-            if (registeredDependency == null) {
-                throw new IllegalStateException(
-                        "Missing dependency '" + dependency
-                                + "' required by module '" + name + "'"
-                );
-            }
+			if (registeredDependency == null) {
+				throw new IllegalStateException(
+						"Missing dependency '" + dependency + "' required by module '" + name + "'");
+			}
 
-            validateModule(registeredDependency, visited, visiting);
-        }
+			validateModule(registeredDependency, visited, visiting);
+		}
 
-        visiting.remove(name);
-        visited.add(name);
-    }
+		visiting.remove(name);
+		visited.add(name);
+	}
 
-    // =========================================================
-    // RESOURCE CLEANUP
-    // =========================================================
+	// =========================================================
+	// RESOURCE CLEANUP
+	// =========================================================
 
-    private void cleanupModuleResources(String name) {
+	private void cleanupModuleResources(String name) {
 
-        ModuleContext moduleContext = contexts.get(name);
+		ModuleContext moduleContext = contexts.get(name);
 
-        if (moduleContext == null) {
-            return;
-        }
+		if (moduleContext == null) {
+			return;
+		}
 
-        // Remove event subscriptions.
-        try {
+		// Remove event subscriptions.
+		try {
 
-            moduleContext.unsubscribeAll();
+			moduleContext.unsubscribeAll();
 
-        } catch (Exception exception) {
+		} catch (Exception exception) {
 
-            context.getPlugin().getLogger().severe(
-                    "Failed to remove event subscriptions for module: " + name
-            );
+			context.getPlugin().getLogger().severe("Failed to remove event subscriptions for module: " + name);
 
-            exception.printStackTrace();
-        }
+			exception.printStackTrace();
+		}
 
-        // Cancel scheduled tasks.
-        try {
+		// Cancel scheduled tasks.
+		try {
 
-            moduleContext.cancelTasks();
+			moduleContext.cancelTasks();
 
-        } catch (Exception exception) {
+		} catch (Exception exception) {
 
-            context.getPlugin().getLogger().severe(
-                    "Failed to cancel scheduled tasks for module: " + name
-            );
+			context.getPlugin().getLogger().severe("Failed to cancel scheduled tasks for module: " + name);
 
-            exception.printStackTrace();
-        }
+			exception.printStackTrace();
+		}
 
-        // Unregister module commands.
-        try {
+		// Unregister module commands.
+		try {
 
-            moduleContext.unregisterCommands();
+			moduleContext.unregisterCommands();
 
-        } catch (Exception exception) {
+		} catch (Exception exception) {
 
-            context.getPlugin().getLogger().severe(
-                    "Failed to unregister commands for module: " + name
-            );
+			context.getPlugin().getLogger().severe("Failed to unregister commands for module: " + name);
 
-            exception.printStackTrace();
-        }
-    }
+			exception.printStackTrace();
+		}
+	}
 
-    // =========================================================
-    // MODULE STATE MANAGEMENT
-    // =========================================================
+	// =========================================================
+	// MODULE STATE MANAGEMENT
+	// =========================================================
 
-    private void changeState(
-            String name,
-            ModuleState newState
-    ) {
+	private void changeState(String name, ModuleState newState) {
 
-        ModuleState previousState = states.get(name);
+		ModuleState previousState = states.get(name);
 
-        if (previousState == newState) {
-            return;
-        }
+		if (previousState == newState) {
+			return;
+		}
 
-        states.put(name, newState);
+		states.put(name, newState);
 
-        context.getService(EventBus.class).publish(
-                new ModuleStateChangeEvent(
-                        name,
-                        previousState,
-                        newState
-                )
-        );
-    }
+		context.getService(EventBus.class).publish(new ModuleStateChangeEvent(name, previousState, newState));
+	}
 
-    public boolean isEnabled(String name) {
+	public boolean isEnabled(String name) {
 
-        String registeredName = findRegisteredModuleName(name);
+		String registeredName = findRegisteredModuleName(name);
 
-        if (registeredName == null) {
-            return false;
-        }
+		if (registeredName == null) {
+			return false;
+		}
 
-        return states.get(registeredName) == ModuleState.ENABLED;
-    }
+		return states.get(registeredName) == ModuleState.ENABLED;
+	}
 
-    public List<String> getModulesByState(ModuleState state) {
+	public List<String> getModulesByState(ModuleState state) {
 
-        Objects.requireNonNull(
-                state,
-                "Module state cannot be null"
-        );
+		Objects.requireNonNull(state, "Module state cannot be null");
 
-        List<String> result = new ArrayList<>();
+		List<String> result = new ArrayList<>();
 
-        for (Map.Entry<String, ModuleState> entry : states.entrySet()) {
+		for (Map.Entry<String, ModuleState> entry : states.entrySet()) {
 
-            if (entry.getValue() == state) {
-                result.add(entry.getKey());
-            }
-        }
+			if (entry.getValue() == state) {
+				result.add(entry.getKey());
+			}
+		}
 
-        return Collections.unmodifiableList(result);
-    }
+		return Collections.unmodifiableList(result);
+	}
 
-    public int getEnabledModuleCount() {
+	public int getEnabledModuleCount() {
 
-        int count = 0;
+		int count = 0;
 
-        for (ModuleState state : states.values()) {
+		for (ModuleState state : states.values()) {
 
-            if (state == ModuleState.ENABLED) {
-                count++;
-            }
-        }
+			if (state == ModuleState.ENABLED) {
+				count++;
+			}
+		}
 
-        return count;
-    }
+		return count;
+	}
 
-    // =========================================================
-    // MODULE UNREGISTRATION
-    // =========================================================
+	// =========================================================
+	// MODULE UNREGISTRATION
+	// =========================================================
 
-    public void unregisterModule(String name) {
+	public void unregisterModule(String name) {
 
-        String registeredName = findRegisteredModuleName(name);
+		String registeredName = findRegisteredModuleName(name);
 
-        if (registeredName == null) {
-            throw new IllegalArgumentException(
-                    "Module is not registered: " + name
-            );
-        }
+		if (registeredName == null) {
+			throw new IllegalArgumentException("Module is not registered: " + name);
+		}
 
-        ModuleState state = states.get(registeredName);
+		ModuleState state = states.get(registeredName);
 
-        if (state == ModuleState.ENABLED || state == ModuleState.LOADING) {
-            throw new IllegalStateException(
-                    "Cannot unregister an active module: " + registeredName
-            );
-        }
+		if (state == ModuleState.ENABLED || state == ModuleState.LOADING) {
+			throw new IllegalStateException("Cannot unregister an active module: " + registeredName);
+		}
 
-        // Check whether another registered module depends on this one.
-        for (Map.Entry<String, Module> entry : modules.entrySet()) {
+		// Check whether another registered module depends on this one.
+		for (Map.Entry<String, Module> entry : modules.entrySet()) {
 
-            String dependentName = entry.getKey();
+			String dependentName = entry.getKey();
 
-            if (dependentName.equals(registeredName)) {
-                continue;
-            }
+			if (dependentName.equals(registeredName)) {
+				continue;
+			}
 
-            List<String> dependencies =
-                    entry.getValue().getDescriptor().getDependencies();
+			List<String> dependencies = entry.getValue().getDescriptor().getDependencies();
 
-            boolean dependsOnModule = dependencies.stream()
-                    .anyMatch(dependency ->
-                            dependency.equalsIgnoreCase(registeredName)
-                    );
+			boolean dependsOnModule = dependencies.stream()
+					.anyMatch(dependency -> dependency.equalsIgnoreCase(registeredName));
 
-            if (dependsOnModule) {
-                throw new IllegalStateException(
-                        "Cannot unregister module '" + registeredName
-                                + "'. Module '" + dependentName + "' depends on it."
-                );
-            }
-        }
+			if (dependsOnModule) {
+				throw new IllegalStateException("Cannot unregister module '" + registeredName + "'. Module '"
+						+ dependentName + "' depends on it.");
+			}
+		}
 
-        // Save and unload the module configuration.
-        ModuleContext moduleContext = contexts.get(registeredName);
+		// Save and unload the module configuration.
+		ModuleContext moduleContext = contexts.get(registeredName);
 
-        if (moduleContext != null) {
-            moduleContext.getModuleConfig().unload();
-        }
+		if (moduleContext != null) {
+			moduleContext.getModuleConfig().unload();
+		}
 
-        // Remove module references.
-        modules.remove(registeredName);
-        states.remove(registeredName);
-        contexts.remove(registeredName);
+		// Remove module references.
+		modules.remove(registeredName);
+		states.remove(registeredName);
+		contexts.remove(registeredName);
 
-        context.getPlugin().getLogger().info(
-                "Module unregistered: " + registeredName
-        );
-    }
+		context.getPlugin().getLogger().info("Module unregistered: " + registeredName);
+	}
 
-    // =========================================================
-    // MODULE NAME RESOLUTION
-    // =========================================================
+	// =========================================================
+	// MODULE NAME RESOLUTION
+	// =========================================================
 
-    private String findRegisteredModuleName(String name) {
+	private String findRegisteredModuleName(String name) {
 
-        Objects.requireNonNull(
-                name,
-                "Module name cannot be null"
-        );
+		Objects.requireNonNull(name, "Module name cannot be null");
 
-        for (String registeredName : modules.keySet()) {
+		for (String registeredName : modules.keySet()) {
 
-            if (registeredName.equalsIgnoreCase(name)) {
-                return registeredName;
-            }
-        }
+			if (registeredName.equalsIgnoreCase(name)) {
+				return registeredName;
+			}
+		}
 
-        return null;
-    }
+		return null;
+	}
 
 }
