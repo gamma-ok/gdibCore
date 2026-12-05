@@ -52,8 +52,8 @@ public final class V1_8_R3TabPresentationTeamManager {
 			return;
 		}
 
-		validateProfileName(profileName);
-		validateTeamProperties(prefix, suffix);
+		V1_8_R3TabTeamValidator.validateProfileName(profileName);
+		V1_8_R3TabTeamValidator.validateTeamProperties(prefix, suffix);
 
 		UUID viewerId = viewer.getUniqueId();
 
@@ -107,7 +107,7 @@ public final class V1_8_R3TabPresentationTeamManager {
 
 		Objects.requireNonNull(targetPlayerId, "Target player UUID cannot be null");
 
-		validateTeamProperties(prefix, suffix);
+		V1_8_R3TabTeamValidator.validateTeamProperties(prefix, suffix);
 
 		if (!viewer.isOnline()) {
 			return;
@@ -251,16 +251,6 @@ public final class V1_8_R3TabPresentationTeamManager {
 		return viewerTeams != null && viewerTeams.containsKey(targetPlayerId);
 	}
 
-	public String getProfileName(UUID viewerId, UUID targetPlayerId) {
-		ensureMainThread();
-
-		validateUUIDs(viewerId, targetPlayerId);
-
-		TeamState state = getTeamState(viewerId, targetPlayerId);
-
-		return state == null ? null : state.profileName;
-	}
-
 	public String getPrefix(UUID viewerId, UUID targetPlayerId) {
 		ensureMainThread();
 
@@ -339,28 +329,6 @@ public final class V1_8_R3TabPresentationTeamManager {
 		Objects.requireNonNull(viewerId, "Viewer UUID cannot be null");
 
 		Objects.requireNonNull(targetPlayerId, "Target player UUID cannot be null");
-	}
-
-	private void validateProfileName(String profileName) {
-		Objects.requireNonNull(profileName, "Profile name cannot be null");
-
-		if (profileName.isBlank() || profileName.length() > 16) {
-			throw new IllegalArgumentException("Profile name must contain between 1 and 16 characters.");
-		}
-	}
-
-	private void validateTeamProperties(String prefix, String suffix) {
-		Objects.requireNonNull(prefix, "Prefix cannot be null");
-
-		Objects.requireNonNull(suffix, "Suffix cannot be null");
-
-		if (prefix.length() > 16) {
-			throw new IllegalArgumentException("Team prefix cannot exceed 16 characters.");
-		}
-
-		if (suffix.length() > 16) {
-			throw new IllegalArgumentException("Team suffix cannot exceed 16 characters.");
-		}
 	}
 
 	private void ensureMainThread() {

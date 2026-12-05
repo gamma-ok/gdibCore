@@ -37,9 +37,4 @@ public final class TabPlaceholderResolver {
 		return result.toString();
 	}
 
-	public boolean containsAnimation(String text) {
-		Objects.requireNonNull(text, "Text cannot be null");
-
-		return ANIMATION_PATTERN.matcher(text).find();
-	}
 }

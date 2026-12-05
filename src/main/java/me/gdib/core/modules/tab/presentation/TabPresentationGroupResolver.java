@@ -3,7 +3,6 @@ package me.gdib.core.modules.tab.presentation;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
-import java.util.UUID;
 
 import org.bukkit.entity.Player;
 
@@ -15,16 +14,11 @@ public final class TabPresentationGroupResolver {
 
 	private final TabGroupsConfig groupsConfig;
 
-	private final TabPresentationGroupAssignmentManager assignmentManager;
-
 	private final TabGroupMembershipProvider membershipProvider;
 
-	public TabPresentationGroupResolver(TabGroupsConfig groupsConfig,
-			TabPresentationGroupAssignmentManager assignmentManager, TabGroupMembershipProvider membershipProvider) {
+	public TabPresentationGroupResolver(TabGroupsConfig groupsConfig, TabGroupMembershipProvider membershipProvider) {
 
 		this.groupsConfig = Objects.requireNonNull(groupsConfig, "Groups config cannot be null");
-
-		this.assignmentManager = Objects.requireNonNull(assignmentManager, "Assignment manager cannot be null");
 
 		this.membershipProvider = membershipProvider;
 	}
@@ -32,28 +26,13 @@ public final class TabPresentationGroupResolver {
 	/**
 	 * Resolves the effective presentation group.
 	 *
-	 * Priority: 1. Manual assignment. 2. Highest LuckPerms group weight. 3.
-	 * _DEFAULT_ fallback.
+	 * Priority: 1. Highest LuckPerms group weight. 2. _DEFAULT_ fallback.
 	 */
 	public TabPresentationGroup resolve(Player player) {
 
 		Objects.requireNonNull(player, "Player cannot be null");
 
-		// 1. Manual assignment has priority.
-		UUID playerId = player.getUniqueId();
-
-		String assignedGroup = assignmentManager.getAssignedGroup(playerId);
-
-		if (assignedGroup != null) {
-
-			TabPresentationGroup group = groupsConfig.getGroup(assignedGroup);
-
-			if (group != null && !isDefaultGroup(group.getName())) {
-				return group;
-			}
-		}
-
-		// 2. Resolve the highest-weight LuckPerms group.
+		// Resolve the highest-weight LuckPerms group.
 		if (membershipProvider != null) {
 
 			Map<String, Integer> playerGroups = membershipProvider.getGroupsWithWeights(player);
@@ -94,7 +73,7 @@ public final class TabPresentationGroupResolver {
 			}
 		}
 
-		// 3. Fallback.
+		// Fallback.
 		return groupsConfig.getDefaultGroup();
 	}
 
@@ -162,28 +141,7 @@ public final class TabPresentationGroupResolver {
 	 * This value is independent of manual presentation assignments.
 	 */
 	public int getLuckPermsWeight(Player player) {
-
 		Objects.requireNonNull(player, "Player cannot be null");
-
-		if (membershipProvider == null) {
-			return 0;
-		}
-
-		Map<String, Integer> playerGroups = membershipProvider.getGroupsWithWeights(player);
-
-		if (playerGroups == null || playerGroups.isEmpty()) {
-			return 0;
-		}
-
-		int highestWeight = 0;
-
-		for (Integer weight : playerGroups.values()) {
-
-			if (weight != null && weight > highestWeight) {
-				highestWeight = weight;
-			}
-		}
-
-		return highestWeight;
+		return membershipProvider == null ? 0 : membershipProvider.getHighestWeight(player);
 	}
 }

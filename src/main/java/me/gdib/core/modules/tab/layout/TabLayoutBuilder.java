@@ -85,7 +85,7 @@ public final class TabLayoutBuilder {
 			}
 		}
 
-		// 2. Calculate manual and automatic player assignments.
+		// 2. Calculate automatic player assignments.
 		Map<Integer, UUID> playerAssignments = groupAssignmentManager.calculateAssignments(onlinePlayers);
 
 		// 3. Add assigned players without overriding page slots.

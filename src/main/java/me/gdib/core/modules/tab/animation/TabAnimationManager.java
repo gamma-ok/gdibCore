@@ -4,22 +4,24 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
 
+import me.gdib.core.common.animation.AnimationManager;
 import me.gdib.core.kernel.ModuleContext;
 
 public final class TabAnimationManager {
 
-	private final ModuleContext context;
+	private static final String ANIMATION_KEY_PREFIX = "tab:";
+
+	private final AnimationManager animationManager;
 
 	private final Map<String, TabAnimation> animations;
 	private final Map<String, Integer> currentIndices;
-	private final Map<String, Integer> scheduledTasks;
 
 	public TabAnimationManager(ModuleContext context) {
-		this.context = Objects.requireNonNull(context, "Module context cannot be null");
+		Objects.requireNonNull(context, "Module context cannot be null");
 
+		this.animationManager = context.getService(AnimationManager.class);
 		this.animations = new LinkedHashMap<>();
 		this.currentIndices = new LinkedHashMap<>();
-		this.scheduledTasks = new LinkedHashMap<>();
 	}
 
 	public synchronized void registerAnimation(TabAnimation animation) {
@@ -35,21 +37,6 @@ public final class TabAnimationManager {
 		currentIndices.put(name, 0);
 	}
 
-	public synchronized boolean unregisterAnimation(String name) {
-		Objects.requireNonNull(name, "Animation name cannot be null");
-
-		if (!animations.containsKey(name)) {
-			return false;
-		}
-
-		stopAnimation(name);
-
-		animations.remove(name);
-		currentIndices.remove(name);
-
-		return true;
-	}
-
 	public synchronized void startAnimation(String name) {
 		Objects.requireNonNull(name, "Animation name cannot be null");
 
@@ -59,30 +46,31 @@ public final class TabAnimationManager {
 			throw new IllegalArgumentException("Animation '" + name + "' is not registered.");
 		}
 
-		if (scheduledTasks.containsKey(name)) {
+		String animationKey = getAnimationKey(name);
+
+		if (animationManager.isRunning(animationKey)) {
 			return;
 		}
 
 		long intervalTicks = Math.max(1L, (animation.getChangeInterval() + 49L) / 50L);
 
-		int taskId = context.runTimer(() -> advanceAnimation(name), intervalTicks, intervalTicks);
-
-		scheduledTasks.put(name, taskId);
+		animationManager.start(animationKey, () -> advanceAnimation(name), intervalTicks, intervalTicks);
 	}
 
 	public synchronized boolean stopAnimation(String name) {
 		Objects.requireNonNull(name, "Animation name cannot be null");
 
-		Integer taskId = scheduledTasks.remove(name);
-
-		if (taskId == null) {
+		if (!animations.containsKey(name)) {
 			return false;
 		}
 
-		context.cancelTask(taskId);
+		String animationKey = getAnimationKey(name);
+		boolean wasRunning = animationManager.isRunning(animationKey);
+
+		animationManager.stop(animationKey);
 		currentIndices.put(name, 0);
 
-		return true;
+		return wasRunning;
 	}
 
 	public synchronized void startAll() {
@@ -92,7 +80,7 @@ public final class TabAnimationManager {
 	}
 
 	public synchronized void stopAll() {
-		for (String name : scheduledTasks.keySet().toArray(String[]::new)) {
+		for (String name : animations.keySet().toArray(String[]::new)) {
 			stopAnimation(name);
 		}
 	}
@@ -114,19 +102,17 @@ public final class TabAnimationManager {
 	public synchronized boolean isRunning(String name) {
 		Objects.requireNonNull(name, "Animation name cannot be null");
 
-		Integer taskId = scheduledTasks.get(name);
-
-		if (taskId == null) {
+		if (!animations.containsKey(name)) {
 			return false;
 		}
 
-		if (!context.getService(me.gdib.core.common.scheduler.SchedulerManager.class).isActive(taskId)) {
-			scheduledTasks.remove(name);
+		boolean running = animationManager.isRunning(getAnimationKey(name));
+
+		if (!running) {
 			currentIndices.put(name, 0);
-			return false;
 		}
 
-		return true;
+		return running;
 	}
 
 	public synchronized boolean isRegistered(String name) {
@@ -134,13 +120,8 @@ public final class TabAnimationManager {
 		return animations.containsKey(name);
 	}
 
-	public synchronized int getAnimationCount() {
-		return animations.size();
-	}
-
-	public synchronized int getRunningAnimationCount() {
-		scheduledTasks.keySet().removeIf(name -> !isRunning(name));
-		return scheduledTasks.size();
+	private String getAnimationKey(String name) {
+		return ANIMATION_KEY_PREFIX + name;
 	}
 
 	private synchronized void advanceAnimation(String name) {

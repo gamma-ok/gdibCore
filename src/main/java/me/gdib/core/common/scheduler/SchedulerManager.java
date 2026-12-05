@@ -15,204 +15,176 @@ import org.bukkit.scheduler.BukkitTask;
 
 public final class SchedulerManager {
 
-    private final JavaPlugin plugin;
-    private final BukkitScheduler scheduler;
+	private final JavaPlugin plugin;
+	private final BukkitScheduler scheduler;
 
-    private final Map<Integer, BukkitTask> tasks;
+	private final Map<Integer, BukkitTask> tasks;
 
-    public SchedulerManager(JavaPlugin plugin) {
-        this.plugin = Objects.requireNonNull(plugin, "Plugin cannot be null");
+	public SchedulerManager(JavaPlugin plugin) {
+		this.plugin = Objects.requireNonNull(plugin, "Plugin cannot be null");
 
-        this.scheduler = Bukkit.getScheduler();
-        this.tasks = new ConcurrentHashMap<>();
-    }
+		this.scheduler = Bukkit.getScheduler();
+		this.tasks = new ConcurrentHashMap<>();
+	}
 
-    // =========================================================
-    // SYNCHRONOUS TASKS
-    // =========================================================
+	// =========================================================
+	// SYNCHRONOUS TASKS
+	// =========================================================
 
-    public synchronized int runSync(Runnable task) {
-        return scheduleOneShot(
-                wrappedTask -> scheduler.runTask(plugin, wrappedTask),
-                task
-        );
-    }
+	public synchronized int runSync(Runnable task) {
+		return scheduleOneShot(wrappedTask -> scheduler.runTask(plugin, wrappedTask), task);
+	}
 
-    public synchronized int runLater(Runnable task, long delay) {
-        validateDelay(delay);
+	public synchronized int runLater(Runnable task, long delay) {
+		validateDelay(delay);
 
-        return scheduleOneShot(
-                wrappedTask -> scheduler.runTaskLater(plugin, wrappedTask, delay),
-                task
-        );
-    }
+		return scheduleOneShot(wrappedTask -> scheduler.runTaskLater(plugin, wrappedTask, delay), task);
+	}
 
-    public synchronized int runTimer(Runnable task, long delay, long period) {
-        validateDelay(delay);
-        validatePeriod(period);
+	public synchronized int runTimer(Runnable task, long delay, long period) {
+		validateDelay(delay);
+		validatePeriod(period);
 
-        return registerTask(
-                scheduler.runTaskTimer(plugin, validateTask(task), delay, period)
-        );
-    }
+		return registerTask(scheduler.runTaskTimer(plugin, validateTask(task), delay, period));
+	}
 
-    // =========================================================
-    // ASYNCHRONOUS TASKS
-    // =========================================================
+	// =========================================================
+	// ASYNCHRONOUS TASKS
+	// =========================================================
 
-    public synchronized int runAsync(Runnable task) {
-        return scheduleOneShot(
-                wrappedTask -> scheduler.runTaskAsynchronously(plugin, wrappedTask),
-                task
-        );
-    }
+	public synchronized int runAsync(Runnable task) {
+		return scheduleOneShot(wrappedTask -> scheduler.runTaskAsynchronously(plugin, wrappedTask), task);
+	}
 
-    public synchronized int runAsyncLater(Runnable task, long delay) {
-        validateDelay(delay);
+	public synchronized int runAsyncLater(Runnable task, long delay) {
+		validateDelay(delay);
 
-        return scheduleOneShot(
-                wrappedTask -> scheduler.runTaskLaterAsynchronously(
-                        plugin, wrappedTask, delay
-                ),
-                task
-        );
-    }
+		return scheduleOneShot(wrappedTask -> scheduler.runTaskLaterAsynchronously(plugin, wrappedTask, delay), task);
+	}
 
-    public synchronized int runAsyncTimer(Runnable task, long delay, long period) {
-        validateDelay(delay);
-        validatePeriod(period);
+	public synchronized int runAsyncTimer(Runnable task, long delay, long period) {
+		validateDelay(delay);
+		validatePeriod(period);
 
-        return registerTask(
-                scheduler.runTaskTimerAsynchronously(
-                        plugin, validateTask(task), delay, period
-                )
-        );
-    }
+		return registerTask(scheduler.runTaskTimerAsynchronously(plugin, validateTask(task), delay, period));
+	}
 
-    // =========================================================
-    // TASK REGISTRATION
-    // =========================================================
+	// =========================================================
+	// TASK REGISTRATION
+	// =========================================================
 
-    private int scheduleOneShot(
-            Function<Runnable, BukkitTask> schedulerFunction,
-            Runnable task
-    ) {
-        Objects.requireNonNull(schedulerFunction, "Scheduler function cannot be null");
+	private int scheduleOneShot(Function<Runnable, BukkitTask> schedulerFunction, Runnable task) {
+		Objects.requireNonNull(schedulerFunction, "Scheduler function cannot be null");
 
-        AtomicReference<BukkitTask> taskReference = new AtomicReference<>();
-        AtomicBoolean completed = new AtomicBoolean(false);
+		AtomicReference<BukkitTask> taskReference = new AtomicReference<>();
+		AtomicBoolean completed = new AtomicBoolean(false);
 
-        Runnable wrappedTask = () -> {
-            try {
-                validateTask(task).run();
-            } finally {
-                completed.set(true);
+		Runnable wrappedTask = () -> {
+			try {
+				validateTask(task).run();
+			} finally {
+				completed.set(true);
 
-                BukkitTask scheduledTask = taskReference.get();
+				BukkitTask scheduledTask = taskReference.get();
 
-                if (scheduledTask != null) {
-                    tasks.remove(scheduledTask.getTaskId(), scheduledTask);
-                }
-            }
-        };
+				if (scheduledTask != null) {
+					tasks.remove(scheduledTask.getTaskId(), scheduledTask);
+				}
+			}
+		};
 
-        BukkitTask scheduledTask = schedulerFunction.apply(wrappedTask);
+		BukkitTask scheduledTask = schedulerFunction.apply(wrappedTask);
 
-        int taskId = scheduledTask.getTaskId();
+		int taskId = scheduledTask.getTaskId();
 
-        tasks.put(taskId, scheduledTask);
-        taskReference.set(scheduledTask);
+		tasks.put(taskId, scheduledTask);
+		taskReference.set(scheduledTask);
 
-        // Handles tasks that finish before their registration completes.
-        if (completed.get()) {
-            tasks.remove(taskId, scheduledTask);
-        }
+		// Handles tasks that finish before their registration completes.
+		if (completed.get()) {
+			tasks.remove(taskId, scheduledTask);
+		}
 
-        return taskId;
-    }
+		return taskId;
+	}
 
-    private int registerTask(BukkitTask task) {
-        int taskId = task.getTaskId();
+	private int registerTask(BukkitTask task) {
+		int taskId = task.getTaskId();
 
-        tasks.put(taskId, task);
+		tasks.put(taskId, task);
 
-        return taskId;
-    }
+		return taskId;
+	}
 
-    // =========================================================
-    // TASK CANCELLATION
-    // =========================================================
+	// =========================================================
+	// TASK CANCELLATION
+	// =========================================================
 
-    public synchronized void cancelTask(int taskId) {
-        BukkitTask task = tasks.remove(taskId);
+	public synchronized void cancelTask(int taskId) {
+		BukkitTask task = tasks.remove(taskId);
 
-        if (task != null) {
-            task.cancel();
-        }
-    }
+		if (task != null) {
+			task.cancel();
+		}
+	}
 
-    public synchronized void cancelAll() {
-        List<BukkitTask> activeTasks = new ArrayList<>(tasks.values());
+	public synchronized void cancelAll() {
+		List<BukkitTask> activeTasks = new ArrayList<>(tasks.values());
 
-        for (BukkitTask task : activeTasks) {
-            try {
-                task.cancel();
-            } catch (RuntimeException exception) {
-                plugin.getLogger().severe(
-                        "Could not cancel scheduled task " + task.getTaskId()
-                );
+		for (BukkitTask task : activeTasks) {
+			try {
+				task.cancel();
+			} catch (RuntimeException exception) {
+				plugin.getLogger().severe("Could not cancel scheduled task " + task.getTaskId());
 
-                exception.printStackTrace();
-            }
-        }
+				exception.printStackTrace();
+			}
+		}
 
-        tasks.clear();
-    }
+		tasks.clear();
+	}
 
-    // =========================================================
-    // TASK INFORMATION
-    // =========================================================
+	// =========================================================
+	// TASK INFORMATION
+	// =========================================================
 
-    public synchronized boolean isActive(int taskId) {
-        BukkitTask task = tasks.get(taskId);
+	public synchronized boolean isActive(int taskId) {
+		BukkitTask task = tasks.get(taskId);
 
-        if (task == null) {
-            return false;
-        }
+		if (task == null) {
+			return false;
+		}
 
-        boolean active = scheduler.isQueued(taskId)
-                || scheduler.isCurrentlyRunning(taskId);
+		boolean active = scheduler.isQueued(taskId) || scheduler.isCurrentlyRunning(taskId);
 
-        if (!active) {
-            tasks.remove(taskId, task);
-        }
+		if (!active) {
+			tasks.remove(taskId, task);
+		}
 
-        return active;
-    }
+		return active;
+	}
 
-    public synchronized int getScheduledTaskCount() {
-        return tasks.size();
-    }
+	public synchronized int getScheduledTaskCount() {
+		return tasks.size();
+	}
 
-    // =========================================================
-    // VALIDATION
-    // =========================================================
+	// =========================================================
+	// VALIDATION
+	// =========================================================
 
-    private Runnable validateTask(Runnable task) {
-        return Objects.requireNonNull(task, "Task cannot be null");
-    }
+	private Runnable validateTask(Runnable task) {
+		return Objects.requireNonNull(task, "Task cannot be null");
+	}
 
-    private void validateDelay(long delay) {
-        if (delay < 0) {
-            throw new IllegalArgumentException("Delay cannot be negative");
-        }
-    }
+	private void validateDelay(long delay) {
+		if (delay < 0) {
+			throw new IllegalArgumentException("Delay cannot be negative");
+		}
+	}
 
-    private void validatePeriod(long period) {
-        if (period <= 0) {
-            throw new IllegalArgumentException(
-                    "Period must be greater than zero"
-            );
-        }
-    }
+	private void validatePeriod(long period) {
+		if (period <= 0) {
+			throw new IllegalArgumentException("Period must be greater than zero");
+		}
+	}
 }

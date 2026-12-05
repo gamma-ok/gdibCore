@@ -103,6 +103,8 @@ public final class ModuleManager {
 
 		enabling.add(name);
 
+		boolean moduleEnableStarted = false;
+
 		try {
 
 			changeState(name, ModuleState.LOADING);
@@ -120,7 +122,10 @@ public final class ModuleManager {
 				enableModule(registeredDependency, enabling);
 			}
 
-			// Enable current module.
+			// Mark the lifecycle callback as started so partial initialization
+			// can be reversed if the module throws an exception.
+			moduleEnableStarted = true;
+
 			module.onEnable(contexts.get(name));
 
 			changeState(name, ModuleState.ENABLED);
@@ -129,7 +134,19 @@ public final class ModuleManager {
 
 		} catch (Exception exception) {
 
-			// Clean up resources created during initialization.
+			// Give the module a chance to release resources created directly
+			// during onEnable(), even when initialization was only partial.
+			if (moduleEnableStarted) {
+				try {
+					module.onDisable(contexts.get(name));
+				} catch (RuntimeException cleanupException) {
+					exception.addSuppressed(cleanupException);
+					context.getPlugin().getLogger()
+							.severe("Module cleanup after failed initialization also failed: " + name);
+				}
+			}
+
+			// Also clean resources registered through ModuleContext.
 			cleanupModuleResources(name);
 
 			changeState(name, ModuleState.FAILED);

@@ -1,9 +1,7 @@
 package me.gdib.core.modules.tab.presentation.config;
 
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
-import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
@@ -26,8 +24,6 @@ public final class TabGroupsConfig {
 	private FileConfiguration configuration;
 
 	private Map<String, TabPresentationGroup> groups;
-	private List<TabPresentationGroup> orderedGroups;
-
 	private Map<String, Map<String, TabPresentationProperties>> worldOverrides;
 
 	public TabGroupsConfig(ModuleContext context) {
@@ -54,7 +50,6 @@ public final class TabGroupsConfig {
 
 	private void loadGroups() {
 		Map<String, TabPresentationGroup> loadedGroups = new LinkedHashMap<>();
-		List<TabPresentationGroup> loadedOrder = new ArrayList<>();
 
 		for (String groupName : configuration.getKeys(false)) {
 
@@ -77,10 +72,9 @@ public final class TabGroupsConfig {
 
 			TabPresentationProperties properties = readProperties(groupSection);
 
-			TabPresentationGroup group = new TabPresentationGroup(groupName, properties, Collections.emptyMap());
+			TabPresentationGroup group = new TabPresentationGroup(groupName, properties);
 
 			loadedGroups.put(normalizedName, group);
-			loadedOrder.add(group);
 		}
 
 		if (!loadedGroups.containsKey(normalizeName(DEFAULT_GROUP))) {
@@ -88,7 +82,6 @@ public final class TabGroupsConfig {
 		}
 
 		groups = Collections.unmodifiableMap(loadedGroups);
-		orderedGroups = Collections.unmodifiableList(loadedOrder);
 	}
 
 	private void loadWorldOverrides() {
@@ -180,18 +173,6 @@ public final class TabGroupsConfig {
 		return overrides == null ? null : overrides.get(normalizeName(groupName));
 	}
 
-	public List<TabPresentationGroup> getOrderedGroups() {
-		return orderedGroups;
-	}
-
-	public List<TabPresentationGroup> getGroups() {
-		return orderedGroups;
-	}
-
-	public boolean hasGroup(String name) {
-		return getGroup(name) != null;
-	}
-
 	public int getGroupCount() {
 		return groups.size();
 	}
@@ -208,7 +189,6 @@ public final class TabGroupsConfig {
 
 		configuration = null;
 		groups = Collections.emptyMap();
-		orderedGroups = Collections.emptyList();
 		worldOverrides = Collections.emptyMap();
 	}
 }

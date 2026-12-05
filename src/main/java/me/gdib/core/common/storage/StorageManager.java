@@ -6,99 +6,75 @@ import java.util.concurrent.CompletableFuture;
 
 public final class StorageManager {
 
-    private final StorageProvider provider;
+	private final StorageProvider provider;
 
-    private volatile boolean closed;
+	private volatile boolean closed;
 
-    private CompletableFuture<Void> shutdownFuture;
+	private CompletableFuture<Void> shutdownFuture;
 
-    public StorageManager(StorageProvider provider) {
+	public StorageManager(StorageProvider provider) {
 
-        this.provider = Objects.requireNonNull(
-            provider,
-            "StorageProvider cannot be null"
-        );
+		this.provider = Objects.requireNonNull(provider, "StorageProvider cannot be null");
 
-        this.closed = false;
-    }
+		this.closed = false;
+	}
 
-    public synchronized CompletableFuture<Void> save(
-            String key,
-            String value) {
+	public synchronized CompletableFuture<Void> save(String key, String value) {
 
-        ensureOpen();
+		ensureOpen();
 
-        return Objects.requireNonNull(
-            provider.save(key, value),
-            "Storage provider returned a null future"
-        );
-    }
+		return Objects.requireNonNull(provider.save(key, value), "Storage provider returned a null future");
+	}
 
-    public synchronized CompletableFuture<Optional<String>> load(
-            String key) {
+	public synchronized CompletableFuture<Optional<String>> load(String key) {
 
-        ensureOpen();
+		ensureOpen();
 
-        return Objects.requireNonNull(
-            provider.load(key),
-            "Storage provider returned a null future"
-        );
-    }
+		return Objects.requireNonNull(provider.load(key), "Storage provider returned a null future");
+	}
 
-    public synchronized CompletableFuture<Boolean> exists(
-            String key) {
+	public synchronized CompletableFuture<Boolean> exists(String key) {
 
-        ensureOpen();
+		ensureOpen();
 
-        return Objects.requireNonNull(
-            provider.exists(key),
-            "Storage provider returned a null future"
-        );
-    }
+		return Objects.requireNonNull(provider.exists(key), "Storage provider returned a null future");
+	}
 
-    public synchronized CompletableFuture<Void> delete(String key) {
+	public synchronized CompletableFuture<Void> delete(String key) {
 
-        ensureOpen();
+		ensureOpen();
 
-        return Objects.requireNonNull(
-            provider.delete(key),
-            "Storage provider returned a null future"
-        );
-    }
+		return Objects.requireNonNull(provider.delete(key), "Storage provider returned a null future");
+	}
 
-    public synchronized CompletableFuture<Void> shutdown() {
+	public synchronized CompletableFuture<Void> shutdown() {
 
-        if (shutdownFuture != null) {
-            return shutdownFuture;
-        }
+		if (shutdownFuture != null) {
+			return shutdownFuture;
+		}
 
-        closed = true;
+		closed = true;
 
-        try {
+		try {
 
-            shutdownFuture = Objects.requireNonNull(
-                provider.close(),
-                "Storage provider returned a null future"
-            );
+			shutdownFuture = Objects.requireNonNull(provider.close(), "Storage provider returned a null future");
 
-        } catch (RuntimeException exception) {
+		} catch (RuntimeException exception) {
 
-            shutdownFuture = CompletableFuture.failedFuture(exception);
-        }
+			shutdownFuture = CompletableFuture.failedFuture(exception);
+		}
 
-        return shutdownFuture;
-    }
+		return shutdownFuture;
+	}
 
-    public boolean isClosed() {
-        return closed;
-    }
+	public boolean isClosed() {
+		return closed;
+	}
 
-    private void ensureOpen() {
+	private void ensureOpen() {
 
-        if (closed) {
-            throw new IllegalStateException(
-                "Storage manager is already closed"
-            );
-        }
-    }
+		if (closed) {
+			throw new IllegalStateException("Storage manager is already closed");
+		}
+	}
 }

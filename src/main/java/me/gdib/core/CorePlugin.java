@@ -7,105 +7,89 @@ import me.gdib.core.modules.tab.TabModule;
 
 public class CorePlugin extends JavaPlugin {
 
-    private volatile CoreContext context;
+	private volatile CoreContext context;
 
-    @Override
-    public void onEnable() {
+	@Override
+	public void onEnable() {
 
-        getLogger().info("================================");
-        getLogger().info("          gdibCore");
-        getLogger().info("================================");
+		getLogger().info("================================");
+		getLogger().info("          gdibCore");
+		getLogger().info("================================");
 
-        try {
+		try {
 
-            getLogger().info("Initializing gdibCore...");
+			getLogger().info("Initializing gdibCore...");
 
-            // 1. Initialize the central context and shared services.
-            context = new CoreContext(this);
+			// 1. Initialize the central context and shared services.
+			context = new CoreContext(this);
 
-            getLogger().info("Shared services initialized.");
-            getLogger().info("Module manager initialized.");
+			getLogger().info("Shared services initialized.");
+			getLogger().info("Module manager initialized.");
 
-            // 2. Register available modules.
-            registerModules();
+			// 2. Register available modules.
+			registerModules();
 
-            // 3. Enable modules according to the global configuration.
-            context.getModuleManager().enableAll();
+			// 3. Enable modules according to the global configuration.
+			context.getModuleManager().enableAll();
 
-            getLogger().info("Module initialization completed.");
-            getLogger().info(
-                "Enabled modules: "
-                    + context.getModuleManager().getEnabledModuleCount()
-                    + "/"
-                    + context.getModuleManager().getModuleCount()
-            );
+			getLogger().info("Module initialization completed.");
+			getLogger().info("Enabled modules: " + context.getModuleManager().getEnabledModuleCount() + "/"
+					+ context.getModuleManager().getModuleCount());
 
-            getLogger().info(
-                "gdibCore has been enabled successfully!"
-            );
+			getLogger().info("gdibCore has been enabled successfully!");
 
-        } catch (Exception exception) {
+		} catch (Exception exception) {
 
-            getLogger().severe(
-                "An error occurred while initializing gdibCore."
-            );
+			getLogger().severe("An error occurred while initializing gdibCore.");
 
-            exception.printStackTrace();
+			exception.printStackTrace();
 
-            getServer().getPluginManager().disablePlugin(this);
-        }
-    }
+			getServer().getPluginManager().disablePlugin(this);
+		}
+	}
 
-    private void registerModules() {
+	private void registerModules() {
 
-        // TAB
-        context.getModuleManager().registerModule(
-            new TabModule()
-        );
+		// TAB
+		context.getModuleManager().registerModule(new TabModule());
 
-        // Future modules will be registered here.
-    }
+		// Future modules will be registered here.
+	}
 
-    @Override
-    public void onDisable() {
+	@Override
+	public void onDisable() {
 
-        getLogger().info("Disabling gdibCore...");
+		getLogger().info("Disabling gdibCore...");
 
-        if (context != null) {
+		if (context != null) {
 
-            try {
+			try {
 
-                context.shutdown();
+				context.shutdown();
 
-                getLogger().info(
-                    "Core context shut down successfully."
-                );
+				getLogger().info("Core context shut down successfully.");
 
-            } catch (Exception exception) {
+			} catch (Exception exception) {
 
-                getLogger().severe(
-                    "An error occurred while shutting down gdibCore."
-                );
+				getLogger().severe("An error occurred while shutting down gdibCore.");
 
-                exception.printStackTrace();
+				exception.printStackTrace();
 
-            } finally {
+			} finally {
 
-                context = null;
-            }
-        }
+				context = null;
+			}
+		}
 
-        getLogger().info("gdibCore has been disabled.");
-    }
+		getLogger().info("gdibCore has been disabled.");
+	}
 
-    public CoreContext getContext() {
+	public CoreContext getContext() {
 
-        if (context == null) {
-            throw new IllegalStateException(
-                "gdibCore has not been initialized."
-            );
-        }
+		if (context == null) {
+			throw new IllegalStateException("gdibCore has not been initialized.");
+		}
 
-        return context;
-    }
+		return context;
+	}
 }

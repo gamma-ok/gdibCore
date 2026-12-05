@@ -7,13 +7,13 @@ import me.gdib.core.modules.tab.presentation.TabGroupMembershipProvider;
 
 public final class LuckPermsGroupProviderFactory {
 
-    private LuckPermsGroupProviderFactory() {
-    }
+	private LuckPermsGroupProviderFactory() {
+	}
 
-    public static TabGroupMembershipProvider create() {
+	public static TabGroupMembershipProvider create() {
 
-        LuckPerms luckPerms = LuckPermsProvider.get();
+		LuckPerms luckPerms = LuckPermsProvider.get();
 
-        return new LuckPermsGroupProvider(luckPerms);
-    }
+		return new LuckPermsGroupProvider(luckPerms);
+	}
 }

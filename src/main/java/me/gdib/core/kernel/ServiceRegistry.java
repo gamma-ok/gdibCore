@@ -7,89 +7,81 @@ import java.util.Optional;
 
 public final class ServiceRegistry {
 
-    private final Map<Class<?>, Object> services;
+	private final Map<Class<?>, Object> services;
 
-    public ServiceRegistry() {
-        this.services = new HashMap<>();
-    }
+	public ServiceRegistry() {
+		this.services = new HashMap<>();
+	}
 
-    // =========================================================
-    // SERVICE REGISTRATION
-    // =========================================================
+	// =========================================================
+	// SERVICE REGISTRATION
+	// =========================================================
 
-    public synchronized <T> void register(Class<T> type, T service) {
+	public synchronized <T> void register(Class<T> type, T service) {
 
-        Objects.requireNonNull(type, "Service type cannot be null");
-        Objects.requireNonNull(service, "Service cannot be null");
+		Objects.requireNonNull(type, "Service type cannot be null");
+		Objects.requireNonNull(service, "Service cannot be null");
 
-        if (!type.isInstance(service)) {
-            throw new IllegalArgumentException(
-                    "Service does not match the registered type: "
-                            + type.getName()
-            );
-        }
+		if (!type.isInstance(service)) {
+			throw new IllegalArgumentException("Service does not match the registered type: " + type.getName());
+		}
 
-        if (services.containsKey(type)) {
-            throw new IllegalStateException(
-                    "Service is already registered: " + type.getName()
-            );
-        }
+		if (services.containsKey(type)) {
+			throw new IllegalStateException("Service is already registered: " + type.getName());
+		}
 
-        services.put(type, service);
-    }
+		services.put(type, service);
+	}
 
-    // =========================================================
-    // SERVICE RETRIEVAL
-    // =========================================================
+	// =========================================================
+	// SERVICE RETRIEVAL
+	// =========================================================
 
-    public synchronized <T> T get(Class<T> type) {
+	public synchronized <T> T get(Class<T> type) {
 
-        Objects.requireNonNull(type, "Service type cannot be null");
+		Objects.requireNonNull(type, "Service type cannot be null");
 
-        Object service = services.get(type);
+		Object service = services.get(type);
 
-        if (service == null) {
-            throw new IllegalStateException(
-                    "Service is not registered: " + type.getName()
-            );
-        }
+		if (service == null) {
+			throw new IllegalStateException("Service is not registered: " + type.getName());
+		}
 
-        return type.cast(service);
-    }
+		return type.cast(service);
+	}
 
-    public synchronized <T> Optional<T> getOptional(Class<T> type) {
+	public synchronized <T> Optional<T> getOptional(Class<T> type) {
 
-        Objects.requireNonNull(type, "Service type cannot be null");
+		Objects.requireNonNull(type, "Service type cannot be null");
 
-        Object service = services.get(type);
+		Object service = services.get(type);
 
-        return Optional.ofNullable(service)
-                .map(type::cast);
-    }
+		return Optional.ofNullable(service).map(type::cast);
+	}
 
-    // =========================================================
-    // SERVICE INFORMATION
-    // =========================================================
+	// =========================================================
+	// SERVICE INFORMATION
+	// =========================================================
 
-    public synchronized boolean isRegistered(Class<?> type) {
+	public synchronized boolean isRegistered(Class<?> type) {
 
-        Objects.requireNonNull(type, "Service type cannot be null");
+		Objects.requireNonNull(type, "Service type cannot be null");
 
-        return services.containsKey(type);
-    }
+		return services.containsKey(type);
+	}
 
-    // =========================================================
-    // SERVICE REMOVAL
-    // =========================================================
+	// =========================================================
+	// SERVICE REMOVAL
+	// =========================================================
 
-    public synchronized <T> void unregister(Class<T> type) {
+	public synchronized <T> void unregister(Class<T> type) {
 
-        Objects.requireNonNull(type, "Service type cannot be null");
+		Objects.requireNonNull(type, "Service type cannot be null");
 
-        services.remove(type);
-    }
+		services.remove(type);
+	}
 
-    public synchronized void clear() {
-        services.clear();
-    }
+	public synchronized void clear() {
+		services.clear();
+	}
 }

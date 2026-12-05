@@ -17,323 +17,253 @@ import java.util.concurrent.ThreadFactory;
 
 public final class MySQLProvider implements StorageProvider {
 
-    private final StorageConfig config;
-    private final ExecutorService executor;
+	private final StorageConfig config;
+	private final ExecutorService executor;
 
-    private Connection connection;
+	private Connection connection;
 
-    private volatile boolean closed;
+	private volatile boolean closed;
 
-    private CompletableFuture<Void> closeFuture;
+	private CompletableFuture<Void> closeFuture;
 
-    public MySQLProvider(StorageConfig config) {
+	public MySQLProvider(StorageConfig config) {
 
-        this.config = Objects.requireNonNull(
-            config,
-            "StorageConfig cannot be null"
-        );
+		this.config = Objects.requireNonNull(config, "StorageConfig cannot be null");
 
-        if (config.getType() != StorageType.MYSQL) {
-            throw new IllegalArgumentException(
-                "Storage configuration must use MYSQL"
-            );
-        }
+		if (config.getType() != StorageType.MYSQL) {
+			throw new IllegalArgumentException("Storage configuration must use MYSQL");
+		}
 
-        ThreadFactory threadFactory = runnable -> {
+		ThreadFactory threadFactory = runnable -> {
 
-            Thread thread = new Thread(
-                runnable,
-                "gdibCore-MySQL"
-            );
+			Thread thread = new Thread(runnable, "gdibCore-MySQL");
 
-            thread.setDaemon(true);
+			thread.setDaemon(true);
 
-            return thread;
-        };
+			return thread;
+		};
 
-        this.executor = Executors.newSingleThreadExecutor(
-            threadFactory
-        );
+		this.executor = Executors.newSingleThreadExecutor(threadFactory);
 
-        this.closed = false;
-    }
+		this.closed = false;
+	}
 
-    @Override
-    public synchronized CompletableFuture<Void> save(
-            String key,
-            String value) {
+	@Override
+	public synchronized CompletableFuture<Void> save(String key, String value) {
 
-        validateKey(key);
-        Objects.requireNonNull(value, "Value cannot be null");
+		validateKey(key);
+		Objects.requireNonNull(value, "Value cannot be null");
 
-        return submit(conn -> {
+		return submit(conn -> {
 
-            String sql =
-                "INSERT INTO core_data (data_key, data_value) "
-                + "VALUES (?, ?) "
-                + "ON DUPLICATE KEY UPDATE data_value = ?";
+			String sql = "INSERT INTO core_data (data_key, data_value) " + "VALUES (?, ?) "
+					+ "ON DUPLICATE KEY UPDATE data_value = ?";
 
-            try (PreparedStatement statement =
-                    conn.prepareStatement(sql)) {
+			try (PreparedStatement statement = conn.prepareStatement(sql)) {
 
-                statement.setString(1, key);
-                statement.setString(2, value);
-                statement.setString(3, value);
+				statement.setString(1, key);
+				statement.setString(2, value);
+				statement.setString(3, value);
 
-                statement.executeUpdate();
-            }
+				statement.executeUpdate();
+			}
 
-            return null;
-        });
-    }
+			return null;
+		});
+	}
 
-    @Override
-    public synchronized CompletableFuture<Optional<String>> load(
-            String key) {
+	@Override
+	public synchronized CompletableFuture<Optional<String>> load(String key) {
 
-        validateKey(key);
+		validateKey(key);
 
-        return submit(conn -> {
+		return submit(conn -> {
 
-            String sql =
-                "SELECT data_value FROM core_data "
-                + "WHERE data_key = ?";
+			String sql = "SELECT data_value FROM core_data " + "WHERE data_key = ?";
 
-            try (PreparedStatement statement =
-                    conn.prepareStatement(sql)) {
+			try (PreparedStatement statement = conn.prepareStatement(sql)) {
 
-                statement.setString(1, key);
+				statement.setString(1, key);
 
-                try (ResultSet result = statement.executeQuery()) {
+				try (ResultSet result = statement.executeQuery()) {
 
-                    if (result.next()) {
-                        return Optional.of(
-                            result.getString("data_value")
-                        );
-                    }
-                }
-            }
+					if (result.next()) {
+						return Optional.of(result.getString("data_value"));
+					}
+				}
+			}
 
-            return Optional.empty();
-        });
-    }
+			return Optional.empty();
+		});
+	}
 
-    @Override
-    public synchronized CompletableFuture<Boolean> exists(
-            String key) {
+	@Override
+	public synchronized CompletableFuture<Boolean> exists(String key) {
 
-        validateKey(key);
+		validateKey(key);
 
-        return submit(conn -> {
+		return submit(conn -> {
 
-            String sql =
-                "SELECT 1 FROM core_data WHERE data_key = ?";
+			String sql = "SELECT 1 FROM core_data WHERE data_key = ?";
 
-            try (PreparedStatement statement =
-                    conn.prepareStatement(sql)) {
+			try (PreparedStatement statement = conn.prepareStatement(sql)) {
 
-                statement.setString(1, key);
+				statement.setString(1, key);
 
-                try (ResultSet result = statement.executeQuery()) {
-                    return result.next();
-                }
-            }
-        });
-    }
+				try (ResultSet result = statement.executeQuery()) {
+					return result.next();
+				}
+			}
+		});
+	}
 
-    @Override
-    public synchronized CompletableFuture<Void> delete(
-            String key) {
+	@Override
+	public synchronized CompletableFuture<Void> delete(String key) {
 
-        validateKey(key);
+		validateKey(key);
 
-        return submit(conn -> {
+		return submit(conn -> {
 
-            String sql =
-                "DELETE FROM core_data WHERE data_key = ?";
+			String sql = "DELETE FROM core_data WHERE data_key = ?";
 
-            try (PreparedStatement statement =
-                    conn.prepareStatement(sql)) {
+			try (PreparedStatement statement = conn.prepareStatement(sql)) {
 
-                statement.setString(1, key);
+				statement.setString(1, key);
 
-                statement.executeUpdate();
-            }
+				statement.executeUpdate();
+			}
 
-            return null;
-        });
-    }
+			return null;
+		});
+	}
 
-    private synchronized <T> CompletableFuture<T> submit(
-            MySQLOperation<T> operation) {
+	private synchronized <T> CompletableFuture<T> submit(MySQLOperation<T> operation) {
 
-        if (closed) {
-            throw new IllegalStateException(
-                "MySQL provider is already closed"
-            );
-        }
+		if (closed) {
+			throw new IllegalStateException("MySQL provider is already closed");
+		}
 
-        return CompletableFuture.supplyAsync(() -> {
+		return CompletableFuture.supplyAsync(() -> {
 
-            try {
-                return operation.execute(getConnection());
+			try {
+				return operation.execute(getConnection());
 
-            } catch (SQLException exception) {
+			} catch (SQLException exception) {
 
-                throw new CompletionException(
-                    "MySQL operation failed",
-                    exception
-                );
-            }
+				throw new CompletionException("MySQL operation failed", exception);
+			}
 
-        }, executor);
-    }
+		}, executor);
+	}
 
-    private Connection getConnection() throws SQLException {
+	private Connection getConnection() throws SQLException {
 
-        if (connection == null || connection.isClosed()) {
+		if (connection == null || connection.isClosed()) {
 
-        	try {
-        	    Class.forName("org.mariadb.jdbc.Driver");
+			try {
+				Class.forName("org.mariadb.jdbc.Driver");
 
-        	} catch (ClassNotFoundException exception) {
+			} catch (ClassNotFoundException exception) {
 
-        	    throw new SQLException(
-        	        "MariaDB JDBC driver could not be loaded.",
-        	        exception
-        	    );
-        	}
-        	
-            try {
+				throw new SQLException("MariaDB JDBC driver could not be loaded.", exception);
+			}
 
-                String url =
-                    "jdbc:mariadb://"
-                    + config.getMySQLHost()
-                    + ":"
-                    + config.getMySQLPort()
-                    + "/"
-                    + config.getMySQLDatabase();
+			try {
 
-                Properties properties = new Properties();
+				String url = "jdbc:mariadb://" + config.getMySQLHost() + ":" + config.getMySQLPort() + "/"
+						+ config.getMySQLDatabase();
 
-                properties.setProperty(
-                    "user",
-                    config.getMySQLUsername()
-                );
+				Properties properties = new Properties();
 
-                properties.setProperty(
-                    "password",
-                    config.getMySQLPassword()
-                );
+				properties.setProperty("user", config.getMySQLUsername());
 
-                properties.setProperty(
-                    "sslMode",
-                    config.isMySQLUseSSL()
-                        ? "verify-full"
-                        : "disable"
-                );
+				properties.setProperty("password", config.getMySQLPassword());
 
-                connection = DriverManager.getConnection(
-                    url,
-                    properties
-                );
+				properties.setProperty("sslMode", config.isMySQLUseSSL() ? "verify-full" : "disable");
 
-                initializeDatabase();
+				connection = DriverManager.getConnection(url, properties);
 
-            } catch (Exception exception) {
+				initializeDatabase();
 
-                if (connection != null) {
+			} catch (Exception exception) {
 
-                    try {
-                        connection.close();
+				if (connection != null) {
 
-                    } catch (SQLException ignored) {
-                        // Ignore secondary close errors.
-                    }
+					try {
+						connection.close();
 
-                    connection = null;
-                }
+					} catch (SQLException ignored) {
+						// Ignore secondary close errors.
+					}
 
-                if (exception instanceof SQLException) {
-                    throw (SQLException) exception;
-                }
+					connection = null;
+				}
 
-                throw new SQLException(
-                    "Could not initialize MySQL database",
-                    exception
-                );
-            }
-        }
+				if (exception instanceof SQLException) {
+					throw (SQLException) exception;
+				}
 
-        return connection;
-    }
+				throw new SQLException("Could not initialize MySQL database", exception);
+			}
+		}
 
-    private void initializeDatabase() throws SQLException {
+		return connection;
+	}
 
-        String sql =
-            "CREATE TABLE IF NOT EXISTS core_data ("
-            + "data_key VARCHAR(191) "
-            + "CHARACTER SET utf8mb4 "
-            + "COLLATE utf8mb4_bin PRIMARY KEY, "
-            + "data_value TEXT NOT NULL"
-            + ") ENGINE=InnoDB";
+	private void initializeDatabase() throws SQLException {
 
-        try (Statement statement = connection.createStatement()) {
-            statement.executeUpdate(sql);
-        }
-    }
+		String sql = "CREATE TABLE IF NOT EXISTS core_data (" + "data_key VARCHAR(191) " + "CHARACTER SET utf8mb4 "
+				+ "COLLATE utf8mb4_bin PRIMARY KEY, " + "data_value TEXT NOT NULL" + ") ENGINE=InnoDB";
 
-    private void validateKey(String key) {
+		try (Statement statement = connection.createStatement()) {
+			statement.executeUpdate(sql);
+		}
+	}
 
-        if (key == null || key.trim().isEmpty()) {
-            throw new IllegalArgumentException(
-                "Storage key cannot be null or empty"
-            );
-        }
+	private void validateKey(String key) {
 
-        if (key.length() > 191) {
-            throw new IllegalArgumentException(
-                "Storage key cannot exceed 191 characters"
-            );
-        }
-    }
+		if (key == null || key.trim().isEmpty()) {
+			throw new IllegalArgumentException("Storage key cannot be null or empty");
+		}
 
-    @Override
-    public synchronized CompletableFuture<Void> close() {
+		if (key.length() > 191) {
+			throw new IllegalArgumentException("Storage key cannot exceed 191 characters");
+		}
+	}
 
-        if (closeFuture != null) {
-            return closeFuture;
-        }
+	@Override
+	public synchronized CompletableFuture<Void> close() {
 
-        closed = true;
+		if (closeFuture != null) {
+			return closeFuture;
+		}
 
-        closeFuture = CompletableFuture.runAsync(() -> {
+		closed = true;
 
-            if (connection != null) {
+		closeFuture = CompletableFuture.runAsync(() -> {
 
-                try {
-                    connection.close();
-                    connection = null;
+			if (connection != null) {
 
-                } catch (SQLException exception) {
+				try {
+					connection.close();
+					connection = null;
 
-                    throw new CompletionException(
-                        "Could not close MySQL connection",
-                        exception
-                    );
-                }
-            }
+				} catch (SQLException exception) {
 
-        }, executor).whenComplete((result, exception) -> {
-            executor.shutdown();
-        });
+					throw new CompletionException("Could not close MySQL connection", exception);
+				}
+			}
 
-        return closeFuture;
-    }
+		}, executor).whenComplete((result, exception) -> {
+			executor.shutdown();
+		});
 
-    @FunctionalInterface
-    private interface MySQLOperation<T> {
+		return closeFuture;
+	}
 
-        T execute(Connection connection) throws SQLException;
-    }
+	@FunctionalInterface
+	private interface MySQLOperation<T> {
+
+		T execute(Connection connection) throws SQLException;
+	}
 }

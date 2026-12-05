@@ -31,17 +31,6 @@ public final class V1_8_R3TabSortKeyFactory {
 	}
 
 	/**
-	 * Generates a deterministic identifier for a TAB entry.
-	 */
-	public String createEntryIdentifier(UUID viewerId, int position) {
-		Objects.requireNonNull(viewerId, "Viewer UUID cannot be null");
-
-		validatePosition(position);
-
-		return "entry-" + generateHash(viewerId + ":gdib-entry:" + position).substring(0, 13);
-	}
-
-	/**
 	 * Generates a globally deterministic presentation team name.
 	 *
 	 * Higher LuckPerms weights receive lexicographically smaller identifiers,

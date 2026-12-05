@@ -16,82 +16,61 @@ import me.gdib.core.modules.tab.layout.TabLayoutUpdater;
 
 public final class TabLayoutListener implements Listener {
 
-    private final ModuleContext context;
-    private final TabLayoutUpdater updater;
+	private final ModuleContext context;
+	private final TabLayoutUpdater updater;
 
-    private boolean registered;
+	private boolean registered;
 
-    public TabLayoutListener(
-            ModuleContext context,
-            TabLayoutUpdater updater) {
+	public TabLayoutListener(ModuleContext context, TabLayoutUpdater updater) {
 
-        this.context = Objects.requireNonNull(
-                context,
-                "context cannot be null"
-        );
+		this.context = Objects.requireNonNull(context, "context cannot be null");
 
-        this.updater = Objects.requireNonNull(
-                updater,
-                "updater cannot be null"
-        );
-    }
+		this.updater = Objects.requireNonNull(updater, "updater cannot be null");
+	}
 
-    public void register() {
-        if (!Bukkit.isPrimaryThread()) {
-            throw new IllegalStateException(
-                    "TabLayoutListener must be registered on the main thread."
-            );
-        }
+	public void register() {
+		if (!Bukkit.isPrimaryThread()) {
+			throw new IllegalStateException("TabLayoutListener must be registered on the main thread.");
+		}
 
-        if (registered) {
-            return;
-        }
+		if (registered) {
+			return;
+		}
 
-        Bukkit.getPluginManager().registerEvents(
-                this,
-                context.getPlugin()
-        );
+		Bukkit.getPluginManager().registerEvents(this, context.getPlugin());
 
-        registered = true;
-    }
+		registered = true;
+	}
 
-    public void unregister() {
-        if (!Bukkit.isPrimaryThread()) {
-            throw new IllegalStateException(
-                    "TabLayoutListener must be unregistered on the main thread."
-            );
-        }
+	public void unregister() {
+		if (!Bukkit.isPrimaryThread()) {
+			throw new IllegalStateException("TabLayoutListener must be unregistered on the main thread.");
+		}
 
-        if (!registered) {
-            return;
-        }
+		if (!registered) {
+			return;
+		}
 
-        HandlerList.unregisterAll(this);
-        registered = false;
-    }
+		HandlerList.unregisterAll(this);
+		registered = false;
+	}
 
-    @EventHandler(priority = EventPriority.MONITOR)
-    public void onPlayerJoin(PlayerJoinEvent event) {
-        context.runLater(
-                () -> updater.updatePlayer(event.getPlayer()),
-                1L
-        );
-    }
+	@EventHandler(priority = EventPriority.MONITOR)
+	public void onPlayerJoin(PlayerJoinEvent event) {
+		context.runLater(() -> updater.updatePlayer(event.getPlayer()), 1L);
+	}
 
-    @EventHandler(priority = EventPriority.MONITOR)
-    public void onPlayerChangedWorld(PlayerChangedWorldEvent event) {
-        context.runLater(
-                () -> updater.updatePlayer(event.getPlayer()),
-                1L
-        );
-    }
+	@EventHandler(priority = EventPriority.MONITOR)
+	public void onPlayerChangedWorld(PlayerChangedWorldEvent event) {
+		context.runLater(() -> updater.updatePlayer(event.getPlayer()), 1L);
+	}
 
-    @EventHandler(priority = EventPriority.MONITOR)
-    public void onPlayerQuit(PlayerQuitEvent event) {
-        updater.clearPlayer(event.getPlayer());
-    }
+	@EventHandler(priority = EventPriority.MONITOR)
+	public void onPlayerQuit(PlayerQuitEvent event) {
+		updater.clearPlayer(event.getPlayer());
+	}
 
-    public boolean isRegistered() {
-        return registered;
-    }
+	public boolean isRegistered() {
+		return registered;
+	}
 }

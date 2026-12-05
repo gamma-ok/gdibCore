@@ -29,8 +29,6 @@ import me.gdib.core.modules.tab.headerfooter.HeaderFooterUpdater;
 import me.gdib.core.modules.tab.layout.TabLayoutBuilder;
 import me.gdib.core.modules.tab.layout.TabLayoutManager;
 import me.gdib.core.modules.tab.layout.TabLayoutUpdater;
-import me.gdib.core.modules.tab.layout.TabPlayerAssignmentManager;
-import me.gdib.core.modules.tab.layout.TabPlayerGroupAssignmentManager;
 import me.gdib.core.modules.tab.layout.TabPlayerGroupAutoAssignmentManager;
 import me.gdib.core.modules.tab.layout.TabPlayerGroupResolver;
 
@@ -49,7 +47,6 @@ import me.gdib.core.modules.tab.placeholder.TabPlaceholderService;
 
 import me.gdib.core.modules.tab.presentation.TabDisplayNameResolver;
 import me.gdib.core.modules.tab.presentation.TabGroupMembershipProvider;
-import me.gdib.core.modules.tab.presentation.TabPresentationGroupAssignmentManager;
 import me.gdib.core.modules.tab.presentation.TabPresentationGroupResolver;
 import me.gdib.core.modules.tab.presentation.TabPresentationProperties;
 import me.gdib.core.modules.tab.presentation.TabPresentationSynchronizer;
@@ -103,8 +100,6 @@ public final class TabModule extends AbstractModule {
 	private TabLayoutManager layoutManager;
 
 	// Layout player assignments.
-	private TabPlayerAssignmentManager assignmentManager;
-	private TabPlayerGroupAssignmentManager groupAssignmentManager;
 	private TabPlayerGroupResolver groupResolver;
 	private TabPlayerGroupAutoAssignmentManager groupAutoAssignmentManager;
 
@@ -127,7 +122,6 @@ public final class TabModule extends AbstractModule {
 
 	// Presentation groups.
 	private TabGroupsConfig groupsConfig;
-	private TabPresentationGroupAssignmentManager presentationAssignmentManager;
 	private TabPresentationGroupResolver presentationGroupResolver;
 	private TabGroupMembershipProvider luckPermsGroupProvider;
 	private TabDisplayNameResolver displayNameResolver;
@@ -228,9 +222,6 @@ public final class TabModule extends AbstractModule {
 		// 1. Load presentation group configuration.
 		groupsConfig = new TabGroupsConfig(context);
 
-		// 2. Initialize manual assignments.
-		presentationAssignmentManager = new TabPresentationGroupAssignmentManager(groupsConfig);
-
 		// 3. Detect optional LuckPerms integration.
 		if (context.getPlugin().getServer().getPluginManager().isPluginEnabled("LuckPerms")) {
 
@@ -244,10 +235,11 @@ public final class TabModule extends AbstractModule {
 
 				luckPermsGroupProvider = null;
 
-				context.getPlugin().getLogger().log(java.util.logging.Level.SEVERE,
-						"LuckPerms API could not be initialized. "
-								+ "Presentation groups will use DEFAULT unless manually assigned.",
-						exception);
+				context.getPlugin().getLogger()
+						.log(java.util.logging.Level.SEVERE,
+								"LuckPerms API could not be initialized. "
+										+ "Presentation groups will use DEFAULT because LuckPerms is unavailable.",
+								exception);
 			}
 
 		} else {
@@ -258,8 +250,7 @@ public final class TabModule extends AbstractModule {
 		}
 
 		// 4. Initialize presentation group resolver.
-		presentationGroupResolver = new TabPresentationGroupResolver(groupsConfig, presentationAssignmentManager,
-				luckPermsGroupProvider);
+		presentationGroupResolver = new TabPresentationGroupResolver(groupsConfig, luckPermsGroupProvider);
 
 		context.getPlugin().getLogger()
 				.info("TAB presentation groups initialized. " + "Loaded groups: " + groupsConfig.getGroupCount());
@@ -370,18 +361,11 @@ public final class TabModule extends AbstractModule {
 		// 1. Initialize Layout configuration and manager.
 		layoutManager = new TabLayoutManager(layoutConfig);
 
-		// 2. Initialize manual player assignments.
-		assignmentManager = new TabPlayerAssignmentManager();
+		// 2. Initialize group resolution.
+		groupResolver = new TabPlayerGroupResolver(layoutManager, luckPermsGroupProvider);
 
-		// 3. Initialize manual group assignments.
-		groupAssignmentManager = new TabPlayerGroupAssignmentManager(layoutManager);
-
-		// 4. Initialize group resolution.
-		groupResolver = new TabPlayerGroupResolver(layoutManager, groupAssignmentManager, luckPermsGroupProvider);
-
-		// 5. Initialize automatic group assignments.
-		groupAutoAssignmentManager = new TabPlayerGroupAutoAssignmentManager(layoutManager, assignmentManager,
-				groupResolver);
+		// 3. Initialize automatic player assignments.
+		groupAutoAssignmentManager = new TabPlayerGroupAutoAssignmentManager(layoutManager, groupResolver);
 
 		// 6. Initialize Layout builder.
 		layoutBuilder = new TabLayoutBuilder(layoutManager, groupAutoAssignmentManager, tabPlaceholderService);
@@ -568,8 +552,6 @@ public final class TabModule extends AbstractModule {
 		// 8. Release Layout assignment components.
 		groupAutoAssignmentManager = null;
 		groupResolver = null;
-		groupAssignmentManager = null;
-		assignmentManager = null;
 		layoutManager = null;
 		layoutConfig = null;
 
@@ -598,11 +580,6 @@ public final class TabModule extends AbstractModule {
 		}
 
 		// 13. Release presentation groups.
-		if (presentationAssignmentManager != null) {
-			presentationAssignmentManager.clear();
-			presentationAssignmentManager = null;
-		}
-
 		presentationGroupResolver = null;
 		luckPermsGroupProvider = null;
 		displayNameResolver = null;

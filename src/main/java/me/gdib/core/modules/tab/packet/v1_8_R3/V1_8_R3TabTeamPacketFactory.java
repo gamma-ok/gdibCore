@@ -31,8 +31,8 @@ public final class V1_8_R3TabTeamPacketFactory {
 	 */
 	public PacketPlayOutScoreboardTeam createTeamPacket(UUID viewerId, int position, String profileName, String prefix,
 			String suffix) {
-		validateProfileName(profileName);
-		validateTeamProperties(prefix, suffix);
+		V1_8_R3TabTeamValidator.validateProfileName(profileName);
+		V1_8_R3TabTeamValidator.validateTeamProperties(prefix, suffix);
 
 		ScoreboardTeam team = createLayoutTeam(viewerId, position, prefix, suffix);
 
@@ -46,35 +46,9 @@ public final class V1_8_R3TabTeamPacketFactory {
 	 */
 	public PacketPlayOutScoreboardTeam createUpdateTeamPacket(UUID viewerId, int position, String prefix,
 			String suffix) {
-		validateTeamProperties(prefix, suffix);
+		V1_8_R3TabTeamValidator.validateTeamProperties(prefix, suffix);
 
 		return new PacketPlayOutScoreboardTeam(createLayoutTeam(viewerId, position, prefix, suffix), 2);
-	}
-
-	/**
-	 * Mode 3: adds a profile to a layout team.
-	 */
-	public PacketPlayOutScoreboardTeam createAddEntryPacket(UUID viewerId, int position, String profileName) {
-		validateProfileName(profileName);
-
-		ScoreboardTeam team = createLayoutTeam(viewerId, position, "", "");
-
-		team.getPlayerNameSet().add(profileName);
-
-		return new PacketPlayOutScoreboardTeam(team, 3);
-	}
-
-	/**
-	 * Mode 4: removes a profile from a layout team.
-	 */
-	public PacketPlayOutScoreboardTeam createRemoveEntryPacket(UUID viewerId, int position, String profileName) {
-		validateProfileName(profileName);
-
-		ScoreboardTeam team = createLayoutTeam(viewerId, position, "", "");
-
-		team.getPlayerNameSet().add(profileName);
-
-		return new PacketPlayOutScoreboardTeam(team, 4);
 	}
 
 	/**
@@ -93,8 +67,8 @@ public final class V1_8_R3TabTeamPacketFactory {
 	 */
 	public PacketPlayOutScoreboardTeam createPresentationTeamPacket(UUID targetPlayerId, int luckPermsWeight,
 			String profileName, String prefix, String suffix) {
-		validateProfileName(profileName);
-		validateTeamProperties(prefix, suffix);
+		V1_8_R3TabTeamValidator.validateProfileName(profileName);
+		V1_8_R3TabTeamValidator.validateTeamProperties(prefix, suffix);
 
 		ScoreboardTeam team = createPresentationTeam(targetPlayerId, luckPermsWeight, prefix, suffix);
 
@@ -108,7 +82,7 @@ public final class V1_8_R3TabTeamPacketFactory {
 	 */
 	public PacketPlayOutScoreboardTeam createUpdatePresentationTeamPacket(UUID targetPlayerId, int luckPermsWeight,
 			String prefix, String suffix) {
-		validateTeamProperties(prefix, suffix);
+		V1_8_R3TabTeamValidator.validateTeamProperties(prefix, suffix);
 
 		return new PacketPlayOutScoreboardTeam(createPresentationTeam(targetPlayerId, luckPermsWeight, prefix, suffix),
 				2);
@@ -152,29 +126,4 @@ public final class V1_8_R3TabTeamPacketFactory {
 		return team;
 	}
 
-	// =====================================================
-	// VALIDATION
-	// =====================================================
-
-	private void validateProfileName(String profileName) {
-		Objects.requireNonNull(profileName, "Profile name cannot be null");
-
-		if (profileName.isBlank() || profileName.length() > 16) {
-			throw new IllegalArgumentException("Profile name must contain between 1 and 16 characters.");
-		}
-	}
-
-	private void validateTeamProperties(String prefix, String suffix) {
-		Objects.requireNonNull(prefix, "Prefix cannot be null");
-
-		Objects.requireNonNull(suffix, "Suffix cannot be null");
-
-		if (prefix.length() > 16) {
-			throw new IllegalArgumentException("Team prefix cannot exceed 16 characters.");
-		}
-
-		if (suffix.length() > 16) {
-			throw new IllegalArgumentException("Team suffix cannot exceed 16 characters.");
-		}
-	}
 }

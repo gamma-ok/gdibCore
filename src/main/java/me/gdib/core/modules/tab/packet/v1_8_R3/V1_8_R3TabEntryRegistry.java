@@ -87,40 +87,6 @@ public final class V1_8_R3TabEntryRegistry {
 	}
 
 	/**
-	 * Returns an immutable snapshot of all entries belonging to a viewer.
-	 */
-	public Map<Integer, EntityPlayer> getEntries(UUID viewerId) {
-		ensureMainThread();
-
-		Objects.requireNonNull(viewerId, "Viewer UUID cannot be null");
-
-		Map<Integer, EntityPlayer> viewerEntries = entries.get(viewerId);
-
-		if (viewerEntries == null) {
-			return Collections.emptyMap();
-		}
-
-		return Collections.unmodifiableMap(new LinkedHashMap<>(viewerEntries));
-	}
-
-	/**
-	 * Returns all fake entities belonging to a viewer.
-	 */
-	public List<EntityPlayer> getPlayers(UUID viewerId) {
-		ensureMainThread();
-
-		Objects.requireNonNull(viewerId, "Viewer UUID cannot be null");
-
-		Map<Integer, EntityPlayer> viewerEntries = entries.get(viewerId);
-
-		if (viewerEntries == null) {
-			return Collections.emptyList();
-		}
-
-		return Collections.unmodifiableList(new ArrayList<>(viewerEntries.values()));
-	}
-
-	/**
 	 * Removes all entries belonging to a viewer and returns the removed entities.
 	 */
 	public List<EntityPlayer> clear(UUID viewerId) {
@@ -138,30 +104,15 @@ public final class V1_8_R3TabEntryRegistry {
 	}
 
 	/**
-	 * Removes all registered viewer entries.
+	 * Checks whether a fake entry is registered at the given position.
 	 */
-	public void clearAll() {
-		ensureMainThread();
-		entries.clear();
-	}
-
 	public boolean contains(UUID viewerId, int position) {
-		return get(viewerId, position) != null;
-	}
-
-	public int getEntryCount(UUID viewerId) {
 		ensureMainThread();
-
+		validatePosition(position);
 		Objects.requireNonNull(viewerId, "Viewer UUID cannot be null");
 
 		Map<Integer, EntityPlayer> viewerEntries = entries.get(viewerId);
-
-		return viewerEntries == null ? 0 : viewerEntries.size();
-	}
-
-	public int getViewerCount() {
-		ensureMainThread();
-		return entries.size();
+		return viewerEntries != null && viewerEntries.containsKey(position);
 	}
 
 	private void validatePosition(int position) {

@@ -31,8 +31,6 @@ public final class TabLayoutFileConfig {
 	private FileConfiguration configuration;
 
 	private boolean enabled;
-	private boolean valid;
-
 	private int slotCount;
 	private boolean rotationEnabled;
 	private int rotationInterval;
@@ -51,7 +49,6 @@ public final class TabLayoutFileConfig {
 
 	public void load() {
 		enabled = false;
-		valid = false;
 
 		playerSections = Collections.emptyList();
 		pages = Collections.emptyList();
@@ -92,21 +89,15 @@ public final class TabLayoutFileConfig {
 
 			pages = Collections.unmodifiableList(loadPages());
 
-			valid = true;
-
 			logger.info("[gdibCore] TAB Layout configuration loaded. " + "Sections: " + playerSections.size()
 					+ ", pages: " + pages.size());
 
 		} catch (IOException | InvalidConfigurationException | RuntimeException exception) {
 
-		    enabled = false;
-		    valid = false;
+			enabled = false;
 
-		    logger.severe(
-		            "[gdibCore] TAB Layout has been disabled because "
-		            + "layout.yml could not be loaded: "
-		            + exception.getMessage()
-		    );
+			logger.severe("[gdibCore] TAB Layout has been disabled because " + "layout.yml could not be loaded: "
+					+ exception.getMessage());
 		}
 	}
 
@@ -323,11 +314,7 @@ public final class TabLayoutFileConfig {
 	}
 
 	public boolean isEnabled() {
-		return valid && enabled;
-	}
-
-	public boolean isValid() {
-		return valid;
+		return enabled;
 	}
 
 	public int getSlotCount() {

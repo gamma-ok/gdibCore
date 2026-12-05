@@ -6,68 +6,45 @@ import org.bukkit.plugin.java.JavaPlugin;
 
 public final class StorageInitializer {
 
-    private StorageInitializer() {
-        throw new UnsupportedOperationException(
-            "Utility class cannot be instantiated"
-        );
-    }
+	private StorageInitializer() {
+		throw new UnsupportedOperationException("Utility class cannot be instantiated");
+	}
 
-    public static StorageManager initialize(
-            JavaPlugin plugin,
-            StorageConfig config) {
+	public static StorageManager initialize(JavaPlugin plugin, StorageConfig config) {
 
-        Objects.requireNonNull(
-            plugin,
-            "Plugin cannot be null"
-        );
+		Objects.requireNonNull(plugin, "Plugin cannot be null");
 
-        Objects.requireNonNull(
-            config,
-            "StorageConfig cannot be null"
-        );
+		Objects.requireNonNull(config, "StorageConfig cannot be null");
 
-        StorageProvider provider;
+		StorageProvider provider;
 
-        switch (config.getType()) {
+		switch (config.getType()) {
 
-            case SQLITE:
+		case SQLITE:
 
-                plugin.getLogger().info(
-                    "Initializing SQLite storage provider..."
-                );
+			plugin.getLogger().info("Initializing SQLite storage provider...");
 
-                provider = new SQLiteProvider(
-                    plugin,
-                    config.getSQLiteFile()
-                );
+			provider = new SQLiteProvider(plugin, config.getSQLiteFile());
 
-                break;
+			break;
 
-            case MYSQL:
+		case MYSQL:
 
-                plugin.getLogger().info(
-                    "Initializing MySQL storage provider..."
-                );
+			plugin.getLogger().info("Initializing MySQL storage provider...");
 
-                provider = new MySQLProvider(config);
+			provider = new MySQLProvider(config);
 
-                break;
+			break;
 
-            default:
+		default:
 
-                throw new IllegalStateException(
-                    "Unsupported storage type: " + config.getType()
-                );
-        }
+			throw new IllegalStateException("Unsupported storage type: " + config.getType());
+		}
 
-        StorageManager storageManager =
-            new StorageManager(provider);
+		StorageManager storageManager = new StorageManager(provider);
 
-        plugin.getLogger().info(
-            "Storage provider initialized successfully: "
-            + config.getType()
-        );
+		plugin.getLogger().info("Storage provider initialized successfully: " + config.getType());
 
-        return storageManager;
-    }
+		return storageManager;
+	}
 }

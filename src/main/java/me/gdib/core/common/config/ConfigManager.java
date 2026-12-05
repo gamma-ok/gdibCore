@@ -14,243 +14,196 @@ import org.bukkit.plugin.java.JavaPlugin;
 
 public final class ConfigManager {
 
-    private final JavaPlugin plugin;
-    private final File dataFolder;
+	private final JavaPlugin plugin;
+	private final File dataFolder;
 
-    private final Map<String, FileConfiguration> configurations;
+	private final Map<String, FileConfiguration> configurations;
 
-    public ConfigManager(JavaPlugin plugin) {
+	public ConfigManager(JavaPlugin plugin) {
 
-        this.plugin = Objects.requireNonNull(
-            plugin,
-            "Plugin cannot be null"
-        );
+		this.plugin = Objects.requireNonNull(plugin, "Plugin cannot be null");
 
-        this.dataFolder = plugin.getDataFolder();
-        this.configurations = new HashMap<>();
+		this.dataFolder = plugin.getDataFolder();
+		this.configurations = new HashMap<>();
 
-        if (!dataFolder.exists() && !dataFolder.mkdirs()) {
-            throw new IllegalStateException(
-                "Could not create plugin data folder"
-            );
-        }
-    }
+		if (!dataFolder.exists() && !dataFolder.mkdirs()) {
+			throw new IllegalStateException("Could not create plugin data folder");
+		}
+	}
 
-    public FileConfiguration loadConfig(String fileName) {
+	public FileConfiguration loadConfig(String fileName) {
 
-        fileName = validateFileName(fileName);
+		fileName = validateFileName(fileName);
 
-        FileConfiguration existing = configurations.get(fileName);
+		FileConfiguration existing = configurations.get(fileName);
 
-        if (existing != null) {
-            return existing;
-        }
+		if (existing != null) {
+			return existing;
+		}
 
-        File file = new File(dataFolder, fileName);
+		File file = new File(dataFolder, fileName);
 
-        if (!file.exists()) {
+		if (!file.exists()) {
 
-            createParentDirectories(file);
+			createParentDirectories(file);
 
-            try (InputStream resource = plugin.getResource(fileName)) {
+			try (InputStream resource = plugin.getResource(fileName)) {
 
-                if (resource != null) {
-                    Files.copy(resource, file.toPath());
-                } else {
-                    Files.createFile(file.toPath());
-                }
+				if (resource != null) {
+					Files.copy(resource, file.toPath());
+				} else {
+					Files.createFile(file.toPath());
+				}
 
-            } catch (IOException exception) {
-                throw new IllegalStateException(
-                    "Could not create config: " + fileName,
-                    exception
-                );
-            }
-        }
+			} catch (IOException exception) {
+				throw new IllegalStateException("Could not create config: " + fileName, exception);
+			}
+		}
 
-        if (!file.isFile()) {
-            throw new IllegalStateException(
-                "Configuration path is not a file: " + fileName
-            );
-        }
+		if (!file.isFile()) {
+			throw new IllegalStateException("Configuration path is not a file: " + fileName);
+		}
 
-        FileConfiguration configuration =
-            YamlConfiguration.loadConfiguration(file);
+		FileConfiguration configuration = YamlConfiguration.loadConfiguration(file);
 
-        configurations.put(fileName, configuration);
+		configurations.put(fileName, configuration);
 
-        return configuration;
-    }
+		return configuration;
+	}
 
-    public FileConfiguration getConfig(String fileName) {
+	public FileConfiguration getConfig(String fileName) {
 
-        fileName = validateFileName(fileName);
+		fileName = validateFileName(fileName);
 
-        FileConfiguration configuration =
-            configurations.get(fileName);
+		FileConfiguration configuration = configurations.get(fileName);
 
-        if (configuration == null) {
-            throw new IllegalStateException(
-                "Configuration is not loaded: " + fileName
-            );
-        }
+		if (configuration == null) {
+			throw new IllegalStateException("Configuration is not loaded: " + fileName);
+		}
 
-        return configuration;
-    }
+		return configuration;
+	}
 
-    public void saveConfig(String fileName) {
+	public void saveConfig(String fileName) {
 
-        fileName = validateFileName(fileName);
+		fileName = validateFileName(fileName);
 
-        FileConfiguration configuration = getConfig(fileName);
+		FileConfiguration configuration = getConfig(fileName);
 
-        File file = new File(dataFolder, fileName);
+		File file = new File(dataFolder, fileName);
 
-        createParentDirectories(file);
+		createParentDirectories(file);
 
-        try {
-            configuration.save(file);
+		try {
+			configuration.save(file);
 
-        } catch (IOException exception) {
-            throw new IllegalStateException(
-                "Could not save config: " + fileName,
-                exception
-            );
-        }
-    }
+		} catch (IOException exception) {
+			throw new IllegalStateException("Could not save config: " + fileName, exception);
+		}
+	}
 
-    public void reloadConfig(String fileName) {
+	public void reloadConfig(String fileName) {
 
-        fileName = validateFileName(fileName);
+		fileName = validateFileName(fileName);
 
-        File file = new File(dataFolder, fileName);
+		File file = new File(dataFolder, fileName);
 
-        if (!file.isFile()) {
-            throw new IllegalStateException(
-                "Configuration file does not exist: " + fileName
-            );
-        }
+		if (!file.isFile()) {
+			throw new IllegalStateException("Configuration file does not exist: " + fileName);
+		}
 
-        FileConfiguration configuration =
-            YamlConfiguration.loadConfiguration(file);
+		FileConfiguration configuration = YamlConfiguration.loadConfiguration(file);
 
-        configurations.put(fileName, configuration);
-    }
+		configurations.put(fileName, configuration);
+	}
 
-    public void saveAll() {
+	public void saveAll() {
 
-        for (String fileName : configurations.keySet()) {
-            saveConfig(fileName);
-        }
-    }
+		for (String fileName : configurations.keySet()) {
+			saveConfig(fileName);
+		}
+	}
 
-    public void reloadAll() {
+	public void reloadAll() {
 
-        for (String fileName : configurations.keySet()) {
-            reloadConfig(fileName);
-        }
-    }
+		for (String fileName : configurations.keySet()) {
+			reloadConfig(fileName);
+		}
+	}
 
-    public void unloadConfig(String fileName) {
+	public void unloadConfig(String fileName) {
 
-        fileName = validateFileName(fileName);
+		fileName = validateFileName(fileName);
 
-        configurations.remove(fileName);
-    }
+		configurations.remove(fileName);
+	}
 
-    public void unloadAll() {
-        configurations.clear();
-    }
+	public void unloadAll() {
+		configurations.clear();
+	}
 
-    public boolean isLoaded(String fileName) {
+	public boolean isLoaded(String fileName) {
 
-        fileName = validateFileName(fileName);
+		fileName = validateFileName(fileName);
 
-        return configurations.containsKey(fileName);
-    }
+		return configurations.containsKey(fileName);
+	}
 
-    private String validateFileName(String fileName) {
+	private String validateFileName(String fileName) {
 
-        if (fileName == null || fileName.trim().isEmpty()) {
-            throw new IllegalArgumentException(
-                "Configuration file name cannot be null or empty"
-            );
-        }
+		if (fileName == null || fileName.trim().isEmpty()) {
+			throw new IllegalArgumentException("Configuration file name cannot be null or empty");
+		}
 
-        String normalized = fileName.trim();
+		String normalized = fileName.trim();
 
-        if (!normalized.toLowerCase().endsWith(".yml")) {
-            throw new IllegalArgumentException(
-                "Configuration file must have a .yml extension"
-            );
-        }
+		if (!normalized.toLowerCase().endsWith(".yml")) {
+			throw new IllegalArgumentException("Configuration file must have a .yml extension");
+		}
 
-        if (normalized.startsWith("/")
-                || normalized.contains("\\")
-                || normalized.contains(":")) {
+		if (normalized.startsWith("/") || normalized.contains("\\") || normalized.contains(":")) {
 
-            throw new IllegalArgumentException(
-                "Invalid configuration file path: " + normalized
-            );
-        }
+			throw new IllegalArgumentException("Invalid configuration file path: " + normalized);
+		}
 
-        String[] segments = normalized.split("/", -1);
+		String[] segments = normalized.split("/", -1);
 
-        for (String segment : segments) {
+		for (String segment : segments) {
 
-            if (segment.isEmpty()
-                    || segment.equals(".")
-                    || segment.equals("..")) {
+			if (segment.isEmpty() || segment.equals(".") || segment.equals("..")) {
 
-                throw new IllegalArgumentException(
-                    "Invalid configuration file path: " + normalized
-                );
-            }
-        }
+				throw new IllegalArgumentException("Invalid configuration file path: " + normalized);
+			}
+		}
 
-        try {
+		try {
 
-            File baseDirectory = dataFolder.getCanonicalFile();
-            File targetFile = new File(dataFolder, normalized)
-                .getCanonicalFile();
+			File baseDirectory = dataFolder.getCanonicalFile();
+			File targetFile = new File(dataFolder, normalized).getCanonicalFile();
 
-            if (!targetFile.toPath().startsWith(
-                    baseDirectory.toPath())) {
+			if (!targetFile.toPath().startsWith(baseDirectory.toPath())) {
 
-                throw new IllegalArgumentException(
-                    "Configuration path is outside plugin directory"
-                );
-            }
+				throw new IllegalArgumentException("Configuration path is outside plugin directory");
+			}
 
-        } catch (IOException exception) {
-            throw new IllegalArgumentException(
-                "Could not validate configuration path: " + normalized,
-                exception
-            );
-        }
+		} catch (IOException exception) {
+			throw new IllegalArgumentException("Could not validate configuration path: " + normalized, exception);
+		}
 
-        return normalized;
-    }
+		return normalized;
+	}
 
-    private void createParentDirectories(File file) {
+	private void createParentDirectories(File file) {
 
-        File parent = file.getParentFile();
+		File parent = file.getParentFile();
 
-        if (parent != null
-                && !parent.exists()
-                && !parent.mkdirs()) {
+		if (parent != null && !parent.exists() && !parent.mkdirs()) {
 
-            throw new IllegalStateException(
-                "Could not create configuration directory: "
-                + parent.getPath()
-            );
-        }
+			throw new IllegalStateException("Could not create configuration directory: " + parent.getPath());
+		}
 
-        if (parent != null && !parent.isDirectory()) {
-            throw new IllegalStateException(
-                "Configuration parent is not a directory: "
-                + parent.getPath()
-            );
-        }
-    }
+		if (parent != null && !parent.isDirectory()) {
+			throw new IllegalStateException("Configuration parent is not a directory: " + parent.getPath());
+		}
+	}
 }

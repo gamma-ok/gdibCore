@@ -46,10 +46,4 @@ public final class HeaderFooterFormatter {
 		return List.copyOf(formattedLines);
 	}
 
-	public String formatLine(Player player, String line) {
-
-		Objects.requireNonNull(line, "Line cannot be null");
-
-		return formatLines(player, List.of(line)).get(0);
-	}
 }

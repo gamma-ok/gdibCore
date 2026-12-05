@@ -25,7 +25,4 @@ public final class HeaderFooterManager {
 		return configuration.getFooter();
 	}
 
-	public boolean hasContent() {
-		return !getHeader().isEmpty() || !getFooter().isEmpty();
-	}
 }

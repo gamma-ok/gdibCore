@@ -1,6 +1,5 @@
 package me.gdib.core.modules.tab.packet.v1_8_R3;
 
-import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.TreeMap;

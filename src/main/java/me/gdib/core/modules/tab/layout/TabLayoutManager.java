@@ -61,43 +61,12 @@ public final class TabLayoutManager {
 		return config.isEnabled();
 	}
 
-	public boolean isValid() {
-		return config.isValid();
-	}
-
-	public TabLayoutFileConfig getConfig() {
-		return config;
-	}
-
 	// --------------------------------------------------
 	// Player sections
 	// --------------------------------------------------
 
 	public List<PlayerSection> getPlayerSections() {
 		return playerSections;
-	}
-
-	public PlayerSection getPlayerSection(String name) {
-
-		if (name == null || name.isBlank()) {
-			return null;
-		}
-
-		for (PlayerSection section : playerSections) {
-			if (section.getName().equalsIgnoreCase(name)) {
-				return section;
-			}
-		}
-
-		return null;
-	}
-
-	public boolean hasPlayerSection(String name) {
-		return getPlayerSection(name) != null;
-	}
-
-	public int getPlayerSectionCount() {
-		return playerSections.size();
 	}
 
 	// --------------------------------------------------
@@ -117,26 +86,9 @@ public final class TabLayoutManager {
 		return false;
 	}
 
-	public PlayerSection getPlayerSectionForSlot(int position) {
-
-		for (PlayerSection section : playerSections) {
-			for (TabLayoutFileConfig.SlotRange range : section.getRanges()) {
-				if (range.contains(position)) {
-					return section;
-				}
-			}
-		}
-
-		return null;
-	}
-
 	// --------------------------------------------------
 	// Pages
 	// --------------------------------------------------
-
-	public List<Page> getPages() {
-		return pages;
-	}
 
 	public Page getCurrentPage() {
 
@@ -147,41 +99,6 @@ public final class TabLayoutManager {
 		return pages.get(activePageIndex);
 	}
 
-	public Page getPage(String id) {
-
-		if (id == null || id.isBlank()) {
-			return null;
-		}
-
-		for (Page page : pages) {
-			if (page.getId().equalsIgnoreCase(id)) {
-				return page;
-			}
-		}
-
-		return null;
-	}
-
-	public int getPageCount() {
-		return pages.size();
-	}
-
-	public int getActivePageIndex() {
-		return activePageIndex;
-	}
-
-	public boolean hasPages() {
-		return !pages.isEmpty();
-	}
-
-	/**
-	 * Advances to the next page.
-	 *
-	 * The page index is shared by all viewers because it is maintained by this
-	 * single manager instance.
-	 *
-	 * @return true if the active page changed.
-	 */
 	public boolean advancePage() {
 
 		if (pages.size() <= 1) {
@@ -197,33 +114,12 @@ public final class TabLayoutManager {
 		return true;
 	}
 
-	public boolean setActivePage(String id) {
-
-		if (id == null || id.isBlank()) {
-			return false;
-		}
-
-		for (int index = 0; index < pages.size(); index++) {
-
-			if (pages.get(index).getId().equalsIgnoreCase(id)) {
-				activePageIndex = index;
-				return true;
-			}
-		}
-
-		return false;
-	}
-
 	// --------------------------------------------------
 	// Reserved positions
 	// --------------------------------------------------
 
 	public boolean isReservedSlot(int position) {
 		return reservedSlots.contains(position);
-	}
-
-	public Set<Integer> getReservedSlots() {
-		return reservedSlots;
 	}
 
 	// --------------------------------------------------

@@ -185,32 +185,14 @@ public final class V1_8_R3TabPlayerInfoManager {
 		return viewerNames != null && viewerNames.containsKey(targetId);
 	}
 
-	public String getDisplayName(UUID viewerId, UUID targetId) {
-
-		ensureMainThread();
-
-		validateUUIDs(viewerId, targetId);
-
-		Map<UUID, String> viewerNames = registeredNames.get(viewerId);
-
-		if (viewerNames == null || !viewerNames.containsKey(targetId)) {
-			return null;
-		}
-
-		return viewerNames.get(targetId);
-	}
-
 	/**
-	 * Returns a read-only snapshot of registered display names.
+	 * Returns a read-only snapshot of the registered display names for a viewer.
 	 */
 	public Map<UUID, String> getRegisteredNames(UUID viewerId) {
-
 		ensureMainThread();
-
 		Objects.requireNonNull(viewerId, "Viewer UUID cannot be null");
 
 		Map<UUID, String> viewerNames = registeredNames.get(viewerId);
-
 		if (viewerNames == null) {
 			return Collections.emptyMap();
 		}
@@ -218,23 +200,7 @@ public final class V1_8_R3TabPlayerInfoManager {
 		return Collections.unmodifiableMap(new LinkedHashMap<>(viewerNames));
 	}
 
-	public int getRegisteredCount(UUID viewerId) {
-
-		ensureMainThread();
-
-		Objects.requireNonNull(viewerId, "Viewer UUID cannot be null");
-
-		Map<UUID, String> viewerNames = registeredNames.get(viewerId);
-
-		return viewerNames == null ? 0 : viewerNames.size();
-	}
-
-	// =====================================================
-	// VALIDATION
-	// =====================================================
-
 	private void validateUUIDs(UUID viewerId, UUID targetId) {
-
 		Objects.requireNonNull(viewerId, "Viewer UUID cannot be null");
 		Objects.requireNonNull(targetId, "Target UUID cannot be null");
 	}

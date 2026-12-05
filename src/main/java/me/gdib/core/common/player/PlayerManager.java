@@ -11,92 +11,80 @@ import org.bukkit.entity.Player;
 
 public final class PlayerManager {
 
-    // =========================================================
-    // PLAYER LOOKUP
-    // =========================================================
+	// =========================================================
+	// PLAYER LOOKUP
+	// =========================================================
 
-    public Optional<Player> getPlayer(UUID playerId) {
-        ensureMainThread();
+	public Optional<Player> getPlayer(UUID playerId) {
+		ensureMainThread();
 
-        if (playerId == null) {
-            throw new IllegalArgumentException(
-                    "Player UUID cannot be null"
-            );
-        }
+		if (playerId == null) {
+			throw new IllegalArgumentException("Player UUID cannot be null");
+		}
 
-        return Optional.ofNullable(
-                Bukkit.getPlayer(playerId)
-        );
-    }
+		return Optional.ofNullable(Bukkit.getPlayer(playerId));
+	}
 
-    public Optional<Player> getPlayer(String playerName) {
-        ensureMainThread();
+	public Optional<Player> getPlayer(String playerName) {
+		ensureMainThread();
 
-        if (playerName == null || playerName.trim().isEmpty()) {
-            throw new IllegalArgumentException(
-                    "Player name cannot be null or empty"
-            );
-        }
+		if (playerName == null || playerName.trim().isEmpty()) {
+			throw new IllegalArgumentException("Player name cannot be null or empty");
+		}
 
-        return Optional.ofNullable(
-                Bukkit.getPlayerExact(playerName)
-        );
-    }
+		return Optional.ofNullable(Bukkit.getPlayerExact(playerName));
+	}
 
-    // =========================================================
-    // PLAYER STATUS
-    // =========================================================
+	// =========================================================
+	// PLAYER STATUS
+	// =========================================================
 
-    public boolean isOnline(UUID playerId) {
-        return getPlayer(playerId).isPresent();
-    }
+	public boolean isOnline(UUID playerId) {
+		return getPlayer(playerId).isPresent();
+	}
 
-    public boolean isOnline(String playerName) {
-        return getPlayer(playerName).isPresent();
-    }
+	public boolean isOnline(String playerName) {
+		return getPlayer(playerName).isPresent();
+	}
 
-    // =========================================================
-    // ONLINE PLAYERS
-    // =========================================================
+	// =========================================================
+	// ONLINE PLAYERS
+	// =========================================================
 
-    public Collection<Player> getOnlinePlayers() {
-        ensureMainThread();
+	public Collection<Player> getOnlinePlayers() {
+		ensureMainThread();
 
-        List<Player> onlinePlayers = new ArrayList<>(
-                Bukkit.getOnlinePlayers()
-        );
+		List<Player> onlinePlayers = new ArrayList<>(Bukkit.getOnlinePlayers());
 
-        return Collections.unmodifiableList(onlinePlayers);
-    }
+		return Collections.unmodifiableList(onlinePlayers);
+	}
 
-    public int getOnlineCount() {
-        ensureMainThread();
+	public int getOnlineCount() {
+		ensureMainThread();
 
-        return Bukkit.getOnlinePlayers().size();
-    }
+		return Bukkit.getOnlinePlayers().size();
+	}
 
-    public List<String> getOnlinePlayerNames() {
-        ensureMainThread();
+	public List<String> getOnlinePlayerNames() {
+		ensureMainThread();
 
-        List<String> names = new ArrayList<>();
+		List<String> names = new ArrayList<>();
 
-        for (Player player : Bukkit.getOnlinePlayers()) {
-            names.add(player.getName());
-        }
+		for (Player player : Bukkit.getOnlinePlayers()) {
+			names.add(player.getName());
+		}
 
-        return Collections.unmodifiableList(names);
-    }
+		return Collections.unmodifiableList(names);
+	}
 
-    // =========================================================
-    // THREAD VALIDATION
-    // =========================================================
+	// =========================================================
+	// THREAD VALIDATION
+	// =========================================================
 
-    private void ensureMainThread() {
-        if (!Bukkit.isPrimaryThread()) {
-            throw new IllegalStateException(
-                    "PlayerManager operations must be executed "
-                            + "on the main server thread."
-            );
-        }
-    }
+	private void ensureMainThread() {
+		if (!Bukkit.isPrimaryThread()) {
+			throw new IllegalStateException(
+					"PlayerManager operations must be executed " + "on the main server thread.");
+		}
+	}
 }

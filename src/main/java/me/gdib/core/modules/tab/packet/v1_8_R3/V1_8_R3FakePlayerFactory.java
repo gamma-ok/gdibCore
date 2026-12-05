@@ -16,55 +16,32 @@ import net.minecraft.server.v1_8_R3.WorldServer;
 
 public final class V1_8_R3FakePlayerFactory {
 
-    /**
-     * Creates a fake EntityPlayer using the viewer's world.
-     *
-     * @param viewer player who will receive the TAB entries
-     * @param profile fake player profile
-     * @return generated EntityPlayer
-     */
-    public EntityPlayer create(
-            Player viewer,
-            GameProfile profile
-    ) {
-        Objects.requireNonNull(
-                viewer,
-                "Viewer cannot be null"
-        );
+	/**
+	 * Creates a fake EntityPlayer using the viewer's world.
+	 *
+	 * @param viewer  player who will receive the TAB entries
+	 * @param profile fake player profile
+	 * @return generated EntityPlayer
+	 */
+	public EntityPlayer create(Player viewer, GameProfile profile) {
+		Objects.requireNonNull(viewer, "Viewer cannot be null");
 
-        Objects.requireNonNull(
-                profile,
-                "GameProfile cannot be null"
-        );
+		Objects.requireNonNull(profile, "GameProfile cannot be null");
 
-        if (!Bukkit.isPrimaryThread()) {
-            throw new IllegalStateException(
-                    "Fake players must be created on the main thread."
-            );
-        }
+		if (!Bukkit.isPrimaryThread()) {
+			throw new IllegalStateException("Fake players must be created on the main thread.");
+		}
 
-        if (!viewer.isOnline()) {
-            throw new IllegalArgumentException(
-                    "Viewer must be online."
-            );
-        }
+		if (!viewer.isOnline()) {
+			throw new IllegalArgumentException("Viewer must be online.");
+		}
 
-        MinecraftServer server = (
-                (CraftServer) Bukkit.getServer()
-        ).getServer();
+		MinecraftServer server = ((CraftServer) Bukkit.getServer()).getServer();
 
-        WorldServer world = (
-                (CraftWorld) viewer.getWorld()
-        ).getHandle();
+		WorldServer world = ((CraftWorld) viewer.getWorld()).getHandle();
 
-        PlayerInteractManager interactManager =
-                new PlayerInteractManager(world);
+		PlayerInteractManager interactManager = new PlayerInteractManager(world);
 
-        return new EntityPlayer(
-                server,
-                world,
-                profile,
-                interactManager
-        );
-    }
+		return new EntityPlayer(server, world, profile, interactManager);
+	}
 }

@@ -10,79 +10,70 @@ import me.gdib.core.common.config.CoreConfig;
 
 public final class MessageManager {
 
-    private final CoreConfig coreConfig;
+	private final CoreConfig coreConfig;
 
-    public MessageManager(CoreConfig coreConfig) {
-        this.coreConfig = Objects.requireNonNull(
-                coreConfig,
-                "CoreConfig cannot be null"
-        );
-    }
+	public MessageManager(CoreConfig coreConfig) {
+		this.coreConfig = Objects.requireNonNull(coreConfig, "CoreConfig cannot be null");
+	}
 
-    // =========================================================
-    // MESSAGE FORMATTING
-    // =========================================================
+	// =========================================================
+	// MESSAGE FORMATTING
+	// =========================================================
 
-    public String format(String message) {
-        Objects.requireNonNull(message, "Message cannot be null");
+	public String format(String message) {
+		Objects.requireNonNull(message, "Message cannot be null");
 
-        return ChatColor.translateAlternateColorCodes('&', message);
-    }
+		return ChatColor.translateAlternateColorCodes('&', message);
+	}
 
-    public String getPrefix() {
-        return format(coreConfig.getPrefix());
-    }
+	public String getPrefix() {
+		return format(coreConfig.getPrefix());
+	}
 
-    // =========================================================
-    // PLAYER MESSAGES
-    // =========================================================
+	// =========================================================
+	// PLAYER MESSAGES
+	// =========================================================
 
-    public void send(Player player, String message) {
-        ensureMainThread();
+	public void send(Player player, String message) {
+		ensureMainThread();
 
-        Objects.requireNonNull(player, "Player cannot be null");
+		Objects.requireNonNull(player, "Player cannot be null");
 
-        player.sendMessage(format(message));
-    }
+		player.sendMessage(format(message));
+	}
 
-    public void sendPrefixed(Player player, String message) {
-        ensureMainThread();
+	public void sendPrefixed(Player player, String message) {
+		ensureMainThread();
 
-        Objects.requireNonNull(player, "Player cannot be null");
+		Objects.requireNonNull(player, "Player cannot be null");
 
-        player.sendMessage(
-                getPrefix() + " " + format(message)
-        );
-    }
+		player.sendMessage(getPrefix() + " " + format(message));
+	}
 
-    // =========================================================
-    // BROADCAST MESSAGES
-    // =========================================================
+	// =========================================================
+	// BROADCAST MESSAGES
+	// =========================================================
 
-    public void broadcast(String message) {
-        ensureMainThread();
+	public void broadcast(String message) {
+		ensureMainThread();
 
-        Bukkit.broadcastMessage(format(message));
-    }
+		Bukkit.broadcastMessage(format(message));
+	}
 
-    public void broadcastPrefixed(String message) {
-        ensureMainThread();
+	public void broadcastPrefixed(String message) {
+		ensureMainThread();
 
-        Bukkit.broadcastMessage(
-                getPrefix() + " " + format(message)
-        );
-    }
+		Bukkit.broadcastMessage(getPrefix() + " " + format(message));
+	}
 
-    // =========================================================
-    // THREAD VALIDATION
-    // =========================================================
+	// =========================================================
+	// THREAD VALIDATION
+	// =========================================================
 
-    private void ensureMainThread() {
-        if (!Bukkit.isPrimaryThread()) {
-            throw new IllegalStateException(
-                    "MessageManager operations must be executed "
-                            + "on the main server thread."
-            );
-        }
-    }
+	private void ensureMainThread() {
+		if (!Bukkit.isPrimaryThread()) {
+			throw new IllegalStateException(
+					"MessageManager operations must be executed " + "on the main server thread.");
+		}
+	}
 }

@@ -214,27 +214,14 @@ public final class V1_8_R3TabLayoutSynchronizer {
 		return synchronizedEntries.containsKey(viewerId);
 	}
 
-	public int getSynchronizedEntryCount(UUID viewerId) {
-
-		ensureMainThread();
-
-		Objects.requireNonNull(viewerId, "Viewer UUID cannot be null");
-
-		Map<Integer, String> viewerEntries = synchronizedEntries.get(viewerId);
-
-		return viewerEntries == null ? 0 : viewerEntries.size();
-	}
-
 	/**
-	 * Generates a signature to detect changes in an entry.
+	 * Generates a stable signature to detect changes in a layout entry.
 	 */
 	private String createSignature(TabLayoutEntry entry) {
-
 		StringBuilder signature = new StringBuilder();
-
 		signature.append(entry.getType().name());
 
-		if (entry.isText()) {
+		if (entry.getType() == TabLayoutEntry.Type.TEXT) {
 			appendValue(signature, entry.getText());
 		}
 
@@ -242,7 +229,6 @@ public final class V1_8_R3TabLayoutSynchronizer {
 	}
 
 	private void appendValue(StringBuilder builder, String value) {
-
 		if (value == null) {
 			builder.append("-1:");
 			return;

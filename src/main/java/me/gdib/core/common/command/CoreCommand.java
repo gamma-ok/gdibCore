@@ -2,11 +2,11 @@ package me.gdib.core.common.command;
 
 public interface CoreCommand {
 
-    String getName();
+	String getName();
 
-    String getDescription();
+	String getDescription();
 
-    String getUsage();
+	String getUsage();
 
-    CommandResult execute(CommandContext context);
+	CommandResult execute(CommandContext context);
 }

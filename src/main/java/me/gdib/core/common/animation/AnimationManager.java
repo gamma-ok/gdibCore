@@ -1,7 +1,6 @@
 package me.gdib.core.common.animation;
 
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -11,145 +10,113 @@ import me.gdib.core.common.scheduler.SchedulerManager;
 
 public final class AnimationManager {
 
-    private final SchedulerManager schedulerManager;
-    private final Map<String, Integer> animations;
+	private final SchedulerManager schedulerManager;
+	private final Map<String, Integer> animations;
 
-    public AnimationManager(SchedulerManager schedulerManager) {
-        this.schedulerManager = Objects.requireNonNull(
-                schedulerManager,
-                "SchedulerManager cannot be null"
-        );
+	public AnimationManager(SchedulerManager schedulerManager) {
+		this.schedulerManager = Objects.requireNonNull(schedulerManager, "SchedulerManager cannot be null");
 
-        this.animations = new LinkedHashMap<>();
-    }
+		this.animations = new LinkedHashMap<>();
+	}
 
-    // =========================================================
-    // ANIMATION MANAGEMENT
-    // =========================================================
+	// =========================================================
+	// ANIMATION MANAGEMENT
+	// =========================================================
 
-    public synchronized void start(
-            String name,
-            Runnable animation,
-            long periodTicks
-    ) {
-        validateName(name);
+	public synchronized void start(String name, Runnable animation, long periodTicks) {
+		start(name, animation, 0L, periodTicks);
+	}
 
-        Objects.requireNonNull(animation, "Animation cannot be null");
+	public synchronized void start(String name, Runnable animation, long delayTicks, long periodTicks) {
+		validateName(name);
 
-        if (periodTicks <= 0) {
-            throw new IllegalArgumentException(
-                    "Animation period must be greater than zero"
-            );
-        }
+		Objects.requireNonNull(animation, "Animation cannot be null");
 
-        if (isRunning(name)) {
-            throw new IllegalStateException(
-                    "Animation is already running: " + name
-            );
-        }
+		if (delayTicks < 0) {
+			throw new IllegalArgumentException("Animation delay cannot be negative");
+		}
 
-        int taskId = schedulerManager.runTimer(
-                animation,
-                0L,
-                periodTicks
-        );
+		if (periodTicks <= 0) {
+			throw new IllegalArgumentException("Animation period must be greater than zero");
+		}
 
-        animations.put(name, taskId);
-    }
+		if (isRunning(name)) {
+			throw new IllegalStateException("Animation is already running: " + name);
+		}
 
-    public synchronized void stop(String name) {
-        validateName(name);
+		int taskId = schedulerManager.runTimer(animation, delayTicks, periodTicks);
 
-        Integer taskId = animations.remove(name);
+		animations.put(name, taskId);
+	}
 
-        if (taskId != null) {
-            schedulerManager.cancelTask(taskId);
-        }
-    }
+	public synchronized void stop(String name) {
+		validateName(name);
 
-    public synchronized boolean isRunning(String name) {
-        validateName(name);
+		Integer taskId = animations.remove(name);
 
-        Integer taskId = animations.get(name);
+		if (taskId != null) {
+			schedulerManager.cancelTask(taskId);
+		}
+	}
 
-        if (taskId == null) {
-            return false;
-        }
+	public synchronized boolean isRunning(String name) {
+		validateName(name);
 
-        boolean active = schedulerManager.isActive(taskId);
+		Integer taskId = animations.get(name);
 
-        if (!active) {
-            animations.remove(name);
-        }
+		if (taskId == null) {
+			return false;
+		}
 
-        return active;
-    }
+		boolean active = schedulerManager.isActive(taskId);
 
-    // =========================================================
-    // INFORMATION
-    // =========================================================
+		if (!active) {
+			animations.remove(name);
+		}
 
-    public synchronized int getAnimationCount() {
-        removeInactiveAnimations();
+		return active;
+	}
 
-        return animations.size();
-    }
+	// =========================================================
+	// CLEANUP
+	// =========================================================
 
-    private void removeInactiveAnimations() {
-        Iterator<Map.Entry<String, Integer>> iterator =
-                animations.entrySet().iterator();
+	public synchronized void stopAll() {
+		List<Integer> taskIds = new ArrayList<>(animations.values());
 
-        while (iterator.hasNext()) {
-            Map.Entry<String, Integer> entry = iterator.next();
+		// Clear the registry before attempting cancellation.
+		animations.clear();
 
-            if (!schedulerManager.isActive(entry.getValue())) {
-                iterator.remove();
-            }
-        }
-    }
+		RuntimeException firstException = null;
 
-    // =========================================================
-    // CLEANUP
-    // =========================================================
+		for (Integer taskId : taskIds) {
+			try {
+				schedulerManager.cancelTask(taskId);
+			} catch (RuntimeException exception) {
+				if (firstException == null) {
+					firstException = exception;
+				} else {
+					firstException.addSuppressed(exception);
+				}
+			}
+		}
 
-    public synchronized void stopAll() {
-        List<Integer> taskIds = new ArrayList<>(animations.values());
+		if (firstException != null) {
+			throw firstException;
+		}
+	}
 
-        // Clear the registry before attempting cancellation.
-        animations.clear();
+	public synchronized void clear() {
+		stopAll();
+	}
 
-        RuntimeException firstException = null;
+	// =========================================================
+	// VALIDATION
+	// =========================================================
 
-        for (Integer taskId : taskIds) {
-            try {
-                schedulerManager.cancelTask(taskId);
-            } catch (RuntimeException exception) {
-                if (firstException == null) {
-                    firstException = exception;
-                } else {
-                    firstException.addSuppressed(exception);
-                }
-            }
-        }
-
-        if (firstException != null) {
-            throw firstException;
-        }
-    }
-
-    public synchronized void clear() {
-        stopAll();
-    }
-
-    // =========================================================
-    // VALIDATION
-    // =========================================================
-
-    private void validateName(String name) {
-        if (name == null || name.trim().isEmpty()) {
-            throw new IllegalArgumentException(
-                    "Animation name cannot be null or empty"
-            );
-        }
-    }
+	private void validateName(String name) {
+		if (name == null || name.trim().isEmpty()) {
+			throw new IllegalArgumentException("Animation name cannot be null or empty");
+		}
+	}
 }

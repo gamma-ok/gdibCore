@@ -9,82 +9,67 @@ import me.gdib.core.common.config.CoreConfig;
 
 public final class PermissionManager {
 
-    private final CoreConfig coreConfig;
+	private final CoreConfig coreConfig;
 
-    public PermissionManager(CoreConfig coreConfig) {
-        this.coreConfig = Objects.requireNonNull(
-                coreConfig,
-                "CoreConfig cannot be null"
-        );
-    }
+	public PermissionManager(CoreConfig coreConfig) {
+		this.coreConfig = Objects.requireNonNull(coreConfig, "CoreConfig cannot be null");
+	}
 
-    // =========================================================
-    // PERMISSION CHECKS
-    // =========================================================
+	// =========================================================
+	// PERMISSION CHECKS
+	// =========================================================
 
-    public boolean hasPermission(
-            CommandSender sender,
-            String permission
-    ) {
-        if (sender == null || permission == null
-                || permission.trim().isEmpty()) {
-            return false;
-        }
+	public boolean hasPermission(CommandSender sender, String permission) {
+		if (sender == null || permission == null || permission.trim().isEmpty()) {
+			return false;
+		}
 
-        return sender.hasPermission(permission);
-    }
+		return sender.hasPermission(permission);
+	}
 
-    public boolean hasAllPermissions(
-            CommandSender sender,
-            String... permissions
-    ) {
-        if (sender == null || permissions == null) {
-            return false;
-        }
+	public boolean hasAllPermissions(CommandSender sender, String... permissions) {
+		if (sender == null || permissions == null) {
+			return false;
+		}
 
-        for (String permission : permissions) {
-            if (!hasPermission(sender, permission)) {
-                return false;
-            }
-        }
+		for (String permission : permissions) {
+			if (!hasPermission(sender, permission)) {
+				return false;
+			}
+		}
 
-        return true;
-    }
+		return true;
+	}
 
-    public boolean hasAnyPermission(
-            CommandSender sender,
-            String... permissions
-    ) {
-        if (sender == null || permissions == null) {
-            return false;
-        }
+	public boolean hasAnyPermission(CommandSender sender, String... permissions) {
+		if (sender == null || permissions == null) {
+			return false;
+		}
 
-        for (String permission : permissions) {
-            if (hasPermission(sender, permission)) {
-                return true;
-            }
-        }
+		for (String permission : permissions) {
+			if (hasPermission(sender, permission)) {
+				return true;
+			}
+		}
 
-        return false;
-    }
+		return false;
+	}
 
-    // =========================================================
-    // PERMISSION MESSAGES
-    // =========================================================
+	// =========================================================
+	// PERMISSION MESSAGES
+	// =========================================================
 
-    public String getPermissionMessage() {
-        return coreConfig.getNoPermissionMessage();
-    }
+	public String getPermissionMessage() {
+		return coreConfig.getNoPermissionMessage();
+	}
 
-    public void sendPermissionMessage(CommandSender sender) {
-        if (sender == null) {
-            return;
-        }
+	public void sendPermissionMessage(CommandSender sender) {
+		if (sender == null) {
+			return;
+		}
 
-        String message = getPermissionMessage();
+		String message = getPermissionMessage();
 
-        sender.sendMessage(
-                ChatColor.translateAlternateColorCodes('&', message)
-        );
-    }
+		sender.sendMessage(ChatColor.translateAlternateColorCodes('&', message));
+	}
 }
