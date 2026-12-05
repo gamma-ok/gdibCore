@@ -15,103 +15,132 @@ import me.gdib.core.modules.tab.layout.model.TabPlayerAssignment;
 
 public final class TabPlayerAutoAssignmentManager {
 
-    private static final int MAX_SLOTS = 80;
+	private final TabLayoutManager layoutManager;
+	private final TabPlayerAssignmentManager assignmentManager;
 
-    private final TabLayoutManager layoutManager;
-    private final TabPlayerAssignmentManager assignmentManager;
+	public TabPlayerAutoAssignmentManager(TabLayoutManager layoutManager,
+			TabPlayerAssignmentManager assignmentManager) {
 
-    public TabPlayerAutoAssignmentManager(
-            TabLayoutManager layoutManager,
-            TabPlayerAssignmentManager assignmentManager
-    ) {
-        this.layoutManager = Objects.requireNonNull(
-                layoutManager,
-                "TabLayoutManager cannot be null"
-        );
+		this.layoutManager = Objects.requireNonNull(layoutManager, "TabLayoutManager cannot be null");
 
-        this.assignmentManager = Objects.requireNonNull(
-                assignmentManager,
-                "TabPlayerAssignmentManager cannot be null"
-        );
-    }
+		this.assignmentManager = Objects.requireNonNull(assignmentManager, "TabPlayerAssignmentManager cannot be null");
+	}
 
-    public Map<Integer, UUID> calculateAssignments(
-            Collection<UUID> onlinePlayers
-    ) {
-        Objects.requireNonNull(
-                onlinePlayers,
-                "Online players cannot be null"
-        );
+	/**
+	 * Calculates manual and automatic player positions.
+	 *
+	 * This legacy UUID-based manager does not resolve player sections. Automatic
+	 * positions are restricted to configured player slots.
+	 *
+	 * @param onlinePlayers online player UUIDs
+	 * @return slot-to-player assignments
+	 */
+	public Map<Integer, UUID> calculateAssignments(Collection<UUID> onlinePlayers) {
 
-        Map<Integer, UUID> result = new LinkedHashMap<>();
+		Objects.requireNonNull(onlinePlayers, "Online players cannot be null");
 
-        if (!layoutManager.isEnabled()) {
-            return Collections.unmodifiableMap(result);
-        }
+		Map<Integer, UUID> result = new LinkedHashMap<>();
 
-        Set<UUID> onlinePlayerIds = new LinkedHashSet<>();
+		if (!layoutManager.isEnabled()) {
+			return Collections.unmodifiableMap(result);
+		}
 
-        for (UUID playerId : onlinePlayers) {
-            if (playerId != null) {
-                onlinePlayerIds.add(playerId);
-            }
-        }
+		// 1. Collect unique online player UUIDs.
+		Set<UUID> onlinePlayerIds = new LinkedHashSet<>();
 
-        // Include online players with manual assignments.
-        for (TabPlayerAssignment assignment :
-                assignmentManager.getAssignments().values()) {
+		for (UUID playerId : onlinePlayers) {
 
-            UUID playerId = assignment.getPlayerId();
+			if (playerId != null) {
+				onlinePlayerIds.add(playerId);
+			}
+		}
 
-            if (onlinePlayerIds.contains(playerId)) {
-                result.put(assignment.getSlot(), playerId);
-            }
-        }
+		// 2. Preserve valid manual position assignments.
+		for (TabPlayerAssignment assignment : assignmentManager.getAssignments().values()) {
 
-        // Identify players who still need an automatic position.
-        List<UUID> unassignedPlayers = new ArrayList<>();
+			UUID playerId = assignment.getPlayerId();
+			int slot = assignment.getSlot();
 
-        for (UUID playerId : onlinePlayerIds) {
-            if (!assignmentManager.isPlayerAssigned(playerId)) {
-                unassignedPlayers.add(playerId);
-            }
-        }
+			if (!onlinePlayerIds.contains(playerId)) {
+				continue;
+			}
 
-        // Fill available positions without overriding reserved slots.
-        int nextPlayerIndex = 0;
+			if (!isValidPosition(slot) || layoutManager.isReservedSlot(slot)) {
+				continue;
+			}
 
-        for (int slot = 1;
-                slot <= MAX_SLOTS && nextPlayerIndex < unassignedPlayers.size();
-                slot++) {
+			if (result.containsKey(slot)) {
+				continue;
+			}
 
-            if (layoutManager.hasSlot(slot)) {
-                continue;
-            }
+			result.put(slot, playerId);
+		}
 
-            if (assignmentManager.isSlotOccupied(slot)) {
-                continue;
-            }
+		// 3. Identify players who still need an automatic position.
+		List<UUID> unassignedPlayers = new ArrayList<>();
 
-            UUID playerId = unassignedPlayers.get(nextPlayerIndex);
+		for (UUID playerId : onlinePlayerIds) {
 
-            result.put(slot, playerId);
-            nextPlayerIndex++;
-        }
+			if (!result.containsValue(playerId)) {
+				unassignedPlayers.add(playerId);
+			}
+		}
 
-        return Collections.unmodifiableMap(result);
-    }
+		// 4. Fill available configured player positions.
+		int nextPlayerIndex = 0;
 
-    public int getUnassignedPlayerCount(
-            Collection<UUID> onlinePlayers
-    ) {
-        Objects.requireNonNull(
-                onlinePlayers,
-                "Online players cannot be null"
-        );
+		for (int slot = 1; slot <= layoutManager.getSlotCount() && nextPlayerIndex < unassignedPlayers.size(); slot++) {
 
-        Map<Integer, UUID> assignments =
-                calculateAssignments(onlinePlayers);
+			// Automatic positions must belong to a player section.
+			if (!layoutManager.isPlayerSlot(slot)) {
+				continue;
+			}
 
-        return Math.max(0, onlinePlayers.size() - assignments.size());
-    }
+			// Fixed page positions are always reserved.
+			if (layoutManager.isReservedSlot(slot)) {
+				continue;
+			}
+
+			// Preserve manual slot reservations.
+			if (assignmentManager.isSlotOccupied(slot)) {
+				continue;
+			}
+
+			if (result.containsKey(slot)) {
+				continue;
+			}
+
+			UUID playerId = unassignedPlayers.get(nextPlayerIndex);
+
+			result.put(slot, playerId);
+			nextPlayerIndex++;
+		}
+
+		return Collections.unmodifiableMap(result);
+	}
+
+	/**
+	 * Returns the number of online players without an assigned position.
+	 */
+	public int getUnassignedPlayerCount(Collection<UUID> onlinePlayers) {
+
+		Objects.requireNonNull(onlinePlayers, "Online players cannot be null");
+
+		Set<UUID> uniquePlayers = new LinkedHashSet<>();
+
+		for (UUID playerId : onlinePlayers) {
+
+			if (playerId != null) {
+				uniquePlayers.add(playerId);
+			}
+		}
+
+		Map<Integer, UUID> assignments = calculateAssignments(uniquePlayers);
+
+		return Math.max(0, uniquePlayers.size() - assignments.size());
+	}
+
+	private boolean isValidPosition(int position) {
+		return position >= 1 && position <= layoutManager.getSlotCount();
+	}
 }

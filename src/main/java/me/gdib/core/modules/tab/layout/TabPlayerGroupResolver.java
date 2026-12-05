@@ -1,18 +1,17 @@
 package me.gdib.core.modules.tab.layout;
 
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.UUID;
 
 import org.bukkit.entity.Player;
 
-import me.gdib.core.modules.tab.layout.model.TabLayoutGroup;
+import me.gdib.core.modules.tab.layout.config.TabLayoutFileConfig.PlayerSection;
 import me.gdib.core.modules.tab.layout.model.TabPlayerGroupAssignment;
 import me.gdib.core.modules.tab.presentation.TabGroupMembershipProvider;
 
 public final class TabPlayerGroupResolver {
-
-	private static final String DEFAULT_GROUP = "_DEFAULT_";
 
 	private final TabLayoutManager layoutManager;
 	private final TabPlayerGroupAssignmentManager assignmentManager;
@@ -20,7 +19,6 @@ public final class TabPlayerGroupResolver {
 
 	public TabPlayerGroupResolver(TabLayoutManager layoutManager, TabPlayerGroupAssignmentManager assignmentManager,
 			TabGroupMembershipProvider membershipProvider) {
-
 		this.layoutManager = Objects.requireNonNull(layoutManager, "TabLayoutManager cannot be null");
 
 		this.assignmentManager = Objects.requireNonNull(assignmentManager,
@@ -30,71 +28,68 @@ public final class TabPlayerGroupResolver {
 	}
 
 	/**
-	 * Resolves the Layout section assigned to a player.
+	 * Resolves the player section assigned to a player.
 	 *
-	 * Manual assignments have priority. Otherwise, section permissions and
-	 * configured priorities are used.
+	 * Manual assignments have the highest priority. Otherwise, sections are
+	 * evaluated in configuration order. Sections without permissions are used as
+	 * fallbacks.
+	 *
+	 * @param player player whose section must be resolved
+	 * @return resolved player section, or null if none matches
 	 */
-	public TabLayoutGroup resolve(Player player) {
+	public PlayerSection resolve(Player player) {
 
 		Objects.requireNonNull(player, "Player cannot be null");
 
 		UUID playerId = player.getUniqueId();
 
-		// 1. Manual group assignment has the highest priority.
+		// 1. Manual section assignment has the highest priority.
 		TabPlayerGroupAssignment manualAssignment = assignmentManager.getAssignment(playerId);
 
 		if (manualAssignment != null) {
 
-			TabLayoutGroup assignedGroup = layoutManager.getGroup(manualAssignment.getGroupName());
+			PlayerSection assignedSection = layoutManager.getPlayerSection(manualAssignment.getGroupName());
 
-			if (assignedGroup != null) {
-				return assignedGroup;
+			if (assignedSection != null) {
+				return assignedSection;
 			}
 		}
 
-		// 2. Find the highest-priority matching Layout section.
-		TabLayoutGroup selectedGroup = null;
+		// 2. Resolve the first matching permission-based section.
+		List<PlayerSection> sections = layoutManager.getPlayerSections();
 
-		for (Map.Entry<String, TabLayoutGroup> entry : layoutManager.getGroups().entrySet()) {
+		PlayerSection fallbackSection = null;
 
-			TabLayoutGroup group = entry.getValue();
+		for (PlayerSection section : sections) {
 
-			// The default group is only a fallback.
-			if (group.getName().equalsIgnoreCase(DEFAULT_GROUP)) {
+			// Sections without permissions apply to everyone else.
+			if (!section.hasPermission()) {
+
+				if (fallbackSection == null) {
+					fallbackSection = section;
+				}
+
 				continue;
 			}
 
-			String permission = group.getPermission();
-
-			// Groups without a permission match every player.
-			boolean matches = permission == null || permission.isBlank() || player.hasPermission(permission);
-
-			if (!matches) {
-				continue;
-			}
-
-			if (selectedGroup == null || group.getPriority() > selectedGroup.getPriority()
-					|| (group.getPriority() == selectedGroup.getPriority()
-							&& group.getName().compareToIgnoreCase(selectedGroup.getName()) < 0)) {
-
-				selectedGroup = group;
+			// The first matching permission-based section wins.
+			if (player.hasPermission(section.getPermission())) {
+				return section;
 			}
 		}
 
-		if (selectedGroup != null) {
-			return selectedGroup;
-		}
-
-		// 3. Use the default group when no other section matches.
-		return layoutManager.getGroup(DEFAULT_GROUP);
+		// 3. Use the fallback section if no permission matched.
+		return fallbackSection;
 	}
 
 	/**
 	 * Returns the highest LuckPerms weight inherited by the player.
 	 *
-	 * This value is independent of the Layout section and manual presentation
+	 * This value is independent of the resolved player section and manual section
 	 * assignments.
+	 *
+	 * @param player player whose LuckPerms weight must be obtained
+	 * @return highest inherited weight, or 0 if unavailable
 	 */
 	public int getLuckPermsWeight(Player player) {
 
@@ -122,6 +117,12 @@ public final class TabPlayerGroupResolver {
 		return highestWeight;
 	}
 
+	/**
+	 * Checks whether the player has a valid resolved section.
+	 *
+	 * @param player player to check
+	 * @return true if a section was resolved
+	 */
 	public boolean hasResolvedGroup(Player player) {
 		return resolve(player) != null;
 	}

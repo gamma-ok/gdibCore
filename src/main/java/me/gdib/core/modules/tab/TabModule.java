@@ -34,7 +34,7 @@ import me.gdib.core.modules.tab.layout.TabPlayerGroupAssignmentManager;
 import me.gdib.core.modules.tab.layout.TabPlayerGroupAutoAssignmentManager;
 import me.gdib.core.modules.tab.layout.TabPlayerGroupResolver;
 
-import me.gdib.core.modules.tab.layout.config.TabLayoutConfig;
+import me.gdib.core.modules.tab.layout.config.TabLayoutFileConfig;
 import me.gdib.core.modules.tab.layout.listener.TabLayoutListener;
 
 import me.gdib.core.modules.tab.packet.TabLayoutPacketAdapter;
@@ -99,7 +99,7 @@ public final class TabModule extends AbstractModule {
 	private TabPlaceholderService tabPlaceholderService;
 
 	// Layout configuration.
-	private TabLayoutConfig layoutConfig;
+	private TabLayoutFileConfig layoutConfig;
 	private TabLayoutManager layoutManager;
 
 	// Layout player assignments.
@@ -202,11 +202,13 @@ public final class TabModule extends AbstractModule {
 		}
 
 		// 11. Initialize custom Layout if enabled.
-		layoutConfig = new TabLayoutConfig(tabConfig);
+		layoutConfig = new TabLayoutFileConfig(context);
 
 		if (layoutConfig.isEnabled()) {
 			initializeLayout(context);
 		} else {
+			context.getPlugin().getLogger().info("TAB Layout is disabled. Using standalone presentation.");
+
 			initializeStandalonePresentation(context);
 		}
 
@@ -392,7 +394,7 @@ public final class TabModule extends AbstractModule {
 		});
 
 		// 8. Initialize Layout updater.
-		layoutUpdater = new TabLayoutUpdater(context, layoutBuilder, layoutPacketAdapter, playerManager);
+		layoutUpdater = new TabLayoutUpdater(context, layoutManager, layoutBuilder, layoutPacketAdapter, playerManager);
 
 		// 9. Initialize Layout listener.
 		layoutListener = new TabLayoutListener(context, layoutUpdater);

@@ -14,8 +14,8 @@ import java.util.UUID;
 
 import org.bukkit.entity.Player;
 
-import me.gdib.core.modules.tab.layout.model.TabLayoutGroup;
-import me.gdib.core.modules.tab.layout.model.TabLayoutSlotRange;
+import me.gdib.core.modules.tab.layout.config.TabLayoutFileConfig.PlayerSection;
+import me.gdib.core.modules.tab.layout.config.TabLayoutFileConfig.SlotRange;
 import me.gdib.core.modules.tab.layout.model.TabPlayerAssignment;
 
 public final class TabPlayerGroupAutoAssignmentManager {
@@ -34,6 +34,15 @@ public final class TabPlayerGroupAutoAssignmentManager {
 		this.groupResolver = Objects.requireNonNull(groupResolver, "TabPlayerGroupResolver cannot be null");
 	}
 
+	/**
+	 * Calculates the TAB positions assigned to online players.
+	 *
+	 * Manual position assignments are preserved. Remaining players are sorted by
+	 * LuckPerms weight and assigned to their resolved player section.
+	 *
+	 * @param onlinePlayers online players
+	 * @return slot-to-player assignments
+	 */
 	public Map<Integer, UUID> calculateAssignments(Collection<? extends Player> onlinePlayers) {
 
 		Objects.requireNonNull(onlinePlayers, "Online players cannot be null");
@@ -44,36 +53,50 @@ public final class TabPlayerGroupAutoAssignmentManager {
 			return Collections.unmodifiableMap(result);
 		}
 
-		Set<Player> uniquePlayers = new LinkedHashSet<>();
+		// 1. Collect unique online players.
+		Map<UUID, Player> uniquePlayers = new LinkedHashMap<>();
 
 		for (Player player : onlinePlayers) {
 
-			if (player != null && player.isOnline()) {
-				uniquePlayers.add(player);
-			}
-		}
-
-		Set<UUID> manuallyAssignedPlayers = new LinkedHashSet<>();
-
-		// 1. Preserve manual position assignments.
-		for (TabPlayerAssignment assignment : assignmentManager.getAssignments().values()) {
-
-			UUID playerId = assignment.getPlayerId();
-
-			if (!isOnline(uniquePlayers, playerId)) {
+			if (player == null || !player.isOnline()) {
 				continue;
 			}
 
-			result.put(assignment.getSlot(), playerId);
+			uniquePlayers.putIfAbsent(player.getUniqueId(), player);
+		}
+
+		// 2. Preserve valid manual position assignments.
+		Set<UUID> manuallyAssignedPlayers = new LinkedHashSet<>();
+
+		for (TabPlayerAssignment assignment : assignmentManager.getAssignments().values()) {
+
+			UUID playerId = assignment.getPlayerId();
+			int slot = assignment.getSlot();
+
+			if (!uniquePlayers.containsKey(playerId)) {
+				continue;
+			}
+
+			// Manual player positions cannot occupy fixed page slots.
+			if (!isValidSlot(slot) || layoutManager.isReservedSlot(slot)) {
+				continue;
+			}
+
+			// Prevent slot collisions.
+			if (result.containsKey(slot)) {
+				continue;
+			}
+
+			result.put(slot, playerId);
 			manuallyAssignedPlayers.add(playerId);
 		}
 
-		// 2. Collect remaining players and their LuckPerms weights.
+		// 3. Collect players who still need an automatic position.
 		List<Player> playersToAssign = new ArrayList<>();
 
 		Map<UUID, Integer> playerWeights = new LinkedHashMap<>();
 
-		for (Player player : uniquePlayers) {
+		for (Player player : uniquePlayers.values()) {
 
 			UUID playerId = player.getUniqueId();
 
@@ -83,39 +106,42 @@ public final class TabPlayerGroupAutoAssignmentManager {
 
 			playersToAssign.add(player);
 
-			// Calculate each player's weight only once.
+			// Calculate each player's LuckPerms weight only once.
 			playerWeights.put(playerId, groupResolver.getLuckPermsWeight(player));
 		}
 
-		// 3. Sort by LuckPerms weight (highest first).
+		// 4. Sort by LuckPerms weight (highest first).
 		// UUID provides a deterministic tie-breaker.
 		playersToAssign.sort(Comparator.comparingInt((Player player) -> playerWeights.get(player.getUniqueId()))
 				.reversed().thenComparing(player -> player.getUniqueId().toString()));
 
-		// 4. Resolve each player's section and assign available positions.
+		// 5. Resolve each player's section and assign available positions.
 		for (Player player : playersToAssign) {
 
-			UUID playerId = player.getUniqueId();
+			PlayerSection section = groupResolver.resolve(player);
 
-			TabLayoutGroup group = groupResolver.resolve(player);
-
-			if (group == null) {
+			if (section == null) {
 				continue;
 			}
 
-			// 5. Search available positions across all group ranges.
-			for (TabLayoutSlotRange range : group.getRanges()) {
+			// 6. Search available positions across the section ranges.
+			for (SlotRange range : section.getRanges()) {
 
 				boolean assigned = false;
 
-				for (int slot = range.getStartSlot(); slot <= range.getEndSlot(); slot++) {
+				for (int slot = range.getStart(); slot <= range.getEnd(); slot++) {
 
-					// Fixed slots have priority over players.
-					if (layoutManager.hasSlot(slot)) {
+					// Ignore positions outside the configured capacity.
+					if (!isValidSlot(slot)) {
 						continue;
 					}
 
-					// Preserve manual slot reservations.
+					// Fixed page positions are reserved for custom content.
+					if (layoutManager.isReservedSlot(slot)) {
+						continue;
+					}
+
+					// Preserve manual position reservations.
 					if (assignmentManager.isSlotOccupied(slot)) {
 						continue;
 					}
@@ -125,7 +151,8 @@ public final class TabPlayerGroupAutoAssignmentManager {
 						continue;
 					}
 
-					result.put(slot, playerId);
+					result.put(slot, player.getUniqueId());
+
 					assigned = true;
 					break;
 				}
@@ -139,18 +166,19 @@ public final class TabPlayerGroupAutoAssignmentManager {
 		return Collections.unmodifiableMap(result);
 	}
 
-	private boolean isOnline(Set<Player> onlinePlayers, UUID playerId) {
-
-		for (Player player : onlinePlayers) {
-
-			if (player.getUniqueId().equals(playerId)) {
-				return true;
-			}
-		}
-
-		return false;
+	/**
+	 * Checks whether a slot belongs to the configured TAB capacity.
+	 */
+	private boolean isValidSlot(int slot) {
+		return slot >= 1 && slot <= layoutManager.getSlotCount();
 	}
 
+	/**
+	 * Returns the number of online players without an assigned position.
+	 *
+	 * @param onlinePlayers online players
+	 * @return number of unassigned players
+	 */
 	public int getUnassignedPlayerCount(Collection<? extends Player> onlinePlayers) {
 
 		Objects.requireNonNull(onlinePlayers, "Online players cannot be null");

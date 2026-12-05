@@ -1,132 +1,248 @@
 package me.gdib.core.modules.tab.layout;
 
 import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.Locale;
-import java.util.Map;
+import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 
-import me.gdib.core.modules.tab.layout.config.TabLayoutConfig;
-import me.gdib.core.modules.tab.layout.model.TabLayoutGroup;
-import me.gdib.core.modules.tab.layout.model.TabLayoutSlot;
-import me.gdib.core.modules.tab.layout.model.TabLayoutSlotRange;
+import me.gdib.core.modules.tab.layout.config.TabLayoutFileConfig;
+import me.gdib.core.modules.tab.layout.config.TabLayoutFileConfig.Page;
+import me.gdib.core.modules.tab.layout.config.TabLayoutFileConfig.PlayerSection;
 
 public final class TabLayoutManager {
 
-	private final TabLayoutConfig config;
+	private final TabLayoutFileConfig config;
 
-	private Map<Integer, TabLayoutSlot> slots;
-	private Map<String, TabLayoutGroup> groups;
+	private List<PlayerSection> playerSections;
+	private List<Page> pages;
 
-	public TabLayoutManager(TabLayoutConfig config) {
-		this.config = Objects.requireNonNull(config, "TabLayoutConfig cannot be null");
+	private Set<Integer> reservedSlots;
+
+	private int activePageIndex;
+
+	public TabLayoutManager(TabLayoutFileConfig config) {
+		this.config = Objects.requireNonNull(config, "TabLayoutFileConfig cannot be null");
+
+		this.activePageIndex = 0;
 
 		refresh();
 	}
 
+	/**
+	 * Refreshes the layout data from the loaded configuration.
+	 */
 	public void refresh() {
-		Map<Integer, TabLayoutSlot> newSlots = new LinkedHashMap<>();
 
-		for (TabLayoutSlot slot : config.getFixedSlots()) {
+		playerSections = Collections.unmodifiableList(config.getPlayerSections());
 
-			if (!isValidPosition(slot.getPosition())) {
-				throw new IllegalArgumentException(
-						"Fixed TAB slot " + slot.getPosition() + " exceeds the configured capacity.");
-			}
+		pages = Collections.unmodifiableList(config.getPages());
 
-			if (newSlots.putIfAbsent(slot.getPosition(), slot) != null) {
-				throw new IllegalArgumentException("Duplicate TAB layout position: " + slot.getPosition());
-			}
-		}
+		Set<Integer> newReservedSlots = new LinkedHashSet<>();
 
-		Map<String, TabLayoutGroup> newGroups = new LinkedHashMap<>();
-
-		for (TabLayoutGroup group : config.getGroups()) {
-
-			String key = group.getName().toLowerCase(Locale.ROOT);
-
-			if (newGroups.putIfAbsent(key, group) != null) {
-				throw new IllegalArgumentException("Duplicate TAB layout group: " + group.getName());
-			}
-
-			for (TabLayoutSlotRange range : group.getRanges()) {
-				if (!isValidPosition(range.getStartSlot()) || !isValidPosition(range.getEndSlot())) {
-					throw new IllegalArgumentException("TAB group '" + group.getName()
-							+ "' contains a range outside the " + "configured slot-count.");
-				}
+		// Every page reserves its configured positions.
+		for (Page page : pages) {
+			for (Integer position : page.getSlots().keySet()) {
+				newReservedSlots.add(position);
 			}
 		}
 
-		slots = Collections.unmodifiableMap(newSlots);
-		groups = Collections.unmodifiableMap(newGroups);
+		reservedSlots = Collections.unmodifiableSet(newReservedSlots);
+
+		// Keep the active page index within the available range.
+		if (pages.isEmpty()) {
+			activePageIndex = 0;
+		} else if (activePageIndex >= pages.size()) {
+			activePageIndex = 0;
+		}
 	}
 
 	public boolean isEnabled() {
 		return config.isEnabled();
 	}
 
-	public TabLayoutConfig getConfig() {
+	public boolean isValid() {
+		return config.isValid();
+	}
+
+	public TabLayoutFileConfig getConfig() {
 		return config;
 	}
+
+	// --------------------------------------------------
+	// Player sections
+	// --------------------------------------------------
+
+	public List<PlayerSection> getPlayerSections() {
+		return playerSections;
+	}
+
+	public PlayerSection getPlayerSection(String name) {
+
+		if (name == null || name.isBlank()) {
+			return null;
+		}
+
+		for (PlayerSection section : playerSections) {
+			if (section.getName().equalsIgnoreCase(name)) {
+				return section;
+			}
+		}
+
+		return null;
+	}
+
+	public boolean hasPlayerSection(String name) {
+		return getPlayerSection(name) != null;
+	}
+
+	public int getPlayerSectionCount() {
+		return playerSections.size();
+	}
+
+	// --------------------------------------------------
+	// Player slot ranges
+	// --------------------------------------------------
+
+	public boolean isPlayerSlot(int position) {
+
+		for (PlayerSection section : playerSections) {
+			for (TabLayoutFileConfig.SlotRange range : section.getRanges()) {
+				if (range.contains(position)) {
+					return true;
+				}
+			}
+		}
+
+		return false;
+	}
+
+	public PlayerSection getPlayerSectionForSlot(int position) {
+
+		for (PlayerSection section : playerSections) {
+			for (TabLayoutFileConfig.SlotRange range : section.getRanges()) {
+				if (range.contains(position)) {
+					return section;
+				}
+			}
+		}
+
+		return null;
+	}
+
+	// --------------------------------------------------
+	// Pages
+	// --------------------------------------------------
+
+	public List<Page> getPages() {
+		return pages;
+	}
+
+	public Page getCurrentPage() {
+
+		if (pages.isEmpty()) {
+			return null;
+		}
+
+		return pages.get(activePageIndex);
+	}
+
+	public Page getPage(String id) {
+
+		if (id == null || id.isBlank()) {
+			return null;
+		}
+
+		for (Page page : pages) {
+			if (page.getId().equalsIgnoreCase(id)) {
+				return page;
+			}
+		}
+
+		return null;
+	}
+
+	public int getPageCount() {
+		return pages.size();
+	}
+
+	public int getActivePageIndex() {
+		return activePageIndex;
+	}
+
+	public boolean hasPages() {
+		return !pages.isEmpty();
+	}
+
+	/**
+	 * Advances to the next page.
+	 *
+	 * The page index is shared by all viewers because it is maintained by this
+	 * single manager instance.
+	 *
+	 * @return true if the active page changed.
+	 */
+	public boolean advancePage() {
+
+		if (pages.size() <= 1) {
+			return false;
+		}
+
+		activePageIndex++;
+
+		if (activePageIndex >= pages.size()) {
+			activePageIndex = 0;
+		}
+
+		return true;
+	}
+
+	public boolean setActivePage(String id) {
+
+		if (id == null || id.isBlank()) {
+			return false;
+		}
+
+		for (int index = 0; index < pages.size(); index++) {
+
+			if (pages.get(index).getId().equalsIgnoreCase(id)) {
+				activePageIndex = index;
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	// --------------------------------------------------
+	// Reserved positions
+	// --------------------------------------------------
+
+	public boolean isReservedSlot(int position) {
+		return reservedSlots.contains(position);
+	}
+
+	public Set<Integer> getReservedSlots() {
+		return reservedSlots;
+	}
+
+	// --------------------------------------------------
+	// General layout settings
+	// --------------------------------------------------
 
 	public int getSlotCount() {
 		return config.getSlotCount();
 	}
 
-	public boolean isValidPosition(int position) {
-		return position >= 1 && position <= config.getSlotCount();
+	public boolean isRotationEnabled() {
+		return config.isRotationEnabled() && pages.size() > 1;
 	}
 
-	public TabLayoutSlot getSlot(int position) {
-		return slots.get(position);
+	public int getRotationInterval() {
+		return config.getRotationInterval();
 	}
 
-	public TabLayoutGroup getGroup(String name) {
-		if (name == null) {
-			return null;
-		}
-
-		return groups.get(name.toLowerCase(Locale.ROOT));
-	}
-
-	public TabLayoutGroup getGroupForSlot(int position) {
-		TabLayoutGroup selectedGroup = null;
-
-		for (TabLayoutGroup group : groups.values()) {
-
-			if (!group.containsSlot(position)) {
-				continue;
-			}
-
-			if (selectedGroup == null || group.getPriority() > selectedGroup.getPriority()) {
-				selectedGroup = group;
-			}
-		}
-
-		return selectedGroup;
-	}
-
-	public Map<Integer, TabLayoutSlot> getSlots() {
-		return slots;
-	}
-
-	public Map<String, TabLayoutGroup> getGroups() {
-		return groups;
-	}
-
-	public int getFixedSlotCount() {
-		return slots.size();
-	}
-
-	public int getGroupCount() {
-		return groups.size();
-	}
-
-	public boolean hasSlot(int position) {
-		return slots.containsKey(position);
-	}
-
-	public boolean hasGroup(String name) {
-		return getGroup(name) != null;
+	public int getRotationIntervalTicks() {
+		return getRotationInterval() * 20;
 	}
 }

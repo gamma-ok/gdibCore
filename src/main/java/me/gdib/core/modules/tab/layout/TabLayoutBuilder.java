@@ -11,8 +11,8 @@ import java.util.UUID;
 
 import org.bukkit.entity.Player;
 
+import me.gdib.core.modules.tab.layout.config.TabLayoutFileConfig.Page;
 import me.gdib.core.modules.tab.layout.model.TabLayoutEntry;
-import me.gdib.core.modules.tab.layout.model.TabLayoutSlot;
 import me.gdib.core.modules.tab.placeholder.TabPlaceholderService;
 
 public final class TabLayoutBuilder {
@@ -34,9 +34,19 @@ public final class TabLayoutBuilder {
 		this.placeholderService = Objects.requireNonNull(placeholderService, "TabPlaceholderService cannot be null");
 	}
 
+	/**
+	 * Builds the custom TAB layout for a specific viewer.
+	 *
+	 * Page placeholders are resolved individually for each viewer.
+	 *
+	 * @param onlinePlayers online players
+	 * @param viewer        player viewing the TAB
+	 * @return ordered layout entries
+	 */
 	public List<TabLayoutEntry> build(Collection<? extends Player> onlinePlayers, Player viewer) {
 
 		Objects.requireNonNull(onlinePlayers, "Online players cannot be null");
+
 		Objects.requireNonNull(viewer, "Viewer cannot be null");
 
 		if (!layoutManager.isEnabled()) {
@@ -47,33 +57,43 @@ public final class TabLayoutBuilder {
 
 		Map<Integer, TabLayoutEntry> entries = new TreeMap<>();
 
-		// 1. Add configured fixed text slots.
-		// Placeholders are parsed using the player viewing the TAB.
-		for (TabLayoutSlot slot : layoutManager.getSlots().values()) {
+		// 1. Add the active page's configured text slots.
+		Page currentPage = layoutManager.getCurrentPage();
 
-			int position = slot.getPosition();
+		if (currentPage != null) {
 
-			if (!layoutManager.isValidPosition(position)) {
-				continue;
-			}
+			for (Map.Entry<Integer, String> slot : currentPage.getSlots().entrySet()) {
 
-			String display = slot.hasDisplay() ? slot.getDisplay() : null;
+				int position = slot.getKey();
 
-			if (display != null) {
+				if (!isValidPosition(position)) {
+					continue;
+				}
+
+				String display = slot.getValue();
+
+				if (display == null || display.isBlank()) {
+					continue;
+				}
+
+				// Resolve placeholders using the current viewer.
 				display = placeholderService.parse(viewer, display);
-				entries.put(position, TabLayoutEntry.text(position, display));
+
+				if (!display.isBlank()) {
+					entries.put(position, TabLayoutEntry.text(position, display));
+				}
 			}
 		}
 
 		// 2. Calculate manual and automatic player assignments.
 		Map<Integer, UUID> playerAssignments = groupAssignmentManager.calculateAssignments(onlinePlayers);
 
-		// 3. Add assigned players without overriding fixed slots.
+		// 3. Add assigned players without overriding page slots.
 		for (Map.Entry<Integer, UUID> assignment : playerAssignments.entrySet()) {
 
 			int position = assignment.getKey();
 
-			if (!layoutManager.isValidPosition(position) || entries.containsKey(position)) {
+			if (!isValidPosition(position) || entries.containsKey(position)) {
 				continue;
 			}
 
@@ -101,20 +121,39 @@ public final class TabLayoutBuilder {
 
 		// 5. Fill every remaining position with a reserved entry.
 		for (int position = 1; position <= capacity; position++) {
+
 			entries.putIfAbsent(position, TabLayoutEntry.reserved(position));
 		}
 
 		return Collections.unmodifiableList(new ArrayList<>(entries.values()));
 	}
 
+	/**
+	 * Finds an available player position.
+	 *
+	 * Positions reserved by any configured page are excluded.
+	 */
 	private int findAvailablePosition(Map<Integer, TabLayoutEntry> entries, int capacity) {
 
 		for (int position = 1; position <= capacity; position++) {
+
+			if (!layoutManager.isPlayerSlot(position)) {
+				continue;
+			}
+
+			if (layoutManager.isReservedSlot(position)) {
+				continue;
+			}
+
 			if (!entries.containsKey(position)) {
 				return position;
 			}
 		}
 
 		return -1;
+	}
+
+	private boolean isValidPosition(int position) {
+		return position >= 1 && position <= layoutManager.getSlotCount();
 	}
 }

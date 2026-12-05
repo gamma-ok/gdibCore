@@ -1,3 +1,4 @@
+me\gdib\core\modules\tab\layout\config\TabLayoutFileConfig$SlotRange.class
 me\gdib\core\modules\tab\layout\model\TabLayoutEntry$Type.class
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabPresentationFactory.class
 me\gdib\core\modules\tab\presentation\config\TabGroupsConfig.class
@@ -66,6 +67,7 @@ me\gdib\core\modules\tab\presentation\integration\LuckPermsGroupProviderFactory.
 me\gdib\core\modules\tab\group\format\TabGroupFormatter.class
 me\gdib\core\modules\tab\animation\TabAnimation.class
 me\gdib\core\modules\tab\belowname\packet\v1_8_R3\V1_8_R3BelowNamePacketAdapter.class
+me\gdib\core\modules\tab\layout\config\TabLayoutFileConfig$PlayerSection.class
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabTeamPacketFactory.class
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabDisplayNameApplier.class
 me\gdib\core\common\storage\StorageType.class
@@ -80,6 +82,7 @@ me\gdib\core\common\storage\StorageManager.class
 me\gdib\core\modules\tab\layout\centering\MinecraftFontWidthCalculator.class
 me\gdib\core\kernel\ModuleManager.class
 me\gdib\core\modules\tab\TabModule.class
+me\gdib\core\modules\tab\layout\config\TabLayoutFileConfig$Page.class
 me\gdib\core\modules\tab\headerfooter\HeaderFooterService.class
 me\gdib\core\modules\tab\layout\TabLayoutManager.class
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabPlayerInfoSynchronizer.class
@@ -110,6 +113,7 @@ me\gdib\core\kernel\ModuleConfig.class
 me\gdib\core\common\message\MessageManager.class
 me\gdib\core\common\config\CoreConfig.class
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3FakePlayerFactory.class
+me\gdib\core\modules\tab\layout\config\TabLayoutFileConfig.class
 me\gdib\core\common\player\PlayerManager.class
 me\gdib\core\modules\tab\layout\model\TabLayoutGroup.class
 me\gdib\core\modules\tab\placeholder\TabPlaceholderRegistrar.class
