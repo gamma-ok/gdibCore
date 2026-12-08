@@ -8,40 +8,34 @@ boards:
 
 title-animation:
   enabled: true
-  interval: 0.15
+  interval: 0.16
   lines:
     - "&b&lGDIB"
     - "&f&lG&b&lDIB"
-    - "&f&lGD&b&lIB"
-    - "&f&lGDI&b&lB"
-    - "&f&lGDIB"
+    - "&b&lG&f&lD&b&lIB"
+    - "&b&lGD&f&lI&b&lB"
+    - "&b&lGDI&f&lB"
     - "&b&lGDIB"
     - "&f&lGDIB"
     - "&b&lGDIB"
     - "&f&lGDIB"
     - "&b&lGDIB"
-    - "&f&lGDIB"
-    - "&b&lGDIB"
-    - "&f&lGDIB"
     - "&b&lSERVER"
     - "&f&lS&b&lERVER"
-    - "&f&lSE&b&lRVER"
-    - "&f&lSER&b&lVER"
-    - "&f&lSERV&b&lER"
-    - "&f&lSERVE&b&lR"
-    - "&f&lSERVER"
+    - "&b&lS&f&lE&b&lRVER"
+    - "&b&lSE&f&lR&b&lVER"
+    - "&b&lSER&f&lV&b&lER"
+    - "&b&lSERV&f&lE&b&lR"
+    - "&b&lSERVE&f&lR"
     - "&b&lSERVER"
     - "&f&lSERVER"
     - "&b&lSERVER"
     - "&f&lSERVER"
     - "&b&lSERVER"
-    - "&f&lSERVER"
-    - "&b&lSERVER"
-    - "&f&lSERVER"
 
 footer-animation:
   enabled: true
-  interval: 4.5
+  interval: 7.5
   lines:
     - "&7&omc.gdib.me"
     - "&9&odsc.gg/gdib"

@@ -2,7 +2,7 @@ cooldowns:
 
   spawn:
     enabled: true
-    display: " &b&l┃ &fSpawn: &a{time}"
+    display: " &b&l┃ &fSpawn&7: &a{time}s"
     duration: 5
     permissions:
       vip:
@@ -11,25 +11,30 @@ cooldowns:
 
   combat:
     enabled: true
-    display: " &b&l┃ &fCombat: &c{time}"
+    display: " &b&l┃ &fCombat&7: &c{time}s"
     duration: 30
 
   enderpearl:
     enabled: true
-    display: " &b&l┃ &fEnder Pearl: &9{time}"
+    display: " &b&l┃ &fEnder Pearl&7: &5{time}s"
     duration: 16
 
   rod:
     enabled: true
-    display: " &b&l┃ &fRod: &a{time}"
+    display: " &b&l┃ &fRod&7: &a{time}s"
     duration: 3
 
   apple:
     enabled: true
-    display: " &b&l┃ &fApple: &e{time}"
+    display: " &b&l┃ &fApple&7: &e{time}s"
     duration: 10
 
   gapple:
     enabled: true
-    display: " &b&l┃ &fGApple: &6{time}"
+    display: " &b&l┃ &fGApple&7: &6{time}s"
     duration: 90
+
+  self-bow:
+    enabled: true
+    display: " &b&l┃ &fSelf Bow&7: &9{time}s"
+    duration: 12

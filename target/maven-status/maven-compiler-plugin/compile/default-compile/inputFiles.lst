@@ -52,6 +52,7 @@ C:\Users\User\Downloads\gdibCore\src\main\java\me\gdib\core\modules\cooldowns\Co
 C:\Users\User\Downloads\gdibCore\src\main\java\me\gdib\core\modules\cooldowns\event\CooldownEndedEvent.java
 C:\Users\User\Downloads\gdibCore\src\main\java\me\gdib\core\modules\cooldowns\event\CooldownRenewedEvent.java
 C:\Users\User\Downloads\gdibCore\src\main\java\me\gdib\core\modules\cooldowns\event\CooldownStartedEvent.java
+C:\Users\User\Downloads\gdibCore\src\main\java\me\gdib\core\modules\cooldowns\listener\CooldownActionListener.java
 C:\Users\User\Downloads\gdibCore\src\main\java\me\gdib\core\modules\cooldowns\model\CooldownEndReason.java
 C:\Users\User\Downloads\gdibCore\src\main\java\me\gdib\core\modules\cooldowns\model\CooldownInstance.java
 C:\Users\User\Downloads\gdibCore\src\main\java\me\gdib\core\modules\cooldowns\model\CooldownResult.java

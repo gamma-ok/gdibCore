@@ -4,10 +4,10 @@ general:
   player-only: "&cThis command can only be used in-game."
 
 spawn:
-  set: "&fSpawn has been set to your location."
-  teleporting: "&fTeleporting to spawn in &b<time>&f. Don't move!"
-  teleport: "&fYou have been teleported to spawn."
-  teleport-other: "&fTeleported &b<player> &fto spawn."
+  set: "&aSpawn has been set to your location."
+  teleporting: "&aTeleporting to spawn in &e<time> seconds&a."
+  teleport: "&aYou have been teleported to spawn."
+  teleport-other: "&aTeleported &e<player> &ato spawn."
   teleport-cancelled: "&cYou have moved and your spawn teleport has been canceled."
   already-teleporting: "&cYou are already teleporting to spawn!"
   not-set: "&cThe spawn location has not been set."
@@ -31,3 +31,7 @@ combat:
   zombie-killed: "&cThe combat zombie of <player> was killed!"
   player-not-found: "&cPlayer <player> not found."
   no-permission: "&cYou don't have permission to execute this command."
+
+cooldowns:
+  active: "&cYou must wait another &e<time>s&c before using this action."
+  ended: "&aCooldown &e<action> &ahas expired."

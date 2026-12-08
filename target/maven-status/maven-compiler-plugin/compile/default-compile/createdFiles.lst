@@ -140,6 +140,7 @@ me\gdib\core\modules\cooldowns\model\CooldownEndReason.class
 me\gdib\core\kernel\ModuleConfig.class
 me\gdib\core\modules\combat\listener\CombatFlightListener$FlightState.class
 me\gdib\core\common\message\MessageManager.class
+me\gdib\core\modules\cooldowns\listener\CooldownActionListener.class
 me\gdib\core\common\config\CoreConfig.class
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3FakePlayerFactory.class
 me\gdib\core\modules\tab\layout\config\TabLayoutFileConfig.class

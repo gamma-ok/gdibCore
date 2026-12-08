@@ -279,13 +279,13 @@ public final class ScoreboardModule extends AbstractModule {
 			show(player);
 	}
 
-	/** One shared one-second task refreshes only players with active timers. */
+	/** One shared quarter-second task refreshes only players with active timers. */
 	private void ensureCooldownRefresh(ModuleContext context) {
 		if (cooldownRefreshTaskId >= 0 || cooldownService == null || cooldownService.getActiveCount() == 0)
 			return;
-		// Refresh once per second. The renderer diffs resolved lines in-place,
+		// Refresh every four ticks (0.2s). The renderer diffs resolved lines in-place,
 		// so this task never replaces the player's active scoreboard.
-		cooldownRefreshTaskId = context.runTimer(this::refreshActiveCooldowns, 20L, 20L);
+		cooldownRefreshTaskId = context.runTimer(this::refreshActiveCooldowns, 1L, 4L);
 	}
 
 	private void refreshActiveCooldowns() {
