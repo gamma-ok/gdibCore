@@ -130,12 +130,14 @@ public final class CooldownService {
 	}
 
 	public boolean hasActive(UUID playerId, String cooldownId) {
+		ensureMainThread();
 		validateKey(playerId, cooldownId);
 		CooldownInstance instance = find(playerId, cooldownId);
 		return instance != null && !instance.isExpired();
 	}
 
 	public long getRemainingSeconds(UUID playerId, String cooldownId) {
+		ensureMainThread();
 		validateKey(playerId, cooldownId);
 		CooldownInstance instance = find(playerId, cooldownId);
 		if (instance == null)
@@ -147,6 +149,7 @@ public final class CooldownService {
 	}
 
 	public CooldownInstance getActive(UUID playerId, String cooldownId) {
+		ensureMainThread();
 		validateKey(playerId, cooldownId);
 		CooldownInstance instance = find(playerId, cooldownId);
 		if (instance != null && instance.isExpired()) {
@@ -157,6 +160,7 @@ public final class CooldownService {
 	}
 
 	public List<CooldownInstance> getActive(UUID playerId) {
+		ensureMainThread();
 		if (playerId == null)
 			throw new IllegalArgumentException("Player UUID cannot be null");
 		LinkedHashMap<String, CooldownInstance> entries = active.get(playerId);
@@ -174,6 +178,7 @@ public final class CooldownService {
 	}
 
 	public List<CooldownInstance> getAllActive() {
+		ensureMainThread();
 		List<CooldownInstance> result = new ArrayList<>();
 		for (UUID playerId : new ArrayList<>(active.keySet()))
 			result.addAll(getActive(playerId));
@@ -181,6 +186,7 @@ public final class CooldownService {
 	}
 
 	public int getActiveCount() {
+		ensureMainThread();
 		int count = 0;
 		for (LinkedHashMap<String, CooldownInstance> entries : active.values())
 			count += entries.size();

@@ -2,9 +2,6 @@ package me.gdib.core.kernel;
 
 import java.util.Objects;
 import java.util.Optional;
-import java.util.concurrent.ExecutionException;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.TimeoutException;
 
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -270,26 +267,16 @@ public final class CoreContext {
 			return;
 		}
 
-		try {
-
-			storage.get().shutdown().get(10, TimeUnit.SECONDS);
-
-			plugin.getLogger().info("Storage provider closed successfully.");
-
-		} catch (InterruptedException exception) {
-
-			Thread.currentThread().interrupt();
-
-			throw new IllegalStateException("Storage shutdown was interrupted.", exception);
-
-		} catch (ExecutionException exception) {
-
-			throw new IllegalStateException("Failed to close storage provider.", exception.getCause());
-
-		} catch (TimeoutException exception) {
-
-			throw new IllegalStateException("Storage shutdown timed out after 10 seconds.", exception);
-		}
+		// Database connections are closed by the provider's dedicated executor.
+		// Do not block Bukkit's main thread while waiting for I/O during onDisable().
+		storage.get().shutdown().whenComplete((result, exception) -> {
+			if (exception == null) {
+				plugin.getLogger().info("Storage provider closed successfully.");
+			} else {
+				plugin.getLogger().severe("Failed to close storage provider: " + exception.getMessage());
+				exception.printStackTrace();
+			}
+		});
 	}
 
 	// =========================================================
