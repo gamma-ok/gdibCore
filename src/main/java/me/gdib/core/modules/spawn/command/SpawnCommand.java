@@ -61,7 +61,6 @@ public final class SpawnCommand implements CoreCommand {
 
 		Player target = Bukkit.getPlayerExact(context.getArgument(0));
 		if (target == null) {
-			sender.sendMessage(messages.get("general.player-not-found"));
 			return CommandResult.SUCCESS;
 		}
 

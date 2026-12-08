@@ -34,17 +34,6 @@ public final class CoreConfig {
 		configManager.saveConfig("config.yml");
 	}
 
-	public String getPrefix() {
-
-		return configuration.getString("messages.prefix", "&b&lGD&f&lIB &8» &7");
-	}
-
-	public String getNoPermissionMessage() {
-
-		return configuration.getString("messages.no-permission",
-				"&cYou do not have permission to execute this action.");
-	}
-
 	public boolean isDebugEnabled() {
 
 		return configuration.getBoolean("settings.debug", false);

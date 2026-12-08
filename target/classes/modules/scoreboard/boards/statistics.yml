@@ -1,5 +1,5 @@
 lines:
-  - "&7%server_time_dd MMM yyyy HH:mm%"
+  - "&7%server_date%"
   - " "
   - "&b&lUser Statistics"
   - " &b&l┃ &fKills&7: &b%kills%"

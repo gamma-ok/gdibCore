@@ -80,15 +80,15 @@ public final class CoreContext {
 		registerService(StorageManager.class, storageManager);
 
 		// Message system
-		MessageManager messageManager = new MessageManager(coreConfig, configManager);
+		MessageManager messageManager = new MessageManager(configManager);
 		registerService(MessageManager.class, messageManager);
 
 		// Command system
-		CommandManager commandManager = new CommandManager(plugin);
+		CommandManager commandManager = new CommandManager(plugin, messageManager);
 		registerService(CommandManager.class, commandManager);
 
 		// Permission system
-		PermissionManager permissionManager = new PermissionManager(coreConfig);
+		PermissionManager permissionManager = new PermissionManager(messageManager);
 
 		registerService(PermissionManager.class, permissionManager);
 

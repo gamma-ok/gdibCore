@@ -14,14 +14,14 @@ cooldowns:
     display: " &b&l┃ &fCombat&7: &c{time}s"
     duration: 30
 
-  enderpearl:
+  ender-pearl:
     enabled: true
-    display: " &b&l┃ &fEnder Pearl&7: &5{time}s"
+    display: " &b&l┃ &fEnder Pearl&7: &9{time}s"
     duration: 16
 
   rod:
     enabled: true
-    display: " &b&l┃ &fRod&7: &a{time}s"
+    display: " &b&l┃ &fRod&7: &3{time}s"
     duration: 3
 
   apple:
@@ -34,7 +34,7 @@ cooldowns:
     display: " &b&l┃ &fGApple&7: &6{time}s"
     duration: 90
 
-  self-bow:
+  bow-boost:
     enabled: true
-    display: " &b&l┃ &fSelf Bow&7: &9{time}s"
+    display: " &b&l┃ &fBow Boost&7: &d{time}s"
     duration: 12

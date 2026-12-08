@@ -1,8 +1,8 @@
 lines:
-  - "&7%server_time_dd MMM yyyy HH:mma%"
+  - "&7%server_date%"
   - " "
   - "&b&lUser Information"
-  - " &b&l┃ &fLevel&7: &b%level%"
+  - " &b&l┃ &fLevel&7: &b%level% &7(0%)"
   - " &b&l┃ &fNext Level&7: &b%next_level%"
   - " &b&l┃ &fMoney&7: &a$%money%"
   - " &b&l┃ &fClan&7: &c%clan%"

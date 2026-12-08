@@ -8,10 +8,18 @@ import me.gdib.core.modules.scoreboard.ScoreboardModule;
 import me.gdib.core.modules.cooldowns.CooldownsModule;
 import me.gdib.core.modules.spawn.SpawnModule;
 import me.gdib.core.modules.combat.CombatModule;
+import me.gdib.core.common.command.CommandManager;
+import me.gdib.core.common.command.GdibInfoCommand;
+import me.gdib.core.common.config.CoreConfig;
+import me.gdib.core.common.placeholder.PlaceholderManager;
+import me.gdib.core.common.placeholder.ServerPlaceholderRegistrar;
+import me.gdib.core.common.placeholder.ServerTpsMonitor;
 
 public class CorePlugin extends JavaPlugin {
 
 	private volatile CoreContext context;
+	private ServerPlaceholderRegistrar serverPlaceholderRegistrar;
+    private ServerTpsMonitor serverTpsMonitor;
 
 	@Override
 	public void onEnable() {
@@ -30,7 +38,20 @@ public class CorePlugin extends JavaPlugin {
 			getLogger().info("Shared services initialized.");
 			getLogger().info("Module manager initialized.");
 
-			// 2. Register available modules.
+			// Register shared placeholders before modules start rendering TAB/Scoreboard.
+            CoreConfig coreConfig = context.getService(CoreConfig.class);
+            serverTpsMonitor = new ServerTpsMonitor(this);
+            serverTpsMonitor.start();
+            serverPlaceholderRegistrar = new ServerPlaceholderRegistrar(this,
+                    context.getService(PlaceholderManager.class),
+                    coreConfig.getConfiguration().getString("settings.date-format", "dd MMM yyyy hh:mma"),
+                    serverTpsMonitor);
+            serverPlaceholderRegistrar.register();
+
+            // Register the root information command.
+            context.getService(CommandManager.class).registerCommand(new GdibInfoCommand(this));
+
+            // 2. Register available modules.
 			registerModules();
 
 			// 3. Enable modules according to the global configuration.
@@ -74,9 +95,12 @@ public class CorePlugin extends JavaPlugin {
 
 		getLogger().info("Disabling gdibCore...");
 
+        if (serverTpsMonitor != null) { serverTpsMonitor.stop(); serverTpsMonitor = null; }
+
 		if (context != null) {
 
 			try {
+                if (serverPlaceholderRegistrar != null) { serverPlaceholderRegistrar.unregister(); serverPlaceholderRegistrar = null; }
 
 				context.shutdown();
 

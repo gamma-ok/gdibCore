@@ -5,10 +5,7 @@
 
 settings:
   debug: false
-
-messages:
-  prefix: "&b&lGD&f&lIB &8» &7"
-  no-permission: "&cYou do not have permission to execute this action."
+  date-format: "dd MMM yyyy hh:mma"
 
 # ==========================================
 #                  MODULES

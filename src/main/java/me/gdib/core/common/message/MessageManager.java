@@ -9,17 +9,14 @@ import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.Player;
 
 import me.gdib.core.common.config.ConfigManager;
-import me.gdib.core.common.config.CoreConfig;
 
 /** Centralized message formatting and lookup for all gdibCore modules. */
 public final class MessageManager {
 
-    private final CoreConfig coreConfig;
     private final ConfigManager configManager;
     private FileConfiguration messages;
 
-    public MessageManager(CoreConfig coreConfig, ConfigManager configManager) {
-        this.coreConfig = Objects.requireNonNull(coreConfig, "CoreConfig cannot be null");
+    public MessageManager(ConfigManager configManager) {
         this.configManager = Objects.requireNonNull(configManager, "ConfigManager cannot be null");
         this.messages = configManager.loadConfig("messages.yml");
     }
@@ -44,7 +41,7 @@ public final class MessageManager {
     public String get(String path) {
         Objects.requireNonNull(path, "Message path cannot be null");
         String value = messages == null ? null : messages.getString(path);
-        return value == null ? "&cMissing message: " + path : value;
+        return format(value == null ? "&cMissing message: " + path : value.replace("%prefix%", messages.getString("general.prefix", "&b&lGD&f&lIB &8»")));
     }
 
     public String get(String path, Map<String, String> placeholders) {
@@ -54,7 +51,7 @@ public final class MessageManager {
     public void send(Player player, String message) {
         ensureMainThread();
         Objects.requireNonNull(player, "Player cannot be null");
-        player.sendMessage(format(message));
+        player.sendMessage(format(message.replace("%prefix%", messages.getString("general.prefix", "&b&lGD&f&lIB &8»"))));
     }
 
     public void send(Player player, String path, Map<String, String> placeholders) {
@@ -70,12 +67,12 @@ public final class MessageManager {
     }
 
     public String getPrefix() {
-        return format(coreConfig.getPrefix());
+        return format(messages == null ? "&b&lGD&f&lIB &8»" : messages.getString("general.prefix", "&b&lGD&f&lIB &8»"));
     }
 
     public void broadcast(String message) {
         ensureMainThread();
-        Bukkit.broadcastMessage(format(message));
+        Bukkit.broadcastMessage(format(message.replace("%prefix%", messages.getString("general.prefix", "&b&lGD&f&lIB &8»"))));
     }
 
     public void broadcastPrefixed(String message) {

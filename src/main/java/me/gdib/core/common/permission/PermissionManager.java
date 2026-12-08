@@ -2,17 +2,16 @@ package me.gdib.core.common.permission;
 
 import java.util.Objects;
 
-import org.bukkit.ChatColor;
 import org.bukkit.command.CommandSender;
 
-import me.gdib.core.common.config.CoreConfig;
+import me.gdib.core.common.message.MessageManager;
 
 public final class PermissionManager {
 
-	private final CoreConfig coreConfig;
+	private final MessageManager messages;
 
-	public PermissionManager(CoreConfig coreConfig) {
-		this.coreConfig = Objects.requireNonNull(coreConfig, "CoreConfig cannot be null");
+	public PermissionManager(MessageManager messages) {
+		this.messages = Objects.requireNonNull(messages, "MessageManager cannot be null");
 	}
 
 	// =========================================================
@@ -60,7 +59,7 @@ public final class PermissionManager {
 	// =========================================================
 
 	public String getPermissionMessage() {
-		return coreConfig.getNoPermissionMessage();
+		return messages.get("general.no-permission");
 	}
 
 	public void sendPermissionMessage(CommandSender sender) {
@@ -70,6 +69,6 @@ public final class PermissionManager {
 
 		String message = getPermissionMessage();
 
-		sender.sendMessage(ChatColor.translateAlternateColorCodes('&', message));
+		sender.sendMessage(message);
 	}
 }

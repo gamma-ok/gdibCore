@@ -3,6 +3,7 @@ C:\Users\User\Downloads\gdibCore\src\main\java\me\gdib\core\common\command\Comma
 C:\Users\User\Downloads\gdibCore\src\main\java\me\gdib\core\common\command\CommandManager.java
 C:\Users\User\Downloads\gdibCore\src\main\java\me\gdib\core\common\command\CommandResult.java
 C:\Users\User\Downloads\gdibCore\src\main\java\me\gdib\core\common\command\CoreCommand.java
+C:\Users\User\Downloads\gdibCore\src\main\java\me\gdib\core\common\command\GdibInfoCommand.java
 C:\Users\User\Downloads\gdibCore\src\main\java\me\gdib\core\common\config\ConfigManager.java
 C:\Users\User\Downloads\gdibCore\src\main\java\me\gdib\core\common\config\CoreConfig.java
 C:\Users\User\Downloads\gdibCore\src\main\java\me\gdib\core\common\cooldown\CooldownManager.java
@@ -10,6 +11,8 @@ C:\Users\User\Downloads\gdibCore\src\main\java\me\gdib\core\common\event\EventBu
 C:\Users\User\Downloads\gdibCore\src\main\java\me\gdib\core\common\message\MessageManager.java
 C:\Users\User\Downloads\gdibCore\src\main\java\me\gdib\core\common\permission\PermissionManager.java
 C:\Users\User\Downloads\gdibCore\src\main\java\me\gdib\core\common\placeholder\PlaceholderManager.java
+C:\Users\User\Downloads\gdibCore\src\main\java\me\gdib\core\common\placeholder\ServerPlaceholderRegistrar.java
+C:\Users\User\Downloads\gdibCore\src\main\java\me\gdib\core\common\placeholder\ServerTpsMonitor.java
 C:\Users\User\Downloads\gdibCore\src\main\java\me\gdib\core\common\player\PlayerManager.java
 C:\Users\User\Downloads\gdibCore\src\main\java\me\gdib\core\common\scheduler\SchedulerManager.java
 C:\Users\User\Downloads\gdibCore\src\main\java\me\gdib\core\common\storage\MySQLProvider.java

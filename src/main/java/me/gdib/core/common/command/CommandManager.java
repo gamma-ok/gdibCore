@@ -12,14 +12,17 @@ import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.plugin.java.JavaPlugin;
+import me.gdib.core.common.message.MessageManager;
 
 public final class CommandManager implements CommandExecutor {
 
 	private final JavaPlugin plugin;
 	private final Map<String, CoreCommand> commands;
+	private final MessageManager messages;
 
-	public CommandManager(JavaPlugin plugin) {
+	public CommandManager(JavaPlugin plugin, MessageManager messages) {
 		this.plugin = Objects.requireNonNull(plugin, "Plugin cannot be null");
+		this.messages = Objects.requireNonNull(messages, "MessageManager cannot be null");
 
 		this.commands = new LinkedHashMap<>();
 	}
@@ -122,7 +125,7 @@ public final class CommandManager implements CommandExecutor {
 				return true;
 
 			case NO_PERMISSION:
-				sender.sendMessage("§cYou do not have permission to execute this command.");
+				sender.sendMessage(messages.get("general.no-permission"));
 				return true;
 
 			case ERROR:

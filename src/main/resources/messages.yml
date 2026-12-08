@@ -1,6 +1,6 @@
 general:
-  no-permission: "&cYou do not have permission to execute this action."
-  player-not-found: "&cPlayer not found."
+  prefix: "&b&lGD&f&lIB &8»"
+  no-permission: "%prefix% &cYou do not have permission to execute this action."
   player-only: "&cThis command can only be used in-game."
 
 spawn:

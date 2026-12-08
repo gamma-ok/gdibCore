@@ -10,6 +10,9 @@ softdepend:
   - PlaceholderAPI
 
 commands:
+  gdib:
+    description: Display gdibCore and server information.
+    usage: /gdib
   spawn:
     description: Teleport to the server spawn.
     usage: /spawn [player]
@@ -25,9 +28,11 @@ permissions:
   gdib.spawn.use:
     description: Allows using /spawn.
     default: true
+
   gdib.spawn.set:
     description: Allows setting the server spawn.
     default: op
+
   gdib.spawn.others:
     description: Allows teleporting other players to spawn.
     default: op
@@ -35,18 +40,23 @@ permissions:
   gdib.combat.use:
     description: Allows checking your own combat status.
     default: true
+
   gdib.combat.check.others:
     description: Allows checking another player's combat status.
     default: op
+
   gdib.combat.reset.self:
     description: Allows resetting your own combat timer.
     default: op
+
   gdib.combat.reset.others:
     description: Allows resetting another player's combat timer.
     default: op
+
   gdib.combat.bypass.tag:
     description: Prevents this player from receiving a combat tag.
     default: false
+
   gdib.combat.bypass.commands:
     description: Allows using restricted commands while in combat.
     default: op

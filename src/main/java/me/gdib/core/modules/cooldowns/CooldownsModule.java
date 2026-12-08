@@ -51,15 +51,15 @@ public final class CooldownsModule extends AbstractModule {
 			if (event.getReason() != CooldownEndReason.EXPIRED)
 				return;
 			String action = event.getInstance().getCooldownId();
-			if (!java.util.Arrays.asList("apple", "gapple", "enderpearl", "rod", "self-bow").contains(action))
+			if (!java.util.Arrays.asList("apple", "gapple", "ender-pearl", "rod", "bow-boost").contains(action))
 				return;
 			Player player = Bukkit.getPlayer(event.getInstance().getPlayerId());
 			if (player != null && player.isOnline()) {
 				String template = messages.get("cooldowns.ended");
-				if (template.startsWith("&cMissing message:"))
+				if (template.contains("Missing message:"))
 					messages.send(player, "&aCooldown &e" + action + " &ahas expired.");
 				else
-					messages.send(player, "cooldowns.ended", Collections.singletonMap("action", action));
+					messages.send(player, "cooldowns.ended", Collections.singletonMap("action", action.replace('-', ' ')));
 			}
 		});
 		PluginManager pluginManager = context.getPlugin().getServer().getPluginManager();

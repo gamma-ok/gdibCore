@@ -25,9 +25,9 @@ import me.gdib.core.modules.cooldowns.service.CooldownService;
 public final class CooldownActionListener implements Listener {
     private static final String APPLE = "apple";
     private static final String GAPPLE = "gapple";
-    private static final String ENDER_PEARL = "enderpearl";
+    private static final String ENDER_PEARL = "ender-pearl";
     private static final String ROD = "rod";
-    private static final String SELF_BOW = "self-bow";
+    private static final String SELF_BOW = "bow-boost";
 
     private final CooldownService cooldowns;
     private final MessageManager messages;
@@ -172,7 +172,7 @@ public final class CooldownActionListener implements Listener {
             return false;
         long remaining = cooldowns.getRemainingSeconds(player.getUniqueId(), id);
         String template = messages.get("cooldowns.active");
-        if (template.startsWith("&cMissing message:")) {
+        if (template.contains("Missing message:")) {
             messages.send(player, "&cYou must wait another &e" + remaining + "s&c before using this action.");
         } else {
             messages.send(player, "cooldowns.active", java.util.Collections.singletonMap("time", Long.toString(remaining)));

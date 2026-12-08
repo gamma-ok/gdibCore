@@ -39,6 +39,8 @@ me\gdib\core\modules\cooldowns\event\CooldownStartedEvent.class
 me\gdib\core\modules\spawn\SpawnModule.class
 me\gdib\core\modules\cooldowns\permission\CooldownPermissionResolver.class
 me\gdib\core\modules\combat\tagging\CombatImpactResolver.class
+me\gdib\core\common\placeholder\ServerPlaceholderRegistrar$ManagementStart.class
+me\gdib\core\common\placeholder\ServerTpsMonitor.class
 me\gdib\core\modules\tab\belowname\BelowNameObjectiveListener.class
 me\gdib\core\kernel\event\ModuleStateChangeEvent.class
 me\gdib\core\modules\combat\log\CombatLogListener.class
@@ -73,6 +75,7 @@ me\gdib\core\modules\tab\headerfooter\HeaderFooterManager.class
 me\gdib\core\modules\combat\log\CombatLoggerEquipmentSynchronizer.class
 me\gdib\core\modules\tab\layout\TabLayoutBuilder.class
 me\gdib\core\modules\cooldowns\config\CooldownsConfig.class
+me\gdib\core\common\placeholder\ServerPlaceholderRegistrar.class
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabPresentationTeamManager.class
 me\gdib\core\modules\combat\listener\CombatImpactListener$HookTrack.class
 me\gdib\core\common\storage\StorageInitializer.class
@@ -85,6 +88,7 @@ me\gdib\core\modules\scoreboard\listener\ScoreboardListener.class
 me\gdib\core\modules\cooldowns\model\CooldownInstance.class
 me\gdib\core\modules\combat\listener\CombatFlightListener.class
 me\gdib\core\modules\tab\presentation\integration\LuckPermsGroupProviderFactory.class
+me\gdib\core\common\command\GdibInfoCommand.class
 me\gdib\core\modules\combat\log\CombatLogListener$PendingLogger.class
 me\gdib\core\modules\tab\animation\TabAnimation.class
 me\gdib\core\modules\cooldowns\config\CooldownsConfig$CooldownDefinition.class
