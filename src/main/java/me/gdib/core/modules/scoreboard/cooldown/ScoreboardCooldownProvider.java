@@ -20,83 +20,89 @@ import me.gdib.core.modules.cooldowns.service.CooldownService;
  */
 public final class ScoreboardCooldownProvider {
 
-    public static final String SECTION_TOKEN = "<scoreboard-cooldowns>";
-    public static final String ENTRIES_TOKEN = "<cooldown-entries>";
+	public static final String SECTION_TOKEN = "<scoreboard-cooldowns>";
+	public static final String ENTRIES_TOKEN = "<cooldown-entries>";
 
-    private final CooldownService cooldownService;
-    private final CooldownsConfig cooldownsConfig;
-    private final List<String> sectionTemplate;
+	private final CooldownService cooldownService;
+	private final CooldownsConfig cooldownsConfig;
+	private final List<String> sectionTemplate;
 
-    public ScoreboardCooldownProvider(CooldownService cooldownService,
-            CooldownsConfig cooldownsConfig, List<String> sectionTemplate) {
-        this.cooldownService = Objects.requireNonNull(cooldownService, "CooldownService cannot be null");
-        this.cooldownsConfig = Objects.requireNonNull(cooldownsConfig, "CooldownsConfig cannot be null");
-        this.sectionTemplate = Collections.unmodifiableList(new ArrayList<>(
-                Objects.requireNonNull(sectionTemplate, "Cooldown section template cannot be null")));
-    }
+	public ScoreboardCooldownProvider(CooldownService cooldownService, CooldownsConfig cooldownsConfig,
+			List<String> sectionTemplate) {
+		this.cooldownService = Objects.requireNonNull(cooldownService, "CooldownService cannot be null");
+		this.cooldownsConfig = Objects.requireNonNull(cooldownsConfig, "CooldownsConfig cannot be null");
+		this.sectionTemplate = Collections.unmodifiableList(
+				new ArrayList<>(Objects.requireNonNull(sectionTemplate, "Cooldown section template cannot be null")));
+	}
 
-    /**
-     * Expands the section within the number of rows reserved by the renderer.
-     * Timers that do not fit remain active in CooldownService; this only selects
-     * the visible prefix of the presentation queue.
-     */
-    public List<String> getLines(Player player, int maxRows) {
-        Objects.requireNonNull(player, "Player cannot be null");
-        if (maxRows <= 0) return Collections.emptyList();
+	/**
+	 * Expands the section within the number of rows reserved by the renderer.
+	 * Timers that do not fit remain active in CooldownService; this only selects
+	 * the visible prefix of the presentation queue.
+	 */
+	public List<String> getLines(Player player, int maxRows) {
+		Objects.requireNonNull(player, "Player cannot be null");
+		if (maxRows <= 0)
+			return Collections.emptyList();
 
-        List<CooldownInstance> active = new ArrayList<>(cooldownService.getActive(player.getUniqueId()));
-        if (active.isEmpty()) return Collections.singletonList("");
+		List<CooldownInstance> active = new ArrayList<>(cooldownService.getActive(player.getUniqueId()));
+		if (active.isEmpty())
+			return Collections.singletonList("");
 
-        // Newest start/renewal first. A renewal receives a new sequence.
-        active.sort(Comparator.comparingLong(CooldownInstance::getSequence).reversed());
+		// Newest start/renewal first. A renewal receives a new sequence.
+		active.sort(Comparator.comparingLong(CooldownInstance::getSequence).reversed());
 
-        int templateRows = 0;
-        boolean hasEntriesToken = false;
-        for (String line : sectionTemplate) {
-            if (line != null && ENTRIES_TOKEN.equalsIgnoreCase(line.trim())) {
-                hasEntriesToken = true;
-            } else {
-                templateRows++;
-            }
-        }
+		int templateRows = 0;
+		boolean hasEntriesToken = false;
+		for (String line : sectionTemplate) {
+			if (line != null && ENTRIES_TOKEN.equalsIgnoreCase(line.trim())) {
+				hasEntriesToken = true;
+			} else {
+				templateRows++;
+			}
+		}
 
-        int entryCapacity = Math.max(0, maxRows - templateRows);
-        if (entryCapacity == 0) return Collections.singletonList("");
+		int entryCapacity = Math.max(0, maxRows - templateRows);
+		if (entryCapacity == 0)
+			return Collections.singletonList("");
 
-        List<String> entries = new ArrayList<>();
-        for (CooldownInstance instance : active) {
-            CooldownDefinition definition = cooldownsConfig.getCooldown(instance.getCooldownId());
-            if (definition == null || !definition.isEnabled()) continue;
-            entries.add(definition.getDisplay().replace("{time}",
-                    Long.toString(instance.getRemainingSeconds())));
-            if (entries.size() >= entryCapacity) break;
-        }
-        if (entries.isEmpty()) return Collections.singletonList("");
+		List<String> entries = new ArrayList<>();
+		for (CooldownInstance instance : active) {
+			CooldownDefinition definition = cooldownsConfig.getCooldown(instance.getCooldownId());
+			if (definition == null || !definition.isEnabled())
+				continue;
+			entries.add(definition.getDisplay().replace("{time}", Long.toString(instance.getRemainingSeconds())));
+			if (entries.size() >= entryCapacity)
+				break;
+		}
+		if (entries.isEmpty())
+			return Collections.singletonList("");
 
-        List<String> expanded = new ArrayList<>();
-        boolean inserted = false;
-        for (String line : sectionTemplate) {
-            if (line != null && ENTRIES_TOKEN.equalsIgnoreCase(line.trim())) {
-                expanded.addAll(entries);
-                inserted = true;
-            } else {
-                expanded.add(line == null ? "" : line);
-            }
-        }
-        if (!hasEntriesToken || !inserted) expanded.addAll(entries);
+		List<String> expanded = new ArrayList<>();
+		boolean inserted = false;
+		for (String line : sectionTemplate) {
+			if (line != null && ENTRIES_TOKEN.equalsIgnoreCase(line.trim())) {
+				expanded.addAll(entries);
+				inserted = true;
+			} else {
+				expanded.add(line == null ? "" : line);
+			}
+		}
+		if (!hasEntriesToken || !inserted)
+			expanded.addAll(entries);
 
-        if (expanded.size() > maxRows) {
-            expanded = new ArrayList<>(expanded.subList(0, maxRows));
-        }
-        return Collections.unmodifiableList(expanded);
-    }
+		if (expanded.size() > maxRows) {
+			expanded = new ArrayList<>(expanded.subList(0, maxRows));
+		}
+		return Collections.unmodifiableList(expanded);
+	}
 
-    /** Compatibility overload for callers without a row budget. */
-    public List<String> getLines(Player player) {
-        return getLines(player, 15);
-    }
+	/** Compatibility overload for callers without a row budget. */
+	public List<String> getLines(Player player) {
+		return getLines(player, 15);
+	}
 
-    public boolean hasActive(Player player) {
-        return player != null && !cooldownService.getActive(player.getUniqueId()).isEmpty();
-    }
+	public boolean hasActive(Player player) {
+		return player != null && !cooldownService.getActive(player.getUniqueId()).isEmpty();
+	}
 }

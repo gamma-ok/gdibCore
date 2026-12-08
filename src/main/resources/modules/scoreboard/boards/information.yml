@@ -1,0 +1,10 @@
+lines:
+  - "&7%server_time_dd MMM yyyy HH:mma%"
+  - " "
+  - "&b&lUser Information"
+  - " &b&l┃ &fLevel: &b%level%"
+  - " &b&l┃ &fNext Level: &b%next_level%"
+  - " &b&l┃ &fMoney:: &a$%money%"
+  - " &b&l┃ &fClan: &c%clan%"
+  - "<scoreboard-cooldowns>"
+  - "<scoreboard-footer>"

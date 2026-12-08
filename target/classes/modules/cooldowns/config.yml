@@ -1,7 +1,3 @@
-# ==========================================
-#             COOLDOWNS CONFIG
-# ==========================================
-
 cooldowns:
 
   spawn:
@@ -9,9 +5,6 @@ cooldowns:
     display: " &b&l┃ &fSpawn: &a{time}"
     duration: 5
     permissions:
-      staff:
-        permission: "gdib.spawn.staff"
-        duration: 0
       vip:
         permission: "gdib.spawn.vip"
         duration: 3
@@ -23,17 +16,17 @@ cooldowns:
 
   enderpearl:
     enabled: true
-    display: " &b&l┃ &fEnder Pearl: &b{time}"
+    display: " &b&l┃ &fEnder Pearl: &9{time}"
     duration: 16
 
   rod:
     enabled: true
-    display: " &b&l┃ &fRod: &b{time}"
+    display: " &b&l┃ &fRod: &a{time}"
     duration: 3
 
   apple:
     enabled: true
-    display: " &b&l┃ &fApple: &6{time}"
+    display: " &b&l┃ &fApple: &e{time}"
     duration: 10
 
   gapple:

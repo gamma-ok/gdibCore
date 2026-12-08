@@ -1,7 +1,3 @@
-# ==========================================
-#               COMBAT CONFIG
-# ==========================================
-
 combat:
   tagging:
     players: true
@@ -16,7 +12,7 @@ combat:
       rod: true
 
   kill-on-quit:
-    enabled: true
+    enabled: false
 
   kill:
     remove-combat-on-kill: false
@@ -28,13 +24,12 @@ combat:
       - "tell"
       - "reply"
       - "r"
-      - "help"
 
   flight:
     enabled: true
     fall-damage-protection: true
-    restore-after-combat: true
+    restore-after-combat: false
 
   combat-log:
-    despawn-after: 30
+    despawn-after: 90
     custom-name: "&c<player> &7(Combat Logger)"

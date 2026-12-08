@@ -1,34 +1,52 @@
-# ==========================================
-#             SCOREBOARD CONFIG
-# ==========================================
-
-# Normal scoreboard rotation. The order of this list determines the rotation order.
 rotation:
   enabled: true
-  interval: 10 # Seconds each board remains active.
+  interval: 300
 
 boards:
-  - principal
-  - stats
+  - information
+  - statistics
 
-# Shared title animation. All players use the same animation frame.
 title-animation:
   enabled: true
-  interval: 0.3 # Seconds between frames.
+  interval: 0.15
   lines:
-    - "&b&lgdib &7┃ &b&lServer"
-    - "&3&lgdib &7┃ &3&lServer"
+    - "&b&lGDIB"
+    - "&f&lG&b&lDIB"
+    - "&f&lGD&b&lIB"
+    - "&f&lGDI&b&lB"
+    - "&f&lGDIB"
+    - "&b&lGDIB"
+    - "&f&lGDIB"
+    - "&b&lGDIB"
+    - "&f&lGDIB"
+    - "&b&lGDIB"
+    - "&f&lGDIB"
+    - "&b&lGDIB"
+    - "&f&lGDIB"
+    - "&b&lSERVER"
+    - "&f&lS&b&lERVER"
+    - "&f&lSE&b&lRVER"
+    - "&f&lSER&b&lVER"
+    - "&f&lSERV&b&lER"
+    - "&f&lSERVE&b&lR"
+    - "&f&lSERVER"
+    - "&b&lSERVER"
+    - "&f&lSERVER"
+    - "&b&lSERVER"
+    - "&f&lSERVER"
+    - "&b&lSERVER"
+    - "&f&lSERVER"
+    - "&b&lSERVER"
+    - "&f&lSERVER"
 
-# Shared footer animation. All players use the same animation frame.
 footer-animation:
   enabled: true
-  interval: 1.5 # Seconds between frames.
+  interval: 4.5
   lines:
-    - "&7&omc.myserver.com"
-    - "&f&omc.myserver.com"
+    - "&7&omc.gdib.me"
+    - "&9&odsc.gg/gdib"
+    - "&a&ostore.gdib.me"
 
-# Presentation template for cooldown entries.
-# <cooldown-entries> is replaced by the currently visible cooldown lines.
 cooldown-section:
   lines:
     - " "

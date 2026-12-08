@@ -13,22 +13,22 @@ import me.gdib.core.modules.scoreboard.ScoreboardModule;
 
 public final class ScoreboardListener implements Listener {
 
-    private final ScoreboardModule module;
-    private final ModuleContext context;
+	private final ScoreboardModule module;
+	private final ModuleContext context;
 
-    public ScoreboardListener(ScoreboardModule module, ModuleContext context) {
-        this.module = Objects.requireNonNull(module, "Scoreboard module cannot be null");
-        this.context = Objects.requireNonNull(context, "Module context cannot be null");
-    }
+	public ScoreboardListener(ScoreboardModule module, ModuleContext context) {
+		this.module = Objects.requireNonNull(module, "Scoreboard module cannot be null");
+		this.context = Objects.requireNonNull(context, "Module context cannot be null");
+	}
 
-    @EventHandler
-    public void onJoin(PlayerJoinEvent event) {
-        Player player = event.getPlayer();
-        context.runLater(() -> module.show(player), 1L);
-    }
+	@EventHandler
+	public void onJoin(PlayerJoinEvent event) {
+		Player player = event.getPlayer();
+		context.runLater(() -> module.show(player), 1L);
+	}
 
-    @EventHandler
-    public void onQuit(PlayerQuitEvent event) {
-        module.remove(event.getPlayer());
-    }
+	@EventHandler
+	public void onQuit(PlayerQuitEvent event) {
+		module.remove(event.getPlayer());
+	}
 }

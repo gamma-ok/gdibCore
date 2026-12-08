@@ -64,7 +64,8 @@ public class CorePlugin extends JavaPlugin {
 		// Combat depends on Cooldowns and exposes the shared combat-state API.
 		context.getModuleManager().registerModule(new CombatModule());
 
-		// Spawn consumes CombatService when Combat is enabled, but remains usable without Combat.
+		// Spawn consumes CombatService when Combat is enabled, but remains usable
+		// without Combat.
 		context.getModuleManager().registerModule(new SpawnModule());
 	}
 
