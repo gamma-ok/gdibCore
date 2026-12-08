@@ -12,7 +12,6 @@ import me.gdib.core.kernel.AbstractModule;
 import me.gdib.core.kernel.ModuleContext;
 import me.gdib.core.kernel.ModuleDescriptor;
 import me.gdib.core.modules.combat.api.CombatService;
-import me.gdib.core.modules.combat.command.CombatCommand;
 import me.gdib.core.modules.combat.config.CombatConfig;
 import me.gdib.core.modules.combat.listener.CombatDamageListener;
 import me.gdib.core.modules.combat.listener.CombatDeathListener;
@@ -32,6 +31,7 @@ import me.gdib.core.modules.cooldowns.event.CooldownRenewedEvent;
 import me.gdib.core.modules.cooldowns.model.CooldownEndReason;
 import me.gdib.core.modules.cooldowns.model.CooldownInstance;
 import me.gdib.core.modules.cooldowns.service.CooldownService;
+import me.gdib.core.modules.cooldowns.command.CooldownCommand;
 
 /**
  * Combat tagging, status commands and integration with the shared Cooldowns
@@ -89,7 +89,8 @@ public final class CombatModule extends AbstractModule {
 		pluginManager.registerEvents(commandRestriction, context.getPlugin());
 
 		context.registerService(CombatService.class, combatService);
-		context.registerCommand(new CombatCommand(combatService, messages));
+        context.registerCommand(new CooldownCommand(cooldownService, combatService,
+                cooldownsModule.getConfiguration(), messages));
 
 		cooldownStartedListener = event -> {
 			CooldownInstance instance = event.getInstance();
@@ -124,7 +125,7 @@ public final class CombatModule extends AbstractModule {
 		context.subscribe(CooldownEndedEvent.class, cooldownEndedListener);
 
 		context.getPlugin().getLogger().info("Combat tagging listeners registered.");
-		context.getPlugin().getLogger().info("Combat command registered.");
+		context.getPlugin().getLogger().info("Combat services registered; cooldown administration is handled by /cooldown.");
 		context.getPlugin().getLogger().info("Combat API registered successfully.");
 	}
 

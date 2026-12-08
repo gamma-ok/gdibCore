@@ -20,9 +20,9 @@ commands:
   setspawn:
     description: Set the server spawn location.
     usage: /setspawn
-  combat:
-    description: Check or reset combat status.
-    usage: /combat [player|reset [player]]
+  cooldown:
+    description: Reset a player's action cooldown.
+    usage: /cooldown reset <action|all> [player] | /cooldown check [player]
 
 permissions:
   gdib.spawn.use:
@@ -37,20 +37,20 @@ permissions:
     description: Allows teleporting other players to spawn.
     default: op
 
-  gdib.combat.use:
-    description: Allows checking your own combat status.
-    default: true
-
-  gdib.combat.check.others:
-    description: Allows checking another player's combat status.
+  gdib.cooldowns.reset.self:
+    description: Allows resetting your own action cooldowns.
     default: op
 
-  gdib.combat.reset.self:
-    description: Allows resetting your own combat timer.
+  gdib.cooldowns.reset.others:
+    description: Allows resetting another player's action cooldowns.
     default: op
 
-  gdib.combat.reset.others:
-    description: Allows resetting another player's combat timer.
+  gdib.cooldowns.check.self:
+    description: Allows checking your own active cooldowns.
+    default: op
+
+  gdib.cooldowns.check.others:
+    description: Allows checking another player's active cooldowns.
     default: op
 
   gdib.combat.bypass.tag:

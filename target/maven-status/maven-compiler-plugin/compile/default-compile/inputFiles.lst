@@ -36,7 +36,6 @@ C:\Users\User\Downloads\gdibCore\src\main\java\me\gdib\core\kernel\ModuleState.j
 C:\Users\User\Downloads\gdibCore\src\main\java\me\gdib\core\kernel\ServiceRegistry.java
 C:\Users\User\Downloads\gdibCore\src\main\java\me\gdib\core\modules\combat\api\CombatService.java
 C:\Users\User\Downloads\gdibCore\src\main\java\me\gdib\core\modules\combat\CombatModule.java
-C:\Users\User\Downloads\gdibCore\src\main\java\me\gdib\core\modules\combat\command\CombatCommand.java
 C:\Users\User\Downloads\gdibCore\src\main\java\me\gdib\core\modules\combat\config\CombatConfig.java
 C:\Users\User\Downloads\gdibCore\src\main\java\me\gdib\core\modules\combat\listener\CombatDamageListener.java
 C:\Users\User\Downloads\gdibCore\src\main\java\me\gdib\core\modules\combat\listener\CombatDeathListener.java
@@ -50,6 +49,7 @@ C:\Users\User\Downloads\gdibCore\src\main\java\me\gdib\core\modules\combat\restr
 C:\Users\User\Downloads\gdibCore\src\main\java\me\gdib\core\modules\combat\service\CombatServiceImpl.java
 C:\Users\User\Downloads\gdibCore\src\main\java\me\gdib\core\modules\combat\tagging\CombatImpactResolver.java
 C:\Users\User\Downloads\gdibCore\src\main\java\me\gdib\core\modules\combat\tagging\CombatTagManager.java
+C:\Users\User\Downloads\gdibCore\src\main\java\me\gdib\core\modules\cooldowns\command\CooldownCommand.java
 C:\Users\User\Downloads\gdibCore\src\main\java\me\gdib\core\modules\cooldowns\config\CooldownsConfig.java
 C:\Users\User\Downloads\gdibCore\src\main\java\me\gdib\core\modules\cooldowns\CooldownsModule.java
 C:\Users\User\Downloads\gdibCore\src\main\java\me\gdib\core\modules\cooldowns\event\CooldownEndedEvent.java

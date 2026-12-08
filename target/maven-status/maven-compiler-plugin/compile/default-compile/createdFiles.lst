@@ -65,6 +65,7 @@ me\gdib\core\modules\tab\config\TabConfig.class
 me\gdib\core\kernel\AbstractModule.class
 me\gdib\core\common\animation\AnimationManager.class
 me\gdib\core\common\command\CommandManager$1.class
+me\gdib\core\kernel\ModuleContext$TaskScheduler.class
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabLayoutSynchronizer.class
 me\gdib\core\kernel\ModuleDescriptor.class
 me\gdib\core\common\storage\StorageProvider.class
@@ -113,7 +114,6 @@ me\gdib\core\modules\tab\TabModule.class
 me\gdib\core\modules\tab\layout\config\TabLayoutFileConfig$Page.class
 me\gdib\core\modules\tab\headerfooter\HeaderFooterService.class
 me\gdib\core\modules\tab\layout\TabLayoutManager.class
-me\gdib\core\modules\combat\command\CombatCommand.class
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabPlayerInfoSynchronizer.class
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabTeamPropertiesProvider.class
 me\gdib\core\common\command\CommandContext.class
@@ -125,6 +125,7 @@ me\gdib\core\kernel\CoreContext.class
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabTeamManager.class
 me\gdib\core\modules\cooldowns\event\CooldownRenewedEvent.class
 me\gdib\core\modules\combat\log\CombatLogListener$PendingArmorWear.class
+me\gdib\core\modules\cooldowns\command\CooldownCommand.class
 me\gdib\core\modules\scoreboard\cooldown\ScoreboardCooldownProvider.class
 me\gdib\core\common\command\CoreCommand.class
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabPlayerInfoPacketFactory.class

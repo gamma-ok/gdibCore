@@ -48,6 +48,21 @@ public final class MessageManager {
         return format(get(path), placeholders);
     }
 
+    /** Returns a configured message list with color codes and prefix expansion applied. */
+    public java.util.List<String> getList(String path) {
+        Objects.requireNonNull(path, "Message path cannot be null");
+        java.util.List<String> values = messages == null ? null : messages.getStringList(path);
+        java.util.List<String> formatted = new java.util.ArrayList<>();
+        if (values == null || values.isEmpty()) {
+            formatted.add(format("&cMissing message list: " + path));
+            return java.util.Collections.unmodifiableList(formatted);
+        }
+        String prefix = messages.getString("general.prefix", "&b&lGD&f&lIB &8»");
+        for (String value : values)
+            formatted.add(format(value.replace("%prefix%", prefix)));
+        return java.util.Collections.unmodifiableList(formatted);
+    }
+
     public void send(Player player, String message) {
         ensureMainThread();
         Objects.requireNonNull(player, "Player cannot be null");

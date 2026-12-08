@@ -6,6 +6,7 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 
+import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import me.gdib.core.common.animation.AnimationManager;
@@ -135,24 +136,52 @@ public final class CoreContext {
 			throw new IllegalStateException("Cannot reload configurations after shutdown");
 		}
 
-		// Retrieve configuration services.
 		ConfigManager configManager = getService(ConfigManager.class);
-
 		CoreConfig coreConfig = getService(CoreConfig.class);
-
 		StorageConfig storageConfig = getService(StorageConfig.class);
 
-		// Reload configuration file from disk.
-		configManager.reloadConfig("config.yml");
+		// Keep the active storage provider and its runtime settings unchanged.
+		// Switching SQLite/MySQL or connection details requires a server restart.
+		FileConfiguration diskConfig = org.bukkit.configuration.file.YamlConfiguration
+				.loadConfiguration(new java.io.File(plugin.getDataFolder(), "config.yml"));
+		boolean storageRestartRequired = isStorageConfigurationChanged(diskConfig, storageConfig);
 
-		// Validate and update storage configuration.
-		storageConfig.load();
+		// Stop modules before replacing their configuration objects so that
+		// listeners/tasks cannot continue using a mixture of old and new values.
+		moduleManager.disableAll();
 
-		// Update core and global message configuration references.
-		coreConfig.load();
-		getService(MessageManager.class).reload();
+		try {
+			// Reload every configuration already loaded by the core and modules.
+			configManager.reloadAll();
 
-		plugin.getLogger().info("Configurations reloaded successfully.");
+			// Refresh the core's reference to the newly loaded config.yml.
+			coreConfig.load();
+
+			// MessageManager owns a cached FileConfiguration reference.
+			getService(MessageManager.class).reload();
+
+		} finally {
+			// Re-enable according to the freshly loaded modules.* settings.
+			moduleManager.enableAll();
+		}
+
+		if (storageRestartRequired) {
+			plugin.getLogger().warning("Storage configuration changed. The active storage provider keeps its current "
+					+ "settings; restart the server to apply storage.type or storage connection changes.");
+		}
+
+		plugin.getLogger().info("Configurations reloaded and modules refreshed successfully.");
+	}
+
+	private boolean isStorageConfigurationChanged(FileConfiguration config, StorageConfig active) {
+		return !active.getType().name().equalsIgnoreCase(config.getString("storage.type", "SQLITE"))
+				|| !Objects.equals(active.getSQLiteFile(), config.getString("storage.sqlite.file", "database.db"))
+				|| !Objects.equals(active.getMySQLHost(), config.getString("storage.mysql.host", "localhost"))
+				|| active.getMySQLPort() != config.getInt("storage.mysql.port", 3306)
+				|| !Objects.equals(active.getMySQLDatabase(), config.getString("storage.mysql.database", "gdibcore"))
+				|| !Objects.equals(active.getMySQLUsername(), config.getString("storage.mysql.username", "root"))
+				|| !Objects.equals(active.getMySQLPassword(), config.getString("storage.mysql.password", ""))
+				|| active.isMySQLUseSSL() != config.getBoolean("storage.mysql.useSSL", false);
 	}
 
 	// =========================================================

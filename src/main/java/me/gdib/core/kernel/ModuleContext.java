@@ -4,6 +4,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Consumer;
 import org.bukkit.plugin.java.JavaPlugin;
 import me.gdib.core.common.command.CommandManager;
@@ -30,7 +33,7 @@ public final class ModuleContext {
 		this.moduleConfig = new ModuleConfig(descriptor.getName(), configManager);
 
 		this.eventSubscriptions = new ArrayList<>();
-		this.scheduledTasks = new ArrayList<>();
+		this.scheduledTasks = new CopyOnWriteArrayList<>();
 		this.registeredCommands = new ArrayList<>();
 	}
 
@@ -137,21 +140,11 @@ public final class ModuleContext {
 	// =========================================================
 
 	public int runSync(Runnable task) {
-		Objects.requireNonNull(task, "Task cannot be null");
-
-		int taskId = getService(SchedulerManager.class).runSync(task);
-		scheduledTasks.add(taskId);
-
-		return taskId;
+		return scheduleOneShot(task, (scheduler, wrapped) -> scheduler.runSync(wrapped));
 	}
 
 	public int runLater(Runnable task, long delay) {
-		Objects.requireNonNull(task, "Task cannot be null");
-
-		int taskId = getService(SchedulerManager.class).runLater(task, delay);
-		scheduledTasks.add(taskId);
-
-		return taskId;
+		return scheduleOneShot(task, (scheduler, wrapped) -> scheduler.runLater(wrapped, delay));
 	}
 
 	public int runTimer(Runnable task, long delay, long period) {
@@ -164,21 +157,53 @@ public final class ModuleContext {
 	}
 
 	public int runAsync(Runnable task) {
-		Objects.requireNonNull(task, "Task cannot be null");
+		return scheduleOneShot(task, (scheduler, wrapped) -> scheduler.runAsync(wrapped));
+	}
 
-		int taskId = getService(SchedulerManager.class).runAsync(task);
+	public int runAsyncLater(Runnable task, long delay) {
+		return scheduleOneShot(task, (scheduler, wrapped) -> scheduler.runAsyncLater(wrapped, delay));
+	}
+
+	/**
+	 * Tracks one-shot tasks only while they are pending or running.
+	 * The completion guard handles async tasks that finish before their ID
+	 * has been returned by Bukkit's scheduler.
+	 */
+	private int scheduleOneShot(Runnable task, TaskScheduler schedulerCall) {
+		Objects.requireNonNull(task, "Task cannot be null");
+		Objects.requireNonNull(schedulerCall, "Scheduler call cannot be null");
+
+		AtomicInteger taskIdReference = new AtomicInteger(-1);
+		AtomicBoolean completed = new AtomicBoolean(false);
+
+		Runnable trackedTask = () -> {
+			try {
+				task.run();
+			} finally {
+				completed.set(true);
+				int taskId = taskIdReference.get();
+				if (taskId >= 0) {
+					scheduledTasks.remove(Integer.valueOf(taskId));
+				}
+			}
+		};
+
+		int taskId = schedulerCall.schedule(getService(SchedulerManager.class), trackedTask);
 		scheduledTasks.add(taskId);
+		taskIdReference.set(taskId);
+
+		// Re-check after publishing the ID to close the race where an async
+		// task finishes between scheduling and registration in this context.
+		if (completed.get()) {
+			scheduledTasks.remove(Integer.valueOf(taskId));
+		}
 
 		return taskId;
 	}
 
-	public int runAsyncLater(Runnable task, long delay) {
-		Objects.requireNonNull(task, "Task cannot be null");
-
-		int taskId = getService(SchedulerManager.class).runAsyncLater(task, delay);
-		scheduledTasks.add(taskId);
-
-		return taskId;
+	@FunctionalInterface
+	private interface TaskScheduler {
+		int schedule(SchedulerManager scheduler, Runnable task);
 	}
 
 	public int runAsyncTimer(Runnable task, long delay, long period) {
