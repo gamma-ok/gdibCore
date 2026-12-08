@@ -26,12 +26,12 @@ combat:
   other-not-in-combat: "&a<player> is not in combat."
   other-remaining: "&c<player> is in combat for another &e<time>s&c."
   reset-self: "&aYour combat timer has been reset."
-  reset-other: "&aYou have reset the combat timer of &f<player>&a."
+  reset-other: "&aYou have reset the combat timer of &e<player>&a."
   instant-death: "&c<player> has disconnected in combat! His items are at <world>, <x>, <y>, <z>."
   zombie-killed: "&cThe combat zombie of <player> was killed!"
   player-not-found: "&cPlayer <player> not found."
   no-permission: "&cYou don't have permission to execute this command."
 
 cooldowns:
-  active: "&cYou must wait another &e<time>s&c before using this action."
+  active: "&cYou must wait another &e<time> seconds &cbefore using this action."
   ended: "&aCooldown &e<action> &ahas expired."

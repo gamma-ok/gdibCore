@@ -173,6 +173,21 @@ public final class CombatImpactListener implements Listener {
 				continue;
 			}
 			Location current = track.hook.getLocation();
+
+			// A hook that has stopped moving (typically after landing on a block)
+			// must no longer participate in proximity checks. Otherwise a player
+			// walking over its resting position can be mistaken for a hook impact.
+			if (current.getWorld() == track.previous.getWorld()
+					&& current.distanceSquared(track.previous) < 1.0E-4D) {
+				if (++track.stillTicks >= 2) {
+					hooks.remove(entry.getKey());
+					continue;
+				}
+				track.previous = current.clone();
+				continue;
+			}
+			track.stillTicks = 0;
+
 			Player hit = findHookIntersection(track, current);
 			if (hit != null) {
 				impacts.playerImpact(track.owner, hit, config.isSelfRodEnabled());
@@ -210,20 +225,22 @@ public final class CombatImpactListener implements Listener {
 		if (track.ownerCleared || track.owner.getWorld() != current.getWorld())
 			return;
 		Location feet = track.owner.getLocation();
-		boolean inside = Math.abs(current.getX() - feet.getX()) <= PLAYER_HALF_WIDTH
-				&& Math.abs(current.getZ() - feet.getZ()) <= PLAYER_HALF_WIDTH && current.getY() >= feet.getY() - 0.05D
-				&& current.getY() <= feet.getY() + PLAYER_HEIGHT;
+		double horizontalMargin = PLAYER_HALF_WIDTH + HIT_MARGIN;
+		boolean inside = Math.abs(current.getX() - feet.getX()) <= horizontalMargin
+				&& Math.abs(current.getZ() - feet.getZ()) <= horizontalMargin
+				&& current.getY() >= feet.getY() - HIT_MARGIN
+				&& current.getY() <= feet.getY() + PLAYER_HEIGHT + HIT_MARGIN;
 		if (!inside)
 			track.ownerCleared = true;
 	}
 
 	private double segmentBox(Location start, Location end, Location feet) {
-		double minX = feet.getX() - PLAYER_HALF_WIDTH - 0.12D;
-		double maxX = feet.getX() + PLAYER_HALF_WIDTH + 0.12D;
-		double minY = feet.getY() - 0.12D;
-		double maxY = feet.getY() + PLAYER_HEIGHT + 0.12D;
-		double minZ = feet.getZ() - PLAYER_HALF_WIDTH - 0.12D;
-		double maxZ = feet.getZ() + PLAYER_HALF_WIDTH + 0.12D;
+		double minX = feet.getX() - PLAYER_HALF_WIDTH - HIT_MARGIN;
+		double maxX = feet.getX() + PLAYER_HALF_WIDTH + HIT_MARGIN;
+		double minY = feet.getY() - HIT_MARGIN;
+		double maxY = feet.getY() + PLAYER_HEIGHT + HIT_MARGIN;
+		double minZ = feet.getZ() - PLAYER_HALF_WIDTH - HIT_MARGIN;
+		double maxZ = feet.getZ() + PLAYER_HALF_WIDTH + HIT_MARGIN;
 		double[] range = { 0.0D, 1.0D };
 		if (!clip(start.getX(), end.getX() - start.getX(), minX, maxX, range))
 			return -1.0D;
@@ -277,6 +294,7 @@ public final class CombatImpactListener implements Listener {
 		private final Entity hook;
 		private Location previous;
 		private int ageTicks;
+		private int stillTicks;
 		private boolean ownerCleared;
 
 		private HookTrack(Player owner, Entity hook, Location previous) {

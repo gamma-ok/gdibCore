@@ -51,6 +51,7 @@ public final class ScoreboardModule extends AbstractModule {
 	private EventBus eventBus;
 	private CooldownService cooldownService;
 	private int cooldownRefreshTaskId = -1;
+	private int dynamicRefreshTaskId = -1;
 	private Consumer<CooldownStartedEvent> cooldownStartedListener;
 	private Consumer<CooldownRenewedEvent> cooldownRenewedListener;
 	private Consumer<CooldownEndedEvent> cooldownEndedListener;
@@ -161,6 +162,7 @@ public final class ScoreboardModule extends AbstractModule {
 
 		animationManager.start();
 		startRotation(context);
+		startDynamicRefresh(context);
 		ensureCooldownRefresh(context);
 
 		context.getPlugin().getLogger().info("Scoreboard rendering initialized. Initial board: " + initialBoard.getId()
@@ -170,6 +172,7 @@ public final class ScoreboardModule extends AbstractModule {
 	@Override
 	public void onDisable(ModuleContext context) {
 		stopRotation(context);
+		stopDynamicRefresh(context);
 		stopCooldownRefresh(context);
 		unregisterCooldownListeners();
 		if (animationManager != null) {
@@ -307,6 +310,38 @@ public final class ScoreboardModule extends AbstractModule {
 		if (cooldownRefreshTaskId >= 0) {
 			context.cancelTask(cooldownRefreshTaskId);
 			cooldownRefreshTaskId = -1;
+		}
+	}
+
+	/**
+	 * Refreshes dynamic placeholders once per second without rebuilding the
+	 * Bukkit scoreboard. ScoreboardRenderer.show() diffs the resolved lines and
+	 * only applies entries whose content actually changed. Players already
+	 * covered by the faster cooldown refresh are skipped to avoid duplicate work.
+	 */
+	private void startDynamicRefresh(ModuleContext context) {
+		if (dynamicRefreshTaskId >= 0) {
+			return;
+		}
+		dynamicRefreshTaskId = context.runTimer(this::refreshDynamicPlaceholders, 20L, 20L);
+	}
+
+	private void refreshDynamicPlaceholders() {
+		if (renderer == null || configuration == null) {
+			return;
+		}
+		for (Player player : Bukkit.getOnlinePlayers()) {
+			if (cooldownService != null && !cooldownService.getActive(player.getUniqueId()).isEmpty()) {
+				continue;
+			}
+			show(player);
+		}
+	}
+
+	private void stopDynamicRefresh(ModuleContext context) {
+		if (dynamicRefreshTaskId >= 0) {
+			context.cancelTask(dynamicRefreshTaskId);
+			dynamicRefreshTaskId = -1;
 		}
 	}
 

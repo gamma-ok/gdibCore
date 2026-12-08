@@ -7,6 +7,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.concurrent.TimeUnit;
+import java.util.logging.Logger;
 
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
@@ -16,22 +17,36 @@ import org.bukkit.plugin.java.JavaPlugin;
 public final class ServerPlaceholderRegistrar {
     private final PlaceholderManager placeholders;
     private final long startedAtMillis;
-    private final String datePattern;
+    private final DateTimeFormatter dateFormatter;
+    private final ZoneId serverZone;
+    private final Logger logger;
     private final ServerTpsMonitor tpsMonitor;
     private boolean registered;
 
     public ServerPlaceholderRegistrar(JavaPlugin plugin, PlaceholderManager placeholders, String datePattern, ServerTpsMonitor tpsMonitor) {
         Objects.requireNonNull(plugin, "Plugin cannot be null");
         this.placeholders = Objects.requireNonNull(placeholders, "PlaceholderManager cannot be null");
-        this.datePattern = datePattern == null || datePattern.trim().isEmpty() ? "dd MMM yyyy hh:mma" : datePattern;
         this.tpsMonitor = Objects.requireNonNull(tpsMonitor, "TPS monitor cannot be null");
+        this.logger = plugin.getLogger();
         this.startedAtMillis = ManagementStart.START_TIME;
+        this.serverZone = ZoneId.systemDefault();
+
+        String configuredPattern = datePattern == null || datePattern.trim().isEmpty()
+                ? "dd MMM yyyy hh:mma" : datePattern.trim();
+        DateTimeFormatter formatter;
+        try {
+            formatter = DateTimeFormatter.ofPattern(configuredPattern, Locale.ENGLISH).withZone(serverZone);
+        } catch (IllegalArgumentException exception) {
+            logger.warning("Invalid settings.date-format '" + configuredPattern
+                    + "'. Using default format 'dd MMM yyyy hh:mma'.");
+            formatter = DateTimeFormatter.ofPattern("dd MMM yyyy hh:mma", Locale.ENGLISH).withZone(serverZone);
+        }
+        this.dateFormatter = formatter;
     }
 
     public void register() {
         if (registered) return;
-        register("server_date", player -> DateTimeFormatter.ofPattern(datePattern, Locale.ENGLISH)
-                .withZone(ZoneId.systemDefault()).format(Instant.now()).replace("AM", "am").replace("PM", "pm"));
+        register("server_date", player -> dateFormatter.format(Instant.now()).replace("AM", "am").replace("PM", "pm"));
         register("server_tps", player -> formatTps());
         register("memory-used", player -> Long.toString((Runtime.getRuntime().totalMemory() - Runtime.getRuntime().freeMemory()) / 1048576L));
         register("memory-max", player -> Long.toString(Runtime.getRuntime().maxMemory() / 1048576L));
