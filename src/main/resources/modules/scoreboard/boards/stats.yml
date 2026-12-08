@@ -1,0 +1,11 @@
+# Player statistics board. Keep each rendered line within the 32-character 1.8 team limit.
+lines:
+  - "%server_time_dd MMM yyyy HH:mm%"
+  - " "
+  - "&b&lUser Stats"
+  - "&b┃ &fKills: &b%player_kills%"
+  - "&b┃ &fDeaths: &b%player_deaths%"
+  - "&b┃ &fStreak: &b%player_streak%"
+  - "&b┃ &fKDR: &b%player_kdr%"
+  - "<scoreboard-cooldowns>"
+  - "<scoreboard-footer>"

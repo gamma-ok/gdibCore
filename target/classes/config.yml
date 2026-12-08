@@ -16,12 +16,21 @@ messages:
 
 modules:
   tab: true
+  scoreboard: true
+  cooldowns: true
+  spawn: true
+  combat: true
 
 # ==========================================
 #        LIGHTWEIGHT MODULE SETTINGS
 # ==========================================
 
 # Future lightweight modules will be configured here.
+
+spawn:
+  clear-inventory: false
+  teleport-on-join: false
+
 
 # ==========================================
 #                  STORAGE

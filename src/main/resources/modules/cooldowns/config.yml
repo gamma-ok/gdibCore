@@ -1,0 +1,42 @@
+# ==========================================
+#             COOLDOWNS CONFIG
+# ==========================================
+
+cooldowns:
+
+  spawn:
+    enabled: true
+    display: " &b&l┃ &fSpawn: &a{time}"
+    duration: 5
+    permissions:
+      staff:
+        permission: "gdib.spawn.staff"
+        duration: 0
+      vip:
+        permission: "gdib.spawn.vip"
+        duration: 3
+
+  combat:
+    enabled: true
+    display: " &b&l┃ &fCombat: &c{time}"
+    duration: 30
+
+  enderpearl:
+    enabled: true
+    display: " &b&l┃ &fEnder Pearl: &b{time}"
+    duration: 16
+
+  rod:
+    enabled: true
+    display: " &b&l┃ &fRod: &b{time}"
+    duration: 3
+
+  apple:
+    enabled: true
+    display: " &b&l┃ &fApple: &6{time}"
+    duration: 10
+
+  gapple:
+    enabled: true
+    display: " &b&l┃ &fGApple: &6{time}"
+    duration: 90

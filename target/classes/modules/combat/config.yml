@@ -1,0 +1,40 @@
+# ==========================================
+#               COMBAT CONFIG
+# ==========================================
+
+combat:
+  tagging:
+    players: true
+    mobs: true
+    potions: true
+
+    self-inflicted:
+      bow: true
+      enderpearl: true
+      snowball: true
+      egg: true
+      rod: true
+
+  kill-on-quit:
+    enabled: true
+
+  kill:
+    remove-combat-on-kill: false
+
+  commands:
+    block-all: true
+    list:
+      - "msg"
+      - "tell"
+      - "reply"
+      - "r"
+      - "help"
+
+  flight:
+    enabled: true
+    fall-damage-protection: true
+    restore-after-combat: true
+
+  combat-log:
+    despawn-after: 30
+    custom-name: "&c<player> &7(Combat Logger)"

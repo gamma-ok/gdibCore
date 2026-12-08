@@ -58,6 +58,14 @@ public final class ModuleContext {
 		return coreContext.getService(serviceClass);
 	}
 
+	public <T> void registerService(Class<T> serviceClass, T service) {
+		coreContext.registerService(serviceClass, service);
+	}
+
+	public <T> void unregisterService(Class<T> serviceClass) {
+		coreContext.getServiceRegistry().unregister(serviceClass);
+	}
+
 	public <T> java.util.Optional<T> getOptionalService(Class<T> serviceClass) {
 		return coreContext.getOptionalService(serviceClass);
 	}

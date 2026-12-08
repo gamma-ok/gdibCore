@@ -8,3 +8,49 @@ load: POSTWORLD
 softdepend:
   - LuckPerms
   - PlaceholderAPI
+
+commands:
+  spawn:
+    description: Teleport to the server spawn.
+    usage: /spawn [player]
+    aliases: [hub]
+  setspawn:
+    description: Set the server spawn location.
+    usage: /setspawn
+  combat:
+    description: Check or reset combat status.
+    usage: /combat [player|reset [player]]
+
+permissions:
+  gdib.spawn.use:
+    description: Allows using /spawn.
+    default: true
+  gdib.spawn.set:
+    description: Allows setting the server spawn.
+    default: op
+  gdib.spawn.others:
+    description: Allows teleporting other players to spawn.
+    default: op
+
+  gdib.combat.use:
+    description: Allows checking your own combat status.
+    default: true
+  gdib.combat.check.others:
+    description: Allows checking another player's combat status.
+    default: op
+  gdib.combat.reset.self:
+    description: Allows resetting your own combat timer.
+    default: op
+  gdib.combat.reset.others:
+    description: Allows resetting another player's combat timer.
+    default: op
+  gdib.combat.bypass.tag:
+    description: Prevents this player from receiving a combat tag.
+    default: false
+  gdib.combat.bypass.commands:
+    description: Allows using restricted commands while in combat.
+    default: op
+
+  gdib.combat.bypass.flight:
+    description: Allows using or keeping flight while in combat.
+    default: op

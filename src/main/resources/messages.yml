@@ -1,0 +1,37 @@
+# ==========================================
+#          GLOBAL MODULE MESSAGES
+# ==========================================
+
+general:
+  no-permission: "&cYou do not have permission to execute this action."
+  player-not-found: "&cPlayer not found."
+  player-only: "&cThis command can only be used in-game."
+
+spawn:
+  set: "&fSpawn has been set to your location."
+  teleporting: "&fTeleporting to spawn in &b<time>&f. Don't move!"
+  teleport: "&fYou have been teleported to spawn."
+  teleport-other: "&fTeleported &b<player> &fto spawn."
+  teleport-cancelled: "&cYou have moved and your spawn teleport has been canceled."
+  already-teleporting: "&cYou are already teleporting to spawn!"
+  not-set: "&cThe spawn location has not been set."
+  invalid-world: "&cThe spawn world is no longer available."
+  cooldown-unavailable: "&cSpawn teleport is currently unavailable."
+  in-combat: "&cYou can't teleport to spawn while in combat!"
+  target-in-combat: "&cYou cannot teleport <player> to spawn because they are in combat."
+
+combat:
+  tagger: "&7[&4Combat&7] &cYou have tagged <player>!"
+  tagged: "&7[&4Combat&7] &cYou have been tagged by <player>!"
+  ended: "&7[&4Combat&7] &aYou are no longer in combat."
+  command-blocked: "&cYou cannot use this command while in combat!"
+  not-in-combat: "&aYou are not in combat."
+  remaining: "&cYou are in combat for another &e<time>s&c."
+  other-not-in-combat: "&a<player> is not in combat."
+  other-remaining: "&c<player> is in combat for another &e<time>s&c."
+  reset-self: "&aYour combat timer has been reset."
+  reset-other: "&aYou have reset the combat timer of &f<player>&a."
+  instant-death: "&b[Combat] &c<player> has disconnected in combat! His items are at <world>, <x>, <y>, <z>."
+  zombie-killed: "&b[Combat] &cThe combat zombie of <player> was killed!"
+  player-not-found: "&cPlayer <player> not found."
+  no-permission: "&cYou don't have permission to execute this command."

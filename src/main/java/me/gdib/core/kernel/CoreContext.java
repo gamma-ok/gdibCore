@@ -80,7 +80,7 @@ public final class CoreContext {
 		registerService(StorageManager.class, storageManager);
 
 		// Message system
-		MessageManager messageManager = new MessageManager(coreConfig);
+		MessageManager messageManager = new MessageManager(coreConfig, configManager);
 		registerService(MessageManager.class, messageManager);
 
 		// Command system
@@ -148,8 +148,9 @@ public final class CoreContext {
 		// Validate and update storage configuration.
 		storageConfig.load();
 
-		// Update core configuration reference.
+		// Update core and global message configuration references.
 		coreConfig.load();
+		getService(MessageManager.class).reload();
 
 		plugin.getLogger().info("Configurations reloaded successfully.");
 	}

@@ -1,0 +1,37 @@
+# ==========================================
+#             SCOREBOARD CONFIG
+# ==========================================
+
+# Normal scoreboard rotation. The order of this list determines the rotation order.
+rotation:
+  enabled: true
+  interval: 10 # Seconds each board remains active.
+
+boards:
+  - principal
+  - stats
+
+# Shared title animation. All players use the same animation frame.
+title-animation:
+  enabled: true
+  interval: 0.3 # Seconds between frames.
+  lines:
+    - "&b&lgdib &7┃ &b&lServer"
+    - "&3&lgdib &7┃ &3&lServer"
+
+# Shared footer animation. All players use the same animation frame.
+footer-animation:
+  enabled: true
+  interval: 1.5 # Seconds between frames.
+  lines:
+    - "&7&omc.myserver.com"
+    - "&f&omc.myserver.com"
+
+# Presentation template for cooldown entries.
+# <cooldown-entries> is replaced by the currently visible cooldown lines.
+cooldown-section:
+  lines:
+    - " "
+    - "&b&lCooldowns"
+    - "<cooldown-entries>"
+    - " "

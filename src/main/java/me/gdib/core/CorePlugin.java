@@ -4,6 +4,10 @@ import org.bukkit.plugin.java.JavaPlugin;
 
 import me.gdib.core.kernel.CoreContext;
 import me.gdib.core.modules.tab.TabModule;
+import me.gdib.core.modules.scoreboard.ScoreboardModule;
+import me.gdib.core.modules.cooldowns.CooldownsModule;
+import me.gdib.core.modules.spawn.SpawnModule;
+import me.gdib.core.modules.combat.CombatModule;
 
 public class CorePlugin extends JavaPlugin {
 
@@ -50,10 +54,18 @@ public class CorePlugin extends JavaPlugin {
 
 	private void registerModules() {
 
-		// TAB
+		// Existing module
 		context.getModuleManager().registerModule(new TabModule());
 
-		// Future modules will be registered here.
+		// Shared cooldown definitions and scoreboard presentation.
+		context.getModuleManager().registerModule(new CooldownsModule());
+		context.getModuleManager().registerModule(new ScoreboardModule());
+
+		// Combat depends on Cooldowns and exposes the shared combat-state API.
+		context.getModuleManager().registerModule(new CombatModule());
+
+		// Spawn consumes CombatService when Combat is enabled, but remains usable without Combat.
+		context.getModuleManager().registerModule(new SpawnModule());
 	}
 
 	@Override

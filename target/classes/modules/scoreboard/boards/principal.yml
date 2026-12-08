@@ -1,0 +1,11 @@
+# Main player information board. Keep each rendered line within the 32-character 1.8 team limit.
+lines:
+  - "%server_time_dd MMM yyyy HH:mm%"
+  - " "
+  - "&b&lUser Information"
+  - "&b┃ &fLvl: &b%player_level%"
+  - "&b┃ &fNext: &b%player_next_level%"
+  - "&b┃ &f$: &a%player_balance%"
+  - "&b┃ &fClan: &cNone"
+  - "<scoreboard-cooldowns>"
+  - "<scoreboard-footer>"
