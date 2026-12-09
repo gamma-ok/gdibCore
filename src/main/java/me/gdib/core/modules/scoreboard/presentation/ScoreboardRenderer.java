@@ -89,8 +89,10 @@ public final class ScoreboardRenderer {
 		PlayerBoardState state = new PlayerBoardState(scoreboard, objective, board.getId());
 		for (int index = 0; index < visibleLines; index++) {
 			RenderedLine rendered = lines.get(index);
-			Team team = addLine(scoreboard, objective, board.getId(), index, rendered.text, visibleLines - index);
+			String entry = uniqueEntry(ScoreboardLineSplitter.split(textFormatter.colorize(rendered.text)).getEntry(), index);
+			Team team = addLine(scoreboard, objective, board.getId(), index, rendered.text, entry, visibleLines - index);
 			state.teams.add(team);
+			state.entries.add(entry);
 			state.lines.add(rendered.text);
 			if (rendered.footer)
 				state.footerIndices.add(index);
@@ -141,7 +143,7 @@ public final class ScoreboardRenderer {
 		while (state.teams.size() > visible) {
 			int last = state.teams.size() - 1;
 			Team removed = state.teams.remove(last);
-			String entry = ChatColor.values()[last].toString();
+			String entry = state.entries.remove(last);
 			state.scoreboard.resetScores(entry);
 			removed.unregister();
 			state.lines.remove(last);
@@ -150,12 +152,24 @@ public final class ScoreboardRenderer {
 		for (int index = 0; index < visible; index++) {
 			RenderedLine rendered = lines.get(index);
 			if (index >= state.teams.size()) {
-				Team team = addLine(state.scoreboard, state.objective, board.getId(), index, rendered.text,
+				String entry = uniqueEntry(ScoreboardLineSplitter.split(textFormatter.colorize(rendered.text)).getEntry(), index);
+				Team team = addLine(state.scoreboard, state.objective, board.getId(), index, rendered.text, entry,
 						visible - index);
 				state.teams.add(team);
+				state.entries.add(entry);
 				state.lines.add(rendered.text);
 			} else if (!Objects.equals(state.lines.get(index), rendered.text)) {
-				applyLine(state.teams.get(index), board.getId(), Integer.toString(index), rendered.text);
+				ScoreboardLineSplitter.SplitLine split = ScoreboardLineSplitter.split(textFormatter.colorize(rendered.text));
+				String newEntry = uniqueEntry(split.getEntry(), index);
+				String oldEntry = state.entries.get(index);
+				if (!oldEntry.equals(newEntry)) {
+					state.teams.get(index).removeEntry(oldEntry);
+					state.scoreboard.resetScores(oldEntry);
+					state.teams.get(index).addEntry(newEntry);
+					state.entries.set(index, newEntry);
+					state.objective.getScore(newEntry).setScore(visible - index);
+				}
+				applyLine(state.teams.get(index), board.getId(), Integer.toString(index), split);
 				state.lines.set(index, rendered.text);
 			}
 			if (rendered.footer)
@@ -165,36 +179,42 @@ public final class ScoreboardRenderer {
 		}
 		if (previousCount != visible) {
 			for (int index = 0; index < visible; index++) {
-				state.objective.getScore(ChatColor.values()[index].toString()).setScore(visible - index);
+				state.objective.getScore(state.entries.get(index)).setScore(visible - index);
 			}
 		}
 	}
 
 	private Team addLine(Scoreboard scoreboard, Objective objective, String boardId, int index, String rawLine,
-			int score) {
+			String entry, int score) {
 		String teamName = "gdc" + index;
-		String entry = ChatColor.values()[index].toString();
-
 		Team team = scoreboard.registerNewTeam(teamName);
 		team.addEntry(entry);
-		applyLine(team, boardId, Integer.toString(index), rawLine);
+		ScoreboardLineSplitter.SplitLine split = ScoreboardLineSplitter.split(textFormatter.colorize(rawLine == null ? "" : rawLine));
+		applyLine(team, boardId, Integer.toString(index), split);
 		objective.getScore(entry).setScore(score);
 		return team;
 	}
 
+	private String uniqueEntry(String middle, int index) {
+		// The formatting token is invisible but makes repeated middle segments unique.
+		return middle + ChatColor.values()[index].toString();
+	}
+
 	private void applyLine(Team team, String boardId, String lineKey, String rawLine) {
 		String line = textFormatter.colorize(rawLine == null ? "" : rawLine);
-		ScoreboardLineSplitter.SplitLine split = ScoreboardLineSplitter.split(line);
+		applyLine(team, boardId, lineKey, ScoreboardLineSplitter.split(line));
+	}
+
+	private void applyLine(Team team, String boardId, String lineKey, ScoreboardLineSplitter.SplitLine split) {
 		team.setPrefix(split.getPrefix());
 		team.setSuffix(split.getSuffix());
-
 		if (split.isTruncated()) {
 			warnOnce("line:" + boardId + ":" + lineKey,
-					"Scoreboard line exceeds the Minecraft 1.8 team fields: board='" + boardId + "', line=" + lineKey
+					"Scoreboard line exceeds the Minecraft 1.8 sidebar capacity: board='" + boardId + "', line=" + lineKey
 							+ ", originalLength=" + split.getOriginalLength() + ", prefix=" + split.getPrefixLength()
-							+ "/" + ScoreboardLineSplitter.PREFIX_LIMIT + ", suffix=" + split.getSuffixLength() + "/"
-							+ ScoreboardLineSplitter.SUFFIX_LIMIT
-							+ ". The line has been shortened to fit the protocol.");
+							+ "/" + ScoreboardLineSplitter.PREFIX_LIMIT + ", entry=" + split.getEntryLength()
+							+ "/" + ScoreboardLineSplitter.ENTRY_CONTENT_LIMIT + ", suffix=" + split.getSuffixLength()
+							+ "/" + ScoreboardLineSplitter.SUFFIX_LIMIT + ". The line has been shortened to fit.");
 		}
 	}
 
@@ -290,6 +310,7 @@ public final class ScoreboardRenderer {
 		private final Objective objective;
 		private final String boardId;
 		private final List<Team> teams = new ArrayList<>();
+		private final List<String> entries = new ArrayList<>();
 		private final List<String> lines = new ArrayList<>();
 		private final Set<Integer> footerIndices = new HashSet<>();
 

@@ -8,6 +8,7 @@ load: POSTWORLD
 softdepend:
   - LuckPerms
   - PlaceholderAPI
+  - WorldEdit
 
 commands:
   gdib:
@@ -23,6 +24,38 @@ commands:
   cooldown:
     description: Reset a player's action cooldown.
     usage: /cooldown reset <action|all> [player] | /cooldown check [player]
+  buildmode:
+    description: Toggle BuildMode for yourself or another player.
+    usage: /buildmode [player]
+    aliases: [build]
+  staffmode:
+    description: Toggle StaffMode.
+    usage: /staffmode
+    aliases: [staff]
+  modmode:
+    description: Toggle StaffMode.
+    usage: /modmode
+    aliases: [mod]
+  staffchat:
+    description: Toggle staff chat.
+    usage: /staffchat
+    aliases: [sc]
+  socialspy:
+    description: Toggle SocialSpy.
+    usage: /socialspy
+  vanish:
+    description: Toggle vanish.
+    usage: /vanish
+  freeze:
+    description: Freeze or unfreeze a player.
+    usage: /freeze <player>
+  randomtp:
+    description: Teleport to a random non-staff player.
+    usage: /randomtp
+    aliases: [rtp]
+  inspect:
+    description: Inspect a player's inventory and status.
+    usage: /inspect <player>
 
 permissions:
   gdib.spawn.use:
@@ -64,3 +97,57 @@ permissions:
   gdib.combat.bypass.flight:
     description: Allows using or keeping flight while in combat.
     default: op
+
+  gdib.worlds.buildmode:
+    description: Allows toggling your own BuildMode.
+    default: true
+
+  gdib.worlds.buildmode.others:
+    description: Allows toggling another player's BuildMode.
+    default: op
+
+  gdib.staff:
+    description: Identifies a member of the staff team, including staff without StaffMode access.
+    default: false
+
+  gdib.staffmode:
+    description: Legacy staff membership permission; prefer gdib.staff.
+    default: op
+    children:
+      gdib.staff: true
+  gdib.staffmode.use:
+    description: Allows toggling StaffMode and also identifies the player as staff.
+    default: op
+    children:
+      gdib.staff: true
+  gdib.staffmode.creative:
+    description: Allows normal creative inventory interactions while in StaffMode (staff slots remain locked).
+    default: op
+  gdib.staffmode.attack:
+    description: Allows attacking and using combat projectiles while in StaffMode, including while StaffMode vanish is active.
+    default: op
+  gdib.staffmode.inspect:
+    description: Allows inspecting players and opening Staff Online.
+    default: op
+  gdib.staffmode.inspect.enderchest:
+    description: Allows viewing another player's Ender Chest through Inspect.
+    default: op
+  gdib.staffmode.freeze:
+    description: Allows freezing and unfreezing players.
+    default: op
+  gdib.staffmode.vanish:
+    description: Allows toggling vanish.
+    default: op
+  gdib.staffmode.randomtp:
+    description: Allows random teleport.
+    default: op
+  gdib.staffmode.staffchat:
+    description: Allows using StaffChat.
+    default: op
+  gdib.staffmode.socialspy:
+    description: Allows using SocialSpy.
+    default: op
+  gdib.staffmode.teleport:
+    description: Allows teleporting from Staff Online.
+    default: op
+

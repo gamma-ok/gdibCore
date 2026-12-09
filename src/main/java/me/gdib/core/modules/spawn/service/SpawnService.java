@@ -59,6 +59,11 @@ public final class SpawnService implements Listener {
 		return locationStore.isSet();
 	}
 
+	/** Returns the configured spawn location without sending player-facing messages. */
+	public Location getSpawnLocation() {
+		return locationStore.getLocation();
+	}
+
 	public boolean setSpawn(Player player) {
 		if (player == null || !player.isOnline())
 			return false;

@@ -1,0 +1,10 @@
+lines:
+  - "&7%server_date%"
+  - ""
+  - "&b&lStaffMode"
+  - " &b&l┃ &fStaffChat&7: %staffchat-status%"
+  - " &b&l┃ &fVanish&7: %vanish-status%"
+  - " &b&l┃ &fStaffs&7: &b%staff_online%"
+  - " &b&l┃ &fOnline&7: &b%online%"
+  - "<scoreboard-cooldowns>"
+  - "<scoreboard-footer>"

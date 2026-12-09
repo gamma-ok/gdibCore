@@ -8,7 +8,7 @@ boards:
 
 title-animation:
   enabled: true
-  interval: 0.16
+  interval: 0.15
   lines:
     - "&b&lGDIB"
     - "&f&lG&b&lDIB"

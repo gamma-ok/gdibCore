@@ -3,119 +3,90 @@ package me.gdib.core.modules.scoreboard.presentation;
 import org.bukkit.ChatColor;
 
 /**
- * Splits legacy-formatted text into the prefix and suffix fields supported by
- * Minecraft 1.8 scoreboard teams (16 characters each).
- *
- * Formatting pairs are treated as indivisible tokens, so a section sign is
- * never left at the end of either field. Active formatting at the end of the
- * prefix is repeated at the beginning of the suffix.
+ * Splits a legacy-formatted Minecraft 1.8 sidebar line into the three visible
+ * segments available through a scoreboard team: prefix (16), team entry
+ * (16 visible characters) and suffix (16). The team entry may contain extra
+ * formatting tokens used to keep otherwise identical lines unique.
  */
 public final class ScoreboardLineSplitter {
 
-	public static final int PREFIX_LIMIT = 16;
-	public static final int SUFFIX_LIMIT = 16;
+    public static final int PREFIX_LIMIT = 16;
+    public static final int ENTRY_CONTENT_LIMIT = 16;
+    public static final int SUFFIX_LIMIT = 16;
 
-	private ScoreboardLineSplitter() {
-	}
+    private ScoreboardLineSplitter() { }
 
-	public static SplitLine split(String line) {
-		if (line == null) {
-			throw new IllegalArgumentException("Scoreboard line cannot be null");
-		}
+    public static SplitLine split(String line) {
+        if (line == null) throw new IllegalArgumentException("Scoreboard line cannot be null");
 
-		String prefix = takeTokens(line, PREFIX_LIMIT);
-		String remaining = line.substring(prefix.length());
-		String carryFormatting = ChatColor.getLastColors(prefix);
-		int suffixContentLimit = Math.max(0, SUFFIX_LIMIT - carryFormatting.length());
-		String suffixContent = takeTokens(remaining, suffixContentLimit);
-		String suffix = carryFormatting + suffixContent;
-		boolean truncated = suffixContent.length() < remaining.length();
+        String prefix = takeTokens(line, PREFIX_LIMIT);
+        String remaining = line.substring(prefix.length());
 
-		return new SplitLine(prefix, suffix, truncated, line.length(), prefix.length(), suffix.length(),
-				carryFormatting.length());
-	}
+        String entryContent = takeTokens(remaining, ENTRY_CONTENT_LIMIT);
+        String entry = ChatColor.getLastColors(prefix) + entryContent;
+        remaining = remaining.substring(entryContent.length());
 
-	/** Returns the longest prefix whose complete formatting tokens fit. */
-	private static String takeTokens(String value, int maxLength) {
-		if (maxLength <= 0 || value.isEmpty()) {
-			return "";
-		}
+        String carryFormatting = ChatColor.getLastColors(prefix + entryContent);
+        int suffixContentLimit = Math.max(0, SUFFIX_LIMIT - carryFormatting.length());
+        String suffixContent = takeTokens(remaining, suffixContentLimit);
+        String suffix = carryFormatting + suffixContent;
+        boolean truncated = suffixContent.length() < remaining.length();
 
-		int cursor = 0;
-		while (cursor < value.length()) {
-			int tokenLength = tokenLengthAt(value, cursor);
-			if (cursor + tokenLength > maxLength) {
-				break;
-			}
-			cursor += tokenLength;
-		}
-		return value.substring(0, cursor);
-	}
+        return new SplitLine(prefix, entry, suffix, truncated, line.length(), prefix.length(),
+                entryContent.length(), suffix.length(), carryFormatting.length());
+    }
 
-	private static int tokenLengthAt(String value, int index) {
-		if (value.charAt(index) == ChatColor.COLOR_CHAR && index + 1 < value.length()) {
-			return 2;
-		}
-		return 1;
-	}
+    private static String takeTokens(String value, int maxLength) {
+        if (maxLength <= 0 || value.isEmpty()) return "";
+        int cursor = 0;
+        while (cursor < value.length()) {
+            int tokenLength = tokenLengthAt(value, cursor);
+            if (cursor + tokenLength > maxLength) break;
+            cursor += tokenLength;
+        }
+        return value.substring(0, cursor);
+    }
 
-	/**
-	 * Truncates text to a raw protocol field limit without splitting formatting
-	 * pairs.
-	 */
-	public static String truncateSafely(String value, int maxLength) {
-		if (value == null) {
-			return "";
-		}
-		return takeTokens(value, maxLength);
-	}
+    private static int tokenLengthAt(String value, int index) {
+        return value.charAt(index) == ChatColor.COLOR_CHAR && index + 1 < value.length() ? 2 : 1;
+    }
 
-	public static final class SplitLine {
-		private final String prefix;
-		private final String suffix;
-		private final boolean truncated;
-		private final int originalLength;
-		private final int prefixLength;
-		private final int suffixLength;
-		private final int repeatedFormattingLength;
+    public static String truncateSafely(String value, int maxLength) {
+        return value == null ? "" : takeTokens(value, maxLength);
+    }
 
-		private SplitLine(String prefix, String suffix, boolean truncated, int originalLength, int prefixLength,
-				int suffixLength, int repeatedFormattingLength) {
-			this.prefix = prefix;
-			this.suffix = suffix;
-			this.truncated = truncated;
-			this.originalLength = originalLength;
-			this.prefixLength = prefixLength;
-			this.suffixLength = suffixLength;
-			this.repeatedFormattingLength = repeatedFormattingLength;
-		}
+    public static final class SplitLine {
+        private final String prefix;
+        private final String entry;
+        private final String suffix;
+        private final boolean truncated;
+        private final int originalLength;
+        private final int prefixLength;
+        private final int entryLength;
+        private final int suffixLength;
+        private final int repeatedFormattingLength;
 
-		public String getPrefix() {
-			return prefix;
-		}
+        private SplitLine(String prefix, String entry, String suffix, boolean truncated, int originalLength,
+                int prefixLength, int entryLength, int suffixLength, int repeatedFormattingLength) {
+            this.prefix = prefix;
+            this.entry = entry;
+            this.suffix = suffix;
+            this.truncated = truncated;
+            this.originalLength = originalLength;
+            this.prefixLength = prefixLength;
+            this.entryLength = entryLength;
+            this.suffixLength = suffixLength;
+            this.repeatedFormattingLength = repeatedFormattingLength;
+        }
 
-		public String getSuffix() {
-			return suffix;
-		}
-
-		public boolean isTruncated() {
-			return truncated;
-		}
-
-		public int getOriginalLength() {
-			return originalLength;
-		}
-
-		public int getPrefixLength() {
-			return prefixLength;
-		}
-
-		public int getSuffixLength() {
-			return suffixLength;
-		}
-
-		public int getRepeatedFormattingLength() {
-			return repeatedFormattingLength;
-		}
-	}
+        public String getPrefix() { return prefix; }
+        public String getEntry() { return entry; }
+        public String getSuffix() { return suffix; }
+        public boolean isTruncated() { return truncated; }
+        public int getOriginalLength() { return originalLength; }
+        public int getPrefixLength() { return prefixLength; }
+        public int getEntryLength() { return entryLength; }
+        public int getSuffixLength() { return suffixLength; }
+        public int getRepeatedFormattingLength() { return repeatedFormattingLength; }
+    }
 }

@@ -1,0 +1,68 @@
+# StaffMode hotbar items. Disabled items are not given, but their configured slots remain protected.
+# Slots 3 and 5 remain empty for staff with creative-inventory permission. Enabled items must use unique slots from 0 to 8.
+
+items:
+  compass:
+    enabled: true
+    slot: 0
+    material: COMPASS
+    name: "&cPhase Mode"
+    lore:
+      - "&7Right-click to phase through blocks."
+      - "&7Left-click to boost forward."
+
+  inspect:
+    enabled: true
+    slot: 1
+    material: BOOK
+    name: "&6Inspect Player"
+    lore:
+      - "&7Right-click a player to inspect."
+
+  worldedit-axe:
+    enabled: true
+    slot: 2
+    material: WOOD_AXE
+    name: "&eWorldEdit Selection"
+    lore:
+      - "&7WorldEdit selection tool."
+
+  freeze:
+    enabled: true
+    slot: 4
+    material: ICE
+    name: "&bFreeze Player"
+    lore:
+      - "&7Right-click a player to freeze."
+
+  staff-online:
+    enabled: true
+    slot: 6
+    material: WATCH
+    name: "&aStaff Online"
+    lore:
+      - "&7Right-click to view online staff."
+
+  vanish:
+    enabled: true
+    slot: 7
+    material: INK_SACK
+    data-on: 10
+    data-off: 8
+    name-on: "&aVanish: Enabled"
+    name-off: "&cVanish: Disabled"
+    lore-on:
+      - "&7You are currently &ainvisible&7."
+      - "&7Right-click to disable vanish."
+    lore-off:
+      - "&7You are currently &cvisible&7."
+      - "&7Right-click to enable vanish."
+
+  randomtp:
+    enabled: true
+    slot: 8
+    material: RECORD_3
+    name: "&eRandom TP"
+    lore:
+      - "&7Teleport to a random player."
+      - "&eRight-click to use."

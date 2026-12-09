@@ -1,0 +1,71 @@
+# StaffMode module configuration. Module activation is controlled by config.yml -> modules.staffmode.
+
+staff-list:
+  title: "&7▶ &eStaff Online"
+  rows: 3
+  fill-empty-slots: false
+  info:
+    lore:
+      - "&8&m--------------------"
+      - "&7Staff: &f%player%"
+      - "&7Rank: &f%luckperms_prefix%"
+      - ""
+      - "&7StaffMode: <staffmode-status>"
+      - "&7StaffChat: <staffchat-status>"
+      - "&7SocialSpy: <socialspy-status>"
+      - "&7Vanish: <vanish-status>"
+      - "&8&m--------------------"
+      - "&eClick to teleport"
+
+freeze:
+  allowed-commands:
+    - "msg"
+    - "tell"
+    - "r"
+    - "reply"
+  logout:
+    enabled: true
+    command: "ban <player> 7d Disconnecting while frozen"
+
+socialspy:
+  commands:
+    - "msg"
+    - "tell"
+    - "r"
+    - "reply"
+
+
+inspect:
+  title: "&8Inspect: &e%player%"
+  enderchest:
+    title: "&8Ender Chest: &e%player%"
+  items:
+    health-hunger:
+      material: NETHER_STAR
+      name: "&cHealth & Hunger"
+      lore:
+        - "&7Health: &c%health%&7/&c%max_health%"
+        - "&7Hunger: &6%hunger%&7/20"
+    gamemode:
+      material: BOOK
+      name: "&aGamemode"
+      lore:
+        - "&7Mode: &f%gamemode%"
+        - "&7World: &f%world%"
+    effects:
+      material: BREWING_STAND_ITEM
+      name: "&dActive Effects"
+      lore:
+        - "%effects%"
+    flight:
+      material: FEATHER
+      name: "&bFlight"
+      lore:
+        - "&7Allow Flight: %allow_flight%"
+        - "&7Flying: %flying%"
+    enderchest:
+      material: ENDER_CHEST
+      name: "&5Ender Chest"
+      lore:
+        - "&7View the player's Ender Chest."
+        - "&eClick to view."

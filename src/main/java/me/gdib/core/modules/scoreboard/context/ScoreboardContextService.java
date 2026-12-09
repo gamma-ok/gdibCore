@@ -37,6 +37,13 @@ public final class ScoreboardContextService {
 		}
 	}
 
+	/** Immediately re-resolves the player's currently effective scoreboard. */
+	public void refresh(Player player) {
+		if (player != null && player.isOnline()) {
+			refresh.accept(player);
+		}
+	}
+
 	public boolean hasContext(Player player, ScoreboardContext context) {
 		return player != null && manager.hasContext(player.getUniqueId(), context);
 	}

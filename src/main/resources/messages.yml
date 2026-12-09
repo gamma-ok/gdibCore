@@ -2,6 +2,7 @@ general:
   prefix: "&b&lGD&f&lIB &8»"
   no-permission: "%prefix% &cYou do not have permission to execute this action."
   player-only: "&cThis command can only be used in-game."
+  player-not-found: "&cPlayer <player> not found."
 
 spawn:
   set: "&aSpawn has been set to your location."
@@ -15,6 +16,15 @@ spawn:
   cooldown-unavailable: "&cSpawn teleport is currently unavailable."
   in-combat: "&cYou can't teleport to spawn while in combat!"
   target-in-combat: "&cYou cannot teleport <player> to spawn because they are in combat."
+
+worlds:
+  access-denied: "&cYou cannot access this world."
+
+buildmode:
+  enabled: "&7Your build mode has been &aenabled&7."
+  disabled: "&7Your build mode has been &cdisabled&7."
+  enabled-other: "&b<target>'s &7build mode has been &aenabled&7."
+  disabled-other: "&b<target>'s &7build mode has been &cdisabled&7."
 
 combat:
   tagger: "&cYou have tagged <player>!"
@@ -42,9 +52,48 @@ cooldowns:
     all-self: "&aYou have reset all your cooldowns."
     all-other: "&aYou have reset all cooldowns of &e<player>&a."
     not-active: "&cThat cooldown is not active."
-    player-not-found: "&cPlayer <player> not found."
     invalid-action: "&cUnknown cooldown: <action>."
   check:
     header: "&cActive cooldowns for &e<player>&7:"
     entry: "&8- &f<action>&7: &e<time>s remaining"
     empty: "&a<player> has no active cooldowns."
+
+status:
+  enabled: "&aEnabled"
+  disabled: "&cDisabled"
+
+staffmode:
+  enabled: "&7Your staff mode has been &aenabled&7."
+  disabled: "&7Your staff mode has been &cdisabled&7."
+
+staffchat:
+  enabled: "&7Your staff chat has been &aenabled&7."
+  disabled: "&7Your staff chat has been &cdisabled&7."
+  format: "&9[StaffChat] &7(Server) &9<player>&7: &b<message>"
+
+socialspy:
+  enabled: "&7Your social spy has been &aenabled&7."
+  disabled: "&7Your social spy has been &cdisabled&7."
+  format: "&6[SocialSpy] &e(From &f<player> &8-> &eTo &f<target>&e) <message>"
+
+vanish:
+  enabled: "&7Your vanish has been &aenabled&7."
+  disabled: "&7Your vanish has been &cdisabled&7."
+  enabled-other: "&b<target>'s &7vanish has been &aenabled&7."
+  disabled-other: "&b<target>'s &7vanish has been &cdisabled&7."
+  blocked-action: "&cYou cannot perform this action while vanished."
+
+freeze:
+  cannot-freeze-self: "&cYou cannot freeze yourself."
+  cannot-freeze-staff: "&cYou cannot freeze another staff member."
+  left-while-frozen: "&4<player> has left the server while frozen."
+  frozen:
+    staff: "&c<player> &7has been frozen by &c<staff>"
+    player: "&cYou have been frozen by <staff>"
+  un-frozen:
+    staff: "&c<player> &7has been unfrozen by &c<staff>"
+    player: "&cYou have been unfrozen by <staff>"
+
+random-tp:
+  no-targets: "&cThere are no available players to teleport to."
+  teleported: "&aTeleported to &e<target>&a."

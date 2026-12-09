@@ -71,7 +71,14 @@ public final class ScoreboardModule extends AbstractModule {
 		configuration = ScoreboardConfig.load(yaml);
 		boards.clear();
 
-		for (String boardId : configuration.getBoardIds()) {
+		java.util.List<String> boardIdsToLoad = new java.util.ArrayList<>(configuration.getBoardIds());
+		// StaffMode is a contextual board, not part of the global rotation. Load it
+		// even for existing installations whose scoreboard config predates this board.
+		if (!boardIdsToLoad.contains("staffmode")) {
+			boardIdsToLoad.add("staffmode");
+		}
+
+		for (String boardId : boardIdsToLoad) {
 			String path = "modules/scoreboard/boards/" + boardId + ".yml";
 			try {
 				FileConfiguration boardYaml = configs.loadConfig(path);
@@ -90,7 +97,10 @@ public final class ScoreboardModule extends AbstractModule {
 		// Keep only valid boards, preserving the order defined in config.yml.
 		java.util.List<String> validBoardIds = new java.util.ArrayList<>();
 		for (String configuredId : configuration.getBoardIds()) {
-			if (boards.containsKey(configuredId)) {
+			// StaffMode is loaded as a contextual board above, but must never be
+			// selected by the normal global rotation. Otherwise it can remain as
+			// the fallback board after the StaffMode context is deactivated.
+			if (!"staffmode".equalsIgnoreCase(configuredId) && boards.containsKey(configuredId)) {
 				validBoardIds.add(configuredId);
 			}
 		}

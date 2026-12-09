@@ -147,7 +147,7 @@ public final class CooldownCommand implements CoreCommand {
     private Player findPlayer(CommandSender sender, String name) {
         Player player = Bukkit.getPlayerExact(name);
         if (player == null)
-            send(sender, "cooldowns.reset.player-not-found", Collections.singletonMap("player", name));
+            send(sender, "general.player-not-found", Collections.singletonMap("player", name));
         return player;
     }
 

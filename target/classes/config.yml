@@ -17,6 +17,8 @@ modules:
   cooldowns: true
   spawn: true
   combat: true
+  worlds: true
+  staffmode: true
 
 # ==========================================
 #        LIGHTWEIGHT MODULE SETTINGS
@@ -27,6 +29,15 @@ modules:
 spawn:
   clear-inventory: false
   teleport-on-join: false
+
+worlds:
+  allowed-worlds:
+    - "world"
+    - "world_nether"
+    - "world_the_end"
+  can-build: false
+  can-break: false
+  fall-damage: true
 
 
 # ==========================================
