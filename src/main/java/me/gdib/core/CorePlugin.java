@@ -10,6 +10,7 @@ import me.gdib.core.modules.spawn.SpawnModule;
 import me.gdib.core.modules.combat.CombatModule;
 import me.gdib.core.modules.worlds.WorldsModule;
 import me.gdib.core.modules.staffmode.StaffModeModule;
+import me.gdib.core.modules.lunarclient.LunarClientModule;
 import me.gdib.core.common.command.CommandManager;
 import me.gdib.core.common.command.GdibInfoCommand;
 import me.gdib.core.common.config.CoreConfig;
@@ -97,6 +98,9 @@ public class CorePlugin extends JavaPlugin {
 
 		// StaffMode integrates with Scoreboard, Worlds and Combat shared services.
 		context.getModuleManager().registerModule(new StaffModeModule());
+
+		// Lunar Client consumes TAB presentation and optional staff/world services.
+		context.getModuleManager().registerModule(new LunarClientModule());
 	}
 
 	@Override

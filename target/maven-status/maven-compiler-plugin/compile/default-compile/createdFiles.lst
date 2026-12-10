@@ -12,6 +12,7 @@ me\gdib\core\modules\tab\layout\TabPlayerGroupResolver.class
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabPresentationTeamSynchronizer.class
 me\gdib\core\modules\cooldowns\config\CooldownsConfig$PermissionDuration.class
 me\gdib\core\modules\tab\headerfooter\HeaderFooterListener.class
+me\gdib\core\modules\lunarclient\cps\CpsListener.class
 me\gdib\core\modules\staffmode\service\StaffRandomTeleportService.class
 me\gdib\core\modules\tab\headerfooter\HeaderFooterUpdater.class
 me\gdib\core\common\command\CommandResult.class
@@ -44,10 +45,12 @@ me\gdib\core\modules\scoreboard\presentation\ScoreboardRenderer$RenderedLine.cla
 me\gdib\core\modules\spawn\command\SpawnCommand.class
 me\gdib\core\modules\combat\listener\CombatPotionListener.class
 me\gdib\core\modules\tab\config\TabConfig.class
+me\gdib\core\modules\tab\presentation\TabNametagPresentationService.class
 me\gdib\core\common\animation\AnimationManager.class
 me\gdib\core\common\command\CommandManager$1.class
 me\gdib\core\kernel\ModuleDescriptor.class
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabPacketAdapter.class
+me\gdib\core\modules\lunarclient\nametag\LunarNametagUpdater.class
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabLayoutTeamSynchronizer$DesiredTeam.class
 me\gdib\core\modules\tab\headerfooter\HeaderFooterManager.class
 me\gdib\core\modules\combat\log\CombatLoggerEquipmentSynchronizer.class
@@ -72,6 +75,7 @@ me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabLayoutController.class
 me\gdib\core\common\storage\StorageInitializer$1.class
 me\gdib\core\modules\tab\layout\config\TabLayoutFileConfig$Page.class
 me\gdib\core\modules\tab\layout\TabLayoutManager.class
+me\gdib\core\modules\lunarclient\nametag\LunarNametagFormatter.class
 me\gdib\core\common\command\CommandContext.class
 me\gdib\core\modules\tab\belowname\config\BelowNameObjectiveConfig.class
 me\gdib\core\CorePlugin.class
@@ -88,6 +92,7 @@ me\gdib\core\modules\staffmode\service\StaffModeService$Session.class
 me\gdib\core\modules\staffmode\service\StaffFreezeService$Snapshot.class
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabTeamManager$TeamState.class
 me\gdib\core\modules\scoreboard\rotation\ScoreboardRotationManager.class
+me\gdib\core\modules\lunarclient\condition\ConditionRegistry.class
 me\gdib\core\modules\tab\belowname\BelowNameObjectiveUpdater.class
 me\gdib\core\modules\tab\belowname\BelowNameObjectiveManager.class
 me\gdib\core\modules\cooldowns\model\CooldownEndReason.class
@@ -95,6 +100,7 @@ me\gdib\core\kernel\ModuleConfig.class
 me\gdib\core\modules\combat\listener\CombatFlightListener$FlightState.class
 me\gdib\core\common\message\MessageManager.class
 me\gdib\core\modules\cooldowns\listener\CooldownActionListener.class
+me\gdib\core\modules\lunarclient\placeholder\NametagPlaceholder.class
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3FakePlayerFactory.class
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabTeamValidator.class
 me\gdib\core\modules\combat\listener\CombatImpactListener.class
@@ -102,6 +108,7 @@ me\gdib\core\common\player\PlayerManager.class
 me\gdib\core\modules\cooldowns\permission\CooldownDurationResolution.class
 me\gdib\core\modules\scoreboard\context\ScoreboardContextService.class
 me\gdib\core\modules\combat\tagging\CombatTagManager.class
+me\gdib\core\modules\lunarclient\nametag\NametagLine.class
 me\gdib\core\common\storage\SQLiteProvider$SQLiteOperation.class
 me\gdib\core\modules\tab\layout\TabLayoutUpdater.class
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabFakeEntryManager.class
@@ -126,10 +133,13 @@ me\gdib\core\modules\staffmode\service\StaffModeService$2.class
 me\gdib\core\common\event\EventBus.class
 me\gdib\core\kernel\ModuleContext$EventSubscription.class
 me\gdib\core\modules\scoreboard\presentation\ScoreboardRenderer.class
+me\gdib\core\modules\lunarclient\nametag\NametagContext.class
 me\gdib\core\modules\staffmode\listener\StaffModeListener.class
 me\gdib\core\modules\staffmode\command\SocialSpyCommand.class
+me\gdib\core\modules\lunarclient\condition\NametagCondition.class
 me\gdib\core\modules\staffmode\listener\StaffModeListener$2.class
 me\gdib\core\modules\cooldowns\event\CooldownStartedEvent.class
+me\gdib\core\modules\lunarclient\nametag\LunarNametagUpdater$Viewer.class
 me\gdib\core\modules\tab\belowname\BelowNameObjectiveListener.class
 me\gdib\core\modules\combat\log\CombatLogListener.class
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabLayoutTeamSynchronizer.class
@@ -145,6 +155,7 @@ me\gdib\core\kernel\ModuleContext$TaskScheduler.class
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabLayoutSynchronizer.class
 me\gdib\core\common\storage\StorageProvider.class
 me\gdib\core\kernel\ModuleContext.class
+me\gdib\core\modules\lunarclient\nametag\FreezeTimeFormatter.class
 me\gdib\core\modules\staffmode\listener\StaffModeListener$InspectSession.class
 me\gdib\core\common\storage\StorageInitializer.class
 me\gdib\core\common\storage\StorageConfig.class
@@ -165,6 +176,7 @@ me\gdib\core\modules\tab\presentation\TabPresentationSynchronizer.class
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabLayoutFactory.class
 me\gdib\core\common\storage\StorageManager.class
 me\gdib\core\kernel\ModuleManager.class
+me\gdib\core\modules\lunarclient\LunarClientModule.class
 me\gdib\core\modules\tab\TabModule.class
 me\gdib\core\modules\tab\headerfooter\HeaderFooterService.class
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabPlayerInfoSynchronizer.class
@@ -172,6 +184,7 @@ me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabTeamPropertiesProvider.class
 me\gdib\core\modules\tab\config\HeaderFooterConfig.class
 me\gdib\core\modules\staffmode\service\StaffModeService.class
 me\gdib\core\kernel\CoreContext.class
+me\gdib\core\modules\lunarclient\integration\ApolloIntegration.class
 me\gdib\core\modules\cooldowns\command\CooldownCommand.class
 me\gdib\core\modules\scoreboard\cooldown\ScoreboardCooldownProvider.class
 me\gdib\core\modules\scoreboard\config\ScoreboardConfig.class
@@ -182,11 +195,14 @@ me\gdib\core\modules\tab\presentation\TabGroupMembershipProvider.class
 me\gdib\core\modules\staffmode\service\StaffModeService$1.class
 me\gdib\core\modules\combat\service\CombatServiceImpl.class
 me\gdib\core\common\permission\PermissionManager.class
+me\gdib\core\modules\lunarclient\config\LunarClientConfig.class
 me\gdib\core\common\config\CoreConfig.class
 me\gdib\core\modules\staffmode\command\InspectCommand.class
 me\gdib\core\modules\staffmode\command\StaffModeToggleCommand.class
 me\gdib\core\modules\tab\layout\config\TabLayoutFileConfig.class
+me\gdib\core\modules\lunarclient\cps\CpsTracker.class
 me\gdib\core\modules\tab\placeholder\TabPlaceholderRegistrar.class
+me\gdib\core\modules\lunarclient\placeholder\NametagPlaceholderRegistry.class
 me\gdib\core\modules\staffmode\service\StaffVanishService.class
 me\gdib\core\modules\cooldowns\model\CooldownResult$Status.class
 me\gdib\core\modules\staffmode\StaffModeModule.class

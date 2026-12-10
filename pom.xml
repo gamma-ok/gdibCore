@@ -30,6 +30,12 @@
 			<id>placeholderapi</id>
 			<url>https://repo.helpch.at/releases</url>
 		</repository>
+
+		<!-- Official Lunar Client Apollo repository -->
+		<repository>
+			<id>lunarclient</id>
+			<url>https://repo.lunarclient.dev</url>
+		</repository>
 	</repositories>
 
 	<!-- Dependencies -->
@@ -70,6 +76,22 @@
 			<groupId>me.clip</groupId>
 			<artifactId>placeholderapi</artifactId>
 			<version>2.11.6</version>
+			<scope>provided</scope>
+		</dependency>
+
+		<!-- Apollo API is provided by the server plugin and must not be shaded. -->
+		<dependency>
+			<groupId>com.lunarclient</groupId>
+			<artifactId>apollo-api</artifactId>
+			<version>1.3.0</version>
+			<scope>provided</scope>
+		</dependency>
+
+		<!-- Adventure bridge matching the Apollo API version. -->
+		<dependency>
+			<groupId>com.lunarclient</groupId>
+			<artifactId>apollo-extra-adventure4</artifactId>
+			<version>1.3.0</version>
 			<scope>provided</scope>
 		</dependency>
 

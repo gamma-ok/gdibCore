@@ -9,6 +9,7 @@ softdepend:
   - LuckPerms
   - PlaceholderAPI
   - WorldEdit
+  - Apollo-Bukkit
 
 commands:
   gdib:

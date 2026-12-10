@@ -49,6 +49,7 @@ import me.gdib.core.modules.tab.presentation.TabDisplayNameResolver;
 import me.gdib.core.modules.tab.presentation.TabGroupMembershipProvider;
 import me.gdib.core.modules.tab.presentation.TabPresentationGroupResolver;
 import me.gdib.core.modules.tab.presentation.TabPresentationProperties;
+import me.gdib.core.modules.tab.presentation.TabNametagPresentationService;
 import me.gdib.core.modules.tab.presentation.TabPresentationSynchronizer;
 import me.gdib.core.modules.tab.presentation.TabPresentationUpdater;
 import me.gdib.core.modules.tab.presentation.config.TabGroupsConfig;
@@ -125,6 +126,7 @@ public final class TabModule extends AbstractModule {
 	private TabPresentationGroupResolver presentationGroupResolver;
 	private TabGroupMembershipProvider luckPermsGroupProvider;
 	private TabDisplayNameResolver displayNameResolver;
+	private TabNametagPresentationService nametagPresentationService;
 
 	// Standalone presentation (used when Layout is disabled).
 	private TabPresentationSynchronizer presentationSynchronizer;
@@ -175,6 +177,11 @@ public final class TabModule extends AbstractModule {
 
 		displayNameResolver = new TabDisplayNameResolver(presentationGroupResolver, tabPlaceholderService,
 				textFormatter);
+
+		// Expose TAB's resolved nametag prefix/name/suffix to optional integrations.
+		nametagPresentationService = new TabNametagPresentationService(presentationGroupResolver,
+				tabPlaceholderService, textFormatter);
+		context.registerService(TabNametagPresentationService.class, nametagPresentationService);
 
 		// 8. Initialize animations.
 		animationManager = new TabAnimationManager(context);
@@ -583,6 +590,8 @@ public final class TabModule extends AbstractModule {
 		}
 
 		// 13. Release presentation groups.
+		context.unregisterService(TabNametagPresentationService.class);
+		nametagPresentationService = null;
 		presentationGroupResolver = null;
 		luckPermsGroupProvider = null;
 		displayNameResolver = null;

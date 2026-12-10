@@ -45,6 +45,18 @@ public final class StaffFreezeService {
 		return s == null ? null : s.location.clone();
 	}
 
+	/**
+	 * Returns how long the player has continuously been frozen, in milliseconds.
+	 * Returns -1 when the player is not frozen.
+	 */
+	public long getFrozenDurationMillis(Player player) {
+		if (player == null) {
+			return -1L;
+		}
+		Snapshot snapshot = frozen.get(player.getUniqueId());
+		return snapshot == null ? -1L : Math.max(0L, System.currentTimeMillis() - snapshot.frozenAtMillis);
+	}
+
 	public void handleQuit(Player p) {
 		if (p == null)
 			return;
@@ -77,8 +89,10 @@ public final class StaffFreezeService {
 		final Location location;
 		final ItemStack helmet;
 		final Collection<PotionEffect> effects;
+		final long frozenAtMillis;
 
 		Snapshot(Player p) {
+			this.frozenAtMillis = System.currentTimeMillis();
 			this.location = p.getLocation().clone();
 			ItemStack h = p.getInventory().getHelmet();
 			this.helmet = h == null ? null : h.clone();
