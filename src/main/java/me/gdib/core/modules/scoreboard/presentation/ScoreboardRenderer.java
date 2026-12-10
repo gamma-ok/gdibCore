@@ -122,12 +122,36 @@ public final class ScoreboardRenderer {
 			return;
 		}
 		String resolved = placeholderResolver.resolve(player, footerFrame == null ? "" : footerFrame);
-		for (Integer index : state.footerIndices) {
-			if (index >= 0 && index < state.teams.size()) {
-				applyLine(state.teams.get(index), state.boardId, "footer", resolved);
-				state.lines.set(index, resolved);
+		for (Integer index : new ArrayList<Integer>(state.footerIndices)) {
+			if (index == null || index < 0 || index >= state.teams.size()) {
+				continue;
 			}
+			updateRenderedLine(state, index, resolved, "footer");
 		}
+	}
+
+	/**
+	 * Updates all three Minecraft 1.8 scoreboard line segments. The entry is not
+	 * merely a spacer: it contains the middle portion of a long line and must be
+	 * replaced when an animated footer frame changes its text.
+	 */
+	private void updateRenderedLine(PlayerBoardState state, int index, String rawLine, String lineKey) {
+		String colored = textFormatter.colorize(rawLine == null ? "" : rawLine);
+		ScoreboardLineSplitter.SplitLine split = ScoreboardLineSplitter.split(colored);
+		String oldEntry = state.entries.get(index);
+		String newEntry = uniqueEntry(split.getEntry(), index);
+		Team team = state.teams.get(index);
+
+		if (!oldEntry.equals(newEntry)) {
+			team.removeEntry(oldEntry);
+			state.scoreboard.resetScores(oldEntry);
+			team.addEntry(newEntry);
+			state.entries.set(index, newEntry);
+			state.objective.getScore(newEntry).setScore(state.teams.size() - index);
+		}
+
+		applyLine(team, state.boardId, lineKey, split);
+		state.lines.set(index, rawLine == null ? "" : rawLine);
 	}
 
 	/**
@@ -159,18 +183,7 @@ public final class ScoreboardRenderer {
 				state.entries.add(entry);
 				state.lines.add(rendered.text);
 			} else if (!Objects.equals(state.lines.get(index), rendered.text)) {
-				ScoreboardLineSplitter.SplitLine split = ScoreboardLineSplitter.split(textFormatter.colorize(rendered.text));
-				String newEntry = uniqueEntry(split.getEntry(), index);
-				String oldEntry = state.entries.get(index);
-				if (!oldEntry.equals(newEntry)) {
-					state.teams.get(index).removeEntry(oldEntry);
-					state.scoreboard.resetScores(oldEntry);
-					state.teams.get(index).addEntry(newEntry);
-					state.entries.set(index, newEntry);
-					state.objective.getScore(newEntry).setScore(visible - index);
-				}
-				applyLine(state.teams.get(index), board.getId(), Integer.toString(index), split);
-				state.lines.set(index, rendered.text);
+				updateRenderedLine(state, index, rendered.text, Integer.toString(index));
 			}
 			if (rendered.footer)
 				state.footerIndices.add(index);
@@ -198,11 +211,6 @@ public final class ScoreboardRenderer {
 	private String uniqueEntry(String middle, int index) {
 		// The formatting token is invisible but makes repeated middle segments unique.
 		return middle + ChatColor.values()[index].toString();
-	}
-
-	private void applyLine(Team team, String boardId, String lineKey, String rawLine) {
-		String line = textFormatter.colorize(rawLine == null ? "" : rawLine);
-		applyLine(team, boardId, lineKey, ScoreboardLineSplitter.split(line));
 	}
 
 	private void applyLine(Team team, String boardId, String lineKey, ScoreboardLineSplitter.SplitLine split) {

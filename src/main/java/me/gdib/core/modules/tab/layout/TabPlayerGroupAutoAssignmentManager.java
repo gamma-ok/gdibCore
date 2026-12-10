@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.UUID;
+import java.util.function.Predicate;
 
 import org.bukkit.entity.Player;
 
@@ -17,134 +18,145 @@ import me.gdib.core.modules.tab.layout.config.TabLayoutFileConfig.SlotRange;
 
 public final class TabPlayerGroupAutoAssignmentManager {
 
-	private final TabLayoutManager layoutManager;
-	private final TabPlayerGroupResolver groupResolver;
+    private final TabLayoutManager layoutManager;
+    private final TabPlayerGroupResolver groupResolver;
 
-	public TabPlayerGroupAutoAssignmentManager(TabLayoutManager layoutManager, TabPlayerGroupResolver groupResolver) {
+    public TabPlayerGroupAutoAssignmentManager(TabLayoutManager layoutManager,
+            TabPlayerGroupResolver groupResolver) {
+        this.layoutManager = Objects.requireNonNull(layoutManager, "TabLayoutManager cannot be null");
+        this.groupResolver = Objects.requireNonNull(groupResolver, "TabPlayerGroupResolver cannot be null");
+    }
 
-		this.layoutManager = Objects.requireNonNull(layoutManager, "TabLayoutManager cannot be null");
+    /**
+     * Calculates the TAB positions assigned to online players.
+     *
+     * All players are classified into their configured section before any
+     * viewer-specific visibility filtering is applied. Visible players are then
+     * compacted only inside the slot ranges of their original section.
+     *
+     * @param onlinePlayers online players
+     * @return slot-to-player assignments
+     */
+    public Map<Integer, UUID> calculateAssignments(Collection<? extends Player> onlinePlayers) {
+        return calculateAssignments(onlinePlayers, player -> true);
+    }
 
-		this.groupResolver = Objects.requireNonNull(groupResolver, "TabPlayerGroupResolver cannot be null");
-	}
+    /**
+     * Calculates viewer-specific assignments without allowing visibility changes
+     * to affect a player's section membership.
+     *
+     * The order is intentional:
+     * 1. Resolve every online player's configured section.
+     * 2. Bucket players by that section.
+     * 3. Apply the visibility predicate inside each bucket.
+     * 4. Sort and compact the remaining players only within that section's ranges.
+     *
+     * @param onlinePlayers online players
+     * @param visibleToViewer predicate indicating whether the viewer can see a player
+     * @return slot-to-player assignments
+     */
+    public Map<Integer, UUID> calculateAssignments(Collection<? extends Player> onlinePlayers,
+            Predicate<Player> visibleToViewer) {
 
-	/**
-	 * Calculates the TAB positions assigned to online players.
-	 *
-	 * Players are sorted by LuckPerms weight and assigned to their resolved player
-	 * section.
-	 *
-	 * @param onlinePlayers online players
-	 * @return slot-to-player assignments
-	 */
-	public Map<Integer, UUID> calculateAssignments(Collection<? extends Player> onlinePlayers) {
+        Objects.requireNonNull(onlinePlayers, "Online players cannot be null");
+        Objects.requireNonNull(visibleToViewer, "Visibility predicate cannot be null");
 
-		Objects.requireNonNull(onlinePlayers, "Online players cannot be null");
+        Map<Integer, UUID> result = new LinkedHashMap<>();
 
-		Map<Integer, UUID> result = new LinkedHashMap<>();
+        if (!layoutManager.isEnabled()) {
+            return Collections.unmodifiableMap(result);
+        }
 
-		if (!layoutManager.isEnabled()) {
-			return Collections.unmodifiableMap(result);
-		}
+        // Keep one entry per UUID while preserving the incoming online-player order.
+        Map<UUID, Player> uniquePlayers = new LinkedHashMap<>();
+        for (Player player : onlinePlayers) {
+            if (player != null && player.isOnline()) {
+                uniquePlayers.putIfAbsent(player.getUniqueId(), player);
+            }
+        }
 
-		// 1. Collect unique online players.
-		Map<UUID, Player> uniquePlayers = new LinkedHashMap<>();
+        // Resolve section membership BEFORE applying viewer-specific visibility.
+        Map<PlayerSection, List<Player>> playersBySection = new LinkedHashMap<>();
+        for (PlayerSection section : layoutManager.getPlayerSections()) {
+            playersBySection.put(section, new ArrayList<>());
+        }
 
-		for (Player player : onlinePlayers) {
+        for (Player player : uniquePlayers.values()) {
+            PlayerSection section = groupResolver.resolve(player);
+            if (section != null) {
+                List<Player> sectionPlayers = playersBySection.get(section);
+                if (sectionPlayers != null) {
+                    sectionPlayers.add(player);
+                }
+            }
+        }
 
-			if (player == null || !player.isOnline()) {
-				continue;
-			}
+        // Compact each section independently. A hidden player is removed only
+        // from their own section's visible sequence and cannot shift another group.
+        for (PlayerSection section : layoutManager.getPlayerSections()) {
 
-			uniquePlayers.putIfAbsent(player.getUniqueId(), player);
-		}
+            List<Player> sectionPlayers = playersBySection.get(section);
+            if (sectionPlayers == null || sectionPlayers.isEmpty()) {
+                continue;
+            }
 
-		// 2. Collect online players for automatic assignment.
-		List<Player> playersToAssign = new ArrayList<>(uniquePlayers.values());
-		Map<UUID, Integer> playerWeights = new LinkedHashMap<>();
+            sectionPlayers.removeIf(player -> !visibleToViewer.test(player));
+            if (sectionPlayers.isEmpty()) {
+                continue;
+            }
 
-		for (Player player : playersToAssign) {
-			playerWeights.put(player.getUniqueId(), groupResolver.getLuckPermsWeight(player));
-		}
+            sectionPlayers.sort(Comparator
+                    .comparingInt((Player player) -> groupResolver.getLuckPermsWeight(player))
+                    .reversed()
+                    .thenComparing(player -> player.getUniqueId().toString()));
 
-		// 4. Sort by LuckPerms weight (highest first).
-		// UUID provides a deterministic tie-breaker.
-		playersToAssign.sort(Comparator.comparingInt((Player player) -> playerWeights.get(player.getUniqueId()))
-				.reversed().thenComparing(player -> player.getUniqueId().toString()));
+            for (Player player : sectionPlayers) {
+                boolean assigned = false;
 
-		// 5. Resolve each player's section and assign available positions.
-		for (Player player : playersToAssign) {
+                for (SlotRange range : section.getRanges()) {
+                    for (int slot = range.getStart(); slot <= range.getEnd(); slot++) {
 
-			PlayerSection section = groupResolver.resolve(player);
+                        if (!isValidSlot(slot) || layoutManager.isReservedSlot(slot) || result.containsKey(slot)) {
+                            continue;
+                        }
 
-			if (section == null) {
-				continue;
-			}
+                        result.put(slot, player.getUniqueId());
+                        assigned = true;
+                        break;
+                    }
 
-			// 6. Search available positions across the section ranges.
-			for (SlotRange range : section.getRanges()) {
+                    if (assigned) {
+                        break;
+                    }
+                }
+            }
+        }
 
-				boolean assigned = false;
+        return Collections.unmodifiableMap(result);
+    }
 
-				for (int slot = range.getStart(); slot <= range.getEnd(); slot++) {
+    private boolean isValidSlot(int slot) {
+        return slot >= 1 && slot <= layoutManager.getSlotCount();
+    }
 
-					// Ignore positions outside the configured capacity.
-					if (!isValidSlot(slot)) {
-						continue;
-					}
+    /**
+     * Returns the number of online players without an assigned position.
+     *
+     * @param onlinePlayers online players
+     * @return number of unassigned players
+     */
+    public int getUnassignedPlayerCount(Collection<? extends Player> onlinePlayers) {
 
-					// Fixed page positions are reserved for custom content.
-					if (layoutManager.isReservedSlot(slot)) {
-						continue;
-					}
+        Objects.requireNonNull(onlinePlayers, "Online players cannot be null");
 
-					// Avoid collisions with previous assignments.
-					if (result.containsKey(slot)) {
-						continue;
-					}
+        int onlineCount = 0;
+        for (Player player : onlinePlayers) {
+            if (player != null && player.isOnline()) {
+                onlineCount++;
+            }
+        }
 
-					result.put(slot, player.getUniqueId());
-
-					assigned = true;
-					break;
-				}
-
-				if (assigned) {
-					break;
-				}
-			}
-		}
-
-		return Collections.unmodifiableMap(result);
-	}
-
-	/**
-	 * Checks whether a slot belongs to the configured TAB capacity.
-	 */
-	private boolean isValidSlot(int slot) {
-		return slot >= 1 && slot <= layoutManager.getSlotCount();
-	}
-
-	/**
-	 * Returns the number of online players without an assigned position.
-	 *
-	 * @param onlinePlayers online players
-	 * @return number of unassigned players
-	 */
-	public int getUnassignedPlayerCount(Collection<? extends Player> onlinePlayers) {
-
-		Objects.requireNonNull(onlinePlayers, "Online players cannot be null");
-
-		int onlineCount = 0;
-
-		for (Player player : onlinePlayers) {
-
-			if (player != null && player.isOnline()) {
-				onlineCount++;
-			}
-		}
-
-		int assignedCount = calculateAssignments(onlinePlayers).size();
-
-		return Math.max(0, onlineCount - assignedCount);
-	}
+        int assignedCount = calculateAssignments(onlinePlayers).size();
+        return Math.max(0, onlineCount - assignedCount);
+    }
 }

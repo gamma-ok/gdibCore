@@ -7,7 +7,6 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
-import java.util.logging.Logger;
 
 import org.bukkit.Bukkit;
 
@@ -35,18 +34,16 @@ public final class CooldownService {
 	private final Map<UUID, LinkedHashMap<String, CooldownInstance>> active;
 	private final Map<String, CooldownsConfig.CooldownDefinition> definitions;
 	private final EventBus eventBus;
-	private final Logger logger;
 	private final CooldownPermissionResolver permissionResolver;
 	private long sequence;
 	private boolean closed;
 
-	public CooldownService(CooldownsConfig configuration, EventBus eventBus, Logger logger) {
-		if (configuration == null || eventBus == null || logger == null)
-			throw new IllegalArgumentException("Configuration, EventBus and logger are required");
+	public CooldownService(CooldownsConfig configuration, EventBus eventBus) {
+		if (configuration == null || eventBus == null)
+			throw new IllegalArgumentException("Configuration and EventBus are required");
 		this.active = new HashMap<>();
 		this.definitions = new HashMap<>(configuration.getCooldowns());
 		this.eventBus = eventBus;
-		this.logger = logger;
 		this.permissionResolver = new CooldownPermissionResolver(configuration);
 	}
 

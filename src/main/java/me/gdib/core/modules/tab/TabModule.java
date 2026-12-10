@@ -379,6 +379,7 @@ public final class TabModule extends AbstractModule {
 
 		// 8. Initialize Layout updater.
 		layoutUpdater = new TabLayoutUpdater(context, layoutManager, layoutBuilder, layoutPacketAdapter, playerManager);
+		context.registerService(TabLayoutUpdater.class, layoutUpdater);
 
 		// 9. Initialize Layout listener.
 		layoutListener = new TabLayoutListener(context, layoutUpdater);
@@ -542,6 +543,8 @@ public final class TabModule extends AbstractModule {
 				}
 			}
 
+			layoutUpdater.shutdown();
+			context.unregisterService(TabLayoutUpdater.class);
 			layoutUpdater = null;
 		}
 

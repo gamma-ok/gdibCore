@@ -1,7 +1,5 @@
-# StaffMode module configuration. Module activation is controlled by config.yml -> modules.staffmode.
-
 staff-list:
-  title: "&7▶ &eStaff Online"
+  title: "&8Staff Online"
   rows: 3
   fill-empty-slots: false
   info:
@@ -38,14 +36,14 @@ socialspy:
 inspect:
   title: "&8Inspect: &e%player%"
   enderchest:
-    title: "&8Ender Chest: &e%player%"
+    title: "&8EnderChest: &e%player%"
   items:
     health-hunger:
       material: NETHER_STAR
-      name: "&cHealth & Hunger"
+      name: "&eHealth & Hunger"
       lore:
         - "&7Health: &c%health%&7/&c%max_health%"
-        - "&7Hunger: &6%hunger%&7/20"
+        - "&7Hunger: &6%hunger%&7/&620"
     gamemode:
       material: BOOK
       name: "&aGamemode"
@@ -65,7 +63,7 @@ inspect:
         - "&7Flying: %flying%"
     enderchest:
       material: ENDER_CHEST
-      name: "&5Ender Chest"
+      name: "&5EnderChest"
       lore:
         - "&7View the player's Ender Chest."
         - "&eClick to view."

@@ -5,27 +5,25 @@ import java.util.Deque;
 import java.util.Locale;
 import java.util.concurrent.TimeUnit;
 
-import org.bukkit.Bukkit;
-import org.bukkit.plugin.java.JavaPlugin;
-import org.bukkit.scheduler.BukkitTask;
+import me.gdib.core.common.scheduler.SchedulerManager;
 
 /** Measures actual server tick throughput without depending on fork-specific TPS APIs. */
 public final class ServerTpsMonitor {
     private static final long WINDOW_NANOS = TimeUnit.SECONDS.toNanos(60L);
-    private final JavaPlugin plugin;
+    private final SchedulerManager scheduler;
     private final Deque<Long> tickTimes = new ArrayDeque<>();
-    private BukkitTask task;
+    private int taskId = -1;
 
-    public ServerTpsMonitor(JavaPlugin plugin) {
-        if (plugin == null) throw new IllegalArgumentException("Plugin cannot be null");
-        this.plugin = plugin;
+    public ServerTpsMonitor(SchedulerManager scheduler) {
+        if (scheduler == null) throw new IllegalArgumentException("SchedulerManager cannot be null");
+        this.scheduler = scheduler;
     }
 
     public synchronized void start() {
-        if (task != null) return;
+        if (taskId >= 0) return;
         tickTimes.clear();
         tickTimes.addLast(System.nanoTime());
-        task = Bukkit.getScheduler().runTaskTimer(plugin, this::recordTick, 1L, 1L);
+        taskId = scheduler.runTimer(this::recordTick, 1L, 1L);
     }
 
     private synchronized void recordTick() {
@@ -52,9 +50,9 @@ public final class ServerTpsMonitor {
     }
 
     public synchronized void stop() {
-        if (task != null) {
-            task.cancel();
-            task = null;
+        if (taskId >= 0) {
+            scheduler.cancelTask(taskId);
+            taskId = -1;
         }
         tickTimes.clear();
     }

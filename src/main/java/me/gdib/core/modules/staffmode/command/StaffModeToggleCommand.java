@@ -51,7 +51,10 @@ public final class StaffModeToggleCommand implements CoreCommand {
 			service.disable(p);
 			messages.send(p, "staffmode.disabled", Collections.<String, String>emptyMap());
 		} else {
-			service.enable(p);
+			if (!service.enable(p)) {
+				messages.send(p, "&cStaffMode could not be enabled because your recovery data could not be saved. Please contact an administrator.");
+				return CommandResult.SUCCESS;
+			}
 			messages.send(p, "staffmode.enabled", Collections.<String, String>emptyMap());
 		}
 		return CommandResult.SUCCESS;

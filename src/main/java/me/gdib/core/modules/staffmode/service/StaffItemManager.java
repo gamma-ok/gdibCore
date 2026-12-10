@@ -206,7 +206,7 @@ public final class StaffItemManager {
 			Class<?> tagClass = Class.forName("net.minecraft.server." + version() + ".NBTTagCompound");
 			Object tag = nms.getClass().getMethod("getTag").invoke(nms);
 			if (tag == null)
-				tag = tagClass.newInstance();
+			    tag = tagClass.getDeclaredConstructor().newInstance();
 			tagClass.getMethod("setString", String.class, String.class).invoke(tag, TAG, id);
 			nms.getClass().getMethod("setTag", tagClass).invoke(nms, tag);
 			Class<?> craft = Class.forName("org.bukkit.craftbukkit." + version() + ".inventory.CraftItemStack");

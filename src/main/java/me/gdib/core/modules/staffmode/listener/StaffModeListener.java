@@ -2,7 +2,6 @@ package me.gdib.core.modules.staffmode.listener;
 
 import java.util.*;
 import org.bukkit.*;
-import org.bukkit.ChatColor;
 import org.bukkit.entity.*;
 import org.bukkit.event.*;
 import org.bukkit.event.block.Action;
@@ -12,8 +11,7 @@ import org.bukkit.event.player.*;
 import org.bukkit.inventory.*;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.potion.PotionEffect;
-import org.bukkit.plugin.Plugin;
-import org.bukkit.scheduler.BukkitTask;
+import me.gdib.core.kernel.ModuleContext;
 import org.bukkit.util.Vector;
 import me.gdib.core.common.message.MessageManager;
 import me.gdib.core.modules.combat.api.CombatService;
@@ -21,7 +19,7 @@ import me.gdib.core.modules.staffmode.service.*;
 import me.gdib.core.modules.worlds.service.WorldsService;
 
 public final class StaffModeListener implements Listener {
-	private final Plugin plugin;
+	private final ModuleContext context;
 	private final StaffModeService staff;
 	private final StaffItemManager items;
 	private final StaffVanishService vanish;
@@ -36,11 +34,11 @@ public final class StaffModeListener implements Listener {
 	private final Map<UUID, InspectSession> inspectSessions = new HashMap<>();
 	private final Map<UUID, String> lastPrivateMessageTarget = new HashMap<>();
 
-	public StaffModeListener(Plugin plugin, StaffModeService staff, StaffItemManager items, StaffVanishService vanish,
+	public StaffModeListener(ModuleContext context, StaffModeService staff, StaffItemManager items, StaffVanishService vanish,
 			StaffSocialSpyService spy, StaffFreezeService freeze, StaffChatCommandBridge staffChat,
 			MessageManager messages, WorldsService worlds, CombatService combat,
 			StaffRandomTeleportService randomTeleport, org.bukkit.configuration.file.FileConfiguration config) {
-		this.plugin = plugin;
+		this.context = Objects.requireNonNull(context, "ModuleContext cannot be null");
 		this.staff = staff;
 		this.items = items;
 		this.vanish = vanish;
@@ -156,9 +154,6 @@ public final class StaffModeListener implements Listener {
 				messages.send(p, "general.no-permission", Collections.<String, String>emptyMap());
 			else
 				openStaffList(p);
-		} else if (id.equals("worldedit-axe")) {
-			// The actual WorldEdit selection is handled by WorldEdit when installed; never
-			// emulate it.
 		}
 	}
 
@@ -308,7 +303,7 @@ public final class StaffModeListener implements Listener {
 			// every action except a plain left/right click on the Ender Chest icon.
 			ItemStack cursorBefore = cloneItem(e.getCursor());
 			e.setCancelled(true);
-			e.setCursor(cloneItem(cursorBefore));
+			resyncInspectCursor(p, cursorBefore);
 			if (!p.hasPermission("gdib.staffmode.inspect")
 					|| (inspect.enderChest && !p.hasPermission("gdib.staffmode.inspect.enderchest"))) {
 				closeInspect(p.getUniqueId());
@@ -324,7 +319,6 @@ public final class StaffModeListener implements Listener {
 					openEnderChest(p, target);
 				}
 			}
-			resyncInspectCursor(p, cursorBefore);
 			return;
 		}
 		String staffTitle = color(config.getString("staff-list.title", "&8Staff Online"));
@@ -413,7 +407,6 @@ public final class StaffModeListener implements Listener {
 		if (items.isStaffItem(cursorBefore))
 			cursorBefore = null;
 		event.setCancelled(true);
-		event.setCursor(cloneItem(cursorBefore));
 		boolean creativeInventory = event.getView().getType() == InventoryType.CREATIVE;
 		restoreProtectedStaffItems(player, cursorBefore, creativeInventory);
 	}
@@ -421,7 +414,7 @@ public final class StaffModeListener implements Listener {
 	private void resyncInspectCursor(final Player player, final ItemStack cursorSnapshot) {
 		if (player == null || !player.isOnline())
 			return;
-		Bukkit.getScheduler().runTask(plugin, new Runnable() {
+		context.runSync(new Runnable() {
 			@Override
 			public void run() {
 				if (!player.isOnline())
@@ -436,7 +429,7 @@ public final class StaffModeListener implements Listener {
 		if (player == null || !player.isOnline())
 			return;
 		player.updateInventory();
-		Bukkit.getScheduler().runTask(plugin, new Runnable() {
+		context.runSync(new Runnable() {
 			@Override
 			public void run() {
 				if (player.isOnline())
@@ -452,7 +445,7 @@ public final class StaffModeListener implements Listener {
 	private void restoreProtectedStaffItems(final Player player, final ItemStack cursorSnapshot,
 			final boolean closeCreativeInventory) {
 		resyncInventory(player);
-		Bukkit.getScheduler().runTask(plugin, new Runnable() {
+		context.runSync(new Runnable() {
 			@Override
 			public void run() {
 				if (!player.isOnline() || !staff.isInStaffMode(player))
@@ -588,7 +581,6 @@ public final class StaffModeListener implements Listener {
 			// Creative packets must never move the Ender Chest icon or inspected contents.
 			ItemStack cursorBefore = cloneItem(e.getCursor());
 			e.setCancelled(true);
-			e.setCursor(cloneItem(cursorBefore));
 			resyncInspectCursor(p, cursorBefore);
 			return;
 		}
@@ -639,7 +631,7 @@ public final class StaffModeListener implements Listener {
 		if (staffChat.isEnabled(p)) {
 			e.setCancelled(true);
 			String msg = e.getMessage();
-			Bukkit.getScheduler().runTask(plugin, () -> staffChat.send(p, msg));
+			context.runSync(() -> staffChat.send(p, msg));
 		}
 	}
 
@@ -670,7 +662,7 @@ public final class StaffModeListener implements Listener {
 		closeInspect(viewer.getUniqueId());
 		String title = color(
 				config.getString("inspect.title", "&8Inspect: &e%player%").replace("%player%", target.getName()));
-		InspectInventoryHolder holder = new InspectInventoryHolder(viewer.getUniqueId(), target.getUniqueId(), false);
+		InspectInventoryHolder holder = new InspectInventoryHolder(viewer.getUniqueId());
 		Inventory inv = Bukkit.createInventory(holder, 45, title);
 		holder.setInventory(inv);
 		renderInspect(inv, target);
@@ -689,7 +681,7 @@ public final class StaffModeListener implements Listener {
 		closeInspect(viewer.getUniqueId());
 		String title = color(config.getString("inspect.enderchest.title", "&8Ender Chest: &e%player%")
 				.replace("%player%", target.getName()));
-		InspectInventoryHolder holder = new InspectInventoryHolder(viewer.getUniqueId(), target.getUniqueId(), true);
+		InspectInventoryHolder holder = new InspectInventoryHolder(viewer.getUniqueId());
 		Inventory inv = Bukkit.createInventory(holder, 27, title);
 		holder.setInventory(inv);
 		renderEnderChest(inv, target);
@@ -699,9 +691,9 @@ public final class StaffModeListener implements Listener {
 
 	private void startInspectSession(Player viewer, Player target, Inventory inventory, boolean enderChest,
 			InspectInventoryHolder holder) {
-		InspectSession session = new InspectSession(target.getUniqueId(), inventory, enderChest, holder);
+		InspectSession session = new InspectSession(target.getUniqueId(), enderChest, holder);
 		inspectSessions.put(viewer.getUniqueId(), session);
-		session.task = Bukkit.getScheduler().runTaskTimer(plugin, () -> {
+		session.taskId = context.runTimer(() -> {
 			if (!viewer.isOnline() || !target.isOnline() || !isInspectView(viewer, session)) {
 				closeInspect(viewer.getUniqueId());
 				return;
@@ -731,14 +723,14 @@ public final class StaffModeListener implements Listener {
 
 	private void closeInspect(UUID viewerId) {
 		InspectSession session = inspectSessions.remove(viewerId);
-		if (session != null && session.task != null)
-			session.task.cancel();
+		if (session != null && session.taskId >= 0)
+			context.cancelTask(session.taskId);
 	}
 
 	public void shutdown() {
 		for (InspectSession session : inspectSessions.values()) {
-			if (session.task != null)
-				session.task.cancel();
+			if (session.taskId >= 0)
+				context.cancelTask(session.taskId);
 		}
 		inspectSessions.clear();
 	}
@@ -802,8 +794,8 @@ public final class StaffModeListener implements Listener {
 					lore.add(color(raw.replace("%effects%", effect)));
 				continue;
 			}
-			String line = raw.replace("%health%", String.format(Locale.US, "%.1f", target.getHealth()))
-					.replace("%max_health%", String.format(Locale.US, "%.1f", target.getMaxHealth()))
+			String line = raw.replace("%health%", Long.toString(Math.round(target.getHealth())))
+					.replace("%max_health%", Long.toString(Math.round(target.getMaxHealth())))
 					.replace("%hunger%", Integer.toString(target.getFoodLevel()))
 					.replace("%gamemode%", target.getGameMode().name()).replace("%world%", target.getWorld().getName())
 					.replace("%allow_flight%", target.getAllowFlight() ? "&aYes" : "&cNo")
@@ -841,14 +833,12 @@ public final class StaffModeListener implements Listener {
 
 	private static final class InspectSession {
 		final UUID targetId;
-		final Inventory inventory;
 		final boolean enderChest;
 		final InspectInventoryHolder holder;
-		BukkitTask task;
+		int taskId = -1;
 
-		InspectSession(UUID targetId, Inventory inventory, boolean enderChest, InspectInventoryHolder holder) {
+		InspectSession(UUID targetId, boolean enderChest, InspectInventoryHolder holder) {
 			this.targetId = targetId;
-			this.inventory = inventory;
 			this.enderChest = enderChest;
 			this.holder = holder;
 		}
@@ -856,14 +846,10 @@ public final class StaffModeListener implements Listener {
 
 	private static final class InspectInventoryHolder implements InventoryHolder {
 		private final UUID viewerId;
-		private final UUID targetId;
-		private final boolean enderChest;
 		private Inventory inventory;
 
-		InspectInventoryHolder(UUID viewerId, UUID targetId, boolean enderChest) {
+		InspectInventoryHolder(UUID viewerId) {
 			this.viewerId = viewerId;
-			this.targetId = targetId;
-			this.enderChest = enderChest;
 		}
 
 		void setInventory(Inventory inventory) {
@@ -876,14 +862,6 @@ public final class StaffModeListener implements Listener {
 
 		UUID getViewerId() {
 			return viewerId;
-		}
-
-		UUID getTargetId() {
-			return targetId;
-		}
-
-		boolean isEnderChest() {
-			return enderChest;
 		}
 	}
 

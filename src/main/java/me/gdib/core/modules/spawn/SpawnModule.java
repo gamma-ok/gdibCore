@@ -6,7 +6,6 @@ import java.util.function.Consumer;
 import org.bukkit.event.HandlerList;
 
 import me.gdib.core.common.config.ConfigManager;
-import me.gdib.core.common.event.EventBus;
 import me.gdib.core.common.message.MessageManager;
 import me.gdib.core.kernel.AbstractModule;
 import me.gdib.core.kernel.ModuleContext;
@@ -45,7 +44,7 @@ public final class SpawnModule extends AbstractModule {
 
         MessageManager messages = context.getService(MessageManager.class);
         CombatService combatService = context.getOptionalService(CombatService.class).orElse(null);
-        spawnService = new SpawnService(locationStore, configuration, cooldownService, messages, combatService, context.getPlugin());
+        spawnService = new SpawnService(locationStore, configuration, cooldownService, messages, combatService, context);
         context.getPlugin().getServer().getPluginManager().registerEvents(spawnService, context.getPlugin());
 
         cooldownEndedListener = spawnService::onCooldownEnded;

@@ -8,7 +8,7 @@ import org.bukkit.GameMode;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.plugin.Plugin;
+import me.gdib.core.kernel.ModuleContext;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import me.gdib.core.modules.scoreboard.context.ScoreboardContext;
@@ -16,8 +16,9 @@ import me.gdib.core.modules.scoreboard.context.ScoreboardContextService;
 
 /**
  * Owns temporary StaffMode sessions and restores the player's original state.
- * Quit snapshots are persisted so an unexpected quit/save ordering cannot lose
- * the player's inventory, armor, effects or game state.
+ * Original snapshots are persisted for the full StaffMode session so an
+ * unexpected disconnect, death or process crash cannot lose the player's
+ * inventory, armor, effects or game state.
  */
 public final class StaffModeService {
 	private final Map<UUID, Session> sessions = new HashMap<>();
@@ -26,17 +27,17 @@ public final class StaffModeService {
 	private final ScoreboardContextService scoreboards;
 	private final StaffItemManager items;
 	private final StaffVanishService vanish;
-	private final Plugin plugin;
+	private final ModuleContext context;
 	private final File restoreFile;
 	private final YamlConfiguration restoreData;
 
-	public StaffModeService(Plugin plugin, ScoreboardContextService scoreboards, StaffItemManager items,
+	public StaffModeService(ModuleContext context, ScoreboardContextService scoreboards, StaffItemManager items,
 			StaffVanishService vanish) {
-		this.plugin = plugin;
+		this.context = Objects.requireNonNull(context, "ModuleContext cannot be null");
 		this.scoreboards = scoreboards;
 		this.items = items;
 		this.vanish = vanish;
-		this.restoreFile = new File(plugin.getDataFolder(), "data/staffmode-restore.yml");
+		this.restoreFile = new File(context.getPlugin().getDataFolder(), "data/staffmode-restore.yml");
 		this.restoreData = YamlConfiguration.loadConfiguration(restoreFile);
 	}
 
@@ -55,6 +56,12 @@ public final class StaffModeService {
 		Session session = new Session(player, vanish.isVanished(player));
 		pendingQuitRestores.remove(id);
 		removePersisted(id);
+
+		// Persist the original snapshot immediately. This protects the player if
+		// the process stops unexpectedly while StaffMode is active.
+		if (!persist(id, session)) {
+			return false;
+		}
 		sessions.put(id, session);
 
 		// StaffMode starts with a clean creative inventory and no inherited effects.
@@ -82,6 +89,7 @@ public final class StaffModeService {
 			vanish.setVanished(player, false, false);
 		items.removeStaffItems(player);
 		session.restore(player);
+		removePersisted(id);
 		if (scoreboards != null) {
 			scoreboards.deactivate(player, ScoreboardContext.STAFF_MODE);
 			scheduleScoreboardRefresh(player);
@@ -107,12 +115,16 @@ public final class StaffModeService {
 				restoreSession(player, session);
 				removePersisted(id);
 			}
+			// If the player is offline, keep the persisted snapshot for their next join.
 		}
 		for (UUID id : new ArrayList<>(sessions.keySet())) {
 			Player player = Bukkit.getPlayer(id);
 			Session session = sessions.remove(id);
-			if (player != null && player.isOnline())
+			if (player != null && player.isOnline()) {
 				restoreSession(player, session);
+				removePersisted(id);
+			}
+			// An offline session must remain recoverable from staffmode-restore.yml.
 		}
 	}
 
@@ -154,7 +166,7 @@ public final class StaffModeService {
 		if (player == null)
 			return;
 		final UUID id = player.getUniqueId();
-		Bukkit.getScheduler().runTask(plugin, new Runnable() {
+		context.runSync(new Runnable() {
 			@Override
 			public void run() {
 				if (!player.isOnline())
@@ -197,7 +209,7 @@ public final class StaffModeService {
 
 		// Run after all join listeners have completed. Some server forks/plugins
 		// still touch the joining player's inventory during PlayerJoinEvent.
-		Bukkit.getScheduler().runTask(plugin, new Runnable() {
+		context.runSync(new Runnable() {
 			@Override
 			public void run() {
 				pendingJoinRestores.remove(id);
@@ -233,7 +245,7 @@ public final class StaffModeService {
 	}
 
 	private void scheduleScoreboardRefresh(final Player player) {
-		Bukkit.getScheduler().runTask(plugin, new Runnable() {
+		context.runSync(new Runnable() {
 			@Override
 			public void run() {
 				if (player.isOnline() && scoreboards != null)
@@ -242,7 +254,7 @@ public final class StaffModeService {
 		});
 	}
 
-	private void persist(UUID id, Session session) {
+	private boolean persist(UUID id, Session session) {
 		String base = "players." + id.toString();
 		restoreData.set(base, null);
 		restoreData.set(base + ".contents-size", session.contents.length);
@@ -272,7 +284,7 @@ public final class StaffModeService {
 			restoreData.set(path + ".amplifier", effect.getAmplifier());
 			restoreData.set(path + ".ambient", effect.isAmbient());
 		}
-		saveRestoreData();
+		return saveRestoreData();
 	}
 
 	private Session loadPersisted(UUID id) {
@@ -317,20 +329,33 @@ public final class StaffModeService {
 
 	private void removePersisted(UUID id) {
 		String base = "players." + id.toString();
-		if (restoreData.contains(base)) {
-			restoreData.set(base, null);
-			saveRestoreData();
+		if (!restoreData.contains(base)) {
+			return;
 		}
+		restoreData.set(base, null);
+		org.bukkit.configuration.ConfigurationSection players = restoreData.getConfigurationSection("players");
+		if (players == null || players.getKeys(false).isEmpty()) {
+			restoreData.set("players", null);
+			if (restoreFile.exists() && !restoreFile.delete()) {
+				// Keep an empty, valid recovery file if the filesystem refuses deletion.
+				saveRestoreData();
+			}
+			return;
+		}
+		saveRestoreData();
 	}
 
-	private void saveRestoreData() {
+	private boolean saveRestoreData() {
 		try {
 			File parent = restoreFile.getParentFile();
-			if (parent != null && !parent.exists())
-				parent.mkdirs();
+			if (parent != null && !parent.exists() && !parent.mkdirs() && !parent.isDirectory()) {
+				throw new IOException("Could not create directory " + parent.getAbsolutePath());
+			}
 			restoreData.save(restoreFile);
+			return true;
 		} catch (IOException ex) {
-			plugin.getLogger().severe("Could not save StaffMode recovery data: " + ex.getMessage());
+			context.getPlugin().getLogger().severe("Could not save StaffMode recovery data: " + ex.getMessage());
+			return false;
 		}
 	}
 

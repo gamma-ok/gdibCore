@@ -16,6 +16,7 @@ import me.gdib.core.common.config.CoreConfig;
 import me.gdib.core.common.placeholder.PlaceholderManager;
 import me.gdib.core.common.placeholder.ServerPlaceholderRegistrar;
 import me.gdib.core.common.placeholder.ServerTpsMonitor;
+import me.gdib.core.common.scheduler.SchedulerManager;
 
 public class CorePlugin extends JavaPlugin {
 
@@ -42,7 +43,7 @@ public class CorePlugin extends JavaPlugin {
 
 			// Register shared placeholders before modules start rendering TAB/Scoreboard.
 			CoreConfig coreConfig = context.getService(CoreConfig.class);
-			serverTpsMonitor = new ServerTpsMonitor(this);
+			serverTpsMonitor = new ServerTpsMonitor(context.getService(SchedulerManager.class));
 			serverTpsMonitor.start();
 			serverPlaceholderRegistrar = new ServerPlaceholderRegistrar(this,
 					context.getService(PlaceholderManager.class),

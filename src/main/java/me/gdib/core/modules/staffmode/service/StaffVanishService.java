@@ -5,6 +5,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import me.gdib.core.common.message.MessageManager;
 import me.gdib.core.modules.scoreboard.context.ScoreboardContextService;
+import me.gdib.core.modules.tab.layout.TabLayoutUpdater;
 import java.util.Collections;
 
 public final class StaffVanishService {
@@ -13,15 +14,23 @@ public final class StaffVanishService {
 	private final StaffItemManager items;
 	private final MessageManager messages;
 	private final ScoreboardContextService scoreboards;
+	private final TabLayoutUpdater tabLayoutUpdater;
 
 	public StaffVanishService(StaffItemManager items, MessageManager messages) {
-		this(items, messages, null);
+		this(items, messages, null, null);
 	}
 
-	public StaffVanishService(StaffItemManager items, MessageManager messages, ScoreboardContextService scoreboards) {
+	public StaffVanishService(StaffItemManager items, MessageManager messages,
+			ScoreboardContextService scoreboards) {
+		this(items, messages, scoreboards, null);
+	}
+
+	public StaffVanishService(StaffItemManager items, MessageManager messages,
+			ScoreboardContextService scoreboards, TabLayoutUpdater tabLayoutUpdater) {
 		this.items = items;
 		this.messages = messages;
 		this.scoreboards = scoreboards;
+		this.tabLayoutUpdater = tabLayoutUpdater;
 	}
 
 	public boolean isVanished(Player p) {
@@ -58,6 +67,11 @@ public final class StaffVanishService {
 			messages.send(player, state ? "vanish.enabled" : "vanish.disabled", Collections.<String, String>emptyMap());
 		if (scoreboards != null)
 			scoreboards.refresh(player);
+
+		// Rebuild each viewer's layout immediately after visibility changes.
+		if (tabLayoutUpdater != null)
+			tabLayoutUpdater.updateAll();
+
 		return true;
 	}
 
@@ -105,5 +119,8 @@ public final class StaffVanishService {
 		}
 		vanished.clear();
 		hiddenViewers.clear();
+
+		if (tabLayoutUpdater != null)
+			tabLayoutUpdater.updateAll();
 	}
 }

@@ -42,8 +42,7 @@ public final class CooldownsModule extends AbstractModule {
 		FileConfiguration yaml = context.getModuleConfig().getConfig();
 		configuration = CooldownsConfig.load(yaml, message -> context.getPlugin().getLogger().warning(message));
 
-		cooldownService = new CooldownService(configuration, context.getService(EventBus.class),
-				context.getPlugin().getLogger());
+		cooldownService = new CooldownService(configuration, context.getService(EventBus.class));
 
 		MessageManager messages = context.getService(MessageManager.class);
 		actionListener = new CooldownActionListener(cooldownService, messages);

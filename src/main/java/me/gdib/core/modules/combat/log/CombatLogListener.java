@@ -38,7 +38,7 @@ import org.bukkit.inventory.EntityEquipment;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.metadata.FixedMetadataValue;
-import org.bukkit.scheduler.BukkitTask;
+import me.gdib.core.kernel.ModuleContext;
 
 import me.gdib.core.common.message.MessageManager;
 import me.gdib.core.modules.combat.api.CombatService;
@@ -49,20 +49,22 @@ public final class CombatLogListener implements Listener {
 	private static final long MONITOR_INTERVAL_TICKS = 20L;
 
 	private final Plugin plugin;
+	private final ModuleContext context;
 	private final CombatService combat;
 	private final CombatConfig config;
 	private final MessageManager messages;
 	private final CombatLoggerEquipmentSynchronizer equipmentSynchronizer;
 	private final File dataFile;
 	private final Map<UUID, PendingLogger> pending = new HashMap<>();
-	private final Map<UUID, BukkitTask> expiryTasks = new HashMap<>();
+	private final Map<UUID, Integer> expiryTasks = new HashMap<>();
 	private final Map<UUID, PendingArmorWear> armorWearTasks = new HashMap<>();
-	private final BukkitTask monitorTask;
+	private final int monitorTaskId;
 	private YamlConfiguration storage;
 
-	public CombatLogListener(Plugin plugin, CombatService combat, CombatConfig config, MessageManager messages) {
+	public CombatLogListener(ModuleContext context, Plugin plugin, CombatService combat, CombatConfig config, MessageManager messages) {
 		if (plugin == null || combat == null || config == null || messages == null)
 			throw new IllegalArgumentException("CombatLog dependencies are required");
+		this.context = java.util.Objects.requireNonNull(context, "ModuleContext cannot be null");
 		this.plugin = plugin;
 		this.combat = combat;
 		this.config = config;
@@ -70,7 +72,7 @@ public final class CombatLogListener implements Listener {
 		this.equipmentSynchronizer = new CombatLoggerEquipmentSynchronizer(plugin);
 		this.dataFile = new File(plugin.getDataFolder(), "combat-logs.yml");
 		loadPending();
-		this.monitorTask = Bukkit.getScheduler().runTaskTimer(plugin, this::monitorLoggers, MONITOR_INTERVAL_TICKS,
+		this.monitorTaskId = context.runTimer(this::monitorLoggers, MONITOR_INTERVAL_TICKS,
 				MONITOR_INTERVAL_TICKS);
 	}
 
@@ -168,9 +170,9 @@ public final class CombatLogListener implements Listener {
 			ensureEquipment(zombie, record);
 			equipmentSynchronizer.resend(zombie);
 		};
-		Bukkit.getScheduler().runTaskLater(plugin, resendLoggerEquipment, 2L);
-		Bukkit.getScheduler().runTaskLater(plugin, resendLoggerEquipment, 10L);
-		Bukkit.getScheduler().runTaskLater(plugin, resendLoggerEquipment, 40L);
+		context.runLater(resendLoggerEquipment, 2L);
+		context.runLater(resendLoggerEquipment, 10L);
+		context.runLater(resendLoggerEquipment, 40L);
 		savePending();
 		player.getInventory().clear();
 		player.getInventory().setArmorContents(new ItemStack[4]);
@@ -187,7 +189,7 @@ public final class CombatLogListener implements Listener {
 			return;
 		// Tell SpawnService that this join is being handled by CombatLog first.
 		player.setMetadata("gdib.combatlog.join-restore", new FixedMetadataValue(plugin, true));
-		Bukkit.getScheduler().runTask(plugin, () -> {
+		context.runSync(() -> {
 			PendingLogger current = pending.get(player.getUniqueId());
 			if (current == null || !player.isOnline())
 				return;
@@ -224,7 +226,7 @@ public final class CombatLogListener implements Listener {
 	}
 
 	private void clearJoinRestoreMarkerLater(Player player) {
-		Bukkit.getScheduler().runTaskLater(plugin, () -> {
+		context.runLater(() -> {
 			if (player != null)
 				player.removeMetadata("gdib.combatlog.join-restore", plugin);
 		}, 4L);
@@ -425,13 +427,13 @@ public final class CombatLogListener implements Listener {
 		}
 		pendingWear.wearPoints += Math.max(1, wearPoints);
 
-		if (pendingWear.task == null) {
+		if (pendingWear.taskId < 0) {
 			PendingArmorWear scheduled = pendingWear;
-			scheduled.task = Bukkit.getScheduler().runTaskLater(plugin, () -> {
+			scheduled.taskId = context.runLater(() -> {
 				if (armorWearTasks.get(zombieId) != scheduled)
 					return;
 				armorWearTasks.remove(zombieId);
-				scheduled.task = null;
+				scheduled.taskId = -1;
 				if (!zombie.isValid())
 					return;
 				applyPendingArmorWear(zombie, record, scheduled);
@@ -445,9 +447,9 @@ public final class CombatLogListener implements Listener {
 		PendingArmorWear pendingWear = armorWearTasks.remove(zombie.getUniqueId());
 		if (pendingWear == null)
 			return;
-		if (pendingWear.task != null)
-			pendingWear.task.cancel();
-		pendingWear.task = null;
+		if (pendingWear.taskId >= 0)
+			context.cancelTask(pendingWear.taskId);
+		pendingWear.taskId = -1;
 		applyPendingArmorWear(zombie, record, pendingWear);
 	}
 
@@ -624,7 +626,7 @@ public final class CombatLogListener implements Listener {
 	private void scheduleExpiry(PendingLogger record) {
 		cancelExpiry(record.playerId);
 		long remaining = Math.max(1L, record.expiresAt - System.currentTimeMillis());
-		BukkitTask task = Bukkit.getScheduler().runTaskLater(plugin, () -> {
+		int taskId = context.runLater(() -> {
 			PendingLogger current = pending.get(record.playerId);
 			if (current == null || current.zombieId == null || !current.zombieId.equals(record.zombieId))
 				return;
@@ -638,7 +640,7 @@ public final class CombatLogListener implements Listener {
 			savePending();
 			expiryTasks.remove(record.playerId);
 		}, Math.max(1L, remaining / 50L));
-		expiryTasks.put(record.playerId, task);
+		expiryTasks.put(record.playerId, taskId);
 	}
 
 	private void loadPending() {
@@ -784,9 +786,9 @@ public final class CombatLogListener implements Listener {
 	}
 
 	private void cancelExpiry(UUID playerId) {
-		BukkitTask task = expiryTasks.remove(playerId);
-		if (task != null)
-			task.cancel();
+		Integer taskId = expiryTasks.remove(playerId);
+		if (taskId != null)
+			context.cancelTask(taskId);
 	}
 
 	private ItemStack[] cloneItems(ItemStack[] items) {
@@ -869,8 +871,7 @@ public final class CombatLogListener implements Listener {
 	}
 
 	public void shutdown() {
-		if (monitorTask != null)
-			monitorTask.cancel();
+		context.cancelTask(monitorTaskId);
 		for (PendingLogger record : pending.values()) {
 			Entity logger = findLogger(record, false);
 			if (logger instanceof Zombie) {
@@ -880,12 +881,12 @@ public final class CombatLogListener implements Listener {
 			}
 		}
 		for (PendingArmorWear wear : armorWearTasks.values()) {
-			if (wear.task != null)
-				wear.task.cancel();
+			if (wear.taskId >= 0)
+				context.cancelTask(wear.taskId);
 		}
 		armorWearTasks.clear();
-		for (BukkitTask task : expiryTasks.values())
-			task.cancel();
+		for (Integer taskId : expiryTasks.values())
+			context.cancelTask(taskId);
 		expiryTasks.clear();
 		savePending();
 	}
@@ -893,7 +894,7 @@ public final class CombatLogListener implements Listener {
 	private static final class PendingArmorWear {
 		private final ItemStack[] baselineArmor;
 		private int wearPoints;
-		private BukkitTask task;
+		private int taskId = -1;
 
 		private PendingArmorWear(ItemStack[] baselineArmor) {
 			this.baselineArmor = baselineArmor == null ? new ItemStack[4] : baselineArmor;

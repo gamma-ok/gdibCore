@@ -6,19 +6,15 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import me.gdib.core.common.command.*;
 import me.gdib.core.common.message.MessageManager;
-import me.gdib.core.modules.staffmode.service.StaffModeService;
 import me.gdib.core.modules.staffmode.service.StaffFreezeService;
 
-
 public final class FreezeCommand implements CoreCommand {
-	private final StaffModeService staff;
 	private final StaffFreezeService freeze;
 	private final MessageManager messages;
 
-	public FreezeCommand(StaffModeService s, StaffFreezeService f, MessageManager m) {
-		staff = s;
-		freeze = f;
-		messages = m;
+	public FreezeCommand(StaffFreezeService freeze, MessageManager messages) {
+		this.freeze = freeze;
+		this.messages = messages;
 	}
 
 	public String getName() {

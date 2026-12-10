@@ -1,7 +1,6 @@
 package me.gdib.core.modules.combat;
 
 import java.util.Arrays;
-import java.util.UUID;
 import java.util.function.Consumer;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
@@ -71,11 +70,11 @@ public final class CombatModule extends AbstractModule {
 		CombatImpactResolver impactResolver = new CombatImpactResolver(configuration, tagManager);
 		damageListener = new CombatDamageListener(configuration, tagManager, impactResolver);
 		pearlListener = new CombatPearlListener(configuration, impactResolver);
-		impactListener = new CombatImpactListener(context.getPlugin(), configuration, impactResolver);
+		impactListener = new CombatImpactListener(context, configuration, impactResolver);
 		potionListener = new CombatPotionListener(configuration, impactResolver);
 		flightListener = new CombatFlightListener(configuration, combatService);
 		deathListener = new CombatDeathListener(combatService, configuration);
-		combatLogListener = new CombatLogListener(context.getPlugin(), combatService, configuration, messages);
+		combatLogListener = new CombatLogListener(context, context.getPlugin(), combatService, configuration, messages);
 		commandRestriction = new CombatCommandRestriction(configuration, combatService, messages);
 
 		PluginManager pluginManager = context.getPlugin().getServer().getPluginManager();

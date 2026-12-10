@@ -6,7 +6,6 @@ import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
-import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.Arrow;
 import org.bukkit.entity.EnderPearl;
@@ -22,9 +21,8 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.ProjectileHitEvent;
 import org.bukkit.event.player.PlayerFishEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
-import org.bukkit.plugin.Plugin;
 import org.bukkit.projectiles.ProjectileSource;
-import org.bukkit.scheduler.BukkitTask;
+import me.gdib.core.kernel.ModuleContext;
 
 import me.gdib.core.modules.combat.config.CombatConfig;
 import me.gdib.core.modules.combat.tagging.CombatImpactResolver;
@@ -41,17 +39,17 @@ public final class CombatImpactListener implements Listener {
 	private static final double HIT_MARGIN = 0.12D;
 	private static final int MAX_HOOK_TICKS = 1200;
 
-	private final Plugin plugin;
+	private final ModuleContext context;
 	private final CombatConfig config;
 	private final CombatImpactResolver impacts;
 	private final Set<UUID> projectilesWithDamageEvent = new HashSet<>();
 	private final java.util.Map<UUID, HookTrack> hooks = new java.util.HashMap<>();
-	private BukkitTask hookTask;
+	private int hookTaskId = -1;
 
-	public CombatImpactListener(Plugin plugin, CombatConfig config, CombatImpactResolver impacts) {
-		if (plugin == null || config == null || impacts == null)
+	public CombatImpactListener(ModuleContext context, CombatConfig config, CombatImpactResolver impacts) {
+		if (context == null || config == null || impacts == null)
 			throw new IllegalArgumentException("Combat impact dependencies are required");
-		this.plugin = plugin;
+		this.context = java.util.Objects.requireNonNull(context, "ModuleContext cannot be null");
 		this.config = config;
 		this.impacts = impacts;
 	}
@@ -67,7 +65,7 @@ public final class CombatImpactListener implements Listener {
 		final UUID projectileId = event.getDamager().getUniqueId();
 		projectilesWithDamageEvent.add(projectileId);
 		// Bound the marker lifetime if a fork does not emit ProjectileHitEvent.
-		Bukkit.getScheduler().runTaskLater(plugin, () -> projectilesWithDamageEvent.remove(projectileId), 3L);
+		context.runLater(() -> projectilesWithDamageEvent.remove(projectileId), 3L);
 	}
 
 	/**
@@ -93,7 +91,7 @@ public final class CombatImpactListener implements Listener {
 		final boolean oldEnoughForSelfHit = projectile.getTicksLived() >= 5;
 		final List<Player> candidates = findPlayersAtImpact(shooter, impact, oldEnoughForSelfHit);
 
-		Bukkit.getScheduler().runTask(plugin, () -> {
+		context.runSync(() -> {
 			if (projectilesWithDamageEvent.remove(projectileId))
 				return;
 			for (Player candidate : candidates) {
@@ -160,8 +158,8 @@ public final class CombatImpactListener implements Listener {
 	}
 
 	private void ensureHookTask() {
-		if (hookTask == null)
-			hookTask = Bukkit.getScheduler().runTaskTimer(plugin, this::trackHooks, 1L, 1L);
+		if (hookTaskId < 0)
+			hookTaskId = context.runTimer(this::trackHooks, 1L, 1L);
 	}
 
 	private void trackHooks() {
@@ -274,18 +272,18 @@ public final class CombatImpactListener implements Listener {
 	}
 
 	private void stopHookTaskIfEmpty() {
-		if (hooks.isEmpty() && hookTask != null) {
-			hookTask.cancel();
-			hookTask = null;
+		if (hooks.isEmpty() && hookTaskId >= 0) {
+			context.cancelTask(hookTaskId);
+			hookTaskId = -1;
 		}
 	}
 
 	public void shutdown() {
 		hooks.clear();
 		projectilesWithDamageEvent.clear();
-		if (hookTask != null) {
-			hookTask.cancel();
-			hookTask = null;
+		if (hookTaskId >= 0) {
+			context.cancelTask(hookTaskId);
+			hookTaskId = -1;
 		}
 	}
 

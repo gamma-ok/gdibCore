@@ -1,12 +1,9 @@
-# StaffMode hotbar items. Disabled items are not given, but their configured slots remain protected.
-# Slots 3 and 5 remain empty for staff with creative-inventory permission. Enabled items must use unique slots from 0 to 8.
-
 items:
   compass:
     enabled: true
     slot: 0
     material: COMPASS
-    name: "&cPhase Mode"
+    name: "&dPhase Mode"
     lore:
       - "&7Right-click to phase through blocks."
       - "&7Left-click to boost forward."
@@ -23,7 +20,7 @@ items:
     enabled: true
     slot: 2
     material: WOOD_AXE
-    name: "&eWorldEdit Selection"
+    name: "&eWorldEdit Wand"
     lore:
       - "&7WorldEdit selection tool."
 
@@ -39,7 +36,7 @@ items:
     enabled: true
     slot: 6
     material: WATCH
-    name: "&aStaff Online"
+    name: "&9Staff Online"
     lore:
       - "&7Right-click to view online staff."
 
@@ -62,7 +59,7 @@ items:
     enabled: true
     slot: 8
     material: RECORD_3
-    name: "&eRandom TP"
+    name: "&3Random TP"
     lore:
-      - "&7Teleport to a random player."
-      - "&eRight-click to use."
+      - "&7Right-click to teleport to a"
+      - "&7random player."

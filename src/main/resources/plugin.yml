@@ -56,60 +56,46 @@ commands:
   inspect:
     description: Inspect a player's inventory and status.
     usage: /inspect <player>
-
 permissions:
   gdib.spawn.use:
     description: Allows using /spawn.
     default: true
-
   gdib.spawn.set:
     description: Allows setting the server spawn.
     default: op
-
   gdib.spawn.others:
     description: Allows teleporting other players to spawn.
     default: op
-
   gdib.cooldowns.reset.self:
     description: Allows resetting your own action cooldowns.
     default: op
-
   gdib.cooldowns.reset.others:
     description: Allows resetting another player's action cooldowns.
     default: op
-
   gdib.cooldowns.check.self:
     description: Allows checking your own active cooldowns.
     default: op
-
   gdib.cooldowns.check.others:
     description: Allows checking another player's active cooldowns.
     default: op
-
   gdib.combat.bypass.tag:
     description: Prevents this player from receiving a combat tag.
     default: false
-
   gdib.combat.bypass.commands:
     description: Allows using restricted commands while in combat.
     default: op
-
   gdib.combat.bypass.flight:
     description: Allows using or keeping flight while in combat.
     default: op
-
   gdib.worlds.buildmode:
     description: Allows toggling your own BuildMode.
     default: true
-
   gdib.worlds.buildmode.others:
     description: Allows toggling another player's BuildMode.
     default: op
-
   gdib.staff:
     description: Identifies a member of the staff team, including staff without StaffMode access.
     default: false
-
   gdib.staffmode:
     description: Legacy staff membership permission; prefer gdib.staff.
     default: op
@@ -121,7 +107,7 @@ permissions:
     children:
       gdib.staff: true
   gdib.staffmode.creative:
-    description: Allows normal creative inventory interactions while in StaffMode (staff slots remain locked).
+    description: Allows normal creative inventory interactions in StaffMode, including placing items in available slots; StaffMode tools remain protected.
     default: op
   gdib.staffmode.attack:
     description: Allows attacking and using combat projectiles while in StaffMode, including while StaffMode vanish is active.
@@ -150,4 +136,6 @@ permissions:
   gdib.staffmode.teleport:
     description: Allows teleporting from Staff Online.
     default: op
-
+  gdib.tab.staff:
+    description: Allows access to the staff player section in the TAB layout.
+    default: false

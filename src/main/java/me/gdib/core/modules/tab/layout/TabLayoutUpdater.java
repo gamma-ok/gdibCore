@@ -24,6 +24,7 @@ public final class TabLayoutUpdater {
 
 	private long updateIntervalTicks;
 	private long rotationElapsedTicks;
+	private boolean shutdown;
 
 	public TabLayoutUpdater(ModuleContext context, TabLayoutManager layoutManager, TabLayoutBuilder layoutBuilder,
 			TabLayoutPacketAdapter packetAdapter, PlayerManager playerManager) {
@@ -36,6 +37,10 @@ public final class TabLayoutUpdater {
 	}
 
 	public void start(long updateIntervalMillis) {
+
+		if (shutdown) {
+			return;
+		}
 
 		if (updateIntervalMillis < 50) {
 			throw new IllegalArgumentException("Update interval must be at least 50 milliseconds.");
@@ -95,6 +100,10 @@ public final class TabLayoutUpdater {
 
 	public void updateAll() {
 
+		if (shutdown) {
+			return;
+		}
+
 		Collection<Player> onlinePlayers = playerManager.getOnlinePlayers();
 
 		if (onlinePlayers.isEmpty()) {
@@ -115,6 +124,10 @@ public final class TabLayoutUpdater {
 
 	public void updatePlayer(Player player) {
 
+		if (shutdown) {
+			return;
+		}
+
 		Objects.requireNonNull(player, "player cannot be null");
 
 		if (!player.isOnline()) {
@@ -133,6 +146,16 @@ public final class TabLayoutUpdater {
 		Objects.requireNonNull(player, "player cannot be null");
 
 		packetAdapter.clearLayout(player);
+	}
+
+	/**
+	 * Permanently disables this updater instance. Optional consumers may still
+	 * hold a reference after the TAB module is disabled, so future update calls
+	 * become harmless no-ops.
+	 */
+	public void shutdown() {
+		stop();
+		shutdown = true;
 	}
 
 	public boolean isRunning() {

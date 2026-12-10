@@ -8,7 +8,9 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.TreeMap;
 import java.util.UUID;
+import java.lang.reflect.Method;
 
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
 import me.gdib.core.modules.tab.layout.config.TabLayoutFileConfig.Page;
@@ -85,10 +87,25 @@ public final class TabLayoutBuilder {
 			}
 		}
 
-		// 2. Calculate automatic player assignments.
-		Map<Integer, UUID> playerAssignments = groupAssignmentManager.calculateAssignments(onlinePlayers);
+		/*
+		 * The assignment manager first resolves every online player's original
+		 * section, then filters visibility independently inside each section.
+		 * This preserves group membership while allowing visible members to compact
+		 * within their own configured ranges.
+		 *
+		 * Do not create a RESERVED entry for an individually hidden player. Empty
+		 * positions are filled later, after all visible players have been assigned.
+		 */
+		Collection<? extends Player> assignmentPlayers = getVisiblePlayers(onlinePlayers, viewer);
 
-		// 3. Add assigned players without overriding page slots.
+		// 2. Resolve original section membership for every online player first.
+		// Visibility is then applied inside each section by the assignment manager,
+		// so a vanished staff member only compacts the Staff section and can never
+		// cause a normal player to occupy a Staff slot (or vice versa).
+		Map<Integer, UUID> playerAssignments = groupAssignmentManager.calculateAssignments(
+				onlinePlayers, target -> canViewerSee(viewer, target));
+
+		// 3. Add the visible players at their section-local assigned positions.
 		for (Map.Entry<Integer, UUID> assignment : playerAssignments.entrySet()) {
 
 			int position = assignment.getKey();
@@ -97,11 +114,17 @@ public final class TabLayoutBuilder {
 				continue;
 			}
 
+			Player target = Bukkit.getPlayer(assignment.getValue());
+
+			if (target == null || !target.isOnline() || !canViewerSee(viewer, target)) {
+				continue;
+			}
+
 			entries.put(position, TabLayoutEntry.player(position, assignment.getValue()));
 		}
 
-		// 4. Display the remaining players message when possible.
-		int remainingPlayers = groupAssignmentManager.getUnassignedPlayerCount(onlinePlayers);
+		// 4. Display the remaining visible/unassigned players message when possible.
+		int remainingPlayers = groupAssignmentManager.getUnassignedPlayerCount(assignmentPlayers);
 
 		if (remainingPlayers > 0) {
 
@@ -151,6 +174,46 @@ public final class TabLayoutBuilder {
 		}
 
 		return -1;
+	}
+
+
+	/**
+	 * Returns only players visible to the current viewer. This is used when the
+	 * layout has a single section, where hidden players must not leave gaps.
+	 */
+	private Collection<? extends Player> getVisiblePlayers(Collection<? extends Player> players, Player viewer) {
+		List<Player> visible = new ArrayList<>();
+
+		for (Player target : players) {
+			if (target == null || !target.isOnline()) {
+				continue;
+			}
+
+			if (canViewerSee(viewer, target)) {
+				visible.add(target);
+			}
+		}
+
+		return visible;
+	}
+
+	/**
+	 * Uses Bukkit's visibility state so TAB respects StaffMode Vanish and any
+	 * other plugin that hides a player from this viewer.
+	 */
+	private boolean canViewerSee(Player viewer, Player target) {
+		if (viewer.equals(target)) {
+			return true;
+		}
+
+		try {
+			Method method = viewer.getClass().getMethod("canSee", Player.class);
+			return Boolean.TRUE.equals(method.invoke(viewer, target));
+		} catch (ReflectiveOperationException | RuntimeException exception) {
+			// If the server implementation does not expose canSee, preserve the
+			// previous behavior instead of accidentally hiding visible players.
+			return true;
+		}
 	}
 
 	private boolean isValidPosition(int position) {

@@ -16,7 +16,7 @@ import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerRespawnEvent;
-import org.bukkit.plugin.Plugin;
+import me.gdib.core.kernel.ModuleContext;
 
 import me.gdib.core.common.message.MessageManager;
 import me.gdib.core.modules.combat.api.CombatService;
@@ -38,12 +38,12 @@ public final class SpawnService implements Listener {
 	private final CooldownService cooldownService;
 	private final MessageManager messages;
 	private final CombatService combatService;
-	private final Plugin plugin;
+	private final ModuleContext context;
 	private final Set<UUID> pendingTeleports = new HashSet<>();
 	private boolean closed;
 
 	public SpawnService(SpawnLocationStore locationStore, SpawnConfig configuration, CooldownService cooldownService,
-			MessageManager messages, CombatService combatService, Plugin plugin) {
+			MessageManager messages, CombatService combatService, ModuleContext context) {
 		if (locationStore == null || configuration == null || cooldownService == null || messages == null) {
 			throw new IllegalArgumentException("SpawnService dependencies cannot be null");
 		}
@@ -52,7 +52,7 @@ public final class SpawnService implements Listener {
 		this.cooldownService = cooldownService;
 		this.messages = messages;
 		this.combatService = combatService;
-		this.plugin = plugin;
+		this.context = java.util.Objects.requireNonNull(context, "ModuleContext cannot be null");
 	}
 
 	public boolean isSpawnSet() {
@@ -182,7 +182,7 @@ public final class SpawnService implements Listener {
 		// First-ever joins always go to Spawn. On later reconnects the setting decides.
 		if (player.hasPlayedBefore() && !configuration.isTeleportOnJoin())
 			return;
-		Bukkit.getScheduler().runTaskLater(plugin, () -> {
+		context.runLater(() -> {
 			if (!closed && player.isOnline() && !player.hasMetadata("gdib.combatlog.join-restore")
 					&& !isInCombat(player)) {
 				Location destination = getValidSpawn(player);

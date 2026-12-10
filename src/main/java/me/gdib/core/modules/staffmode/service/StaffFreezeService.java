@@ -22,7 +22,7 @@ public final class StaffFreezeService {
 	public boolean freeze(Player staff, Player target) {
 		if (staff == null || target == null || staff.equals(target) || isFrozen(target))
 			return false;
-		Snapshot s = new Snapshot(target, staff.getUniqueId());
+		Snapshot s = new Snapshot(target);
 		frozen.put(target.getUniqueId(), s);
 		target.getInventory().setHelmet(new ItemStack(Material.ICE));
 		target.addPotionEffect(new PotionEffect(PotionEffectType.BLINDNESS, Integer.MAX_VALUE, 0, false, false), true);
@@ -75,13 +75,11 @@ public final class StaffFreezeService {
 
 	private static final class Snapshot {
 		final Location location;
-		final UUID freezer;
 		final ItemStack helmet;
 		final Collection<PotionEffect> effects;
 
-		Snapshot(Player p, UUID freezer) {
+		Snapshot(Player p) {
 			this.location = p.getLocation().clone();
-			this.freezer = freezer;
 			ItemStack h = p.getInventory().getHelmet();
 			this.helmet = h == null ? null : h.clone();
 			this.effects = new ArrayList<>(p.getActivePotionEffects());

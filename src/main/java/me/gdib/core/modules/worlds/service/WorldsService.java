@@ -23,6 +23,7 @@ import org.bukkit.event.player.PlayerTeleportEvent;
 import org.bukkit.event.player.PlayerBucketEmptyEvent;
 import org.bukkit.event.player.PlayerBucketFillEvent;
 import org.bukkit.plugin.Plugin;
+import me.gdib.core.kernel.ModuleContext;
 
 import me.gdib.core.common.message.MessageManager;
 import me.gdib.core.modules.spawn.service.SpawnService;
@@ -37,6 +38,7 @@ public final class WorldsService implements Listener {
 	public static final String BUILD_OTHERS_PERMISSION = "gdib.worlds.buildmode.others";
 
 	private final Plugin plugin;
+	private final ModuleContext context;
 	private final MessageManager messages;
 	private final SpawnService spawnService;
 	private final Set<String> allowedWorlds;
@@ -47,10 +49,11 @@ public final class WorldsService implements Listener {
 	private boolean closed;
 
 	public WorldsService(Plugin plugin, MessageManager messages, SpawnService spawnService, Set<String> allowedWorlds,
-			boolean canBuild, boolean canBreak, boolean fallDamage) {
+			boolean canBuild, boolean canBreak, boolean fallDamage, ModuleContext context) {
 		if (plugin == null || messages == null)
 			throw new IllegalArgumentException("WorldsService dependencies cannot be null");
 		this.plugin = plugin;
+		this.context = java.util.Objects.requireNonNull(context, "ModuleContext cannot be null");
 		this.messages = messages;
 		this.spawnService = spawnService;
 		this.allowedWorlds = Collections.unmodifiableSet(new LinkedHashSet<>(allowedWorlds));
@@ -118,7 +121,7 @@ public final class WorldsService implements Listener {
 	public void onPlayerChangedWorld(PlayerChangedWorldEvent event) {
 		Player player = event.getPlayer();
 		if (!isWorldAllowed(player.getWorld())) {
-			Bukkit.getScheduler().runTask(plugin, () -> {
+			context.runSync(() -> {
 				if (!closed && player.isOnline() && !isWorldAllowed(player.getWorld())) {
 					if (!teleportToSafeSpawn(player)) {
 						plugin.getLogger().severe("No valid allowed spawn available for " + player.getName()
@@ -132,7 +135,7 @@ public final class WorldsService implements Listener {
 	@EventHandler(priority = EventPriority.MONITOR)
 	public void onPlayerJoin(PlayerJoinEvent event) {
 		Player player = event.getPlayer();
-		Bukkit.getScheduler().runTaskLater(plugin, () -> {
+		context.runLater(() -> {
 			if (!closed && player.isOnline() && !isWorldAllowed(player.getWorld())) {
 				if (!teleportToSafeSpawn(player)) {
 					plugin.getLogger().severe("No valid allowed spawn available for " + player.getName()

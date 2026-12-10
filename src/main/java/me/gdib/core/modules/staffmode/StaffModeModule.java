@@ -1,7 +1,6 @@
 package me.gdib.core.modules.staffmode;
 
 import java.util.Arrays;
-import java.util.List;
 import org.bukkit.Bukkit;
 import org.bukkit.event.HandlerList;
 import org.bukkit.configuration.file.FileConfiguration;
@@ -15,6 +14,7 @@ import me.gdib.core.modules.staffmode.command.*;
 import me.gdib.core.modules.staffmode.listener.StaffModeListener;
 import me.gdib.core.modules.staffmode.service.*;
 import me.gdib.core.modules.worlds.service.WorldsService;
+import me.gdib.core.modules.tab.layout.TabLayoutUpdater;
 
 /** StaffMode and its staff utilities. */
 public final class StaffModeModule extends AbstractModule {
@@ -39,16 +39,17 @@ public final class StaffModeModule extends AbstractModule {
 		FileConfiguration itemConfig = configs.loadConfig("modules/staffmode/items.yml");
 		StaffItemManager items = new StaffItemManager(itemConfig, context.getPlugin().getLogger());
 		ScoreboardContextService scoreboard = context.getOptionalService(ScoreboardContextService.class).orElse(null);
-		vanish = new StaffVanishService(items, messages, scoreboard);
+		TabLayoutUpdater tabLayoutUpdater = context.getOptionalService(TabLayoutUpdater.class).orElse(null);
+		vanish = new StaffVanishService(items, messages, scoreboard, tabLayoutUpdater);
 		socialSpy = new StaffSocialSpyService(messages, scoreboard);
 		freeze = new StaffFreezeService();
-		staffMode = new StaffModeService(context.getPlugin(), scoreboard, items, vanish);
+		staffMode = new StaffModeService(context, scoreboard, items, vanish);
 		staffChat = new StaffChatCommand(messages, scoreboard);
 		WorldsService worlds = context.getOptionalService(WorldsService.class).orElse(null);
 		CombatService combat = context.getOptionalService(CombatService.class).orElse(null);
 		StaffRandomTeleportService randomTeleport = new StaffRandomTeleportService(staffMode, vanish, worlds, combat,
 				messages);
-		listener = new StaffModeListener(context.getPlugin(), staffMode, items, vanish, socialSpy, freeze, staffChat,
+		listener = new StaffModeListener(context, staffMode, items, vanish, socialSpy, freeze, staffChat,
 				messages, worlds, combat, randomTeleport, moduleConfig);
 		Bukkit.getPluginManager().registerEvents(listener, context.getPlugin());
 
@@ -68,7 +69,7 @@ public final class StaffModeModule extends AbstractModule {
 		context.registerCommand(staffChat);
 		context.registerCommand(new SocialSpyCommand(socialSpy));
 		context.registerCommand(new VanishCommand(vanish, combat, messages));
-		context.registerCommand(new FreezeCommand(staffMode, freeze, messages));
+		context.registerCommand(new FreezeCommand(freeze, messages));
 		context.registerCommand(new RandomTpCommand(randomTeleport));
 		context.registerCommand(new InspectCommand(listener, messages));
 		context.getPlugin().getLogger().info("StaffMode initialized. Enabled items: " + items.getActiveItemCount());
