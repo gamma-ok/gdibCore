@@ -66,13 +66,13 @@ public final class SpawnCommand implements CoreCommand {
 
 		if (spawnService.isInCombat(target)) {
 			sender.sendMessage(
-					messages.get("spawn.target-in-combat", Collections.singletonMap("player", target.getName())));
+					messages.get("spawns.target-in-combat", Collections.singletonMap("player", target.getName())));
 			return CommandResult.SUCCESS;
 		}
 
 		if (spawnService.teleportOther(target)) {
 			sender.sendMessage(
-					messages.get("spawn.teleport-other", Collections.singletonMap("player", target.getName())));
+					messages.get("spawns.teleported-other", Collections.singletonMap("player", target.getName())));
 		}
 		return CommandResult.SUCCESS;
 	}

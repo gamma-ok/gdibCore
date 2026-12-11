@@ -69,6 +69,7 @@ C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\lunar
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\lunarclient\cps\CpsTracker.java
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\lunarclient\integration\ApolloIntegration.java
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\lunarclient\LunarClientModule.java
+C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\lunarclient\marker\LocationMarkerManager.java
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\lunarclient\nametag\FreezeTimeFormatter.java
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\lunarclient\nametag\LunarNametagFormatter.java
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\lunarclient\nametag\LunarNametagUpdater.java
@@ -76,6 +77,9 @@ C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\lunar
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\lunarclient\nametag\NametagLine.java
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\lunarclient\placeholder\NametagPlaceholder.java
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\lunarclient\placeholder\NametagPlaceholderRegistry.java
+C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\lunarclient\waypoint\LocationMarker.java
+C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\lunarclient\waypoint\WaypointConfig.java
+C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\lunarclient\waypoint\WaypointDefinition.java
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\scoreboard\animation\ScoreboardAnimationManager.java
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\scoreboard\config\ScoreboardBoardConfig.java
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\scoreboard\config\ScoreboardConfig.java
@@ -89,10 +93,13 @@ C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\score
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\scoreboard\presentation\ScoreboardRenderer.java
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\scoreboard\rotation\ScoreboardRotationManager.java
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\scoreboard\ScoreboardModule.java
+C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\spawn\command\SetExitCommand.java
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\spawn\command\SetSpawnCommand.java
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\spawn\command\SpawnCommand.java
+C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\spawn\command\SpawnsHelpCommand.java
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\spawn\config\SpawnConfig.java
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\spawn\data\SpawnLocationStore.java
+C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\spawn\event\SpawnLocationChangedEvent.java
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\spawn\service\SpawnService.java
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\spawn\SpawnModule.java
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\staffmode\command\FreezeCommand.java

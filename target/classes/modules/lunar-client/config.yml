@@ -1,0 +1,24 @@
+# ==========================================
+#          LUNAR CLIENT CONFIGURATION
+# ==========================================
+
+beam: true
+team-viewer: true
+waypoints: true
+
+nametag:
+  enabled: true
+  format:
+    - text: "&7[StaffMode]"
+      condition: staffmode
+
+    - text: "&7[BuildMode]"
+      condition: buildmode
+
+    - text: "&7[&fFreeze Timer&7: &b%freeze_time%&7]"
+      condition: frozen
+
+    - text: "&7[&fCPS&7: &b%cps% &7┃ &fPing&7: &b%ping%&7]"
+      condition: viewer_staff
+
+    - text: "&7[&fKills&7: &b%kills% &7┃ &fDeaths&7: &b%deaths%&7]"

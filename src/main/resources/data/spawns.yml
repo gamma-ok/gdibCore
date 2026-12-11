@@ -1,0 +1,8 @@
+spawns:
+  world: {}
+  nether: {}
+  end: {}
+
+exits:
+  nether: {}
+  end: {}

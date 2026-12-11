@@ -34,11 +34,6 @@ public final class CoreConfig {
 		configManager.saveConfig("config.yml");
 	}
 
-	public boolean isDebugEnabled() {
-
-		return configuration.getBoolean("settings.debug", false);
-	}
-
 	/**
 	 * Checks whether a module is enabled in the global configuration.
 	 *
@@ -57,6 +52,12 @@ public final class CoreConfig {
 		}
 
 		String path = "modules." + normalizedName;
+
+        // Preserve the previous module toggle for existing installations.
+        if ("spawns".equals(normalizedName) && !configuration.contains(path)
+                && configuration.contains("modules.spawn")) {
+            return configuration.getBoolean("modules.spawn", defaultValue);
+        }
 
 		return configuration.getBoolean(path, defaultValue);
 	}

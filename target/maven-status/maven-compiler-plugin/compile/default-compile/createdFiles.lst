@@ -23,7 +23,9 @@ me\gdib\core\modules\spawn\data\SpawnLocationStore.class
 me\gdib\core\modules\tab\packet\TabPacketAdapter.class
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3PacketSender.class
 me\gdib\core\kernel\Module.class
+me\gdib\core\modules\lunarclient\waypoint\LocationMarker.class
 me\gdib\core\modules\tab\presentation\TabDisplayNameResolver.class
+me\gdib\core\modules\lunarclient\waypoint\WaypointConfig.class
 me\gdib\core\modules\spawn\SpawnModule.class
 me\gdib\core\modules\cooldowns\permission\CooldownPermissionResolver.class
 me\gdib\core\modules\combat\tagging\CombatImpactResolver.class
@@ -46,6 +48,7 @@ me\gdib\core\modules\spawn\command\SpawnCommand.class
 me\gdib\core\modules\combat\listener\CombatPotionListener.class
 me\gdib\core\modules\tab\config\TabConfig.class
 me\gdib\core\modules\tab\presentation\TabNametagPresentationService.class
+me\gdib\core\modules\lunarclient\marker\LocationMarkerManager.class
 me\gdib\core\common\animation\AnimationManager.class
 me\gdib\core\common\command\CommandManager$1.class
 me\gdib\core\kernel\ModuleDescriptor.class
@@ -92,6 +95,7 @@ me\gdib\core\modules\staffmode\service\StaffModeService$Session.class
 me\gdib\core\modules\staffmode\service\StaffFreezeService$Snapshot.class
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabTeamManager$TeamState.class
 me\gdib\core\modules\scoreboard\rotation\ScoreboardRotationManager.class
+me\gdib\core\modules\spawn\command\SetExitCommand.class
 me\gdib\core\modules\lunarclient\condition\ConditionRegistry.class
 me\gdib\core\modules\tab\belowname\BelowNameObjectiveUpdater.class
 me\gdib\core\modules\tab\belowname\BelowNameObjectiveManager.class
@@ -146,11 +150,13 @@ me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabLayoutTeamSynchronizer.class
 me\gdib\core\common\placeholder\PlaceholderManager.class
 me\gdib\core\modules\staffmode\service\StaffItemManager.class
 me\gdib\core\modules\scoreboard\presentation\ScoreboardLineSplitter.class
+me\gdib\core\modules\spawn\command\SpawnsHelpCommand.class
 me\gdib\core\modules\cooldowns\model\CooldownResult.class
 me\gdib\core\modules\worlds\WorldsModule.class
 me\gdib\core\modules\scoreboard\context\ScoreboardContextManager.class
 me\gdib\core\modules\staffmode\command\VanishCommand.class
 me\gdib\core\kernel\AbstractModule.class
+me\gdib\core\modules\lunarclient\marker\LocationMarkerManager$SentWaypoint.class
 me\gdib\core\kernel\ModuleContext$TaskScheduler.class
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabLayoutSynchronizer.class
 me\gdib\core\common\storage\StorageProvider.class
@@ -167,6 +173,7 @@ me\gdib\core\modules\staffmode\service\StaffModeService$3.class
 me\gdib\core\common\command\GdibInfoCommand.class
 me\gdib\core\modules\combat\log\CombatLogListener$PendingLogger.class
 me\gdib\core\modules\scoreboard\presentation\ScoreboardLineSplitter$SplitLine.class
+me\gdib\core\modules\lunarclient\waypoint\WaypointDefinition.class
 me\gdib\core\modules\tab\layout\config\TabLayoutFileConfig$PlayerSection.class
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabDisplayNameApplier.class
 me\gdib\core\common\text\TextFormatter.class
@@ -200,6 +207,7 @@ me\gdib\core\common\config\CoreConfig.class
 me\gdib\core\modules\staffmode\command\InspectCommand.class
 me\gdib\core\modules\staffmode\command\StaffModeToggleCommand.class
 me\gdib\core\modules\tab\layout\config\TabLayoutFileConfig.class
+me\gdib\core\modules\spawn\event\SpawnLocationChangedEvent.class
 me\gdib\core\modules\lunarclient\cps\CpsTracker.class
 me\gdib\core\modules\tab\placeholder\TabPlaceholderRegistrar.class
 me\gdib\core\modules\lunarclient\placeholder\NametagPlaceholderRegistry.class

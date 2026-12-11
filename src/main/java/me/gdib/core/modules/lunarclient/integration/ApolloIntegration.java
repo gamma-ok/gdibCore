@@ -7,6 +7,8 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import java.awt.Color;
+import org.bukkit.Location;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
@@ -34,6 +36,11 @@ public final class ApolloIntegration {
 	private Method getPlayersMethod;
 	private Object legacySerializer;
 	private Method deserializeMethod;
+	private Object waypointModule;
+	private Class<?> waypointClass;
+	private Class<?> blockLocationClass;
+	private Class<?> waypointTextStyleClass;
+	private boolean waypointAvailable;
 	private boolean available;
 	private boolean warned;
 
@@ -66,7 +73,12 @@ public final class ApolloIntegration {
 					&& getPlayerMethod != null && getPlayersMethod != null;
 			if (!available)
 				throw new IllegalStateException("Apollo Nametag API methods could not be resolved.");
-			return true;
+
+			initializeWaypointSupport(moduleManager, loader);
+            if (waypointAvailable) {
+                plugin.getLogger().info("Apollo Waypoint API initialized successfully.");
+            }
+            return true;
 		} catch (Throwable throwable) {
 			warn("Apollo was detected, but its Nametag API could not be initialized. Lunar nametags remain disabled.",
 					throwable);
@@ -76,6 +88,150 @@ public final class ApolloIntegration {
 
 	public boolean isAvailable() {
 		return available;
+	}
+
+
+	/**
+	 * Initializes Apollo's Waypoint module independently from Nametag support.
+	 * A missing Waypoint API must not disable the already-working Nametag API.
+	 */
+	private void initializeWaypointSupport(Object moduleManager, ClassLoader loader) {
+		try {
+			Class<?> moduleClass = Class.forName("com.lunarclient.apollo.module.waypoint.WaypointModule", true, loader);
+			this.waypointModule = invokeCompatible(moduleManager, "getModule", moduleClass);
+			this.waypointClass = Class.forName("com.lunarclient.apollo.module.waypoint.Waypoint", true, loader);
+			this.blockLocationClass = Class.forName("com.lunarclient.apollo.common.location.ApolloBlockLocation", true, loader);
+			this.waypointTextStyleClass = Class.forName("com.lunarclient.apollo.module.waypoint.WaypointTextStyle", true, loader);
+            // Apollo exposes overloads for different recipient types. Do not
+            // resolve by method name/parameter count alone: that can select
+            // displayWaypoint(Recipients, Waypoint) instead of
+            // displayWaypoint(ApolloPlayer, Waypoint).
+            this.waypointAvailable = waypointModule != null && waypointClass != null
+                    && blockLocationClass != null && waypointTextStyleClass != null
+                    && hasNamedMethod(waypointModule.getClass(), "displayWaypoint", 2)
+                    && hasNamedMethod(waypointModule.getClass(), "removeWaypoint", 2);
+			if (!waypointAvailable) {
+				throw new IllegalStateException("Apollo Waypoint API methods could not be resolved.");
+			}
+		} catch (Throwable throwable) {
+			this.waypointAvailable = false;
+			warn("Apollo Waypoint API could not be initialized. Beam and Waypoint markers remain disabled.", throwable);
+		}
+	}
+
+	public boolean isWaypointAvailable() {
+		return waypointAvailable;
+	}
+
+	/** Displays or updates a server-managed waypoint for one Lunar viewer. */
+    public boolean displayWaypoint(Object apolloViewer, String name, Location location, Color color,
+            boolean showBeam, boolean showText, boolean showDistance, boolean highlightBlock) {
+		if (!waypointAvailable || apolloViewer == null || name == null || location == null
+				|| location.getWorld() == null || color == null) {
+            return false;
+        }
+        try {
+            Object blockLocationBuilder = blockLocationClass.getMethod("builder").invoke(null);
+			invokeBuilder(blockLocationBuilder, "world", location.getWorld().getName());
+			invokeBuilder(blockLocationBuilder, "x", location.getBlockX());
+			invokeBuilder(blockLocationBuilder, "y", location.getBlockY());
+			invokeBuilder(blockLocationBuilder, "z", location.getBlockZ());
+			Object blockLocation = blockLocationBuilder.getClass().getMethod("build").invoke(blockLocationBuilder);
+
+			Object styleBuilder = waypointTextStyleClass.getMethod("builder").invoke(null);
+			invokeBuilder(styleBuilder, "showText", showText);
+			invokeBuilder(styleBuilder, "showDistance", showText && showDistance);
+			Object textStyle = styleBuilder.getClass().getMethod("build").invoke(styleBuilder);
+
+			Object waypointBuilder = waypointClass.getMethod("builder").invoke(null);
+			invokeBuilder(waypointBuilder, "name", textFormatter.stripColors(name));
+			invokeBuilder(waypointBuilder, "location", blockLocation);
+			invokeBuilder(waypointBuilder, "color", color);
+			invokeBuilder(waypointBuilder, "preventRemoval", true);
+			invokeBuilder(waypointBuilder, "hidden", false);
+			invokeBuilder(waypointBuilder, "showBeam", showBeam);
+			invokeBuilder(waypointBuilder, "highlightBlock", highlightBlock);
+			invokeBuilder(waypointBuilder, "textStyle", textStyle);
+            Object waypoint = waypointBuilder.getClass().getMethod("build").invoke(waypointBuilder);
+            Method method = findCompatibleMethod(waypointModule.getClass(), "displayWaypoint", 2,
+                    apolloViewer, waypoint);
+            if (method == null) {
+                throw new NoSuchMethodException("No Apollo displayWaypoint overload accepts "
+                        + apolloViewer.getClass().getName() + " and " + waypoint.getClass().getName());
+            }
+            invokeMethod(method, waypointModule, apolloViewer, waypoint);
+            return true;
+        } catch (Throwable throwable) {
+            warn("Could not display Lunar waypoint '" + name + "'.", throwable);
+            return false;
+        }
+    }
+
+	/** Removes a server-managed waypoint from one Lunar viewer. */
+	public void removeWaypoint(Object apolloViewer, String name) {
+		if (!waypointAvailable || apolloViewer == null || name == null) {
+			return;
+		}
+        try {
+            String normalizedName = textFormatter.stripColors(name);
+            Method method = findCompatibleMethod(waypointModule.getClass(), "removeWaypoint", 2,
+                    apolloViewer, normalizedName);
+            if (method == null) {
+                throw new NoSuchMethodException("No Apollo removeWaypoint overload accepts "
+                        + apolloViewer.getClass().getName() + " and String");
+            }
+            invokeMethod(method, waypointModule, apolloViewer, normalizedName);
+        } catch (Throwable throwable) {
+            warn("Could not remove Lunar waypoint '" + name + "'.", throwable);
+        }
+    }
+
+	private void invokeBuilder(Object builder, String methodName, Object argument) throws Exception {
+		Method method = findCompatibleMethod(builder.getClass(), methodName, 1, argument);
+		if (method == null) {
+			throw new NoSuchMethodException(builder.getClass().getName() + "." + methodName);
+		}
+		method.invoke(builder, argument);
+	}
+
+	private Method findCompatibleMethod(Class<?> type, String name, int parameterCount, Object... arguments) {
+		for (Method method : type.getMethods()) {
+			if (!method.getName().equals(name) || method.getParameterCount() != parameterCount) {
+				continue;
+			}
+			if (arguments.length == 0) {
+				return method;
+			}
+			boolean compatible = true;
+			Class<?>[] parameterTypes = method.getParameterTypes();
+			for (int index = 0; index < arguments.length; index++) {
+				Object argument = arguments[index];
+				Class<?> parameterType = parameterTypes[index];
+				if (argument == null) {
+					compatible &= !parameterType.isPrimitive();
+				} else if (parameterType.isPrimitive()) {
+					compatible &= primitiveWrapper(parameterType).isAssignableFrom(argument.getClass());
+				} else {
+					compatible &= parameterType.isAssignableFrom(argument.getClass());
+				}
+			}
+			if (compatible) {
+				return method;
+			}
+		}
+		return null;
+	}
+
+	private Class<?> primitiveWrapper(Class<?> type) {
+		if (type == boolean.class) return Boolean.class;
+		if (type == int.class) return Integer.class;
+		if (type == long.class) return Long.class;
+		if (type == float.class) return Float.class;
+		if (type == double.class) return Double.class;
+		if (type == short.class) return Short.class;
+		if (type == byte.class) return Byte.class;
+		if (type == char.class) return Character.class;
+		return type;
 	}
 
 	/** Returns the currently registered Apollo players. */
@@ -163,6 +319,15 @@ public final class ApolloIntegration {
 			return null;
 		}
 	}
+
+    private boolean hasNamedMethod(Class<?> type, String name, int parameterCount) {
+        for (Method method : type.getMethods()) {
+            if (method.getName().equals(name) && method.getParameterCount() == parameterCount) {
+                return true;
+            }
+        }
+        return false;
+    }
 
 	private Method findNamedMethod(Class<?> type, String name, int parameterCount) {
 		for (Method method : type.getMethods()) {

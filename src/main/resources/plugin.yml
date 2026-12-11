@@ -19,9 +19,15 @@ commands:
     description: Teleport to the server spawn.
     usage: /spawn [player]
     aliases: [hub]
+  spawns:
+    description: Display Spawns module commands.
+    usage: /spawns
   setspawn:
-    description: Set the server spawn location.
-    usage: /setspawn
+    description: Set a dimension spawn location.
+    usage: /setspawn [world|nether|end]
+  setexit:
+    description: Set the custom exit destination for the Nether or End.
+    usage: /setexit <nether|end>
   cooldown:
     description: Reset a player's action cooldown.
     usage: /cooldown reset <action|all> [player] | /cooldown check [player]
@@ -62,7 +68,7 @@ permissions:
     description: Allows using /spawn.
     default: true
   gdib.spawn.set:
-    description: Allows setting the server spawn.
+    description: Allows setting dimension spawns and exit destinations.
     default: op
   gdib.spawn.others:
     description: Allows teleporting other players to spawn.

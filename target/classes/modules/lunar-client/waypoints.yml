@@ -1,0 +1,58 @@
+# ==========================================
+#          LUNAR CLIENT WAYPOINTS
+# ==========================================
+
+waypoints:
+  spawn-world:
+    enabled: true
+    name: "Spawn"
+    color: "#00FF00"
+    beam: true
+    waypoint: true
+    show-distance: true
+    highlight-block: true
+
+  spawn-nether:
+    enabled: true
+    name: "Nether Spawn"
+    color: "#FF5555"
+    beam: true
+    waypoint: true
+    show-distance: true
+    highlight-block: true
+
+  spawn-end:
+    enabled: true
+    name: "End Spawn"
+    color: "#AA55FF"
+    beam: true
+    waypoint: true
+    show-distance: true
+    highlight-block: true
+
+  exit-nether:
+    enabled: true
+    name: "Nether Exit"
+    color: "#55FFFF"
+    beam: true
+    waypoint: true
+    show-distance: true
+    highlight-block: true
+
+  exit-end:
+    enabled: true
+    name: "End Exit"
+    color: "#FFFF55"
+    beam: true
+    waypoint: true
+    show-distance: true
+    highlight-block: true
+
+  koth:
+    enabled: true
+    name: "<name> KOTH"
+    color: "#00FFFF"
+    beam: true
+    waypoint: true
+    show-distance: true
+    highlight-block: true
