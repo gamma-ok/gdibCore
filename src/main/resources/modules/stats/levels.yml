@@ -1,0 +1,28 @@
+experience:
+  base-xp: 100
+  increase-per-level: 25
+
+display:
+  range-size: 10
+
+  ranges:
+    - color: "&7"
+      symbol: "❂"
+
+    - color: "&b"
+      symbol: "✧"
+
+    - color: "&e"
+      symbol: "✦"
+
+    - color: "&6"
+      symbol: "❃"
+
+    - color: "&d"
+      symbol: "✺"
+
+progress-bar:
+  identifier: "|"
+  total-blocks: 20
+  completed-color: "&a"
+  incomplete-color: "&7"

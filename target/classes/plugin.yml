@@ -63,6 +63,16 @@ commands:
   inspect:
     description: Inspect a player's inventory and status.
     usage: /inspect <player>
+  stats:
+    description: View PvP statistics.
+    usage: /stats [player]
+  statsadmin:
+    description: Manage player statistics.
+    usage: /statsadmin <player> <stat> <set|add|remove> <amount> | reset <player> [stat]
+  leaderboard:
+    description: View the top 10 players for a statistic.
+    usage: /leaderboard <type>
+    aliases: [lb]
 permissions:
   gdib.spawn.use:
     description: Allows using /spawn.
@@ -146,3 +156,16 @@ permissions:
   gdib.tab.staff:
     description: Allows access to the staff player section in the TAB layout.
     default: false
+
+  gdib.stats.use:
+    description: Allows viewing your own statistics.
+    default: true
+  gdib.stats.others:
+    description: Allows viewing other players' statistics.
+    default: op
+  gdib.stats.leaderboard:
+    description: Allows viewing statistics leaderboards.
+    default: true
+  gdib.stats.admin:
+    description: Allows modifying and resetting player statistics.
+    default: op

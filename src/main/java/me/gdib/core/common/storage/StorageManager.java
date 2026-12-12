@@ -2,6 +2,7 @@ package me.gdib.core.common.storage;
 
 import java.util.Objects;
 import java.util.Optional;
+import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
 public final class StorageManager {
@@ -31,6 +32,13 @@ public final class StorageManager {
 		ensureOpen();
 
 		return Objects.requireNonNull(provider.load(key), "Storage provider returned a null future");
+	}
+
+	public synchronized CompletableFuture<Map<String, String>> loadAll(String prefix) {
+
+		ensureOpen();
+
+		return Objects.requireNonNull(provider.loadAll(prefix), "Storage provider returned a null future");
 	}
 
 	public synchronized CompletableFuture<Boolean> exists(String key) {

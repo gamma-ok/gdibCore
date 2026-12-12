@@ -1,0 +1,140 @@
+package me.gdib.core.modules.stats.command;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import org.bukkit.command.CommandSender;
+import me.gdib.core.common.command.CommandContext;
+import me.gdib.core.common.command.CommandResult;
+import me.gdib.core.common.command.CoreCommand;
+import me.gdib.core.common.message.MessageManager;
+import me.gdib.core.modules.stats.config.StatsConfig;
+import me.gdib.core.modules.stats.model.PlayerStats;
+import me.gdib.core.modules.stats.service.StatsService;
+
+public final class LeaderboardCommand implements CoreCommand {
+	private final StatsService stats;
+	private final StatsConfig config;
+	private final MessageManager messages;
+
+	public LeaderboardCommand(StatsService stats, StatsConfig config, MessageManager messages) {
+		this.stats = stats;
+		this.config = config;
+		this.messages = messages;
+	}
+
+	@Override
+	public String getName() {
+		return "leaderboard";
+	}
+
+	@Override
+	public String getDescription() {
+		return "View the top 10 players for a statistic.";
+	}
+
+	@Override
+	public String getUsage() {
+		return "§cUsage: /leaderboard <kills|deaths|assists|kdr|killstreak|best-killstreak|level|xp>";
+	}
+
+	@Override
+	public CommandResult execute(CommandContext context) {
+		CommandSender sender = context.getSender();
+		if (!sender.hasPermission("gdib.stats.leaderboard"))
+			return CommandResult.NO_PERMISSION;
+		if (!stats.isReady()) {
+			sender.sendMessage(messages.get("stats.errors.loading"));
+			return CommandResult.SUCCESS;
+		}
+		if (!config.isLeaderboardEnabled()) {
+			sender.sendMessage(messages.get("stats.errors.leaderboard-disabled"));
+			return CommandResult.SUCCESS;
+		}
+		if (context.getArgumentCount() != 1 || "help".equalsIgnoreCase(context.getArgument(0))) {
+			sendHelp(sender);
+			return CommandResult.SUCCESS;
+		}
+		String type = context.getArgument(0).toLowerCase(Locale.ROOT).replace('_', '-');
+		if (!isAvailable(type)) {
+			sender.sendMessage(messages.get("stats.errors.invalid-leaderboard-type",
+					java.util.Collections.singletonMap("type", type)));
+			return CommandResult.SUCCESS;
+		}
+
+		List<PlayerStats> top = stats.getLeaderboard(type);
+		String entryFormat = messages.get("stats.leaderboard.entry.format");
+		StringBuilder entries = new StringBuilder();
+		int position = 1;
+		for (PlayerStats record : top) {
+			Map<String, String> values = new HashMap<>();
+			values.put("pos", String.valueOf(position++));
+			values.put("player", record.getName());
+			values.put("value", stats.leaderboardValue(record, type));
+			String line = entryFormat.replace("{pos}", values.get("pos")).replace("{player}", values.get("player"))
+					.replace("{value}", values.get("value"));
+			if (entries.length() > 0)
+				entries.append('\n');
+			entries.append(line);
+		}
+		if (top.isEmpty())
+			entries.append(messages.get("stats.leaderboard.empty"));
+
+		String displayType = display(type);
+		for (String line : messages.getList("stats.leaderboard.format")) {
+			line = line.replace("<type>", displayType);
+			if (line.contains("{entries}")) {
+				if (top.isEmpty()) {
+					sender.sendMessage(line.replace("{entries}", messages.get("stats.leaderboard.empty")));
+				} else {
+					for (String entry : entries.toString().split("\\n"))
+						sender.sendMessage(entry);
+				}
+			} else {
+				sender.sendMessage(line);
+			}
+		}
+		return CommandResult.SUCCESS;
+	}
+
+	private boolean isAvailable(String type) {
+		switch (type) {
+		case "kills":
+			return config.isKillsEnabled();
+		case "deaths":
+			return config.isDeathsEnabled();
+		case "assists":
+			return config.isAssistsEnabled();
+		case "killstreak":
+			return config.isKillstreakEnabled();
+		case "best-killstreak":
+			return config.isBestKillstreakEnabled();
+		case "kdr":
+			return config.isKillsEnabled() && config.isDeathsEnabled();
+		case "level":
+		case "xp":
+			return true;
+		default:
+			return false;
+		}
+	}
+
+	private void sendHelp(CommandSender sender) {
+		for (String line : messages.getList("stats.leaderboard-help"))
+			sender.sendMessage(line);
+	}
+
+	private String display(String type) {
+		switch (type) {
+		case "kdr":
+			return "KDR";
+		case "best-killstreak":
+			return "Best Killstreak";
+		case "xp":
+			return "XP";
+		default:
+			return type.substring(0, 1).toUpperCase(Locale.ROOT) + type.substring(1);
+		}
+	}
+}

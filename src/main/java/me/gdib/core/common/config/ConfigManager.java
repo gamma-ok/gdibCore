@@ -3,7 +3,9 @@ package me.gdib.core.common.config;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.nio.file.Files;
+import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
@@ -65,6 +67,7 @@ public final class ConfigManager {
 		}
 
 		FileConfiguration configuration = YamlConfiguration.loadConfiguration(file);
+		applyDefaults(fileName, configuration);
 
 		configurations.put(fileName, configuration);
 
@@ -113,6 +116,7 @@ public final class ConfigManager {
 		}
 
 		FileConfiguration configuration = YamlConfiguration.loadConfiguration(file);
+		applyDefaults(fileName, configuration);
 
 		configurations.put(fileName, configuration);
 	}
@@ -147,6 +151,25 @@ public final class ConfigManager {
 		fileName = validateFileName(fileName);
 
 		return configurations.containsKey(fileName);
+	}
+
+
+	/**
+	 * Applies the embedded resource as defaults without replacing values already
+	 * customized by the server owner. Missing defaults are included on the next save.
+	 */
+	private void applyDefaults(String fileName, FileConfiguration configuration) {
+		try (InputStream resource = plugin.getResource(fileName)) {
+			if (resource == null) return;
+			YamlConfiguration defaults = YamlConfiguration.loadConfiguration(
+					new InputStreamReader(resource, StandardCharsets.UTF_8));
+			configuration.setDefaults(defaults);
+			configuration.options().copyDefaults(true);
+		} catch (RuntimeException exception) {
+			throw new IllegalStateException("Could not load embedded defaults: " + fileName, exception);
+		} catch (IOException exception) {
+			throw new IllegalStateException("Could not read embedded defaults: " + fileName, exception);
+		}
 	}
 
 	private String validateFileName(String fileName) {

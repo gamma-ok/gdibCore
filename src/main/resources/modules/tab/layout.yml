@@ -19,11 +19,11 @@ pages:
   stats:
     slots:
       44: "&b&lYour Statistics"
-      45: "&7Kills: &f%kills%"
-      46: "&7Deaths: &f%deaths%"
-      47: "&7Streak: &f%streak%"
-      48: "&7KDR: &f%kdr%"
-      49: "&7Assists: &f%assists%"
+      45: "&7Kills: &f%gdib_kills%"
+      46: "&7Deaths: &f%gdib_deaths%"
+      47: "&7Killstreak: &f%gdib_killstreak% &7(&f%gdib_best_killstreak%&7)"
+      48: "&7KDR: &f%gdib_kdr%"
+      49: "&7Assists: &f%gdib_assists%"
       52: "&b&lServer Information"
       53: "&7TPS: &f%server_tps%"
       54: "&7Ram: &f%memory-used%/%memory-max% MB"
@@ -46,11 +46,11 @@ pages:
   top:
     slots:
       44: "&b&lTop Kills"
-      45: "&c#1 &7PlayerOne: &f%kills_1%"
-      46: "&6#2 &7PlayerTwo: &f%kills_2%"
-      47: "&e#3 &7PlayerThree: &f%kills_3%"
-      48: "&7#4 &7PlayerFour: &f%kills_4%"
-      49: "&7#5 &7PlayerFive: &f%kills_5%"
+      45: "&c#1 &7%gdib_top_kills_1_name%: &f%gdib_top_kills_1_value%"
+      46: "&6#2 &7%gdib_top_kills_2_name%: &f%gdib_top_kills_2_value%"
+      47: "&e#3 &7%gdib_top_kills_3_name%: &f%gdib_top_kills_3_value%"
+      48: "&7#4 &7%gdib_top_kills_4_name%: &f%gdib_top_kills_4_value%"
+      49: "&7#5 &7%gdib_top_kills_5_name%: &f%gdib_top_kills_5_value%"
       52: "&b&lEvents"
       53: "&7EventOne: &f%time%"
       54: "&7EventTwo: &f%time%"

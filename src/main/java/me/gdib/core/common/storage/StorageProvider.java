@@ -1,6 +1,7 @@
 package me.gdib.core.common.storage;
 
 import java.util.Optional;
+import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
 /**
@@ -19,6 +20,9 @@ public interface StorageProvider {
 	 * Loads the value associated with a key.
 	 */
 	CompletableFuture<Optional<String>> load(String key);
+
+	/** Loads all key/value entries whose key begins with the supplied prefix. */
+	CompletableFuture<Map<String, String>> loadAll(String prefix);
 
 	/**
 	 * Checks whether a key exists.

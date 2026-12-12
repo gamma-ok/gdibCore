@@ -10,6 +10,8 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
 import java.util.concurrent.ExecutorService;
@@ -108,6 +110,23 @@ public final class SQLiteProvider implements StorageProvider {
 			}
 
 			return Optional.empty();
+		});
+	}
+
+	@Override
+	public synchronized CompletableFuture<Map<String, String>> loadAll(String prefix) {
+		if (prefix == null) throw new IllegalArgumentException("Storage prefix cannot be null");
+		return submit(conn -> {
+			String sql = "SELECT data_key, data_value FROM core_data WHERE substr(data_key, 1, ?) = ?";
+			Map<String, String> values = new LinkedHashMap<>();
+			try (PreparedStatement statement = conn.prepareStatement(sql)) {
+				statement.setInt(1, prefix.length());
+				statement.setString(2, prefix);
+				try (ResultSet result = statement.executeQuery()) {
+					while (result.next()) values.put(result.getString("data_key"), result.getString("data_value"));
+				}
+			}
+			return values;
 		});
 	}
 

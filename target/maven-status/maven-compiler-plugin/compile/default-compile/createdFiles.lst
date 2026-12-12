@@ -10,6 +10,7 @@ me\gdib\core\modules\scoreboard\presentation\ScoreboardRenderer$PlayerBoardState
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabPlayerInfoManager.class
 me\gdib\core\modules\tab\layout\TabPlayerGroupResolver.class
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabPresentationTeamSynchronizer.class
+me\gdib\core\modules\stats\command\StatsAdminCommand.class
 me\gdib\core\modules\cooldowns\config\CooldownsConfig$PermissionDuration.class
 me\gdib\core\modules\tab\headerfooter\HeaderFooterListener.class
 me\gdib\core\modules\lunarclient\cps\CpsListener.class
@@ -19,6 +20,7 @@ me\gdib\core\common\command\CommandResult.class
 me\gdib\core\modules\tab\animation\TabAnimationLoader.class
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabPacketFactory.class
 me\gdib\core\modules\worlds\command\BuildModeCommand.class
+me\gdib\core\modules\stats\command\LeaderboardCommand.class
 me\gdib\core\modules\spawn\data\SpawnLocationStore.class
 me\gdib\core\modules\tab\packet\TabPacketAdapter.class
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3PacketSender.class
@@ -37,6 +39,7 @@ me\gdib\core\modules\tab\animation\TabPlaceholderResolver.class
 me\gdib\core\modules\staffmode\service\StaffSocialSpyService.class
 me\gdib\core\modules\scoreboard\config\ScoreboardConfig$Animation.class
 me\gdib\core\modules\staffmode\service\StaffFreezeService.class
+me\gdib\core\modules\stats\command\StatsAdminCommand$PendingConfirmation.class
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabLayoutPacketAdapter.class
 me\gdib\core\modules\scoreboard\ScoreboardModule.class
 me\gdib\core\modules\spawn\command\SetSpawnCommand.class
@@ -82,6 +85,7 @@ me\gdib\core\modules\lunarclient\nametag\LunarNametagFormatter.class
 me\gdib\core\common\command\CommandContext.class
 me\gdib\core\modules\tab\belowname\config\BelowNameObjectiveConfig.class
 me\gdib\core\CorePlugin.class
+me\gdib\core\modules\stats\listener\StatsListener.class
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabDisplayNameFactory.class
 me\gdib\core\modules\worlds\service\WorldsService.class
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabTeamManager.class
@@ -98,6 +102,7 @@ me\gdib\core\modules\scoreboard\rotation\ScoreboardRotationManager.class
 me\gdib\core\modules\spawn\command\SetExitCommand.class
 me\gdib\core\modules\lunarclient\condition\ConditionRegistry.class
 me\gdib\core\modules\tab\belowname\BelowNameObjectiveUpdater.class
+me\gdib\core\modules\stats\service\StatsService$DamageContribution.class
 me\gdib\core\modules\tab\belowname\BelowNameObjectiveManager.class
 me\gdib\core\modules\cooldowns\model\CooldownEndReason.class
 me\gdib\core\kernel\ModuleConfig.class
@@ -127,7 +132,9 @@ me\gdib\core\modules\tab\layout\TabPlayerGroupAutoAssignmentManager.class
 me\gdib\core\modules\combat\api\CombatService.class
 me\gdib\core\modules\combat\restriction\CombatCommandRestriction.class
 me\gdib\core\modules\cooldowns\CooldownsModule.class
+me\gdib\core\modules\stats\storage\StatsRepository.class
 me\gdib\core\modules\cooldowns\event\CooldownEndedEvent.class
+me\gdib\core\modules\stats\config\LevelsConfig.class
 me\gdib\core\modules\cooldowns\service\CooldownService.class
 me\gdib\core\kernel\ServiceRegistry.class
 me\gdib\core\modules\tab\placeholder\TabPlaceholderService.class
@@ -149,9 +156,11 @@ me\gdib\core\modules\combat\log\CombatLogListener.class
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabLayoutTeamSynchronizer.class
 me\gdib\core\common\placeholder\PlaceholderManager.class
 me\gdib\core\modules\staffmode\service\StaffItemManager.class
+me\gdib\core\modules\stats\model\PlayerStats.class
 me\gdib\core\modules\scoreboard\presentation\ScoreboardLineSplitter.class
 me\gdib\core\modules\spawn\command\SpawnsHelpCommand.class
 me\gdib\core\modules\cooldowns\model\CooldownResult.class
+me\gdib\core\modules\stats\model\LevelProgress.class
 me\gdib\core\modules\worlds\WorldsModule.class
 me\gdib\core\modules\scoreboard\context\ScoreboardContextManager.class
 me\gdib\core\modules\staffmode\command\VanishCommand.class
@@ -186,18 +195,22 @@ me\gdib\core\kernel\ModuleManager.class
 me\gdib\core\modules\lunarclient\LunarClientModule.class
 me\gdib\core\modules\tab\TabModule.class
 me\gdib\core\modules\tab\headerfooter\HeaderFooterService.class
+me\gdib\core\modules\stats\command\StatsCommand.class
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabPlayerInfoSynchronizer.class
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabTeamPropertiesProvider.class
 me\gdib\core\modules\tab\config\HeaderFooterConfig.class
 me\gdib\core\modules\staffmode\service\StaffModeService.class
 me\gdib\core\kernel\CoreContext.class
+me\gdib\core\modules\stats\config\StatsConfig.class
 me\gdib\core\modules\lunarclient\integration\ApolloIntegration.class
+me\gdib\core\modules\stats\StatsModule.class
 me\gdib\core\modules\cooldowns\command\CooldownCommand.class
 me\gdib\core\modules\scoreboard\cooldown\ScoreboardCooldownProvider.class
 me\gdib\core\modules\scoreboard\config\ScoreboardConfig.class
 me\gdib\core\modules\scoreboard\animation\ScoreboardAnimationManager.class
 me\gdib\core\common\storage\MySQLProvider$MySQLOperation.class
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabTeamProperties.class
+me\gdib\core\modules\stats\service\StatsService.class
 me\gdib\core\modules\tab\presentation\TabGroupMembershipProvider.class
 me\gdib\core\modules\staffmode\service\StaffModeService$1.class
 me\gdib\core\modules\combat\service\CombatServiceImpl.class
@@ -217,6 +230,7 @@ me\gdib\core\modules\staffmode\StaffModeModule.class
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabPresentationTeamManager$TeamState.class
 me\gdib\core\modules\tab\presentation\listener\TabPresentationListener.class
 me\gdib\core\modules\combat\CombatModule.class
+me\gdib\core\modules\stats\config\LevelsConfig$Range.class
 me\gdib\core\modules\staffmode\listener\StaffModeListener$1.class
 me\gdib\core\modules\staffmode\listener\StaffModeListener$StaffChatCommandBridge.class
 me\gdib\core\modules\spawn\config\SpawnConfig.class

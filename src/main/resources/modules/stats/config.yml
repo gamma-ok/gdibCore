@@ -1,0 +1,44 @@
+statistics:
+  kills: true
+  deaths: true
+  assists: true
+  killstreak: true
+  best-killstreak: true
+
+leaderboard:
+  enabled: true
+
+killstreak:
+  broadcast:
+    enabled: true
+    minimum-streak: 5
+    interval: 5
+
+  lost-broadcast:
+    enabled: true
+
+experience:
+  rewards:
+
+    kill:
+      enabled: true
+      base-xp: 25
+
+      level-modifier:
+        enabled: true
+        per-level-difference: 2
+        max-bonus: 20
+
+    assist:
+      enabled: true
+      xp: 10
+      # A player qualifies for an assist if they damaged the victim within this window.
+      damage-window: 10
+
+    arrow-hit:
+      enabled: true
+      xp: 2
+
+      cooldown:
+        enabled: true
+        duration: 3

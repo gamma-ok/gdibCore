@@ -1,0 +1,209 @@
+package me.gdib.core.modules.stats.command;
+
+import java.util.HashMap;
+import java.util.Locale;
+import java.util.Map;
+import org.bukkit.Bukkit;
+import org.bukkit.command.CommandSender;
+import org.bukkit.entity.Player;
+import me.gdib.core.common.command.CommandContext;
+import me.gdib.core.common.command.CommandResult;
+import me.gdib.core.common.command.CoreCommand;
+import me.gdib.core.common.message.MessageManager;
+import me.gdib.core.modules.stats.model.PlayerStats;
+import me.gdib.core.modules.stats.service.StatsService;
+
+/**
+ * Administrative statistics editing with a short confirmation window for full
+ * resets.
+ */
+public final class StatsAdminCommand implements CoreCommand {
+	private static final long CONFIRM_WINDOW_NANOS = 10_000_000_000L;
+	private final StatsService stats;
+	private final MessageManager messages;
+	private final Map<String, PendingConfirmation> confirmations = new HashMap<>();
+
+	public StatsAdminCommand(StatsService stats, MessageManager messages) {
+		this.stats = stats;
+		this.messages = messages;
+	}
+
+	@Override
+	public String getName() {
+		return "statsadmin";
+	}
+
+	@Override
+	public String getDescription() {
+		return "Manage player statistics.";
+	}
+
+	@Override
+	public String getUsage() {
+		return "§cUsage: /statsadmin <player> <stat> <set|add|remove> <amount> | reset <player> [stat]";
+	}
+
+	@Override
+	public CommandResult execute(CommandContext context) {
+		CommandSender sender = context.getSender();
+		if (!sender.hasPermission("gdib.stats.admin"))
+			return CommandResult.NO_PERMISSION;
+		if (!stats.isReady()) {
+			sender.sendMessage(messages.get("stats.errors.loading"));
+			return CommandResult.SUCCESS;
+		}
+		if (context.getArgumentCount() == 0 || "help".equalsIgnoreCase(context.getArgument(0))) {
+			sendHelp(sender);
+			return CommandResult.SUCCESS;
+		}
+		if ("reset".equalsIgnoreCase(context.getArgument(0)))
+			return reset(context);
+		return update(context);
+	}
+
+	private CommandResult reset(CommandContext context) {
+		if (context.getArgumentCount() < 2 || context.getArgumentCount() > 3)
+			return CommandResult.USAGE_ERROR;
+		String playerName = context.getArgument(1);
+		PlayerStats target = findTarget(playerName);
+		if (target == null) {
+			senderMessage(context.getSender(), "general.player-not-found", "player", playerName);
+			return CommandResult.SUCCESS;
+		}
+		if (context.getArgumentCount() == 3) {
+			String stat = normalizeStat(context.getArgument(2));
+			if (!isEditable(stat)) {
+				senderMessage(context.getSender(), "stats.errors.invalid-stat", "stat", context.getArgument(2));
+				return CommandResult.SUCCESS;
+			}
+			stats.reset(target, stat);
+			senderMessage(context.getSender(), "stats.admin.reset-stat", "stat", display(stat), "player",
+					target.getName());
+			return CommandResult.SUCCESS;
+		}
+
+		String fingerprint = "reset:" + target.getUniqueId();
+		if (!confirm(context.getSender(), fingerprint))
+			return CommandResult.SUCCESS;
+		stats.resetAll(target);
+		confirmations.remove(senderKey(context.getSender()));
+		senderMessage(context.getSender(), "stats.admin.reset", "player", target.getName());
+		return CommandResult.SUCCESS;
+	}
+
+	private CommandResult update(CommandContext context) {
+		if (context.getArgumentCount() != 4)
+			return CommandResult.USAGE_ERROR;
+		String playerName = context.getArgument(0);
+		String stat = normalizeStat(context.getArgument(1));
+		String action = context.getArgument(2).toLowerCase(Locale.ROOT);
+		if (!isEditable(stat)) {
+			senderMessage(context.getSender(), "stats.errors.invalid-stat", "stat", context.getArgument(1));
+			return CommandResult.SUCCESS;
+		}
+		if (!"set".equals(action) && !"add".equals(action) && !"remove".equals(action)) {
+			senderMessage(context.getSender(), "stats.errors.invalid-action", "action", action);
+			return CommandResult.SUCCESS;
+		}
+		long amount;
+		try {
+			amount = Long.parseLong(context.getArgument(3));
+			if (amount < 0)
+				throw new NumberFormatException();
+		} catch (NumberFormatException exception) {
+			senderMessage(context.getSender(), "stats.errors.invalid-number", "value", context.getArgument(3));
+			return CommandResult.SUCCESS;
+		}
+		if ("level".equals(stat) && "set".equals(action) && amount < 1) {
+			senderMessage(context.getSender(), "stats.errors.invalid-number", "value", context.getArgument(3));
+			return CommandResult.SUCCESS;
+		}
+
+		PlayerStats target = findTarget(playerName);
+		if (target == null) {
+			senderMessage(context.getSender(), "general.player-not-found", "player", playerName);
+			return CommandResult.SUCCESS;
+		}
+
+		if ("level".equals(stat)) {
+			if ("set".equals(action))
+				stats.setLevel(target, amount);
+			else if ("add".equals(action))
+				stats.addLevels(target, amount);
+			else
+				stats.addLevels(target, -amount);
+		} else {
+			if ("set".equals(action))
+				stats.setStat(target, stat, amount);
+			else if ("add".equals(action))
+				stats.addStat(target, stat, amount);
+			else
+				stats.addStat(target, stat, -amount);
+		}
+
+		String path = "stats.admin."
+				+ ("set".equals(action) ? "set-success" : "add".equals(action) ? "add-success" : "remove-success");
+		senderMessage(context.getSender(), path, "stat", display(stat), "player", target.getName(), "value",
+				String.valueOf(amount));
+		return CommandResult.SUCCESS;
+	}
+
+	private boolean confirm(CommandSender sender, String fingerprint) {
+		String key = senderKey(sender);
+		long now = System.nanoTime();
+		PendingConfirmation pending = confirmations.get(key);
+		if (pending != null && pending.fingerprint.equals(fingerprint) && now <= pending.expiresAt) {
+			return true;
+		}
+		confirmations.put(key, new PendingConfirmation(fingerprint, now + CONFIRM_WINDOW_NANOS));
+		sender.sendMessage(
+				messages.get("stats.admin.confirmation-required", java.util.Collections.singletonMap("seconds", "10")));
+		return false;
+	}
+
+	private PlayerStats findTarget(String name) {
+		Player online = Bukkit.getPlayerExact(name);
+		if (online != null)
+			return stats.getOrCreate(online.getUniqueId(), online.getName());
+		return stats.findByName(name);
+	}
+
+	private boolean isEditable(String stat) {
+		return "kills".equals(stat) || "deaths".equals(stat) || "assists".equals(stat) || "killstreak".equals(stat)
+				|| "best-killstreak".equals(stat) || "level".equals(stat);
+	}
+
+	private String normalizeStat(String value) {
+		return value.toLowerCase(Locale.ROOT).replace('_', '-');
+	}
+
+	private String display(String stat) {
+		return stat.replace('-', ' ');
+	}
+
+	private void sendHelp(CommandSender sender) {
+		for (String line : messages.getList("stats.admin-help"))
+			sender.sendMessage(line);
+	}
+
+	private void senderMessage(CommandSender sender, String path, String... pairs) {
+		Map<String, String> values = new HashMap<>();
+		for (int i = 0; i + 1 < pairs.length; i += 2)
+			values.put(pairs[i], pairs[i + 1]);
+		sender.sendMessage(messages.get(path, values));
+	}
+
+	private String senderKey(CommandSender sender) {
+		return sender instanceof Player ? ((Player) sender).getUniqueId().toString() : "console:" + sender.getName();
+	}
+
+	private static final class PendingConfirmation {
+		private final String fingerprint;
+		private final long expiresAt;
+
+		private PendingConfirmation(String fingerprint, long expiresAt) {
+			this.fingerprint = fingerprint;
+			this.expiresAt = expiresAt;
+		}
+	}
+}

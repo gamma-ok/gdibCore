@@ -26,7 +26,6 @@ spawns:
     - " &7▶ &b/setspawn [world|nether|end] &7- &fSet a dimension spawn."
     - " &7▶ &b/setexit <nether|end> &7- &fSet a portal exit destination."
     - " &7▶ &b/spawn [player] &7- &fTeleport to the Overworld spawn."
-    - " &7▶ &b/spawns &7- &fShow this help page."
     - "&8&m---------------------------------------"
 
 worlds:
@@ -69,6 +68,94 @@ cooldowns:
     header: "&cActive cooldowns for &e<player>&7:"
     entry: "&8- &f<action>&7: &e<time>s remaining"
     empty: "&a<player> has no active cooldowns."
+
+stats:
+  level-up:
+    - " "
+    - "&a&l          LEVEL UP!"
+    - "&fYou have reached level &a<level>"
+    - "&fNext level: &e<next_level> &7(&e<xp_to_next> XP&7)"
+    - " "
+
+  killstreak:
+    - " "
+    - "&6&l                KILLSTREAK!"
+    - "&a<player> &fhas reached a killstreak of &e<streak>"
+    - "&fKeep going! &7Can you reach the next milestone?"
+    - " "
+
+  killstreak-lost:
+    - " "
+    - "&c&l          KILLSTREAK LOST!"
+    - "&e<victim> &flost their streak of &6<streak>"
+    - "&fDefeated by &c<killer>"
+    - " "
+
+  format:
+    - "&8&m-----------------------------"
+    - "&b&l<player>'s Statistics"
+    - "&fKills&7: &b%gdib_kills%"
+    - "&fDeaths&7: &b%gdib_deaths%"
+    - "&fAssists&7: &b%gdib_assists%"
+    - "&fKDR&7: &b%gdib_kdr%"
+    - "&fKillstreak&7: &b%gdib_killstreak% &7(&f%gdib_best_killstreak%&7)"
+    - "&fLevel&7: &b%gdib_level% &7(%gdib_level_progress_bar%&7)"
+    - "&fNext Level&7: &b%gdib_next_level% &7(&f%gdib_level_progress%%&7)"
+    - "&fXP&7: &b%gdib_level_xp%&7/&b%gdib_level_xp_required% &7(&f%gdib_xp_to_next% &7to next)"
+    - "&fTotal XP&7: &b%gdib_xp%"
+    - "&8&m-----------------------------"
+
+  leaderboard:
+    format:
+      - "&8&m-----------------------------"
+      - "&b&l<type> Leaderboard"
+      - "{entries}"
+      - "&8&m-----------------------------"
+    entry:
+      format: "&7#{pos} &f{player}&7: &b{value}"
+    empty: "&cThere are no players in this leaderboard."
+
+  leaderboard-help:
+    - "&8&m-----------------------------"
+    - "&b&lLeaderboard Command"
+    - " "
+    - " &f<> &7= &fRequired &7┃ &f[] &7= &fOptional"
+    - " "
+    - " &7▶ &b/leaderboard <type> &7- &fView the top 10 players."
+    - " "
+    - "&7Available types: &bkills&7, &bdeaths&7, &bassists&7, &bkdr&7,"
+    - "&bkillstreak&7, &bbest-killstreak&7, &blevel&7, &bxp"
+    - "&8&m-----------------------------"
+
+  admin-help:
+    - "&8&m-----------------------------"
+    - "&b&lStatistics Commands"
+    - " "
+    - " &f<> &7= &fRequired &7┃ &f[] &7= &fOptional"
+    - " "
+    - " &7▶ &b/statsadmin <player> <stat> <set|add|remove> <amount>"
+    - " &7▶ &b/statsadmin reset <player> [stat]"
+    - " "
+    - "&7Editable: &bkills&7, &bdeaths&7, &bassists&7, &bkillstreak&7,"
+    - "&bbest-killstreak&7, &blevel"
+    - "&8&m-----------------------------"
+
+  admin:
+    updated: "&aSuccessfully updated <stat> of <player>."
+    reset: "&aStatistics of <player> have been reset."
+    reset-stat: "&aSuccessfully reset <stat> of <player>."
+    set-success: "&a<stat> of <player> set to <value>."
+    add-success: "&aAdded <value> to <stat> of <player>."
+    remove-success: "&aRemoved <value> from <stat> of <player>."
+    confirmation-required: "&cRepeat the command within &e<seconds> &cseconds to confirm this operation."
+
+  errors:
+    loading: "&cStatistics are still loading. Please try again in a moment."
+    leaderboard-disabled: "&cThe leaderboard is currently disabled."
+    invalid-leaderboard-type: "&cUnknown leaderboard type: <type>."
+    invalid-stat: "&cUnknown or non-editable statistic: <stat>."
+    invalid-action: "&cInvalid action: <action>. Use set, add or remove."
+    invalid-number: "&cInvalid amount: <value>. Enter a non-negative whole number."
 
 status:
   enabled: "&aEnabled"
