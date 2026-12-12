@@ -19,7 +19,7 @@ modules:
   worlds: true
   staffmode: true
   lunar-client: true
-  stats: true
+  statistic: true
 
 # ==========================================
 #        LIGHTWEIGHT MODULE SETTINGS

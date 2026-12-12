@@ -69,7 +69,7 @@ cooldowns:
     entry: "&8- &f<action>&7: &e<time>s remaining"
     empty: "&a<player> has no active cooldowns."
 
-stats:
+statistic:
   level-up:
     - " "
     - "&a&l          LEVEL UP!"
@@ -98,10 +98,10 @@ stats:
     - "&fDeaths&7: &b%gdib_deaths%"
     - "&fAssists&7: &b%gdib_assists%"
     - "&fKDR&7: &b%gdib_kdr%"
-    - "&fKillstreak&7: &b%gdib_killstreak% &7(&f%gdib_best_killstreak%&7)"
+    - "&fKillstreak&7: &b%gdib_killstreak% &7(&b%gdib_best_killstreak%&7)"
     - "&fLevel&7: &b%gdib_level% &7(%gdib_level_progress_bar%&7)"
-    - "&fNext Level&7: &b%gdib_next_level% &7(&f%gdib_level_progress%%&7)"
-    - "&fXP&7: &b%gdib_level_xp%&7/&b%gdib_level_xp_required% &7(&f%gdib_xp_to_next% &7to next)"
+    - "&fNext Level&7: &b%gdib_next_level% &7(&b%gdib_level_progress%%&7)"
+    - "&fXP&7: &b%gdib_level_xp%&7/&b%gdib_level_xp_required% &7(&b%gdib_xp_to_next% &7to next)"
     - "&fTotal XP&7: &b%gdib_xp%"
     - "&8&m-----------------------------"
 

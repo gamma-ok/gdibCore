@@ -1,0 +1,64 @@
+experience:
+  base-xp: 100
+  increase-per-level: 25
+
+display:
+  range-size: 10
+
+  # Whether level tags are wrapped in square brackets: [10✧].
+  tag-brackets: true
+
+  ranges:
+    - color: "&7"
+      symbol: "❂"
+
+    - color: "&f"
+      symbol: "✧"
+
+    - color: "&a"
+      symbol: "✦"
+
+    - color: "&2"
+      symbol: "✿"
+
+    - color: "&b"
+      symbol: "❃"
+
+    - color: "&3"
+      symbol: "☯"
+
+    - color: "&9"
+      symbol: "✸"
+
+    - color: "&1"
+      symbol: "❋"
+
+    - color: "&e"
+      symbol: "✫"
+
+    - color: "&6"
+      symbol: "✪"
+
+    - color: "&c"
+      symbol: "❤"
+
+    - color: "&d"
+      symbol: "✯"
+
+    - color: "&5"
+      symbol: "⚝"
+
+    - color: "&8"
+      symbol: "✚"
+
+    - color: "&4"
+      symbol: "✠"
+
+    - color: "&0"
+      symbol: "❖"
+
+progress-bar:
+  identifier: "|"
+  total-blocks: 20
+  completed-color: "&a"
+  incomplete-color: "&7"

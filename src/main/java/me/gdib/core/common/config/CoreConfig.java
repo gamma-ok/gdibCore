@@ -53,6 +53,17 @@ public final class CoreConfig {
 
 		String path = "modules." + normalizedName;
 
+		// Migrate the former Stats module toggle without changing its enabled state.
+		if ("statistic".equals(normalizedName)
+				&& !configManager.containsExplicit("config.yml", path)
+				&& configManager.containsExplicit("config.yml", "modules.stats")) {
+			boolean legacyEnabled = configuration.getBoolean("modules.stats", defaultValue);
+			configuration.set(path, legacyEnabled);
+			configuration.set("modules.stats", null);
+			configManager.saveConfig("config.yml");
+			return legacyEnabled;
+		}
+
         // Preserve the previous module toggle for existing installations.
         if ("spawns".equals(normalizedName) && !configuration.contains(path)
                 && configuration.contains("modules.spawn")) {

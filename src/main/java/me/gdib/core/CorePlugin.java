@@ -11,7 +11,7 @@ import me.gdib.core.modules.combat.CombatModule;
 import me.gdib.core.modules.worlds.WorldsModule;
 import me.gdib.core.modules.staffmode.StaffModeModule;
 import me.gdib.core.modules.lunarclient.LunarClientModule;
-import me.gdib.core.modules.stats.StatsModule;
+import me.gdib.core.modules.statistics.StatisticModule;
 import me.gdib.core.common.command.CommandManager;
 import me.gdib.core.common.command.GdibInfoCommand;
 import me.gdib.core.common.config.CoreConfig;
@@ -80,8 +80,8 @@ public class CorePlugin extends JavaPlugin {
 
 	private void registerModules() {
 
-		// Stats registers its placeholders before TAB and Scoreboard initialize.
-		context.getModuleManager().registerModule(new StatsModule());
+		// Statistic registers its placeholders before TAB and Scoreboard initialize.
+		context.getModuleManager().registerModule(new StatisticModule());
 
 		// Existing module
 		context.getModuleManager().registerModule(new TabModule());

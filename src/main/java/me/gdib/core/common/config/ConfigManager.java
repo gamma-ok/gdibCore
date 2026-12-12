@@ -146,6 +146,27 @@ public final class ConfigManager {
 		configurations.clear();
 	}
 
+	/**
+	 * Checks whether a path is explicitly present in the YAML file on disk.
+	 * Unlike a loaded FileConfiguration, this does not include embedded defaults.
+	 */
+	public boolean containsExplicit(String fileName, String path) {
+
+		fileName = validateFileName(fileName);
+
+		if (path == null || path.trim().isEmpty()) {
+			throw new IllegalArgumentException("Configuration path cannot be null or empty");
+		}
+
+		File file = new File(dataFolder, fileName);
+		if (!file.isFile()) {
+			return false;
+		}
+
+		FileConfiguration explicitConfiguration = YamlConfiguration.loadConfiguration(file);
+		return explicitConfiguration.contains(path);
+	}
+
 	public boolean isLoaded(String fileName) {
 
 		fileName = validateFileName(fileName);
