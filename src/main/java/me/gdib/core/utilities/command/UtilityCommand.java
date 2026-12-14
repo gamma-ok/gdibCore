@@ -255,7 +255,7 @@ public final class UtilityCommand implements CoreCommand {
         if(a.length!=0)return CommandResult.USAGE_ERROR;
         if(!self(s,p,kind.equals("workbench")?"workbench":"anvil"))return CommandResult.SUCCESS;
         if(kind.equals("workbench"))p.openWorkbench(null,true);else p.openInventory(Bukkit.createInventory(null,InventoryType.ANVIL));
-        send(s,"utilities."+kind+".opened");return CommandResult.SUCCESS;
+        return CommandResult.SUCCESS;
     }
 
     private CommandResult ping(CommandSender s, Player p, String[] a) {
@@ -394,7 +394,6 @@ public final class UtilityCommand implements CoreCommand {
         TrashHolder holder = new TrashHolder();
         holder.inventory = Bukkit.createInventory(holder, 27, "Trash");
         p.openInventory(holder.inventory);
-        send(p, "utilities.trash.opened");
         return CommandResult.SUCCESS;
     }
 

@@ -212,7 +212,6 @@ public final class InventoryAccessListener implements Listener {
                 viewer.updateInventory();
             }
         }
-        if (UtilityCommand.isTrash(top) && event.getRawSlot() >= top.getSize()) event.setCancelled(true);
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
@@ -251,9 +250,6 @@ public final class InventoryAccessListener implements Listener {
         Access access = ACCESS.get(viewer.getUniqueId());
         if (access != null && top.getType() == InventoryType.ENDER_CHEST && !access.editable) {
             for (Integer raw : event.getRawSlots()) if (raw < top.getSize()) { event.setCancelled(true); viewer.updateInventory(); return; }
-        }
-        if (UtilityCommand.isTrash(top)) {
-            for (Integer raw : event.getRawSlots()) if (raw >= top.getSize()) { event.setCancelled(true); return; }
         }
     }
 

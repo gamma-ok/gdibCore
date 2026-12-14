@@ -34,9 +34,9 @@ socialspy:
 
 
 inspect:
-  title: "&8Inspect: &e%player%"
+  title: "&8Inspect: &b%player%"
   enderchest:
-    title: "&8EnderChest: &e%player%"
+    title: "&8EnderChest: &b%player%"
   items:
     health-hunger:
       material: NETHER_STAR

@@ -45,13 +45,10 @@ worlds:
 
 utilities:
   checkinv:
-    # Inventory inspection GUI title. Supports %player% and color codes.
-    title: "&8Inspect: &e%player%"
+    title: "&8Inventory: &b%player%"
   nick:
-    # Maximum visible alphanumeric characters; formatting codes do not count.
     max-length: 16
   near:
-    # Default radius in blocks used by /near when no radius is supplied.
     radius: 100
 
 # ==========================================
