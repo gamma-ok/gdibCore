@@ -43,7 +43,7 @@ public final class StaffChatCommand
 		}
 		Player p = (Player) s;
 		boolean already = toggled.contains(p.getUniqueId());
-		if (!already && !p.hasPermission("gdib.staffmode.staffchat"))
+		if (!already && !p.hasPermission("gdib.command.staffchat"))
 			return CommandResult.NO_PERMISSION;
 		boolean on = toggled.add(p.getUniqueId());
 		if (!on)
@@ -64,7 +64,7 @@ public final class StaffChatCommand
 		values.put("message", message);
 		String f = messages.get("staffchat.format", values);
 		for (Player p : Bukkit.getOnlinePlayers())
-			if (p.hasPermission("gdib.staffmode.staffchat"))
+			if (p.hasPermission("gdib.command.staffchat"))
 				p.sendMessage(f);
 	}
 

@@ -39,7 +39,7 @@ public final class VanishCommand implements CoreCommand {
 		}
 		Player p = (Player) s;
 		boolean on = !service.isVanished(p);
-		if (on && !p.hasPermission("gdib.staffmode.vanish"))
+		if (on && !p.hasPermission("gdib.command.vanish"))
 			return CommandResult.NO_PERMISSION;
 		if (on && combat != null && combat.isInCombat(p)) {
 			messages.send(p, "combat.command-blocked", Collections.<String, String>emptyMap());

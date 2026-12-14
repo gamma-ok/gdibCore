@@ -32,7 +32,7 @@ public final class SocialSpyCommand implements CoreCommand {
 		}
 		Player p = (Player) s;
 		boolean on = !service.isEnabled(p);
-		if (on && !p.hasPermission("gdib.staffmode.socialspy"))
+		if (on && !p.hasPermission("gdib.command.socialspy"))
 			return CommandResult.NO_PERMISSION;
 		service.setEnabled(p, on, true);
 		return CommandResult.SUCCESS;

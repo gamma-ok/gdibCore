@@ -12,6 +12,7 @@ import me.gdib.core.modules.worlds.WorldsModule;
 import me.gdib.core.modules.staffmode.StaffModeModule;
 import me.gdib.core.modules.lunarclient.LunarClientModule;
 import me.gdib.core.modules.statistics.StatisticModule;
+import me.gdib.core.utilities.UtilitiesManager;
 import me.gdib.core.common.command.CommandManager;
 import me.gdib.core.common.command.GdibInfoCommand;
 import me.gdib.core.common.config.CoreConfig;
@@ -25,6 +26,7 @@ public class CorePlugin extends JavaPlugin {
 	private volatile CoreContext context;
 	private ServerPlaceholderRegistrar serverPlaceholderRegistrar;
 	private ServerTpsMonitor serverTpsMonitor;
+	private UtilitiesManager utilitiesManager;
 
 	@Override
 	public void onEnable() {
@@ -55,6 +57,10 @@ public class CorePlugin extends JavaPlugin {
 
 			// Register the root information command.
 			context.getService(CommandManager.class).registerCommand(new GdibInfoCommand(this));
+
+			// Utilities are built into gdibCore and are not toggleable modules.
+			utilitiesManager = new UtilitiesManager(context);
+			utilitiesManager.enable();
 
 			// 2. Register available modules.
 			registerModules();
@@ -120,6 +126,11 @@ public class CorePlugin extends JavaPlugin {
 		if (context != null) {
 
 			try {
+				if (utilitiesManager != null) {
+					utilitiesManager.disable();
+					utilitiesManager = null;
+				}
+
 				if (serverPlaceholderRegistrar != null) {
 					serverPlaceholderRegistrar.unregister();
 					serverPlaceholderRegistrar = null;

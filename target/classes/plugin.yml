@@ -12,13 +12,37 @@ softdepend:
   - Apollo-Bukkit
 
 commands:
+  gamemode:
+    description: Change a player's game mode.
+    usage: /gamemode <survival|creative|adventure|spectator|s|c|a|sp|0|1|2|3> [player]
+    aliases: [gm]
+  gms:
+    description: Set your game mode to Survival.
+    usage: /gms
+  gmc:
+    description: Set your game mode to Creative.
+    usage: /gmc
+  gma:
+    description: Set your game mode to Adventure.
+    usage: /gma
+  gmsp:
+    description: Set your game mode to Spectator.
+    usage: /gmsp
+  fly:
+    description: Toggle flight mode for yourself or another player.
+    usage: /fly [player]
+  playtime:
+    description: View accumulated playtime.
+    usage: /playtime [player]
+  nick:
+    description: Set or remove a permanent display nickname.
+    usage: /nick <nickname|off> [player]
   gdib:
     description: Display gdibCore and server information.
     usage: /gdib
   spawn:
     description: Teleport to the server spawn.
     usage: /spawn [player]
-    aliases: [hub]
   spawns:
     description: Display Spawns module commands.
     usage: /spawns
@@ -53,6 +77,7 @@ commands:
   vanish:
     description: Toggle vanish.
     usage: /vanish
+    aliases: [v]
   freeze:
     description: Freeze or unfreeze a player.
     usage: /freeze <player>
@@ -63,9 +88,10 @@ commands:
   inspect:
     description: Inspect a player's inventory and status.
     usage: /inspect <player>
-  stats:
+  statistics:
     description: View PvP statistics.
-    usage: /stats [player]
+    usage: /statistics [player]
+    aliases: [stats]
   statsadmin:
     description: Manage player statistics.
     usage: /statsadmin <player> <stat> <set|add|remove> <amount> | reset <player> [stat]
@@ -73,26 +99,314 @@ commands:
     description: View the top 10 players for a statistic.
     usage: /leaderboard <type>
     aliases: [lb]
+  itemstack:
+    description: Complete the held item stack.
+    usage: /itemstack [amount]
+    aliases: [more]
+  itemrename:
+    description: Rename the held item.
+    usage: /itemrename <name>
+    aliases: [rename]
+  enderchest:
+    description: Open your or another player's Ender Chest.
+    usage: /enderchest [player]
+    aliases: [ec]
+  checkinv:
+    description: View another player's inventory.
+    usage: /checkinv <player>
+    aliases: [invsee]
+  feed:
+    description: Restore hunger.
+    usage: /feed [player]
+  heal:
+    description: Restore health, hunger and clear potion effects.
+    usage: /heal [player]
+  workbench:
+    description: Open a virtual workbench.
+    usage: /workbench
+    aliases: [wb, craft]
+  anvil:
+    description: Open a virtual anvil.
+    usage: /anvil
+  ping:
+    description: View player latency.
+    usage: /ping [player]
+  tp:
+    description: Teleport to a player or coordinates.
+    usage: /tp <player> | <player> <target> | <x> <y> <z>
+    aliases: [teleport]
+  tphere:
+    description: Bring a player to your location.
+    usage: /tphere <player>
+  back:
+    description: Return to your previous location.
+    usage: /back
+  repair:
+    description: Repair the held item or all inventory and armor items.
+    usage: /repair [hand|all]
+    aliases: [fix]
+  hat:
+    description: Wear the held item as a helmet.
+    usage: /hat [player]
+  clearinventory:
+    description: Clear inventory and armor after confirmation.
+    usage: /clearinventory [player]
+    aliases: [clearinv, clear, invclear]
+  trash:
+    description: Open a temporary trash inventory.
+    usage: /trash
+  near:
+    description: List nearby players.
+    usage: /near [radius]
+  speed:
+    description: Change walk or fly speed.
+    usage: /speed <value> [walk|fly] [player]
+  skull:
+    description: Get a player head.
+    usage: /skull [player]
+  helpop:
+    description: Send a help request to online staff.
+    usage: /helpop <message>
+  day:
+    description: Set world time to day.
+    usage: /day [world]
+  night:
+    description: Set world time to night.
+    usage: /night [world]
+  time:
+    description: Change world time.
+    usage: /time <day|night|ticks> [world]
+  broadcast:
+    description: Broadcast a message.
+    usage: /broadcast <message>
+    aliases: [bc]
+  kill:
+    description: Kill a player.
+    usage: /kill <player>
+  killall:
+    description: Remove mobs, animals, monsters or players.
+    usage: /killall <mobs|animals|monsters|players>
+  god:
+    description: Toggle god mode.
+    usage: /god [player]
+  effect:
+    description: Apply a potion effect.
+    usage: /effect <effect> <seconds> [level] [player]
+  weather:
+    description: Change world weather.
+    usage: /weather <clear|rain|thunder> [world]
+  top:
+    description: Teleport to the highest safe location.
+    usage: /top
+  exp:
+    description: Add or set player experience.
+    usage: /exp <add|set> <amount> [player]
+  sudo:
+    description: Execute a command or chat as another player.
+    usage: /sudo <player> <command|message>
+  enchant:
+    description: Enchant the held item.
+    usage: /enchant <enchantment> [level]
 permissions:
-  gdib.spawn.use:
+  gdib.command.gamemode:
+    description: Allows changing your own game mode.
+    default: op
+  gdib.command.gamemode.others:
+    description: Allows changing another player's game mode.
+    default: op
+  gdib.command.fly:
+    description: Allows toggling your own flight mode.
+    default: op
+  gdib.command.fly.others:
+    description: Allows toggling another player's flight mode.
+    default: op
+  gdib.command.playtime:
+    description: Allows viewing your own accumulated playtime.
+    default: true
+  gdib.command.playtime.others:
+    description: Allows viewing another player's accumulated playtime.
+    default: op
+  gdib.command.nick:
+    description: Allows setting or removing your own nickname.
+    default: op
+  gdib.command.nick.others:
+    description: Allows setting or removing another player's nickname.
+    default: op
+  gdib.command.itemstack:
+    description: Allows completing the held item stack.
+    default: op
+  gdib.command.itemrename:
+    description: Allows renaming the held item.
+    default: op
+  gdib.command.enderchest:
+    description: Allows opening your own Ender Chest.
+    default: op
+  gdib.command.enderchest.others:
+    description: Allows opening another player's Ender Chest.
+    default: op
+  gdib.command.enderchest.edit:
+    description: Allows modifying another player's Ender Chest.
+    default: op
+  gdib.command.checkinv:
+    description: Allows viewing another player's inventory.
+    default: op
+  gdib.command.checkinv.edit:
+    description: Allows modifying another player's inventory.
+    default: op
+  gdib.command.feed:
+    description: Allows feeding yourself.
+    default: op
+  gdib.command.feed.others:
+    description: Allows feeding another player.
+    default: op
+  gdib.command.heal:
+    description: Allows healing yourself.
+    default: op
+  gdib.command.heal.others:
+    description: Allows healing another player.
+    default: op
+  gdib.command.workbench:
+    description: Allows opening a virtual workbench.
+    default: op
+  gdib.command.anvil:
+    description: Allows opening a virtual anvil.
+    default: op
+  gdib.command.ping:
+    description: Allows checking your own ping.
+    default: op
+  gdib.command.ping.others:
+    description: Allows checking another player's ping.
+    default: op
+  gdib.command.tp:
+    description: Allows teleporting yourself to another player.
+    default: op
+  gdib.command.tp.others:
+    description: Allows teleporting another player to a target.
+    default: op
+  gdib.command.tp.coordinates:
+    description: Allows teleporting to coordinates.
+    default: op
+  gdib.command.tphere:
+    description: Allows bringing players to your location.
+    default: op
+  gdib.command.back:
+    description: Allows returning to your previous location.
+    default: op
+  gdib.command.repair:
+    description: Allows free item repairs.
+    default: op
+  gdib.command.hat:
+    description: Allows wearing the held item as a helmet.
+    default: op
+  gdib.command.hat.others:
+    description: Allows placing the held item on another player's head.
+    default: op
+  gdib.command.clearinventory:
+    description: Allows clearing your own inventory and armor.
+    default: op
+  gdib.command.clearinventory.others:
+    description: Allows clearing another player's inventory and armor.
+    default: op
+  gdib.command.trash:
+    description: Allows opening a temporary trash inventory.
+    default: op
+  gdib.command.near:
+    description: Allows listing nearby players.
+    default: op
+  gdib.command.speed:
+    description: Allows changing your movement speed.
+    default: op
+  gdib.command.speed.others:
+    description: Allows changing another player's movement speed.
+    default: op
+  gdib.command.near.bypass:
+    description: Hides the player from /near searches.
+    default: op
+  gdib.command.skull:
+    description: Allows obtaining player heads.
+    default: op
+  gdib.command.helpop:
+    description: Allows sending help requests to staff.
+    default: true
+  gdib.command.helpop.receive:
+    description: Allows receiving help requests.
+    default: op
+  gdib.command.time:
+    description: Allows changing world time.
+    default: op
+  gdib.command.broadcast:
+    description: Allows broadcasting messages.
+    default: op
+  gdib.command.kill:
+    description: Allows killing players.
+    default: op
+  gdib.command.killall:
+    description: Allows using killall for entity categories.
+    default: op
+  gdib.command.killall.players:
+    description: Allows killall players.
+    default: op
+  gdib.command.god:
+    description: Allows toggling your own god mode.
+    default: op
+  gdib.command.god.others:
+    description: Allows toggling another player's god mode.
+    default: op
+  gdib.command.effect:
+    description: Allows applying potion effects.
+    default: op
+  gdib.command.effect.others:
+    description: Allows applying potion effects to another player.
+    default: op
+  gdib.command.exp.others:
+    description: Allows modifying another player's experience.
+    default: op
+  gdib.command.weather:
+    description: Allows changing world weather.
+    default: op
+  gdib.command.top:
+    description: Allows teleporting to the highest location.
+    default: op
+  gdib.command.exp:
+    description: Allows modifying player experience.
+    default: op
+  gdib.command.sudo:
+    description: Allows executing commands or chat as another player.
+    default: op
+  gdib.command.enchant:
+    description: Allows enchanting the held item.
+    default: op
+  gdib.command.spawn:
     description: Allows using /spawn.
     default: true
-  gdib.spawn.set:
-    description: Allows setting dimension spawns and exit destinations.
+  gdib.command.spawn:
+    description: Allows using /spawn.
     default: op
-  gdib.spawn.others:
+  gdib.command.spawn.others:
+    description: Allows teleporting another player to spawn.
+    default: op
+  gdib.spawn.vip:
+    description: Reduces the /spawn cooldown to the configured VIP duration.
+    default: false
+  gdib.command.setspawn:
+    description: Allows setting dimension spawn locations.
+    default: op
+  gdib.command.setexit:
+    description: Allows setting custom Nether and End exit destinations.
+    default: op
+  gdib.command.spawn.others:
     description: Allows teleporting other players to spawn.
     default: op
-  gdib.cooldowns.reset.self:
+  gdib.command.cooldown.reset.self:
     description: Allows resetting your own action cooldowns.
     default: op
-  gdib.cooldowns.reset.others:
+  gdib.command.cooldown.reset.others:
     description: Allows resetting another player's action cooldowns.
     default: op
-  gdib.cooldowns.check.self:
+  gdib.command.cooldown.check.self:
     description: Allows checking your own active cooldowns.
     default: op
-  gdib.cooldowns.check.others:
+  gdib.command.cooldown.check.others:
     description: Allows checking another player's active cooldowns.
     default: op
   gdib.combat.bypass.tag:
@@ -104,10 +418,10 @@ permissions:
   gdib.combat.bypass.flight:
     description: Allows using or keeping flight while in combat.
     default: op
-  gdib.worlds.buildmode:
+  gdib.command.buildmode:
     description: Allows toggling your own BuildMode.
     default: true
-  gdib.worlds.buildmode.others:
+  gdib.command.buildmode.others:
     description: Allows toggling another player's BuildMode.
     default: op
   gdib.staff:
@@ -118,7 +432,7 @@ permissions:
     default: op
     children:
       gdib.staff: true
-  gdib.staffmode.use:
+  gdib.command.staffmode:
     description: Allows toggling StaffMode and also identifies the player as staff.
     default: op
     children:
@@ -129,25 +443,25 @@ permissions:
   gdib.staffmode.attack:
     description: Allows attacking and using combat projectiles while in StaffMode, including while StaffMode vanish is active.
     default: op
-  gdib.staffmode.inspect:
+  gdib.command.inspect:
     description: Allows inspecting players and opening Staff Online.
     default: op
-  gdib.staffmode.inspect.enderchest:
+  gdib.command.inspect.enderchest:
     description: Allows viewing another player's Ender Chest through Inspect.
     default: op
-  gdib.staffmode.freeze:
+  gdib.command.freeze:
     description: Allows freezing and unfreezing players.
     default: op
-  gdib.staffmode.vanish:
+  gdib.command.vanish:
     description: Allows toggling vanish.
     default: op
-  gdib.staffmode.randomtp:
+  gdib.command.randomtp:
     description: Allows random teleport.
     default: op
-  gdib.staffmode.staffchat:
+  gdib.command.staffchat:
     description: Allows using StaffChat.
     default: op
-  gdib.staffmode.socialspy:
+  gdib.command.socialspy:
     description: Allows using SocialSpy.
     default: op
   gdib.staffmode.teleport:
@@ -157,15 +471,15 @@ permissions:
     description: Allows access to the staff player section in the TAB layout.
     default: false
 
-  gdib.stats.use:
+  gdib.command.statistics:
     description: Allows viewing your own statistics.
-    default: true
-  gdib.stats.others:
+    default: false
+  gdib.command.statistics.others:
     description: Allows viewing other players' statistics.
     default: op
-  gdib.stats.leaderboard:
+  gdib.command.leaderboard:
     description: Allows viewing statistics leaderboards.
-    default: true
-  gdib.stats.admin:
+    default: op
+  gdib.command.statsadmin:
     description: Allows modifying and resetting player statistics.
     default: op

@@ -139,7 +139,7 @@ public final class StaffModeListener implements Listener {
 		} else if (id.equals("randomtp") && right)
 			randomTeleport.teleport(p);
 		else if (id.equals("vanish") && right) {
-			if (!p.hasPermission("gdib.staffmode.vanish")) {
+			if (!p.hasPermission("gdib.command.vanish")) {
 				messages.send(p, "general.no-permission", Collections.<String, String>emptyMap());
 				return;
 			}
@@ -150,7 +150,7 @@ public final class StaffModeListener implements Listener {
 			}
 			vanish.setVanished(p, next, true);
 		} else if (id.equals("staff-online") && right) {
-			if (!p.hasPermission("gdib.staffmode.inspect"))
+			if (!p.hasPermission("gdib.command.inspect"))
 				messages.send(p, "general.no-permission", Collections.<String, String>emptyMap());
 			else
 				openStaffList(p);
@@ -174,7 +174,7 @@ public final class StaffModeListener implements Listener {
 		Player target = (Player) e.getRightClicked();
 		if (id.equals("inspect")) {
 			e.setCancelled(true);
-			if (p.hasPermission("gdib.staffmode.inspect"))
+			if (p.hasPermission("gdib.command.inspect"))
 				openInspect(p, target);
 			else
 				messages.send(p, "general.no-permission", Collections.<String, String>emptyMap());
@@ -186,7 +186,7 @@ public final class StaffModeListener implements Listener {
 	}
 
 	private void toggleFreeze(Player staffer, Player target) {
-		if (!staffer.hasPermission("gdib.staffmode.freeze")) {
+		if (!staffer.hasPermission("gdib.command.freeze")) {
 			messages.send(staffer, "general.no-permission", Collections.<String, String>emptyMap());
 			return;
 		}
@@ -304,8 +304,8 @@ public final class StaffModeListener implements Listener {
 			ItemStack cursorBefore = cloneItem(e.getCursor());
 			e.setCancelled(true);
 			resyncInspectCursor(p, cursorBefore);
-			if (!p.hasPermission("gdib.staffmode.inspect")
-					|| (inspect.enderChest && !p.hasPermission("gdib.staffmode.inspect.enderchest"))) {
+			if (!p.hasPermission("gdib.command.inspect")
+					|| (inspect.enderChest && !p.hasPermission("gdib.command.inspect.enderchest"))) {
 				closeInspect(p.getUniqueId());
 				p.closeInventory();
 				messages.send(p, "general.no-permission", Collections.<String, String>emptyMap());
@@ -313,7 +313,7 @@ public final class StaffModeListener implements Listener {
 			}
 			if (!inspect.enderChest && e.getRawSlot() == 44 && isNormalInspectActivation(e)) {
 				Player target = Bukkit.getPlayer(inspect.targetId);
-				if (!p.hasPermission("gdib.staffmode.inspect.enderchest")) {
+				if (!p.hasPermission("gdib.command.inspect.enderchest")) {
 					messages.send(p, "general.no-permission", Collections.<String, String>emptyMap());
 				} else if (target != null && target.isOnline()) {
 					openEnderChest(p, target);
@@ -671,8 +671,8 @@ public final class StaffModeListener implements Listener {
 	}
 
 	private void openEnderChest(Player viewer, Player target) {
-		if (!viewer.hasPermission("gdib.staffmode.inspect")
-				|| !viewer.hasPermission("gdib.staffmode.inspect.enderchest")) {
+		if (!viewer.hasPermission("gdib.command.inspect")
+				|| !viewer.hasPermission("gdib.command.inspect.enderchest")) {
 			messages.send(viewer, "general.no-permission", Collections.<String, String>emptyMap());
 			return;
 		}
@@ -698,8 +698,8 @@ public final class StaffModeListener implements Listener {
 				closeInspect(viewer.getUniqueId());
 				return;
 			}
-			boolean hasInspectPermission = viewer.hasPermission("gdib.staffmode.inspect");
-			boolean hasEnderChestPermission = viewer.hasPermission("gdib.staffmode.inspect.enderchest");
+			boolean hasInspectPermission = viewer.hasPermission("gdib.command.inspect");
+			boolean hasEnderChestPermission = viewer.hasPermission("gdib.command.inspect.enderchest");
 			if (!hasInspectPermission || (session.enderChest && !hasEnderChestPermission)) {
 				viewer.closeInventory();
 				messages.send(viewer, "general.no-permission", Collections.<String, String>emptyMap());

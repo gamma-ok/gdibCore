@@ -43,7 +43,7 @@ public final class StaffSocialSpyService {
 		values.put("message", message);
 		String formatted = messages.get("socialspy.format", values);
 		for (Player staff : Bukkit.getOnlinePlayers())
-			if (isEnabled(staff) && staff.hasPermission("gdib.staffmode.socialspy") && !staff.equals(sender)
+			if (isEnabled(staff) && staff.hasPermission("gdib.command.socialspy") && !staff.equals(sender)
 					&& !staff.getName().equalsIgnoreCase(target))
 				staff.sendMessage(formatted);
 	}

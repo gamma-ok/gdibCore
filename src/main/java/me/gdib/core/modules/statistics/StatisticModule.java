@@ -24,7 +24,7 @@ public final class StatisticModule extends AbstractModule {
 	private static final String[] PLACEHOLDERS = { "gdib_kills", "gdib_deaths", "gdib_assists", "gdib_killstreak",
 			"gdib_best_killstreak", "gdib_kdr", "gdib_level", "gdib_next_level", "gdib_level_progress",
 			"gdib_level_progress_bar", "gdib_xp", "gdib_level_xp", "gdib_level_xp_required", "gdib_xp_to_next",
-			"gdib_level_tag", "gdib_playtime" };
+			"gdib_level_tag" };
 
 	private static final String[] LEADERBOARD_TYPES = { "kills", "deaths", "assists", "kdr", "killstreak",
 			"best-killstreak", "level", "xp" };
@@ -34,7 +34,6 @@ public final class StatisticModule extends AbstractModule {
 	private StatsService statsService;
 	private StatsListener listener;
 	private PlaceholderManager placeholders;
-	private StatisticPlaceholderExpansion placeholderExpansion;
 	private final java.util.List<String> ownedPlaceholders = new java.util.ArrayList<>();
 
 	public StatisticModule() {
@@ -59,21 +58,12 @@ public final class StatisticModule extends AbstractModule {
 		context.registerService(StatsService.class, statsService);
 
 		registerPlaceholders();
-		if (context.getPlugin().getServer().getPluginManager().isPluginEnabled("PlaceholderAPI")) {
-			placeholderExpansion = new StatisticPlaceholderExpansion(context.getPlugin(), statsService);
-			if (placeholderExpansion.register()) {
-				context.getPlugin().getLogger().info("[Statistic] PlaceholderAPI expansion registered.");
-			} else {
-				context.getPlugin().getLogger().warning("[Statistic] Could not register PlaceholderAPI expansion.");
-				placeholderExpansion = null;
-			}
-		}
+
 		context.registerCommand(new StatsCommand(statsService, messages, placeholders));
 		context.registerCommand(new StatsAdminCommand(statsService, messages));
 		context.registerCommand(new LeaderboardCommand(statsService, configuration, messages));
 
 		listener = new StatsListener(statsService);
-		context.runTimer(statsService::savePlaytimeSnapshots, 1200L, 1200L);
 		PluginManager pluginManager = context.getPlugin().getServer().getPluginManager();
 		pluginManager.registerEvents(listener, context.getPlugin());
 
@@ -170,10 +160,6 @@ public final class StatisticModule extends AbstractModule {
 			listener = null;
 		}
 		unregisterPlaceholders();
-		if (placeholderExpansion != null) {
-			placeholderExpansion.unregister();
-			placeholderExpansion = null;
-		}
 		if (statsService != null) {
 			statsService.shutdown();
 			context.unregisterService(StatsService.class);

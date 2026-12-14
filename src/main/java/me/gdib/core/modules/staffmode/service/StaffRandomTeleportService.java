@@ -30,7 +30,7 @@ public final class StaffRandomTeleportService {
 	public boolean teleport(Player player) {
 		if (player == null || !player.isOnline())
 			return false;
-		if (!player.hasPermission("gdib.staffmode.randomtp")) {
+		if (!player.hasPermission("gdib.command.randomtp")) {
 			messages.send(player, "general.no-permission", Collections.<String, String>emptyMap());
 			return false;
 		}

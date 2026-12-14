@@ -42,7 +42,7 @@ public final class InspectCommand implements CoreCommand {
 			return CommandResult.SUCCESS;
 		}
 		Player viewer = (Player) sender;
-		if (!viewer.hasPermission("gdib.staffmode.inspect"))
+		if (!viewer.hasPermission("gdib.command.inspect"))
 			return CommandResult.NO_PERMISSION;
 		if (context.getArgumentCount() != 1)
 			return CommandResult.USAGE_ERROR;

@@ -10,20 +10,20 @@ _DEFAULT_:
 owner:
   tabprefix: "&8[&4Owner&8] &4"
   tagprefix: "&4Owner &8┃ &4"
-  customtabname: "%essentials_nickname%"
+  customtabname: "%gdib_nickname%"
   tabsuffix: "&c Σ"
   tagsuffix: "&c σ"
 
 vip:
   tabprefix: "&8[&aVIP&8] &a"
   tagprefix: "&aVIP &8┃ &a"
-  customtabname: "%essentials_nickname%"
+  customtabname: "%gdib_nickname%"
   tabsuffix: "&e ✮"
   tagsuffix: "&e ✰"
 
 usuario:
   tabprefix: "&8[&7Usuario&8] &7"
   tagprefix: "&7"
-  customtabname: "%essentials_nickname%"
+  customtabname: "%gdib_nickname%"
   tabsuffix: ""
   tagsuffix: ""

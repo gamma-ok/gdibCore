@@ -36,7 +36,7 @@ public final class FreezeCommand implements CoreCommand {
 			return CommandResult.SUCCESS;
 		}
 		Player p = (Player) sender;
-		if (!p.hasPermission("gdib.staffmode.freeze"))
+		if (!p.hasPermission("gdib.command.freeze"))
 			return CommandResult.NO_PERMISSION;
 		if (c.getArgumentCount() != 1)
 			return CommandResult.USAGE_ERROR;

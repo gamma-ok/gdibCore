@@ -34,8 +34,8 @@ import me.gdib.core.modules.spawn.service.SpawnService;
  */
 public final class WorldsService implements Listener {
 
-	public static final String BUILD_PERMISSION = "gdib.worlds.buildmode";
-	public static final String BUILD_OTHERS_PERMISSION = "gdib.worlds.buildmode.others";
+	public static final String BUILD_PERMISSION = "gdib.command.buildmode";
+	public static final String BUILD_OTHERS_PERMISSION = "gdib.command.buildmode.others";
 
 	private final Plugin plugin;
 	private final ModuleContext context;

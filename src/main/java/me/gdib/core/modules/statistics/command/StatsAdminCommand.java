@@ -46,7 +46,7 @@ public final class StatsAdminCommand implements CoreCommand {
 	@Override
 	public CommandResult execute(CommandContext context) {
 		CommandSender sender = context.getSender();
-		if (!sender.hasPermission("gdib.stats.admin"))
+		if (!sender.hasPermission("gdib.command.statsadmin"))
 			return CommandResult.NO_PERMISSION;
 		if (!stats.isReady()) {
 			sender.sendMessage(messages.get("statistic.errors.loading"));

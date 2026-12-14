@@ -24,7 +24,7 @@ public final class StatsCommand implements CoreCommand {
 
 	@Override
 	public String getName() {
-		return "stats";
+		return "statistics";
 	}
 
 	@Override
@@ -34,7 +34,7 @@ public final class StatsCommand implements CoreCommand {
 
 	@Override
 	public String getUsage() {
-		return "§cUsage: /stats [player]";
+		return "§cUsage: /statistics [player]";
 	}
 
 	@Override
@@ -53,11 +53,11 @@ public final class StatsCommand implements CoreCommand {
 				sender.sendMessage(messages.get("general.player-only"));
 				return CommandResult.SUCCESS;
 			}
-			if (!sender.hasPermission("gdib.stats.use"))
+			if (!sender.hasPermission("gdib.command.statistics"))
 				return CommandResult.NO_PERMISSION;
 			target = (Player) sender;
 		} else {
-			if (!sender.hasPermission("gdib.stats.others"))
+			if (!sender.hasPermission("gdib.command.statistics.others"))
 				return CommandResult.NO_PERMISSION;
 			String name = context.getArgument(0);
 			target = Bukkit.getPlayerExact(name);
@@ -91,7 +91,7 @@ public final class StatsCommand implements CoreCommand {
 
 	private String replacePlaceholders(String line, PlayerStats record) {
 		String[] keys = { "kills", "deaths", "assists", "kdr", "killstreak", "best_killstreak", "level", "next_level",
-				"level_progress", "level_progress_bar", "xp", "level_xp", "level_xp_required", "xp_to_next", "level_tag", "playtime" };
+				"level_progress", "level_progress_bar", "xp", "level_xp", "level_xp_required", "xp_to_next", "level_tag" };
 		for (String key : keys)
 			line = line.replace("%gdib_" + key + "%", stats.getPlaceholder(record, key));
 		return line;

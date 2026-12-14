@@ -21,10 +21,10 @@ import me.gdib.core.modules.cooldowns.service.CooldownService;
 
 /** Central administration and inspection command for all gdibCore cooldowns. */
 public final class CooldownCommand implements CoreCommand {
-    private static final String RESET_SELF = "gdib.cooldowns.reset.self";
-    private static final String RESET_OTHERS = "gdib.cooldowns.reset.others";
-    private static final String CHECK_SELF = "gdib.cooldowns.check.self";
-    private static final String CHECK_OTHERS = "gdib.cooldowns.check.others";
+    private static final String RESET_SELF = "gdib.command.cooldown.reset.self";
+    private static final String RESET_OTHERS = "gdib.command.cooldown.reset.others";
+    private static final String CHECK_SELF = "gdib.command.cooldown.check.self";
+    private static final String CHECK_OTHERS = "gdib.command.cooldown.check.others";
     private static final String ALL = "all";
     private final CooldownService cooldowns;
     private final CombatService combat;
@@ -66,8 +66,29 @@ public final class CooldownCommand implements CoreCommand {
     }
 
     private void sendHelp(CommandSender sender) {
-        for (String line : messages.getList("cooldowns.help"))
+        boolean canReset = sender.hasPermission(RESET_SELF) || sender.hasPermission(RESET_OTHERS);
+        boolean canCheck = sender.hasPermission(CHECK_SELF) || sender.hasPermission(CHECK_OTHERS);
+
+        if (!canReset && !canCheck) {
+            send(sender, "general.no-permission");
+            return;
+        }
+
+        for (String line : messages.getList("cooldowns.help")) {
+            if (line.contains("/cooldown reset") && !canReset) continue;
+            if (line.contains("/cooldown check") && !canCheck) continue;
+
+            if (line.contains("/cooldown reset")) {
+                if (!sender.hasPermission(RESET_OTHERS)) line = line.replace(" [player]", "");
+                else if (!sender.hasPermission(RESET_SELF)) line = line.replace("[player]", "<player>");
+            }
+            if (line.contains("/cooldown check")) {
+                if (!sender.hasPermission(CHECK_OTHERS)) line = line.replace(" [player]", "");
+                else if (!sender.hasPermission(CHECK_SELF)) line = line.replace("[player]", "<player>");
+            }
+
             sender.sendMessage(line);
+        }
     }
 
     private CommandResult executeReset(CommandContext context) {

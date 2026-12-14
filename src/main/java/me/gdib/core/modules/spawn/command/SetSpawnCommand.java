@@ -43,7 +43,7 @@ public final class SetSpawnCommand implements CoreCommand {
             sender.sendMessage(messages.get("general.player-only"));
             return CommandResult.SUCCESS;
         }
-        if (!sender.hasPermission("gdib.spawn.set")) {
+        if (!sender.hasPermission("gdib.command.setspawn")) {
             sender.sendMessage(messages.get("general.no-permission"));
             return CommandResult.SUCCESS;
         }

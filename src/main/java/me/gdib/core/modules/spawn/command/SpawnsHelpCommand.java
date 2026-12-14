@@ -7,7 +7,7 @@ import me.gdib.core.common.command.CommandResult;
 import me.gdib.core.common.command.CoreCommand;
 import me.gdib.core.common.message.MessageManager;
 
-/** Displays the configurable help section for the Spawns module. */
+/** Displays only the administrative spawn commands the sender can access. */
 public final class SpawnsHelpCommand implements CoreCommand {
 
     private final MessageManager messages;
@@ -24,7 +24,7 @@ public final class SpawnsHelpCommand implements CoreCommand {
 
     @Override
     public String getDescription() {
-        return "Display Spawns module commands.";
+        return "Display Spawns administration commands.";
     }
 
     @Override
@@ -37,7 +37,17 @@ public final class SpawnsHelpCommand implements CoreCommand {
         if (context.getArgumentCount() != 0) return CommandResult.USAGE_ERROR;
 
         CommandSender sender = context.getSender();
+        boolean canSetSpawn = sender.hasPermission("gdib.command.setspawn");
+        boolean canSetExit = sender.hasPermission("gdib.command.setexit");
+
+        if (!canSetSpawn && !canSetExit) {
+            sender.sendMessage(messages.get("general.no-permission"));
+            return CommandResult.SUCCESS;
+        }
+
         for (String line : messages.getList("spawns.help")) {
+            if (line.contains("/setspawn") && !canSetSpawn) continue;
+            if (line.contains("/setexit") && !canSetExit) continue;
             sender.sendMessage(line);
         }
         return CommandResult.SUCCESS;

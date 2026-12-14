@@ -6,7 +6,7 @@ cooldowns:
     duration: 5
     permissions:
       vip:
-        permission: "gdib.spawn.vip"
+        permission: "gdib.command.spawn.vip"
         duration: 3
 
   combat:

@@ -6,7 +6,7 @@ import java.util.UUID;
 public final class PlayerStats {
 	private final UUID uniqueId;
 	private String name;
-	private long kills, deaths, assists, killstreak, bestKillstreak, xp, playtimeSeconds;
+	private long kills, deaths, assists, killstreak, bestKillstreak, xp;
 
 	public PlayerStats(UUID uniqueId, String name) {
 		this.uniqueId = uniqueId;
@@ -74,14 +74,6 @@ public final class PlayerStats {
 		return old;
 	}
 
-	public long getPlaytimeSeconds() {
-		return playtimeSeconds;
-	}
-
-	public void addPlaytimeSeconds(long seconds) {
-		if (seconds > 0)
-			playtimeSeconds = safeAdd(playtimeSeconds, seconds);
-	}
 
 	public void addXp(long amount) {
 		if (amount > 0)
@@ -134,7 +126,7 @@ public final class PlayerStats {
 	}
 
 	public void resetAll() {
-		kills = deaths = assists = killstreak = bestKillstreak = xp = playtimeSeconds = 0;
+		kills = deaths = assists = killstreak = bestKillstreak = xp = 0;
 	}
 
 	private static long safeAdd(long a, long b) {

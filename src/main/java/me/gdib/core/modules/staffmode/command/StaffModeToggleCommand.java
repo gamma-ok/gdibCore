@@ -41,7 +41,7 @@ public final class StaffModeToggleCommand implements CoreCommand {
 			return CommandResult.SUCCESS;
 		}
 		Player p = (Player) sender;
-		if (!service.isInStaffMode(p) && !p.hasPermission("gdib.staffmode.use"))
+		if (!service.isInStaffMode(p) && !p.hasPermission("gdib.command.staffmode"))
 			return CommandResult.NO_PERMISSION;
 		if (!service.isInStaffMode(p) && combat != null && combat.isInCombat(p)) {
 			messages.send(p, "combat.command-blocked", Collections.<String, String>emptyMap());

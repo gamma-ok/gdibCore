@@ -42,7 +42,7 @@ public final class LeaderboardCommand implements CoreCommand {
 	@Override
 	public CommandResult execute(CommandContext context) {
 		CommandSender sender = context.getSender();
-		if (!sender.hasPermission("gdib.stats.leaderboard"))
+		if (!sender.hasPermission("gdib.command.leaderboard"))
 			return CommandResult.NO_PERMISSION;
 		if (!stats.isReady()) {
 			sender.sendMessage(messages.get("statistic.errors.loading"));

@@ -37,6 +37,10 @@ public final class SpawnCommand implements CoreCommand {
 	@Override
 	public CommandResult execute(CommandContext context) {
 		CommandSender sender = context.getSender();
+		if (!sender.hasPermission("gdib.command.spawn")) {
+			sender.sendMessage(messages.get("general.no-permission"));
+			return CommandResult.SUCCESS;
+		}
 		int count = context.getArgumentCount();
 		if (count > 1)
 			return CommandResult.USAGE_ERROR;
@@ -46,15 +50,11 @@ public final class SpawnCommand implements CoreCommand {
 				sender.sendMessage(messages.get("general.player-only"));
 				return CommandResult.SUCCESS;
 			}
-			if (!sender.hasPermission("gdib.spawn.use")) {
-				sender.sendMessage(messages.get("general.no-permission"));
-				return CommandResult.SUCCESS;
-			}
 			spawnService.requestTeleport((Player) sender);
 			return CommandResult.SUCCESS;
 		}
 
-		if (!sender.hasPermission("gdib.spawn.others")) {
+		if (!sender.hasPermission("gdib.command.spawn.others")) {
 			sender.sendMessage(messages.get("general.no-permission"));
 			return CommandResult.SUCCESS;
 		}

@@ -19,8 +19,6 @@ import me.gdib.core.modules.tab.placeholder.TabPlaceholderService;
 
 public final class TabLayoutBuilder {
 
-	private static final String REMAINING_PLAYERS_TEXT = "&7And %remaining% more...";
-
 	private final TabLayoutManager layoutManager;
 	private final TabPlayerGroupAutoAssignmentManager groupAssignmentManager;
 	private final TabPlaceholderService placeholderService;
@@ -96,7 +94,6 @@ public final class TabLayoutBuilder {
 		 * Do not create a RESERVED entry for an individually hidden player. Empty
 		 * positions are filled later, after all visible players have been assigned.
 		 */
-		Collection<? extends Player> assignmentPlayers = getVisiblePlayers(onlinePlayers, viewer);
 
 		// 2. Resolve original section membership for every online player first.
 		// Visibility is then applied inside each section by the assignment manager,
@@ -123,78 +120,14 @@ public final class TabLayoutBuilder {
 			entries.put(position, TabLayoutEntry.player(position, assignment.getValue()));
 		}
 
-		// 4. Display the remaining visible/unassigned players message when possible.
-		int remainingPlayers = groupAssignmentManager.getUnassignedPlayerCount(assignmentPlayers);
-
-		if (remainingPlayers > 0) {
-
-			int availablePosition = findAvailablePosition(entries, capacity);
-
-			if (availablePosition != -1) {
-
-				String remainingText = REMAINING_PLAYERS_TEXT.replace("%remaining%", String.valueOf(remainingPlayers));
-
-				remainingText = placeholderService.parse(viewer, remainingText);
-
-				if (!remainingText.isBlank()) {
-					entries.put(availablePosition, TabLayoutEntry.text(availablePosition, remainingText));
-				}
-			}
-		}
-
-		// 5. Fill every remaining position with a reserved entry.
+		// 4. Players without an available configured slot are intentionally omitted.
+		// Fill every remaining position with a reserved entry.
 		for (int position = 1; position <= capacity; position++) {
 
 			entries.putIfAbsent(position, TabLayoutEntry.reserved(position));
 		}
 
 		return Collections.unmodifiableList(new ArrayList<>(entries.values()));
-	}
-
-	/**
-	 * Finds an available player position.
-	 *
-	 * Positions reserved by any configured page are excluded.
-	 */
-	private int findAvailablePosition(Map<Integer, TabLayoutEntry> entries, int capacity) {
-
-		for (int position = 1; position <= capacity; position++) {
-
-			if (!layoutManager.isPlayerSlot(position)) {
-				continue;
-			}
-
-			if (layoutManager.isReservedSlot(position)) {
-				continue;
-			}
-
-			if (!entries.containsKey(position)) {
-				return position;
-			}
-		}
-
-		return -1;
-	}
-
-
-	/**
-	 * Returns only players visible to the current viewer. This is used when the
-	 * layout has a single section, where hidden players must not leave gaps.
-	 */
-	private Collection<? extends Player> getVisiblePlayers(Collection<? extends Player> players, Player viewer) {
-		List<Player> visible = new ArrayList<>();
-
-		for (Player target : players) {
-			if (target == null || !target.isOnline()) {
-				continue;
-			}
-
-			if (canViewerSee(viewer, target)) {
-				visible.add(target);
-			}
-		}
-
-		return visible;
 	}
 
 	/**

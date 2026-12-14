@@ -10,11 +10,15 @@ import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
+import org.bukkit.command.TabCompleter;
+import java.util.Collections;
+import java.util.List;
+import java.util.stream.Collectors;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.plugin.java.JavaPlugin;
 import me.gdib.core.common.message.MessageManager;
 
-public final class CommandManager implements CommandExecutor {
+public final class CommandManager implements CommandExecutor, TabCompleter {
 
 	private final JavaPlugin plugin;
 	private final Map<String, CoreCommand> commands;
@@ -53,6 +57,7 @@ public final class CommandManager implements CommandExecutor {
 		}
 
 		pluginCommand.setExecutor(this);
+		pluginCommand.setTabCompleter(this);
 		commands.put(name, coreCommand);
 
 		plugin.getLogger().info("Registered command: /" + name);
@@ -121,7 +126,7 @@ public final class CommandManager implements CommandExecutor {
 				return true;
 
 			case USAGE_ERROR:
-				sender.sendMessage(coreCommand.getUsage());
+				sender.sendMessage(coreCommand.getUsage(context));
 				return true;
 
 			case NO_PERMISSION:
@@ -143,6 +148,18 @@ public final class CommandManager implements CommandExecutor {
 
 			return true;
 		}
+	}
+
+	@Override
+	public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
+		ensureMainThread();
+		CoreCommand coreCommand = commands.get(normalizeName(command.getName()));
+		if (coreCommand == null) return Collections.emptyList();
+		List<String> candidates = coreCommand.tabComplete(new CommandContext(sender, args));
+		if (candidates == null || args.length == 0) return Collections.emptyList();
+		String prefix = args[args.length - 1].toLowerCase(Locale.ROOT);
+		return candidates.stream().filter(value -> value != null && value.toLowerCase(Locale.ROOT).startsWith(prefix))
+				.distinct().sorted(String.CASE_INSENSITIVE_ORDER).collect(Collectors.toList());
 	}
 
 	// =========================================================

@@ -36,7 +36,6 @@ public final class StatsRepository {
 					stats.setStat("killstreak", yaml.getLong("killstreak"));
 					stats.setStat("best-killstreak", yaml.getLong("best-killstreak"));
 					stats.setStat("xp", yaml.getLong("xp"));
-					stats.addPlaytimeSeconds(yaml.getLong("playtime-seconds"));
 					result.put(id, stats);
 				} catch (Exception ignored) {
 					// A malformed individual record must not prevent other players from loading.
@@ -55,7 +54,6 @@ public final class StatsRepository {
 		yaml.set("killstreak", stats.getKillstreak());
 		yaml.set("best-killstreak", stats.getBestKillstreak());
 		yaml.set("xp", stats.getXp());
-		yaml.set("playtime-seconds", stats.getPlaytimeSeconds());
 		return storage.save(PREFIX + stats.getUniqueId().toString(), yaml.saveToString());
 	}
 }

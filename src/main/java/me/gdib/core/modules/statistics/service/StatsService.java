@@ -34,7 +34,6 @@ public final class StatsService {
 	private final Map<UUID, Map<UUID, DamageContribution>> contributions = new HashMap<>();
 	private final Map<String, Long> arrowCooldowns = new HashMap<>();
 	private final Map<UUID, String> pendingNames = new HashMap<>();
-	private final Map<UUID, Long> playtimeSessionStartedAt = new HashMap<>();
 	private final Map<String, List<PlayerStats>> leaderboardCache = new HashMap<>();
 	private boolean leaderboardCacheDirty = true;
 	private volatile boolean ready;
@@ -69,7 +68,6 @@ public final class StatsService {
 		for (Player player : Bukkit.getOnlinePlayers()) {
 			PlayerStats stats = getOrCreate(player.getUniqueId(), player.getName());
 			stats.setName(player.getName());
-			playtimeSessionStartedAt.putIfAbsent(player.getUniqueId(), System.currentTimeMillis());
 			persist(stats);
 		}
 	}
@@ -83,12 +81,10 @@ public final class StatsService {
 			return;
 		if (!ready) {
 			pendingNames.put(player.getUniqueId(), player.getName());
-			playtimeSessionStartedAt.putIfAbsent(player.getUniqueId(), System.currentTimeMillis());
 			return;
 		}
 		PlayerStats stats = getOrCreate(player.getUniqueId(), player.getName());
 		stats.setName(player.getName());
-		playtimeSessionStartedAt.putIfAbsent(player.getUniqueId(), System.currentTimeMillis());
 		persist(stats);
 	}
 
@@ -97,10 +93,8 @@ public final class StatsService {
 			return;
 		PlayerStats stats = records.get(player.getUniqueId());
 		if (stats != null) {
-			flushPlaytime(player.getUniqueId(), true);
 			persist(stats);
 		} else {
-			playtimeSessionStartedAt.remove(player.getUniqueId());
 		}
 		contributions.remove(player.getUniqueId());
 		for (Map<UUID, DamageContribution> byAttacker : contributions.values()) {
@@ -324,8 +318,6 @@ public final class StatsService {
 			return String.valueOf(progress.getXpToNext());
 		case "level_tag":
 			return progress.getLevelTag();
-		case "playtime":
-			return formatPlaytime(getCurrentPlaytimeSeconds(stats));
 		default:
 			return "0";
 		}
@@ -340,58 +332,6 @@ public final class StatsService {
 		return getPlaceholder(stats, key);
 	}
 
-	public long getCurrentPlaytimeSeconds(PlayerStats stats) {
-		long total = stats.getPlaytimeSeconds();
-		Long startedAt = playtimeSessionStartedAt.get(stats.getUniqueId());
-		if (startedAt != null) {
-			long elapsed = Math.max(0L, (System.currentTimeMillis() - startedAt) / 1000L);
-			total = safeAdd(total, elapsed);
-		}
-		return total;
-	}
-
-	/** Checkpoints active sessions every minute while preserving sub-second remainder. */
-	public void savePlaytimeSnapshots() {
-		if (!isReady())
-			return;
-		for (UUID id : new ArrayList<>(playtimeSessionStartedAt.keySet()))
-			flushPlaytime(id, false);
-	}
-
-	private void flushPlaytime(UUID id, boolean endSession) {
-		Long startedAt = playtimeSessionStartedAt.get(id);
-		if (startedAt == null)
-			return;
-		long now = System.currentTimeMillis();
-		long elapsedSeconds = Math.max(0L, (now - startedAt) / 1000L);
-		PlayerStats stats = records.get(id);
-		if (stats != null && elapsedSeconds > 0L) {
-			stats.addPlaytimeSeconds(elapsedSeconds);
-			persist(stats);
-		}
-		if (endSession) {
-			playtimeSessionStartedAt.remove(id);
-		} else {
-			playtimeSessionStartedAt.put(id, startedAt + elapsedSeconds * 1000L);
-		}
-	}
-
-	private String formatPlaytime(long totalSeconds) {
-		long remainingSeconds = Math.max(0L, totalSeconds);
-		long days = remainingSeconds / 86400L;
-		long hours = (remainingSeconds % 86400L) / 3600L;
-		long minutes = (remainingSeconds % 3600L) / 60L;
-		long seconds = remainingSeconds % 60L;
-		if (days == 0 && hours == 0 && minutes == 0)
-			return seconds + "s";
-		StringBuilder result = new StringBuilder();
-		if (days > 0)
-			result.append(days).append("d ");
-		if (hours > 0 || days > 0)
-			result.append(hours).append("h ");
-		result.append(minutes).append("m ").append(seconds).append("s");
-		return result.toString();
-	}
 
 	public String formatKdr(PlayerStats stats) {
 		if (stats.getDeaths() == 0)
@@ -617,12 +557,9 @@ public final class StatsService {
 	public void shutdown() {
 		if (closed)
 			return;
-		for (UUID id : new ArrayList<>(playtimeSessionStartedAt.keySet()))
-			flushPlaytime(id, true);
 		closed = true;
 		for (PlayerStats stats : records.values())
 			repository.save(stats);
-		playtimeSessionStartedAt.clear();
 		contributions.clear();
 		arrowCooldowns.clear();
 		pendingNames.clear();

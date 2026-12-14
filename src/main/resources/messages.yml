@@ -25,7 +25,6 @@ spawns:
     - " "
     - " &7▶ &b/setspawn [world|nether|end] &7- &fSet a dimension spawn."
     - " &7▶ &b/setexit <nether|end> &7- &fSet a portal exit destination."
-    - " &7▶ &b/spawn [player] &7- &fTeleport to the Overworld spawn."
     - "&8&m---------------------------------------"
 
 worlds:
@@ -196,3 +195,152 @@ freeze:
 random-tp:
   no-targets: "&cThere are no available players to teleport to."
   teleported: "&aTeleported to &e<target>&a."
+
+
+utilities:
+  gamemode:
+    changed: "&7Your game mode has been changed to &b<mode>&7."
+    changed-other: "&7You changed &b<player>'s &7game mode to &b<mode>&7."
+    invalid-mode: "&cUnknown game mode. Use survival, creative, adventure or spectator."
+  fly:
+    enabled: "&7Your flight mode has been &aenabled&7."
+    disabled: "&7Your flight mode has been &cdisabled&7."
+    enabled-other: "&7You have &aenabled &7flight mode for &b<player>&7."
+    disabled-other: "&7You have &cdisabled &7flight mode for &b<player>&7."
+  playtime:
+    self: "%prefix% &7Your playtime is &b<playtime>&7."
+    other: "%prefix% &b<player>&7's playtime is &b<playtime>&7."
+    loading: "%prefix% &cPlaytime data is still loading. Please try again shortly."
+  nick:
+    changed: "%prefix% &7Your nickname has been changed to <nickname>&7."
+    changed-other: "%prefix% &7You changed &b<player>&7's nickname to <nickname>&7."
+    removed: "%prefix% &7Your nickname has been removed."
+    removed-other: "%prefix% &7You removed &b<player>&7's nickname."
+    loading: "%prefix% &cNickname data is still loading. Please try again shortly."
+    invalid-empty: "%prefix% &cThe nickname cannot be empty."
+    invalid-spaces: "%prefix% &cNicknames cannot contain spaces."
+    invalid-characters: "%prefix% &cNicknames may contain letters and numbers only."
+    invalid-length: "%prefix% &cThe nickname exceeds the maximum of &e<max> &cvisible characters."
+
+  itemstack:
+    nothing-in-hand: "%prefix% &cYou must hold an item."
+    invalid-amount: "%prefix% &cEnter a valid amount for this item."
+    success: "%prefix% &aYour item stack has been updated."
+  itemrename:
+    nothing-in-hand: "%prefix% &cYou must hold an item."
+    renamed: "%prefix% &aItem renamed successfully."
+  enderchest:
+    opened-other: "%prefix% &7You opened &b<player>'s &7Ender Chest."
+  checkinv:
+    opened: "%prefix% &7You are viewing &b<player>'s &7inventory."
+    self: "%prefix% &cYou cannot view your own inventory."
+  feed:
+    self: "%prefix% &7Your hunger has been restored."
+    other: "%prefix% &7You fed &b<player>&7."
+  heal:
+    self: "%prefix% &7You have been healed."
+    other: "%prefix% &7You healed &b<player>&7."
+  workbench:
+    opened: "%prefix% &7Workbench opened."
+  anvil:
+    opened: "%prefix% &7Anvil opened."
+  ping:
+    self: "%prefix% &7Your ping: &b<ping>ms"
+    other: "%prefix% &b<player>&7's ping: &b<ping>ms"
+  tp:
+    teleported: "%prefix% &7Teleported to &b<target>&7."
+    teleported-other: "%prefix% &7Teleported &b<player> &7to &b<target>&7."
+    coordinates: "%prefix% &7Teleported to &b<x>, <y>, <z>&7."
+  tphere:
+    success: "%prefix% &7You brought &b<player> &7to your location."
+  back:
+    none: "%prefix% &cThere is no previous location to return to."
+    success: "%prefix% &7Returned to your previous location."
+  repair:
+    hand: "%prefix% &aYour held item has been repaired."
+    all: "%prefix% &aRepaired &b<count> &aitems, including equipped armor."
+    cannot: "%prefix% &cThis item cannot be repaired or is already repaired."
+  hat:
+    empty: "%prefix% &cYou must hold an item."
+    success: "%prefix% &aYour held item is now your helmet."
+    success-other: "%prefix% &aYou changed <player>'s helmet."
+  clearinventory:
+    confirm: "%prefix% &cRepeat the command within 10 seconds to clear &e<player>'s &cinventory and armor."
+    confirm-console: "%prefix% &cConsole must use the command twice with a target to confirm."
+    self: "%prefix% &aYour inventory and armor have been cleared."
+    other: "%prefix% &aCleared the inventory and armor of &e<player>&a."
+    target: "%prefix% &cYour inventory and equipped armor have been cleared by a staff member."
+  trash:
+    opened: "%prefix% &7Trash opened. Items placed inside will be discarded when closed."
+  near:
+    result: "%prefix% &7Nearby players (&b<radius> blocks&7): &f<players>"
+  speed:
+    success: "%prefix% &7Set &b<player>'s &b<type> &7speed to &b<speed>&7."
+    no-flight: "%prefix% &cYou must have flight enabled to set fly speed."
+  skull:
+    success: "%prefix% &aReceived the head of &b<player>&a."
+  helpop:
+    format: "&c[HelpOp] &f<player>&7: &f<message>"
+    sent: "%prefix% &aYour help request has been sent to online staff."
+  time:
+    changed: "%prefix% &7World time changed to &b<time>&7."
+  broadcast:
+    sent: "%prefix% &aBroadcast sent."
+  kill:
+    success: "%prefix% &7You killed &b<player>&7."
+  killall:
+    success: "%prefix% &7Removed &b<count> &7entities of type &b<type>&7."
+  god:
+    changed: "%prefix% &7God mode for &b<player> &7is now &b<state>&7."
+  effect:
+    invalid: "%prefix% &cUnknown potion effect."
+    success: "%prefix% &aApplied &b<effect> &ato &b<player>&a."
+  weather:
+    success: "%prefix% &7Weather changed to &b<weather>&7."
+  exp:
+    success: "%prefix% &aExperience updated for &b<player>&a."
+  sudo:
+    success: "%prefix% &7Executed command as &b<player>&7."
+  enchant:
+    no-item: "%prefix% &cYou must hold an item."
+    invalid: "%prefix% &cUnknown enchantment."
+    available: "%prefix% &bCompatible enchantments: &f<enchants>"
+    none-compatible: "%prefix% &cThis item has no compatible enchantments."
+    incompatible: "%prefix% &cThat enchantment cannot be applied to this item."
+    success: "%prefix% &aEnchantment applied."
+  invalid-number: "%prefix% &cInvalid number."
+  invalid-argument: "%prefix% &cInvalid argument."
+  help:
+    kill:
+      - "&8&m---------------------------------------"
+      - "&b&lKill Commands"
+      - " "
+      - " &f<> &7= &fRequired &7┃ &f[] &7= &fOptional"
+      - " "
+      - " &7▶ &b/kill <player> &7- &fKills the specified player."
+      - " &7▶ &b/killall <mobs|animals|monsters|players> &7- &fRemoves matching entities."
+      - "&8&m---------------------------------------"
+    teleport:
+      - "&8&m---------------------------------------"
+      - "&b&lTeleport Commands"
+      - " "
+      - " &f<> &7= &fRequired &7┃ &f[] &7= &fOptional"
+      - " "
+      - " &7▶ &b/tp <player> &7- &fTeleports you to a player."
+      - " &7▶ &b/tp <player> <target> &7- &fTeleports a player to another player."
+      - " &7▶ &b/tp <x> <y> <z> &7- &fTeleports you to coordinates."
+      - " &7▶ &b/tphere <player> &7- &fBrings a player to you."
+      - " &7▶ &b/back &7- &fReturns to your previous location."
+      - " &7▶ &b/top &7- &fTeleports you to the highest safe location."
+      - "&8&m---------------------------------------"
+    world:
+      - "&8&m---------------------------------------"
+      - "&b&lWorld Commands"
+      - " "
+      - " &f<> &7= &fRequired &7┃ &f[] &7= &fOptional"
+      - " "
+      - " &7▶ &b/day [world] &7- &fSets the world time to day."
+      - " &7▶ &b/night [world] &7- &fSets the world time to night."
+      - " &7▶ &b/time <day|night|ticks> [world] &7- &fChanges world time."
+      - " &7▶ &b/weather <clear|rain|thunder> [world] &7- &fChanges weather."
+      - "&8&m---------------------------------------"
