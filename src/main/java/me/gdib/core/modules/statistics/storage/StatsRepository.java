@@ -4,6 +4,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
+import java.util.logging.Logger;
 import org.bukkit.configuration.file.YamlConfiguration;
 import me.gdib.core.common.storage.StorageManager;
 import me.gdib.core.modules.statistics.model.PlayerStats;
@@ -15,9 +16,11 @@ import me.gdib.core.modules.statistics.model.PlayerStats;
 public final class StatsRepository {
 	private static final String PREFIX = "stats:player:";
 	private final StorageManager storage;
+	private final Logger logger;
 
-	public StatsRepository(StorageManager storage) {
+	public StatsRepository(StorageManager storage, Logger logger) {
 		this.storage = storage;
+		this.logger = logger;
 	}
 
 	public CompletableFuture<Map<UUID, PlayerStats>> loadAll() {
@@ -37,8 +40,10 @@ public final class StatsRepository {
 					stats.setStat("best-killstreak", yaml.getLong("best-killstreak"));
 					stats.setStat("xp", yaml.getLong("xp"));
 					result.put(id, stats);
-				} catch (Exception ignored) {
+				} catch (Exception exception) {
 					// A malformed individual record must not prevent other players from loading.
+					logger.warning("[Statistic] Skipping malformed player record '" + row.getKey()
+							+ "': " + exception.getMessage());
 				}
 			}
 			return result;

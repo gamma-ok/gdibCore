@@ -53,8 +53,8 @@ public final class StatisticModule extends AbstractModule {
 
 		MessageManager messages = context.getService(MessageManager.class);
 		placeholders = context.getService(PlaceholderManager.class);
-		statsService = new StatsService(new StatsRepository(context.getService(StorageManager.class)), configuration,
-				levelsConfiguration, messages);
+		statsService = new StatsService(new StatsRepository(context.getService(StorageManager.class),
+				context.getPlugin().getLogger()), configuration, levelsConfiguration, messages);
 		context.registerService(StatsService.class, statsService);
 
 		registerPlaceholders();
@@ -161,7 +161,8 @@ public final class StatisticModule extends AbstractModule {
 		}
 		unregisterPlaceholders();
 		if (statsService != null) {
-			statsService.shutdown();
+			StatsService service = statsService;
+			context.trackShutdownTask("Player statistics persistence", service.shutdown());
 			context.unregisterService(StatsService.class);
 			statsService = null;
 		}

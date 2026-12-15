@@ -12,6 +12,7 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.ClickType;
 import org.bukkit.event.inventory.InventoryClickEvent;
+import org.bukkit.event.inventory.InventoryAction;
 import org.bukkit.event.inventory.InventoryCloseEvent;
 import org.bukkit.event.inventory.InventoryDragEvent;
 import org.bukkit.event.inventory.InventoryType;
@@ -109,6 +110,9 @@ public final class InventoryAccessListener implements Listener {
         for (int i = 0; i < DATA_SLOTS; i++) {
             ItemStack guiItem = view.holder.inventory.getItem(i);
             if (!same(guiItem, view.shown[i])) {
+                // Never persist a mismatched item into one of the four armor positions.
+                if (i >= 36 && i <= 39 && !isEmpty(guiItem) && !isValidArmorForSlot(guiItem, i))
+                    continue;
                 ItemStack targetNow = readTargetSlot(target, i);
                 // If the target changed this slot after the last refresh, preserve the target's newer value.
                 if (same(targetNow, view.shown[i])) {
@@ -164,6 +168,96 @@ public final class InventoryAccessListener implements Listener {
     private static boolean same(ItemStack a, ItemStack b) {
         if (isEmpty(a) || isEmpty(b)) return isEmpty(a) && isEmpty(b);
         return a.equals(b);
+    }
+
+    /**
+     * Armor positions in the editable inspect GUI are not generic storage slots.
+     * Reject invalid placements before Bukkit applies the inventory transaction.
+     */
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    public void protectArmorSlots(InventoryClickEvent event) {
+        if (!(event.getWhoClicked() instanceof Player)) return;
+        Player viewer = (Player) event.getWhoClicked();
+        Inventory top = event.getView().getTopInventory();
+        InventoryHolder holder = top.getHolder();
+        if (!(holder instanceof InspectHolder)) return;
+
+        InspectView view = INSPECT.get(viewer.getUniqueId());
+        if (view == null || view.holder != holder || !view.holder.editable) return;
+
+        int rawSlot = event.getRawSlot();
+
+        // Shift-clicking armor from the player's inventory can be routed by Bukkit
+        // into any available top slot. Require manual placement in the correct slot.
+        if (rawSlot >= top.getSize() && event.isShiftClick()
+                && isArmorItem(event.getCurrentItem())) {
+            event.setCancelled(true);
+            viewer.updateInventory();
+            return;
+        }
+
+        if (rawSlot < 36 || rawSlot > 39) return;
+
+        ItemStack incoming = null;
+        InventoryAction action = event.getAction();
+
+        if (action == InventoryAction.HOTBAR_SWAP || action == InventoryAction.HOTBAR_MOVE_AND_READD) {
+            int hotbarButton = event.getHotbarButton();
+            if (hotbarButton >= 0 && hotbarButton <= 8)
+                incoming = viewer.getInventory().getItem(hotbarButton);
+        } else if (action == InventoryAction.PLACE_ALL || action == InventoryAction.PLACE_ONE
+                || action == InventoryAction.PLACE_SOME || action == InventoryAction.SWAP_WITH_CURSOR) {
+            incoming = event.getCursor();
+        }
+
+        if (!isEmpty(incoming) && !isValidArmorForSlot(incoming, rawSlot)) {
+            event.setCancelled(true);
+            viewer.updateInventory();
+        }
+    }
+
+    /** Prevents a drag transaction from placing one item type into incompatible armor slots. */
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    public void protectArmorDrag(InventoryDragEvent event) {
+        if (!(event.getWhoClicked() instanceof Player)) return;
+        Player viewer = (Player) event.getWhoClicked();
+        Inventory top = event.getView().getTopInventory();
+        InventoryHolder holder = top.getHolder();
+        if (!(holder instanceof InspectHolder)) return;
+
+        InspectView view = INSPECT.get(viewer.getUniqueId());
+        if (view == null || view.holder != holder || !view.holder.editable) return;
+
+        ItemStack dragged = event.getOldCursor();
+        if (isEmpty(dragged)) return;
+
+        for (Integer rawSlot : event.getRawSlots()) {
+            if (rawSlot >= 36 && rawSlot <= 39 && !isValidArmorForSlot(dragged, rawSlot)) {
+                event.setCancelled(true);
+                viewer.updateInventory();
+                return;
+            }
+        }
+    }
+
+    private static boolean isValidArmorForSlot(ItemStack item, int guiSlot) {
+        return !isEmpty(item) && expectedArmorGuiSlot(item.getType()) == guiSlot;
+    }
+
+    /** Returns the inspect GUI slot for a supported 1.8 armor item, or -1. */
+    private static int expectedArmorGuiSlot(Material material) {
+        if (material == null) return -1;
+        String name = material.name();
+        if (name.endsWith("_HELMET") || material == Material.PUMPKIN || material == Material.SKULL_ITEM)
+            return 36;
+        if (name.endsWith("_CHESTPLATE")) return 37;
+        if (name.endsWith("_LEGGINGS")) return 38;
+        if (name.endsWith("_BOOTS")) return 39;
+        return -1;
+    }
+
+    private static boolean isArmorItem(ItemStack item) {
+        return !isEmpty(item) && expectedArmorGuiSlot(item.getType()) >= 0;
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)

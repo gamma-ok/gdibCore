@@ -2,6 +2,11 @@ package me.gdib.core.kernel;
 
 import java.util.Objects;
 import java.util.Optional;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -10,10 +15,8 @@ import me.gdib.core.common.animation.AnimationManager;
 import me.gdib.core.common.command.CommandManager;
 import me.gdib.core.common.config.ConfigManager;
 import me.gdib.core.common.config.CoreConfig;
-import me.gdib.core.common.cooldown.CooldownManager;
 import me.gdib.core.common.event.EventBus;
 import me.gdib.core.common.message.MessageManager;
-import me.gdib.core.common.permission.PermissionManager;
 import me.gdib.core.common.placeholder.PlaceholderManager;
 import me.gdib.core.common.player.PlayerManager;
 import me.gdib.core.common.scheduler.SchedulerManager;
@@ -31,6 +34,7 @@ public final class CoreContext {
 	private final ModuleManager moduleManager;
 
 	private volatile boolean shutdown;
+	private final Map<String, CompletableFuture<?>> shutdownTasks = new LinkedHashMap<>();
 
 	public CoreContext(JavaPlugin plugin) {
 
@@ -84,15 +88,6 @@ public final class CoreContext {
 		// Command system
 		CommandManager commandManager = new CommandManager(plugin, messageManager);
 		registerService(CommandManager.class, commandManager);
-
-		// Permission system
-		PermissionManager permissionManager = new PermissionManager(messageManager);
-
-		registerService(PermissionManager.class, permissionManager);
-
-		// Cooldown system
-		CooldownManager cooldownManager = new CooldownManager();
-		registerService(CooldownManager.class, cooldownManager);
 
 		// Placeholder system
 		PlaceholderManager placeholderManager = new PlaceholderManager();
@@ -231,25 +226,25 @@ public final class CoreContext {
 		executeShutdownStep("Clearing event listeners",
 				() -> getOptionalService(EventBus.class).ifPresent(EventBus::clear));
 
-		// 6. Close storage.
-		executeShutdownStep("Initiating storage shutdown", this::shutdownStorage);
+		// 6. Wait for every service to finish its final persistence operations.
+		executeShutdownStep("Waiting for pending persistence", this::awaitShutdownTasks);
 
-		// 7. Clear temporary data.
-		executeShutdownStep("Clearing cooldowns",
-				() -> getOptionalService(CooldownManager.class).ifPresent(CooldownManager::clear));
+		// 7. Close storage only after the tracked persistence operations have settled.
+		executeShutdownStep("Closing storage", this::shutdownStorage);
 
+		// 8. Clear temporary data.
 		executeShutdownStep("Clearing placeholders",
 				() -> getOptionalService(PlaceholderManager.class).ifPresent(PlaceholderManager::clear));
 
-		// 8. Save configurations.
+		// 9. Save configurations.
 		executeShutdownStep("Saving configurations",
 				() -> getOptionalService(ConfigManager.class).ifPresent(ConfigManager::saveAll));
 
-		// 9. Unload configurations.
+		// 10. Unload configurations.
 		executeShutdownStep("Unloading configurations",
 				() -> getOptionalService(ConfigManager.class).ifPresent(ConfigManager::unloadAll));
 
-		// 10. Clear service registry.
+		// 11. Clear service registry.
 		executeShutdownStep("Clearing service registry", () -> serviceRegistry.clear());
 
 		plugin.getLogger().info("gdibCore shutdown process completed.");
@@ -262,21 +257,75 @@ public final class CoreContext {
 	private void shutdownStorage() {
 
 		Optional<StorageManager> storage = getOptionalService(StorageManager.class);
-
 		if (!storage.isPresent()) {
 			return;
 		}
 
-		// Database connections are closed by the provider's dedicated executor.
-		// Do not block Bukkit's main thread while waiting for I/O during onDisable().
-		storage.get().shutdown().whenComplete((result, exception) -> {
-			if (exception == null) {
-				plugin.getLogger().info("Storage provider closed successfully.");
-			} else {
-				plugin.getLogger().severe("Failed to close storage provider: " + exception.getMessage());
-				exception.printStackTrace();
+		try {
+			storage.get().shutdown().get(30L, TimeUnit.SECONDS);
+			plugin.getLogger().info("Storage provider closed successfully.");
+		} catch (InterruptedException exception) {
+			Thread.currentThread().interrupt();
+			plugin.getLogger().severe("Interrupted while closing the storage provider.");
+		} catch (TimeoutException exception) {
+			plugin.getLogger().severe("Timed out while closing the storage provider after 30 seconds.");
+		} catch (Exception exception) {
+			plugin.getLogger().severe("Failed to close storage provider: " + rootMessage(exception));
+			exception.printStackTrace();
+		}
+	}
+
+	/** Registers asynchronous persistence that must finish before the storage provider closes. */
+	public synchronized void trackShutdownTask(String name, CompletableFuture<?> future) {
+		Objects.requireNonNull(name, "Shutdown task name cannot be null");
+		Objects.requireNonNull(future, "Shutdown task future cannot be null");
+		shutdownTasks.put(name, future);
+	}
+
+	private void awaitShutdownTasks() {
+		Map<String, CompletableFuture<?>> tasks;
+		synchronized (this) {
+			tasks = new LinkedHashMap<>(shutdownTasks);
+		}
+		if (tasks.isEmpty()) {
+			return;
+		}
+
+		CompletableFuture<?>[] futures = tasks.values().toArray(new CompletableFuture<?>[0]);
+		try {
+			CompletableFuture.allOf(futures).get(30L, TimeUnit.SECONDS);
+			plugin.getLogger().info("All tracked persistence operations completed (" + tasks.size() + ").");
+		} catch (InterruptedException exception) {
+			Thread.currentThread().interrupt();
+			plugin.getLogger().severe("Interrupted while waiting for persistence operations.");
+		} catch (TimeoutException exception) {
+			plugin.getLogger().severe("Timed out waiting for persistence operations after 30 seconds.");
+			for (Map.Entry<String, CompletableFuture<?>> entry : tasks.entrySet()) {
+				if (!entry.getValue().isDone()) {
+					plugin.getLogger().severe("Persistence operation still pending: " + entry.getKey());
+				}
 			}
-		});
+		} catch (Exception exception) {
+			plugin.getLogger().severe("One or more persistence operations failed: " + rootMessage(exception));
+			for (Map.Entry<String, CompletableFuture<?>> entry : tasks.entrySet()) {
+				CompletableFuture<?> future = entry.getValue();
+				if (future.isCompletedExceptionally()) {
+					try {
+						future.join();
+					} catch (Exception failure) {
+						plugin.getLogger().severe("Persistence failed for " + entry.getKey() + ": " + rootMessage(failure));
+					}
+				}
+			}
+		}
+	}
+
+	private static String rootMessage(Throwable error) {
+		Throwable cause = error;
+		while (cause.getCause() != null) {
+			cause = cause.getCause();
+		}
+		return cause.getMessage() == null ? cause.getClass().getSimpleName() : cause.getMessage();
 	}
 
 	// =========================================================

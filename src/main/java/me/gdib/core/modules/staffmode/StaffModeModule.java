@@ -12,6 +12,10 @@ import me.gdib.core.modules.combat.api.CombatService;
 import me.gdib.core.modules.scoreboard.context.ScoreboardContextService;
 import me.gdib.core.modules.staffmode.command.*;
 import me.gdib.core.modules.staffmode.listener.StaffModeListener;
+import me.gdib.core.modules.staffmode.listener.StaffModeInteractionListener;
+import me.gdib.core.modules.staffmode.listener.StaffModeInventoryListener;
+import me.gdib.core.modules.staffmode.listener.StaffModeProtectionListener;
+import me.gdib.core.modules.staffmode.listener.StaffListGUI;
 import me.gdib.core.modules.staffmode.service.*;
 import me.gdib.core.modules.worlds.service.WorldsService;
 import me.gdib.core.modules.tab.layout.TabLayoutUpdater;
@@ -23,6 +27,11 @@ public final class StaffModeModule extends AbstractModule {
 	private StaffSocialSpyService socialSpy;
 	private StaffFreezeService freeze;
 	private StaffModeListener listener;
+	private StaffInspectManager inspectManager;
+	private StaffListGUI staffListGUI;
+	private StaffModeInteractionListener interactionListener;
+	private StaffModeProtectionListener protectionListener;
+	private StaffModeInventoryListener inventoryListener;
 	private StaffChatCommand staffChat;
 	private PlaceholderManager placeholders;
 
@@ -49,9 +58,22 @@ public final class StaffModeModule extends AbstractModule {
 		CombatService combat = context.getOptionalService(CombatService.class).orElse(null);
 		StaffRandomTeleportService randomTeleport = new StaffRandomTeleportService(staffMode, vanish, worlds, combat,
 				messages);
+		inspectManager = new StaffInspectManager(context, messages, moduleConfig);
+		Bukkit.getPluginManager().registerEvents(inspectManager, context.getPlugin());
 		listener = new StaffModeListener(context, staffMode, items, vanish, socialSpy, freeze, staffChat,
-				messages, worlds, combat, randomTeleport, moduleConfig);
+				messages, moduleConfig);
 		Bukkit.getPluginManager().registerEvents(listener, context.getPlugin());
+		staffListGUI = new StaffListGUI(staffMode, vanish, socialSpy, staffChat, messages, worlds, combat,
+				moduleConfig);
+		Bukkit.getPluginManager().registerEvents(staffListGUI, context.getPlugin());
+		interactionListener = new StaffModeInteractionListener(staffMode, items, vanish, freeze, messages,
+				worlds, combat, randomTeleport, inspectManager, staffListGUI);
+		Bukkit.getPluginManager().registerEvents(interactionListener, context.getPlugin());
+		inventoryListener = new StaffModeInventoryListener(context, inspectManager, staffMode, items, vanish, freeze,
+				moduleConfig);
+		Bukkit.getPluginManager().registerEvents(inventoryListener, context.getPlugin());
+		protectionListener = new StaffModeProtectionListener(staffMode, vanish, freeze, items, messages);
+		Bukkit.getPluginManager().registerEvents(protectionListener, context.getPlugin());
 
 		context.registerService(StaffModeService.class, staffMode);
 		context.registerService(StaffVanishService.class, vanish);
@@ -71,7 +93,7 @@ public final class StaffModeModule extends AbstractModule {
 		context.registerCommand(new VanishCommand(vanish, combat, messages));
 		context.registerCommand(new FreezeCommand(freeze, messages));
 		context.registerCommand(new RandomTpCommand(randomTeleport));
-		context.registerCommand(new InspectCommand(listener, messages));
+		context.registerCommand(new InspectCommand(inspectManager, messages));
 		context.getPlugin().getLogger().info("StaffMode initialized. Enabled items: " + items.getActiveItemCount());
 	}
 
@@ -91,9 +113,30 @@ public final class StaffModeModule extends AbstractModule {
 			socialSpy.clear();
 		if (staffChat != null)
 			staffChat.clear();
+		if (inspectManager != null) {
+			inspectManager.shutdown();
+			HandlerList.unregisterAll(inspectManager);
+			inspectManager = null;
+		}
 		if (listener != null) {
-			listener.shutdown();
 			HandlerList.unregisterAll(listener);
+			listener = null;
+		}
+		if (staffListGUI != null) {
+			HandlerList.unregisterAll(staffListGUI);
+			staffListGUI = null;
+		}
+		if (interactionListener != null) {
+			HandlerList.unregisterAll(interactionListener);
+			interactionListener = null;
+		}
+		if (inventoryListener != null) {
+			HandlerList.unregisterAll(inventoryListener);
+			inventoryListener = null;
+		}
+		if (protectionListener != null) {
+			HandlerList.unregisterAll(protectionListener);
+			protectionListener = null;
 		}
 		context.unregisterService(StaffModeService.class);
 		context.unregisterService(StaffVanishService.class);

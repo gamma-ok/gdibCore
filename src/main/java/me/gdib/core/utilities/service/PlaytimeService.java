@@ -6,6 +6,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CompletionException;
 
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
@@ -24,53 +25,70 @@ public final class PlaytimeService {
     private final Map<UUID, Long> pendingSeconds = new HashMap<>();
     private final Map<UUID, String> pendingNames = new HashMap<>();
     private final CompletableFuture<Void> initialization = new CompletableFuture<>();
+    private CompletableFuture<Map<UUID, PlaytimeRecord>> initialLoad;
     private boolean ready;
+    private boolean shuttingDown;
     private boolean closed;
+    private CompletableFuture<Void> shutdownFuture;
 
     public PlaytimeService(StorageManager storage, SchedulerManager scheduler) {
         this.repository = new PlaytimeRepository(storage);
         this.scheduler = scheduler;
     }
 
-    public CompletableFuture<Void> initialize() {
+    public synchronized CompletableFuture<Void> initialize() {
+        if (initialLoad != null) return initialization;
+        if (closed || shuttingDown) {
+            initialization.completeExceptionally(new IllegalStateException("Playtime service is shutting down."));
+            return initialization;
+        }
+
         long now = System.currentTimeMillis();
         for (Player player : Bukkit.getOnlinePlayers()) {
             sessionStartedAt.put(player.getUniqueId(), now);
             pendingNames.put(player.getUniqueId(), player.getName());
         }
 
-        repository.migrateLegacy().thenCompose(migrated -> {
+        initialLoad = repository.migrateLegacy().thenCompose(migrated -> {
             if (migrated > 0) {
                 Bukkit.getLogger().info("[Utilities] Migrated playtime records for " + migrated + " players.");
             }
             return repository.loadAll();
-        }).whenComplete((loaded, error) -> scheduler.runSync(() -> {
-            if (closed) {
-                initialization.completeExceptionally(new IllegalStateException("Playtime service was closed."));
-                return;
+        });
+
+        initialLoad.whenComplete((loaded, error) -> {
+            try {
+                scheduler.runSync(() -> {
+                    if (closed || shuttingDown) {
+                        initialization.completeExceptionally(new IllegalStateException("Playtime service was closed."));
+                        return;
+                    }
+                    if (error != null) {
+                        initialization.completeExceptionally(error);
+                        return;
+                    }
+                    records.clear();
+                    records.putAll(loaded);
+                    for (Map.Entry<UUID, String> entry : pendingNames.entrySet()) {
+                        PlaytimeRecord record = records.computeIfAbsent(entry.getKey(),
+                                id -> new PlaytimeRecord(id, entry.getValue(), 0L));
+                        record.setName(entry.getValue());
+                    }
+                    for (Map.Entry<UUID, Long> entry : pendingSeconds.entrySet()) {
+                        PlaytimeRecord record = records.computeIfAbsent(entry.getKey(),
+                                id -> new PlaytimeRecord(id, pendingNames.getOrDefault(id, "Unknown"), 0L));
+                        record.addSeconds(entry.getValue());
+                        persist(record);
+                    }
+                    pendingSeconds.clear();
+                    pendingNames.clear();
+                    ready = true;
+                    initialization.complete(null);
+                });
+            } catch (RuntimeException schedulingError) {
+                initialization.completeExceptionally(schedulingError);
             }
-            if (error != null) {
-                initialization.completeExceptionally(error);
-                return;
-            }
-            records.clear();
-            records.putAll(loaded);
-            for (Map.Entry<UUID, String> entry : pendingNames.entrySet()) {
-                PlaytimeRecord record = records.computeIfAbsent(entry.getKey(),
-                        id -> new PlaytimeRecord(id, entry.getValue(), 0L));
-                record.setName(entry.getValue());
-            }
-            for (Map.Entry<UUID, Long> entry : pendingSeconds.entrySet()) {
-                PlaytimeRecord record = records.computeIfAbsent(entry.getKey(),
-                        id -> new PlaytimeRecord(id, pendingNames.get(entry.getKey()), 0L));
-                record.addSeconds(entry.getValue());
-                persist(record);
-            }
-            pendingSeconds.clear();
-            pendingNames.clear();
-            ready = true;
-            initialization.complete(null);
-        }));
+        });
         return initialization;
     }
 
@@ -79,11 +97,11 @@ public final class PlaytimeService {
     }
 
     public boolean isReady() {
-        return ready && !closed;
+        return ready && !shuttingDown && !closed;
     }
 
     public void onJoin(Player player) {
-        if (player == null || closed) return;
+        if (player == null || closed || shuttingDown) return;
         sessionStartedAt.putIfAbsent(player.getUniqueId(), System.currentTimeMillis());
         pendingNames.put(player.getUniqueId(), player.getName());
         if (ready) {
@@ -96,7 +114,7 @@ public final class PlaytimeService {
     }
 
     public void onQuit(Player player) {
-        if (player == null || closed) return;
+        if (player == null || closed || shuttingDown) return;
         UUID id = player.getUniqueId();
         Long started = sessionStartedAt.remove(id);
         if (started != null) {
@@ -140,7 +158,7 @@ public final class PlaytimeService {
     }
 
     public void saveSnapshots() {
-        if (!isReady()) return;
+        if (!isReady() || shuttingDown) return;
         for (UUID id : new ArrayList<>(sessionStartedAt.keySet())) {
             Long started = sessionStartedAt.get(id);
             if (started == null) continue;
@@ -155,24 +173,107 @@ public final class PlaytimeService {
     }
 
     private void persist(PlaytimeRecord record) {
-        repository.save(record).exceptionally(error -> {
+        persistAsync(record).exceptionally(error -> {
             Bukkit.getLogger().severe("[Utilities] Could not save playtime for " + record.getUniqueId()
-                    + ": " + error.getMessage());
+                    + ": " + rootMessage(error));
             return null;
         });
     }
 
-    public void shutdown() {
-        if (closed) return;
-        if (ready) {
-            saveSnapshots();
-            for (PlaytimeRecord record : records.values()) persist(record);
+    private CompletableFuture<Void> persistAsync(PlaytimeRecord record) {
+        return repository.save(record);
+    }
+
+    /** Saves one final snapshot and exposes completion to the core shutdown coordinator. */
+    public synchronized CompletableFuture<Void> shutdown() {
+        if (shutdownFuture != null) return shutdownFuture;
+        if (closed) return CompletableFuture.completedFuture(null);
+
+        shuttingDown = true;
+        if (!ready) {
+            shutdownFuture = shutdownBeforeInitialization();
+            return shutdownFuture;
         }
+
+        shutdownFuture = shutdownReady();
+        return shutdownFuture;
+    }
+
+    /**
+     * Initialization completion normally needs the Bukkit main thread. During plugin shutdown that
+     * thread cannot be blocked waiting for a scheduled callback, so persist from the async load
+     * snapshot and the session deltas captured synchronously here instead.
+     */
+    private CompletableFuture<Void> shutdownBeforeInitialization() {
+        long now = System.currentTimeMillis();
+        for (Map.Entry<UUID, Long> entry : new ArrayList<>(sessionStartedAt.entrySet())) {
+            long elapsed = Math.max(0L, (now - entry.getValue()) / 1000L);
+            if (elapsed > 0L) {
+                pendingSeconds.merge(entry.getKey(), elapsed, PlaytimeService::safeAdd);
+            }
+        }
+
+        Map<UUID, Long> secondsSnapshot = new HashMap<>(pendingSeconds);
+        Map<UUID, String> namesSnapshot = new HashMap<>(pendingNames);
+        CompletableFuture<Map<UUID, PlaytimeRecord>> load = initialLoad;
+
         closed = true;
         ready = false;
         sessionStartedAt.clear();
         pendingSeconds.clear();
         pendingNames.clear();
+
+        if (load == null) {
+            return CompletableFuture.failedFuture(
+                    new IllegalStateException("Playtime initialization was never started."));
+        }
+
+        return load.thenCompose(loaded -> {
+            Map<UUID, PlaytimeRecord> finalRecords = new LinkedHashMap<>(loaded);
+            for (Map.Entry<UUID, String> entry : namesSnapshot.entrySet()) {
+                PlaytimeRecord record = finalRecords.computeIfAbsent(entry.getKey(),
+                        id -> new PlaytimeRecord(id, entry.getValue(), 0L));
+                record.setName(entry.getValue());
+            }
+            for (Map.Entry<UUID, Long> entry : secondsSnapshot.entrySet()) {
+                PlaytimeRecord record = finalRecords.computeIfAbsent(entry.getKey(), id ->
+                        new PlaytimeRecord(id, namesSnapshot.getOrDefault(id, "Unknown"), 0L));
+                record.addSeconds(entry.getValue());
+            }
+
+            CompletableFuture<?>[] saves = finalRecords.values().stream()
+                    .map(repository::save).toArray(CompletableFuture[]::new);
+            return CompletableFuture.allOf(saves);
+        });
+    }
+
+    private CompletableFuture<Void> shutdownReady() {
+        long now = System.currentTimeMillis();
+        for (Map.Entry<UUID, Long> entry : new ArrayList<>(sessionStartedAt.entrySet())) {
+            long elapsed = Math.max(0L, (now - entry.getValue()) / 1000L);
+            if (elapsed <= 0L) continue;
+            PlaytimeRecord record = records.computeIfAbsent(entry.getKey(),
+                    key -> new PlaytimeRecord(key, pendingNames.getOrDefault(key, "Unknown"), 0L));
+            record.addSeconds(elapsed);
+        }
+
+        closed = true;
+        ready = false;
+        sessionStartedAt.clear();
+        pendingSeconds.clear();
+        pendingNames.clear();
+
+        CompletableFuture<?>[] saves = records.values().stream()
+                .map(repository::save).toArray(CompletableFuture[]::new);
+        return CompletableFuture.allOf(saves);
+    }
+
+    private static String rootMessage(Throwable error) {
+        Throwable cause = error;
+        while ((cause instanceof CompletionException || cause.getCause() != null) && cause.getCause() != null) {
+            cause = cause.getCause();
+        }
+        return cause.getMessage() == null ? cause.getClass().getSimpleName() : cause.getMessage();
     }
 
     private static String format(long totalSeconds) {

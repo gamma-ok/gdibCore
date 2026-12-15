@@ -92,10 +92,8 @@ public final class StatsService {
 		if (player == null || closed)
 			return;
 		PlayerStats stats = records.get(player.getUniqueId());
-		if (stats != null) {
+		if (stats != null)
 			persist(stats);
-		} else {
-		}
 		contributions.remove(player.getUniqueId());
 		for (Map<UUID, DamageContribution> byAttacker : contributions.values()) {
 			byAttacker.remove(player.getUniqueId());
@@ -554,16 +552,21 @@ public final class StatsService {
 		});
 	}
 
-	public void shutdown() {
+	public CompletableFuture<Void> shutdown() {
 		if (closed)
-			return;
+			return CompletableFuture.completedFuture(null);
 		closed = true;
-		for (PlayerStats stats : records.values())
-			repository.save(stats);
+
+		CompletableFuture<?>[] saves = records.values().stream()
+				.map(repository::save)
+				.toArray(CompletableFuture[]::new);
+
 		contributions.clear();
 		arrowCooldowns.clear();
 		pendingNames.clear();
 		leaderboardCache.clear();
+
+		return CompletableFuture.allOf(saves);
 	}
 
 	private void broadcast(String path, Map<String, String> values) {

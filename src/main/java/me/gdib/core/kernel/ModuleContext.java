@@ -8,6 +8,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Consumer;
+import java.util.concurrent.CompletableFuture;
 import org.bukkit.plugin.java.JavaPlugin;
 import me.gdib.core.common.command.CommandManager;
 import me.gdib.core.common.command.CoreCommand;
@@ -71,6 +72,11 @@ public final class ModuleContext {
 
 	public <T> java.util.Optional<T> getOptionalService(Class<T> serviceClass) {
 		return coreContext.getOptionalService(serviceClass);
+	}
+
+	/** Registers asynchronous persistence that must finish before core storage closes. */
+	public void trackShutdownTask(String name, CompletableFuture<?> future) {
+		coreContext.trackShutdownTask(descriptor.getName() + ": " + name, future);
 	}
 
 	// =========================================================

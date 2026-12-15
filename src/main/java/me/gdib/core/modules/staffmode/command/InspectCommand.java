@@ -8,14 +8,14 @@ import me.gdib.core.common.command.CommandContext;
 import me.gdib.core.common.command.CommandResult;
 import me.gdib.core.common.command.CoreCommand;
 import me.gdib.core.common.message.MessageManager;
-import me.gdib.core.modules.staffmode.listener.StaffModeListener;
+import me.gdib.core.modules.staffmode.service.StaffInspectManager;
 
 public final class InspectCommand implements CoreCommand {
-	private final StaffModeListener listener;
+	private final StaffInspectManager inspectManager;
 	private final MessageManager messages;
 
-	public InspectCommand(StaffModeListener listener, MessageManager messages) {
-		this.listener = listener;
+	public InspectCommand(StaffInspectManager inspectManager, MessageManager messages) {
+		this.inspectManager = inspectManager;
 		this.messages = messages;
 	}
 
@@ -52,7 +52,7 @@ public final class InspectCommand implements CoreCommand {
 			messages.send(viewer, "general.player-not-found", Collections.singletonMap("player", targetName));
 			return CommandResult.SUCCESS;
 		}
-		listener.openInspect(viewer, target);
+		inspectManager.openInspect(viewer, target);
 		return CommandResult.SUCCESS;
 	}
 }

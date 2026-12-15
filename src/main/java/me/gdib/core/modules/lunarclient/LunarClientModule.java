@@ -54,6 +54,9 @@ public final class LunarClientModule extends AbstractModule {
         LunarClientConfig config = new LunarClientConfig(context, context.getService(CoreConfig.class));
         boolean nametagEnabled = config.isNametagEnabled();
         boolean markerFeaturesEnabled = config.isBeamEnabled() || config.isWaypointsEnabled();
+        if (config.isTeamViewerEnabled()) {
+            context.getPlugin().getLogger().info("Lunar Client Team Viewer is configured but not active; it will be connected to the clans module when implemented.");
+        }
         WaypointConfig waypointConfig = markerFeaturesEnabled
                 ? new WaypointConfig(context.getService(ConfigManager.class), context.getPlugin().getLogger())
                 : null;

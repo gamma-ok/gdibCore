@@ -209,7 +209,7 @@ utilities:
     disabled-other: "&b<player>'s &7flight mode has been &cdisabled&7."
   playtime:
     self: "&7Your playtime: &b<playtime>"
-    other: "&b<player>'s playtime: &b<playtime>"
+    other: "&b<player>'s &7playtime: &b<playtime>"
     loading: "&cPlaytime data is still loading. Please try again shortly."
   nick:
     changed: "&7Your nickname has been changed to <nickname>&7."

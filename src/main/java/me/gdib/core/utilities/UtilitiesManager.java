@@ -178,12 +178,14 @@ public final class UtilitiesManager {
         UtilityCommand.clearRuntimeState();
         InventoryAccessListener.clear();
         if (playtimeService != null) {
-            playtimeService.shutdown();
+            PlaytimeService service = playtimeService;
+            context.trackShutdownTask("Playtime persistence", service.shutdown());
             context.getServiceRegistry().unregister(PlaytimeService.class);
             playtimeService = null;
         }
         if (nicknameService != null) {
-            nicknameService.shutdown();
+            NicknameService service = nicknameService;
+            context.trackShutdownTask("Nickname persistence", service.shutdown());
             context.getServiceRegistry().unregister(NicknameService.class);
             nicknameService = null;
         }
@@ -204,4 +206,7 @@ public final class UtilitiesManager {
     }
 
     public boolean isEnabled() { return enabled; }
+
+
+
 }
