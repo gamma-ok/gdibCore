@@ -44,7 +44,8 @@ public final class LevelsConfig {
 		this.ranges = Collections.unmodifiableList(ranges);
 	}
 
-	public static LevelsConfig load(FileConfiguration c, java.util.function.Consumer<String> warning) {
+	public static LevelsConfig load(FileConfiguration c, FileConfiguration moduleConfig,
+            java.util.function.Consumer<String> warning) {
 		long base = c.getLong("experience.base-xp", 100);
 		long increment = c.getLong("experience.increase-per-level", 25);
 		if (base <= 0) {
@@ -57,12 +58,12 @@ public final class LevelsConfig {
 		}
 		int rangeSize = Math.max(1, c.getInt("display.range-size", 10));
 		boolean bracketsEnabled = c.getBoolean("display.tag-brackets", true);
-		int blocks = Math.max(1, Math.min(100, c.getInt("progress-bar.total-blocks", 20)));
-		String identifier = c.getString("progress-bar.identifier", "|");
+		int blocks = Math.max(1, Math.min(100, moduleConfig.getInt("progress-bar.total-blocks", 20)));
+		String identifier = moduleConfig.getString("progress-bar.identifier", "|");
 		if (identifier == null || identifier.isEmpty())
 			identifier = "|";
-		String completed = color(c.getString("progress-bar.completed-color", "&a"));
-		String incomplete = color(c.getString("progress-bar.incomplete-color", "&7"));
+		String completed = color(moduleConfig.getString("progress-bar.completed-color", "&a"));
+		String incomplete = color(moduleConfig.getString("progress-bar.incomplete-color", "&7"));
 		List<Range> ranges = new ArrayList<>();
 		for (Object raw : c.getList("display.ranges", Collections.emptyList())) {
 			if (!(raw instanceof java.util.Map))

@@ -9,6 +9,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 
 import me.clip.placeholderapi.expansion.PlaceholderExpansion;
 import me.gdib.core.kernel.CoreContext;
+import me.gdib.core.economy.EconomyService;
 import me.gdib.core.modules.statistics.service.StatsService;
 import me.gdib.core.modules.clans.model.Clan;
 import me.gdib.core.modules.clans.service.ClanService;
@@ -22,8 +23,15 @@ import me.gdib.core.utilities.service.PlaytimeService;
  * that module is enabled.
  */
 public final class UtilitiesPlaceholderExpansion extends PlaceholderExpansion {
-    private static final Pattern LEADERBOARD_PATTERN = Pattern.compile(
+    private static final Pattern STATISTICS_LEADERBOARD_PATTERN = Pattern.compile(
+            "top_statistics_(kills|deaths|assists|kdr|killstreak|best-killstreak|level|xp)_([1-9]|10)_(name|value)");
+    /** Legacy aliases retained so existing scoreboards do not break after the naming standardization. */
+    private static final Pattern LEGACY_STATISTICS_LEADERBOARD_PATTERN = Pattern.compile(
             "top_(kills|deaths|assists|kdr|killstreak|best-killstreak|level|xp)_([1-9]|10)_(name|value)");
+    private static final Pattern ECONOMY_LEADERBOARD_PATTERN = Pattern.compile(
+            "top_economy_balance_([1-9]|10)_(name|value)");
+    private static final Pattern ECONOMY_SHORT_LEADERBOARD_PATTERN = Pattern.compile(
+            "top_economy_balance_short_([1-9]|10)_(name|value)");
     private static final Pattern CLAN_LEADERBOARD_PATTERN = Pattern.compile(
             "top_clans_(points|kills|deaths|kdr|koths|level|xp|best-killstreak|online)_([1-9]|10)_(name|value|total|members)");
 
@@ -59,7 +67,33 @@ public final class UtilitiesPlaceholderExpansion extends PlaceholderExpansion {
             return nicknames == null ? player.getName() : nicknames.getNickname(player.getPlayer());
         }
 
-        Matcher clanTop = CLAN_LEADERBOARD_PATTERN.matcher(params.toLowerCase(java.util.Locale.ROOT));
+        String normalizedParams = params.toLowerCase(java.util.Locale.ROOT);
+
+        Matcher economyTop = ECONOMY_LEADERBOARD_PATTERN.matcher(normalizedParams);
+        boolean shortEconomyTop = false;
+        if (!economyTop.matches()) {
+            economyTop = ECONOMY_SHORT_LEADERBOARD_PATTERN.matcher(normalizedParams);
+            shortEconomyTop = economyTop.matches();
+        }
+        if (economyTop.matches()) {
+            EconomyService economy = core.getOptionalService(EconomyService.class).orElse(null);
+            if (economy == null || !economy.isAvailable()) {
+                return "name".equals(economyTop.group(2)) ? "---" : "0";
+            }
+            int index = Integer.parseInt(economyTop.group(1)) - 1;
+            java.util.List<me.gdib.core.economy.model.EconomyAccountEntry> top = economy.getTopBalances(10);
+            if (index < 0 || index >= top.size()) {
+                return "name".equals(economyTop.group(2)) ? "---" : "0";
+            }
+            me.gdib.core.economy.model.EconomyAccountEntry entry = top.get(index);
+            if ("name".equals(economyTop.group(2))) return entry.getName();
+            double balance = entry.getBalance();
+            return Double.isFinite(balance)
+                    ? (shortEconomyTop ? compactBalance(balance)
+                            : java.math.BigDecimal.valueOf(balance).stripTrailingZeros().toPlainString()) : "0";
+        }
+
+        Matcher clanTop = CLAN_LEADERBOARD_PATTERN.matcher(normalizedParams);
         if (clanTop.matches()) {
             ClanService clans = core.getOptionalService(ClanService.class).orElse(null);
             String field = clanTop.group(3);
@@ -86,7 +120,6 @@ public final class UtilitiesPlaceholderExpansion extends PlaceholderExpansion {
             return "0";
         }
 
-        String normalizedParams = params.toLowerCase(java.util.Locale.ROOT);
         if (normalizedParams.startsWith("clans_")) {
             UUID id = player == null ? null : player.getUniqueId();
             ClanService clans = core.getOptionalService(ClanService.class).orElse(null);
@@ -107,17 +140,50 @@ public final class UtilitiesPlaceholderExpansion extends PlaceholderExpansion {
             return "";
         }
 
-        StatsService stats = core.getOptionalService(StatsService.class).orElse(null);
-        if (stats == null || !stats.isReady()) return "0";
-
-        Matcher matcher = LEADERBOARD_PATTERN.matcher(params);
-        if (matcher.matches()) {
-            return stats.getLeaderboardPlaceholder(matcher.group(1),
-                    Integer.parseInt(matcher.group(2)), matcher.group(3));
+        UUID id = player == null ? null : player.getUniqueId();
+        if ("balance".equals(normalizedParams) || "balance_short".equals(normalizedParams)) {
+            if (id == null) return "0";
+            EconomyService economy = core.getOptionalService(EconomyService.class).orElse(null);
+            if (economy == null || !economy.isAvailable() || !economy.hasAccount(id)) return "0";
+            double balance = economy.getBalance(id);
+            if (!Double.isFinite(balance)) return "0";
+            if ("balance".equals(normalizedParams)) {
+                return java.math.BigDecimal.valueOf(balance).stripTrailingZeros().toPlainString();
+            }
+            return compactBalance(balance);
         }
 
-        UUID id = player == null ? null : player.getUniqueId();
+        StatsService stats = core.getOptionalService(StatsService.class).orElse(null);
+        Matcher statisticsTop = STATISTICS_LEADERBOARD_PATTERN.matcher(normalizedParams);
+        if (!statisticsTop.matches()) {
+            statisticsTop = LEGACY_STATISTICS_LEADERBOARD_PATTERN.matcher(normalizedParams);
+        }
+        if (statisticsTop.matches()) {
+            if (stats == null || !stats.isReady()) {
+                return "name".equals(statisticsTop.group(3)) ? "---" : "0";
+            }
+            return stats.getLeaderboardPlaceholder(statisticsTop.group(1),
+                    Integer.parseInt(statisticsTop.group(2)), statisticsTop.group(3));
+        }
+        if (stats == null || !stats.isReady()) return "0";
+
         return id == null ? "0" : stats.getPlaceholder(id, params);
+    }
+
+
+    /** Formats balances using compact international suffixes (k, M, B, T). */
+    private static String compactBalance(double amount) {
+        java.math.BigDecimal value = java.math.BigDecimal.valueOf(amount);
+        java.math.BigDecimal absolute = value.abs();
+        String[] suffixes = {"", "k", "M", "B", "T"};
+        java.math.BigDecimal thousand = java.math.BigDecimal.valueOf(1000L);
+        int tier = 0;
+        while (absolute.compareTo(thousand) >= 0 && tier < suffixes.length - 1) {
+            value = value.divide(thousand, 2, java.math.RoundingMode.HALF_UP);
+            absolute = value.abs();
+            tier++;
+        }
+        return value.stripTrailingZeros().toPlainString() + suffixes[tier];
     }
 
     private static double clanMetric(Clan clan, String type) {

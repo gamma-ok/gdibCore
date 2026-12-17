@@ -22,7 +22,7 @@ ranks:
       - DEMOTE
 
   captain:
-    display-name: "&eCaptain"
+    display-name: "&aCaptain"
     ladder-position: 1
     default: false
     permissions:
@@ -32,7 +32,7 @@ ranks:
       - KICK
 
   member:
-    display-name: "&bMember"
+    display-name: "&7Member"
     ladder-position: 0
     default: true
     permissions:

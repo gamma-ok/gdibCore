@@ -27,6 +27,11 @@
 		</repository>
 
 		<repository>
+			<id>jitpack</id>
+			<url>https://jitpack.io</url>
+		</repository>
+
+		<repository>
 			<id>placeholderapi</id>
 			<url>https://repo.helpch.at/releases</url>
 		</repository>
@@ -61,6 +66,14 @@
 			<groupId>org.mariadb.jdbc</groupId>
 			<artifactId>mariadb-java-client</artifactId>
 			<version>4.0.0</version>
+		</dependency>
+
+		<!-- Vault API is provided by the server and must not be shaded. -->
+		<dependency>
+			<groupId>com.github.MilkBowl</groupId>
+			<artifactId>VaultAPI</artifactId>
+			<version>1.7</version>
+			<scope>provided</scope>
 		</dependency>
 
 		<!-- LuckPerms API (Optional integration) -->

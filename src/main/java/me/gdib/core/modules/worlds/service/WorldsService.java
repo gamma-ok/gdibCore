@@ -14,8 +14,10 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.BlockBreakEvent;
+import org.bukkit.event.block.BlockExplodeEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
+import org.bukkit.event.entity.EntityExplodeEvent;
 import org.bukkit.event.player.PlayerChangedWorldEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
@@ -46,10 +48,11 @@ public final class WorldsService implements Listener {
 	private final boolean canBuild;
 	private final boolean canBreak;
 	private final boolean fallDamage;
+	private final boolean canMobGrief;
 	private boolean closed;
 
 	public WorldsService(Plugin plugin, MessageManager messages, SpawnService spawnService, Set<String> allowedWorlds,
-			boolean canBuild, boolean canBreak, boolean fallDamage, ModuleContext context) {
+			boolean canBuild, boolean canBreak, boolean fallDamage, boolean canMobGrief, ModuleContext context) {
 		if (plugin == null || messages == null)
 			throw new IllegalArgumentException("WorldsService dependencies cannot be null");
 		this.plugin = plugin;
@@ -60,6 +63,7 @@ public final class WorldsService implements Listener {
 		this.canBuild = canBuild;
 		this.canBreak = canBreak;
 		this.fallDamage = fallDamage;
+		this.canMobGrief = canMobGrief;
 		this.buildModePlayers = new HashSet<>();
 	}
 
@@ -171,6 +175,19 @@ public final class WorldsService implements Listener {
 	public void onBucketFill(PlayerBucketFillEvent event) {
 		if (isWorldAllowed(event.getBlockClicked().getWorld()) && !canBreak && !isBuildMode(event.getPlayer()))
 			event.setCancelled(true);
+	}
+
+	/** Prevents explosion block damage in protected worlds without cancelling entity damage. */
+	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+	public void onEntityExplode(EntityExplodeEvent event) {
+		if (!canMobGrief && isWorldAllowed(event.getLocation().getWorld()))
+			event.blockList().clear();
+	}
+
+	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+	public void onBlockExplode(BlockExplodeEvent event) {
+		if (!canMobGrief && isWorldAllowed(event.getBlock().getWorld()))
+			event.blockList().clear();
 	}
 
 	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)

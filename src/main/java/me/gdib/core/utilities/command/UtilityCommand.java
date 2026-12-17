@@ -606,7 +606,8 @@ public final class UtilityCommand implements CoreCommand {
     }
     private boolean perm(CommandSender s,String suffix){return s.hasPermission("gdib.command."+suffix);}
     private Player online(CommandSender s,String name){Player p=Bukkit.getPlayerExact(name);if(p==null)send(s,"general.player-not-found","player",name);return p;}
-    private void saveBack(Player p){BACK.put(p.getUniqueId(),p.getLocation().clone());}
+    public static void recordBackLocation(Player p){if(p!=null)BACK.put(p.getUniqueId(),p.getLocation().clone());}
+    private void saveBack(Player p){recordBackLocation(p);}
     private boolean canTeleport(Player player) {
         me.gdib.core.modules.combat.api.CombatService combat =
                 core.getOptionalService(me.gdib.core.modules.combat.api.CombatService.class).orElse(null);

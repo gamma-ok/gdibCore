@@ -202,6 +202,50 @@ random-tp:
   no-targets: "&c&l✖ &cThere are no available players to teleport to."
   teleported: "&a&l✔ &7Teleported to &e<target>&7."
 
+economy:
+  unavailable: "&c&l✖ &cThe economy is currently unavailable. &7Please contact an administrator."
+  account-not-found: "&c&l✖ &cNo economy account was found for &e<player>&c."
+  invalid-amount: "&c&l✖ &cEnter a valid positive amount using the currency's supported decimal places."
+  insufficient-funds: "&c&l✖ &cYou do not have enough money for this transaction."
+  transaction-failed: "&c&l✖ &cThe transaction could not be completed. &7No transfer was made."
+  balance:
+    self: "&6&l⛃ &7Your balance&8: &a<balance>"
+    other: "&6&l⛃ &b<player>'s &7balance&8: &a<balance>"
+  pay:
+    self: "&c&l✖ &cYou cannot transfer money to yourself."
+    sent: "&c&l▼ &7You sent &a<amount> &7to &e<player>&7."
+    received: "&a&l▲ &7You received &a<amount> &7from &e<player>&7."
+    refunded: "&c&l✖ &cThe payment to &e<player> &cfailed. &7Your money was refunded."
+    refund-failed: "&c&l⚠ &cThe payment to &e<player> &cfailed and the automatic refund also failed. Contact an administrator immediately."
+  admin:
+    invalid-subcommand: "&c&l✖ &cUnknown economy subcommand&8: &e<subcommand>&c."
+    insufficient-funds: "&c&l✖ &cThe target account does not have enough money."
+    give-success: "&a&l✔ &7Added &a<amount> &7to &e<player>&7. New balance&8: &a<balance>"
+    take-success: "&a&l✔ &7Removed &c<amount> &7from &e<player>&7. New balance&8: &a<balance>"
+    set-success: "&a&l✔ &7Set the balance of &e<player> &7to &a<balance>&7."
+    reset-success: "&a&l✔ &7Reset the balance of &e<player>&7. New balance&8: &a<balance>"
+    help:
+      - "&8&m------------------------------"
+      - "&b&lEconomy Admin"
+      - " "
+      - " &f<> &7= &fRequired &7┃ &f[] &7= &fOptional"
+      - " "
+      - " &7▶ &b/eco give <player> <amount> &7- &fAdd money."
+      - " &7▶ &b/eco take <player> <amount> &7- &fRemove money."
+      - " &7▶ &b/eco set <player> <amount> &7- &fSet an exact balance."
+      - " &7▶ &b/eco reset <player> &7- &fSet balance to zero."
+      - "&8&m------------------------------"
+  baltop:
+    format:
+      - "&8&m------------------------------"
+      - "&b&lBalance Leaderboard &7(Top 10)"
+      - " "
+      - "{entries}"
+      - " "
+      - "&8&m------------------------------"
+    entry: " &b#<pos> &f<player>&7: &a<balance>"
+    empty: "&c&l✖ &cThere are no known economy accounts in this leaderboard."
+
 utilities:
   gamemode:
     changed: "&a&l✔ &7Your game mode is now &b<mode>&7."
@@ -254,6 +298,22 @@ utilities:
   back:
     none: "&c&l✖ &cThere is no previous location to return to."
     success: "&a&l✔ &7Returned to your previous location."
+  teleport:
+    self: "&c&l✖ &cYou cannot send a teleport request to yourself."
+    sent: "&a&l✔ &7Teleport request sent to &b<player>&7."
+    received: "&b&l▶ &b<player> &7wants to teleport <type>. &7Use &f/tpaccept <player> &7to accept."
+    received-mass: "&b&l▶ &b<player> &7has requested that you teleport to them. &7Use &f/tpaccept <player> &7to accept."
+    accepted: "&a&l✔ &7Teleport request accepted. Teleported relative to &b<player>&7."
+    accepted-by: "&a&l✔ &b<player> &7accepted your teleport request."
+    auto-accepted: "&a&l✔ &7Automatically accepted the request from &b<player>&7."
+    no-request: "&c&l✖ &cYou have no pending teleport request from that player."
+    auto-enabled: "&a&l✔ &7Automatic teleport requests enabled for &b<player>&7."
+    auto-disabled: "&c&l✔ &7Automatic teleport requests disabled for &b<player>&7."
+    cancelled: "&a&l✔ &7Cancelled &b<count> &7outgoing teleport request(s)."
+    cancelled-by: "&c&l✖ &b<player> &7cancelled their teleport request."
+    nothing-to-cancel: "&c&l✖ &cYou have no outgoing teleport requests to cancel."
+    mass-sent: "&a&l✔ &7Sent teleport requests to &b<count> &7player(s) for destination &b<player>&7."
+    all-teleported: "&a&l✔ &7Teleported &b<count> &7player(s) to &b<player>&7."
   repair:
     hand: "&a&l✔ &7Your held item has been repaired."
     all: "&a&l✔ &7Repaired &b<count> &7items, including equipped armor."
@@ -359,7 +419,7 @@ clans:
       - " &7▶ &b/clanadmin setrank <clan> <player> <rank> &7- &fChange a member's rank."
       - " "
       - "&7To view other pages, use &b/clanadmin help <page>"
-      - "&8&m---------------------------------------"
+      - "&8&m------------------------------"
     help-3:
       - "&8&m------------------------------"
       - "&b&lClans Admin Commands"
@@ -369,7 +429,9 @@ clans:
       - " &7▶ &b/clanadmin ally <clan> <target> &7- &fForce an alliance."
       - " &7▶ &b/clanadmin break ally <clan> <target> &7- &fForce an alliance break."
       - " &7▶ &b/clanadmin pvp <clan> &7- &fToggle clan friendly fire."
-      - " &7▶ &b/clanadmin statistics <clan> <stat> <set|add|remove> <amount> &7(alias: /clanadmin stats)"
+      - " &7▶ &b/clanadmin stats <clan> <stat> set <amount> &7- &fSet value."
+      - " &7▶ &b/clanadmin stats <clan> <stat> add <amount> &7- &fAdd value."
+      - " &7▶ &b/clanadmin stats <clan> <stat> remove <amount> &7- &fRemove value."
       - " &7▶ &b/clanadmin reset <clan> [stat] &7- &fReset clan statistics."
       - " "
       - "&7To view other pages, use &b/clanadmin help <page>"
@@ -387,6 +449,10 @@ clans:
   create:
     success: "&a&l✔ &7Clan &e<name> &7has been created. &8(&7Use &e/clan help&8)"
     economy-unavailable: "&c&l✖ &cClan creation is unavailable right now. &7The economy provider is not available."
+    insufficient-funds: "&c&l✖ &cYou need &e<cost> &cto create a clan."
+    cost-charged: "&7Clan creation fee paid: &a<cost>&7."
+    refunded: "&a&l✔ &7The clan could not be created, so &e<cost> &7has been refunded."
+    refund-failed: "&c&l⚠ &cClan creation failed and the automatic refund of &e<cost> &c also failed. Contact an administrator immediately."
 
   rename:
     success: "&a&l✔ &7Your clan is now called &e<name>&7."
@@ -492,11 +558,11 @@ clans:
       - "&b&l<clan> &a[<online>/<total>] &8┃ &fCreated&7: &b<date>"
       - " "
       - " &6▶ &fLeader&7: <leader>"
-      - "{?coleaders} &6▶ &fCo-Leaders&7: <coleaders>"
-      - "{?captains} &6▶ &fCaptains&7: <captains>"
-      - "{?members} &6▶ &fMembers&7: <members>"
-      - "{?allies} &6▶ &fAllies&7: &b<allies>"
-      - "{?tag} &6▶ &fTag&7: <tag>"
+      - "{?coleaders} &b▶ &fCo-Leaders&7: <coleaders>"
+      - "{?captains} &b▶ &fCaptains&7: <captains>"
+      - "{?members} &b▶ &fMembers&7: <members>"
+      - "{?allies} &b▶ &fAllies&7: &b<allies>"
+      - "{?tag} &b▶ &fTag&7: <tag>"
       - " "
       - " &b▶ &fPoints&7: &b<points> &8┃ &fPosition&7: &b#<position>"
       - " &b▶ &fClan PvP&7: <pvp>"

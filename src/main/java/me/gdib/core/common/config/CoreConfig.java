@@ -41,6 +41,11 @@ public final class CoreConfig {
 		return timeout > 0 ? timeout : 10;
 	}
 
+	/** Whether /pay requires the player to repeat the command to confirm a transfer. */
+	public boolean isPayConfirmationRequired() {
+		return configuration.getBoolean("economy.pay.require-confirmation", true);
+	}
+
 	public void load() {
 
 		this.configuration = Objects.requireNonNull(configManager.loadConfig("config.yml"),
@@ -78,15 +83,19 @@ public final class CoreConfig {
 
 		String path = "modules." + normalizedName;
 
-		// Migrate the former Stats module toggle without changing its enabled state.
-		if ("statistic".equals(normalizedName)
-				&& !configManager.containsExplicit("config.yml", path)
-				&& configManager.containsExplicit("config.yml", "modules.stats")) {
-			boolean legacyEnabled = configuration.getBoolean("modules.stats", defaultValue);
-			configuration.set(path, legacyEnabled);
-			configuration.set("modules.stats", null);
-			configManager.saveConfig("config.yml");
-			return legacyEnabled;
+		// Migrate older module identifiers without changing their enabled state.
+		if ("statistics".equals(normalizedName)
+				&& !configManager.containsExplicit("config.yml", path)) {
+			String legacyPath = configManager.containsExplicit("config.yml", "modules.statistic")
+					? "modules.statistic"
+					: (configManager.containsExplicit("config.yml", "modules.stats") ? "modules.stats" : null);
+			if (legacyPath != null) {
+				boolean legacyEnabled = configuration.getBoolean(legacyPath, defaultValue);
+				configuration.set(path, legacyEnabled);
+				configuration.set(legacyPath, null);
+				configManager.saveConfig("config.yml");
+				return legacyEnabled;
+			}
 		}
 
         // Preserve the previous module toggle for existing installations.

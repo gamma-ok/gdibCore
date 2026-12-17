@@ -8,6 +8,7 @@ import org.bukkit.configuration.file.FileConfiguration;
 import me.gdib.core.common.config.ConfigManager;
 import me.gdib.core.common.config.CoreConfig;
 import me.gdib.core.common.storage.StorageManager;
+import me.gdib.core.economy.EconomyService;
 import me.gdib.core.common.placeholder.PlaceholderManager;
 import org.bukkit.entity.Player;
 import me.gdib.core.kernel.AbstractModule;
@@ -66,7 +67,7 @@ public final class ClansModule extends AbstractModule {
         MessageManager messages = context.getService(MessageManager.class);
         chatListener = new me.gdib.core.modules.clans.listener.ClanChatListener(clanService, configuration, messages);
         context.getPlugin().getServer().getPluginManager().registerEvents(chatListener, context.getPlugin());
-        clanCommand = new ClanCommand(clanService, configuration, context.getService(CoreConfig.class), ranksConfiguration, messages, chatListener,
+        clanCommand = new ClanCommand(clanService, context.getService(EconomyService.class), configuration, context.getService(CoreConfig.class), ranksConfiguration, messages, chatListener,
                 () -> context.getOptionalService(StatsService.class).orElse(null), rallyService);
         context.registerCommand(clanCommand);
         clanAdminCommand = new ClanAdminCommand(clanService, ranksConfiguration, configuration, context.getService(CoreConfig.class), messages, chatListener, rallyService);

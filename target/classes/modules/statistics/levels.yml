@@ -4,8 +4,6 @@ experience:
 
 display:
   range-size: 10
-
-  # Whether level tags are wrapped in square brackets: [10✧].
   tag-brackets: true
 
   ranges:
@@ -56,9 +54,3 @@ display:
 
     - color: "&0"
       symbol: "❖"
-
-progress-bar:
-  identifier: "|"
-  total-blocks: 20
-  completed-color: "&a"
-  incomplete-color: "&7"

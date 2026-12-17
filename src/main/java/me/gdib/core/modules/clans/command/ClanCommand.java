@@ -28,6 +28,8 @@ import me.gdib.core.common.config.CoreConfig;
 import me.gdib.core.common.command.CommandResult;
 import me.gdib.core.common.command.CoreCommand;
 import me.gdib.core.common.message.MessageManager;
+import me.gdib.core.economy.EconomyService;
+import me.gdib.core.economy.EconomyResult;
 import me.gdib.core.modules.clans.config.ClanRanksConfig;
 import me.gdib.core.modules.clans.config.ClansConfig;
 import me.gdib.core.modules.clans.model.Clan;
@@ -43,6 +45,7 @@ public final class ClanCommand implements CoreCommand {
 	private static final String PERMISSION = "gdib.command.clan";
 
 	private final ClanService clans;
+	private final EconomyService economy;
 	private final ClansConfig config;
 	private final CoreConfig coreConfig;
 	private final ClanRanksConfig ranks;
@@ -62,11 +65,12 @@ public final class ClanCommand implements CoreCommand {
 		}
 	}
 
-	public ClanCommand(ClanService clans, ClansConfig config, CoreConfig coreConfig, ClanRanksConfig ranks, MessageManager messages,
+	public ClanCommand(ClanService clans, EconomyService economy, ClansConfig config, CoreConfig coreConfig, ClanRanksConfig ranks, MessageManager messages,
 			me.gdib.core.modules.clans.listener.ClanChatListener chatListener,
 			Supplier<StatsService> playerStatsSupplier,
 			me.gdib.core.modules.clans.service.ClanRallyService rallyService) {
 		this.clans = clans;
+		this.economy = economy;
 		this.config = config;
 		this.coreConfig = coreConfig;
 		this.ranks = ranks;
@@ -193,12 +197,56 @@ public final class ClanCommand implements CoreCommand {
 					map("min", config.getNameMinLength(), "max", config.getNameMaxLength()));
 			return CommandResult.SUCCESS;
 		}
-		if (config.getCreateCost() > 0.0) {
+		double cost = config.getCreateCost();
+		if (cost <= 0.0) {
+			complete(player, clans.createClan(player.getUniqueId(), player.getName(), name),
+					() -> send(player, "clans.create.success", map("name", name)));
+			return CommandResult.SUCCESS;
+		}
+		if (economy == null || !economy.isAvailable()) {
 			send(player, "clans.create.economy-unavailable");
 			return CommandResult.SUCCESS;
 		}
-		complete(player, clans.createClan(player.getUniqueId(), player.getName(), name),
-				() -> send(player, "clans.create.success", map("name", name)));
+		if (!economy.hasAccount(player.getUniqueId()) && !economy.createAccount(player.getUniqueId())) {
+			send(player, "economy.account-not-found", map("player", player.getName()));
+			return CommandResult.SUCCESS;
+		}
+		EconomyResult withdrawal = economy.withdraw(player.getUniqueId(), cost);
+		if (!withdrawal.isSuccess()) {
+			switch (withdrawal.getStatus()) {
+			case INSUFFICIENT_FUNDS:
+				send(player, "clans.create.insufficient-funds", map("cost", economy.format(cost)));
+				break;
+			case UNAVAILABLE:
+				send(player, "clans.create.economy-unavailable");
+				break;
+			case ACCOUNT_NOT_FOUND:
+				send(player, "economy.account-not-found", map("player", player.getName()));
+				break;
+			default:
+				send(player, "economy.transaction-failed");
+				break;
+			}
+			return CommandResult.SUCCESS;
+		}
+		CompletableFuture<Void> creation;
+		try {
+			creation = clans.createClan(player.getUniqueId(), player.getName(), name);
+		} catch (RuntimeException exception) {
+			refundClanCreation(player, cost, exception, player);
+			return CommandResult.SUCCESS;
+		}
+		creation.whenComplete((ignored, error) -> Bukkit.getScheduler().runTask(
+				Bukkit.getPluginManager().getPlugin("gdibCore"), () -> {
+					if (error == null) {
+						if (player.isOnline()) {
+							send(player, "clans.create.success", map("name", name));
+							send(player, "clans.create.cost-charged", map("cost", economy.format(cost)));
+						}
+						return;
+					}
+					refundClanCreation(player, cost, error, player);
+				}));
 		return CommandResult.SUCCESS;
 	}
 
@@ -1084,7 +1132,7 @@ public final class ClanCommand implements CoreCommand {
 	}
 
 	private String bestStreakPlayer(Clan clan) {
-		String name = "-";
+		String name = "---";
 		long best = 0;
 		for (ClanMember m : clan.getMembers().values())
 			if (m.getBestKillstreak() > best) {
@@ -1202,6 +1250,23 @@ public final class ClanCommand implements CoreCommand {
 			if (member.getName().equalsIgnoreCase(name))
 				return member;
 		return null;
+	}
+
+	private void refundClanCreation(Player chargedPlayer, double amount, Throwable creationError, Player notifyPlayer) {
+		EconomyResult refund = economy.deposit(chargedPlayer.getUniqueId(), amount);
+		if (!refund.isSuccess()) {
+			Bukkit.getLogger().severe("[gdibCore] Clan creation failed and the creation-fee refund also failed for "
+					+ chargedPlayer.getName() + " (" + chargedPlayer.getUniqueId() + "). Amount: " + amount
+					+ ". Economy provider: " + economy.getProviderName() + ". Creation error: " + rootMessage(creationError)
+					+ ". Refund error: " + refund.getMessage());
+			if (notifyPlayer != null && notifyPlayer.isOnline())
+				send(notifyPlayer, "clans.create.refund-failed", map("cost", economy.format(amount)));
+			return;
+		}
+		if (notifyPlayer != null && notifyPlayer.isOnline()) {
+			sendError(notifyPlayer, rootMessage(creationError));
+			send(notifyPlayer, "clans.create.refunded", map("cost", economy.format(amount)));
+		}
 	}
 
 	private void complete(Player player, CompletableFuture<Void> future, Runnable success) {

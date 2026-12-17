@@ -3,6 +3,13 @@ package me.gdib.core;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import me.gdib.core.kernel.CoreContext;
+import me.gdib.core.economy.EconomyManager;
+import me.gdib.core.economy.EconomyService;
+import me.gdib.core.economy.command.BalanceCommand;
+import me.gdib.core.economy.command.PayCommand;
+import me.gdib.core.economy.command.BaltopCommand;
+import me.gdib.core.economy.command.EconomyAdminCommand;
+import me.gdib.core.common.message.MessageManager;
 import me.gdib.core.modules.tab.TabModule;
 import me.gdib.core.modules.scoreboard.ScoreboardModule;
 import me.gdib.core.modules.cooldowns.CooldownsModule;
@@ -28,6 +35,7 @@ public class CorePlugin extends JavaPlugin {
 	private ServerPlaceholderRegistrar serverPlaceholderRegistrar;
 	private ServerTpsMonitor serverTpsMonitor;
 	private UtilitiesManager utilitiesManager;
+	private EconomyManager economyManager;
 
 	@Override
 	public void onEnable() {
@@ -42,6 +50,12 @@ public class CorePlugin extends JavaPlugin {
 
 			// 1. Initialize the central context and shared services.
 			context = new CoreContext(this);
+
+			// Optional Vault integration is exposed through gdibCore's shared economy contract.
+			economyManager = new EconomyManager(this, context.getService(me.gdib.core.common.storage.StorageManager.class),
+					context.getService(CoreConfig.class).getConfiguration().getString("economy-system", "DEFAULT"));
+			context.registerService(EconomyService.class, economyManager);
+			economyManager.start();
 
 			getLogger().info("Shared services initialized.");
 			getLogger().info("Module manager initialized.");
@@ -58,6 +72,10 @@ public class CorePlugin extends JavaPlugin {
 
 			// Register the root information command.
 			context.getService(CommandManager.class).registerCommand(new GdibInfoCommand(this));
+			context.getService(CommandManager.class).registerCommand(new BalanceCommand(economyManager, context.getService(MessageManager.class)));
+			context.getService(CommandManager.class).registerCommand(new PayCommand(this, economyManager, context.getService(MessageManager.class), coreConfig));
+			context.getService(CommandManager.class).registerCommand(new BaltopCommand(economyManager, context.getService(MessageManager.class)));
+			context.getService(CommandManager.class).registerCommand(new EconomyAdminCommand(economyManager, context.getService(MessageManager.class), coreConfig));
 
 			// Utilities are built into gdibCore and are not toggleable modules.
 			utilitiesManager = new UtilitiesManager(context);
@@ -130,6 +148,12 @@ public class CorePlugin extends JavaPlugin {
 		if (context != null) {
 
 			try {
+				if (economyManager != null) {
+					economyManager.shutdown();
+					context.getServiceRegistry().unregister(EconomyService.class);
+					economyManager = null;
+				}
+
 				if (utilitiesManager != null) {
 					utilitiesManager.disable();
 					utilitiesManager = null;

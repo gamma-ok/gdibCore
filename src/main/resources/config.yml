@@ -6,9 +6,17 @@
 settings:
   date-format: "dd MMM yyyy hh:mma"
 
-# Shared confirmation window for destructive or sensitive commands.
 confirmations:
   timeout-seconds: 10
+
+# Economy System [DEFAULT, VAULT]
+# DEFAULT - Internal economy
+# VAULT - External provider
+economy-system: "DEFAULT"
+
+economy:
+  pay:
+    require-confirmation: true
 
 # ==========================================
 #                  MODULES
@@ -23,7 +31,7 @@ modules:
   worlds: true
   staffmode: true
   lunar-client: true
-  statistic: true
+  statistics: true
   clans: true
 
 # ==========================================
@@ -41,8 +49,8 @@ worlds:
     - "world_the_end"
   can-build: false
   can-break: false
+  can-mob-grief: false
   fall-damage: true
-
 
 # ==========================================
 #                UTILITIES
@@ -55,6 +63,8 @@ utilities:
     max-length: 16
   near:
     radius: 100
+  teleport-requests:
+    timeout-seconds: 120
 
 # ==========================================
 #                  STORAGE

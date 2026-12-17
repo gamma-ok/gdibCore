@@ -20,6 +20,7 @@ import me.gdib.core.utilities.command.GamemodeCommand;
 import me.gdib.core.utilities.command.PlaytimeCommand;
 import me.gdib.core.utilities.command.NickCommand;
 import me.gdib.core.utilities.command.UtilityCommand;
+import me.gdib.core.utilities.command.TeleportRequestCommand;
 import me.gdib.core.utilities.listener.PlaytimeListener;
 import me.gdib.core.utilities.listener.NicknameListener;
 import me.gdib.core.utilities.listener.InventoryAccessListener;
@@ -44,6 +45,7 @@ public final class UtilitiesManager {
     private InventoryAccessListener inventoryAccessListener;
     private GodModeListener godModeListener;
     private DeathMessageRuleListener deathMessageRuleListener;
+    private TeleportRequestCommand teleportRequestListener;
     private UtilitiesPlaceholderExpansion placeholderExpansion;
     private int playtimeTaskId = -1;
     private boolean nicknamePlaceholderRegistered;
@@ -94,6 +96,11 @@ public final class UtilitiesManager {
             "effect", "weather", "top", "exp", "sudo", "enchant"
         };
         for (String commandName : utilityCommands) register(new UtilityCommand(context, commandName));
+
+        String[] teleportRequestCommands = { "tpa", "tpaall", "tpaccept", "tpahere", "tpall", "tpauto", "tpacancel" };
+        for (String commandName : teleportRequestCommands) register(new TeleportRequestCommand(context, commandName));
+        teleportRequestListener = new TeleportRequestCommand(context, "tpa");
+        pluginManager.registerEvents(teleportRequestListener, context.getPlugin());
 
         inventoryAccessListener = new InventoryAccessListener(context.getPlugin());
         godModeListener = new GodModeListener();
@@ -170,6 +177,11 @@ public final class UtilitiesManager {
             HandlerList.unregisterAll(godModeListener);
             godModeListener = null;
         }
+        if (teleportRequestListener != null) {
+            HandlerList.unregisterAll(teleportRequestListener);
+            teleportRequestListener = null;
+        }
+        TeleportRequestCommand.clearRuntimeState();
         if (deathMessageRuleListener != null) {
             HandlerList.unregisterAll(deathMessageRuleListener);
             deathMessageRuleListener = null;
