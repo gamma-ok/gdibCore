@@ -1,0 +1,39 @@
+ranks:
+  leader:
+    display-name: "&cLeader"
+    ladder-position: 3
+    default: false
+    permissions:
+      - ALL
+
+  coleader:
+    display-name: "&6Co-Leader"
+    ladder-position: 2
+    default: false
+    permissions:
+      - CHAT
+      - INVITE
+      - UNINVITE
+      - KICK
+      - ALLY
+      - BREAKALLY
+      - PVP
+      - PROMOTE
+      - DEMOTE
+
+  captain:
+    display-name: "&eCaptain"
+    ladder-position: 1
+    default: false
+    permissions:
+      - CHAT
+      - INVITE
+      - UNINVITE
+      - KICK
+
+  member:
+    display-name: "&bMember"
+    ladder-position: 0
+    default: true
+    permissions:
+      - CHAT

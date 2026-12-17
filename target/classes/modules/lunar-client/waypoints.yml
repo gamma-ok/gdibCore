@@ -56,3 +56,12 @@ waypoints:
     waypoint: true
     show-distance: true
     highlight-block: true
+
+  clan-rally:
+    enabled: true
+    name: "<player>'s rally"
+    color: "#FFAA00"
+    beam: true
+    waypoint: true
+    show-distance: true
+    highlight-block: true

@@ -59,7 +59,7 @@ public final class StatisticModule extends AbstractModule {
 
 		registerPlaceholders();
 
-		context.registerCommand(new StatsCommand(statsService, messages, placeholders));
+		context.registerCommand(new StatsCommand(statsService, messages));
 		context.registerCommand(new StatsAdminCommand(statsService, messages));
 		context.registerCommand(new LeaderboardCommand(statsService, configuration, messages));
 

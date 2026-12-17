@@ -13,6 +13,8 @@ import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 import me.gdib.core.common.text.TextFormatter;
+import me.gdib.core.modules.clans.model.Clan;
+import me.gdib.core.modules.clans.service.ClanService;
 
 /**
  * Optional Apollo bridge. Apollo classes are resolved reflectively so gdibCore
@@ -41,6 +43,9 @@ public final class ApolloIntegration {
 	private Class<?> blockLocationClass;
 	private Class<?> waypointTextStyleClass;
 	private boolean waypointAvailable;
+	private Object teamModule;
+	private Class<?> teamMemberClass;
+	private boolean teamViewerAvailable;
 	private boolean available;
 	private boolean warned;
 
@@ -75,10 +80,17 @@ public final class ApolloIntegration {
 				throw new IllegalStateException("Apollo Nametag API methods could not be resolved.");
 
 			initializeWaypointSupport(moduleManager, loader);
-            if (waypointAvailable) {
-                plugin.getLogger().info("Apollo Waypoint API initialized successfully.");
-            }
-            return true;
+			initializeTeamViewerSupport(moduleManager, loader);
+
+			if (waypointAvailable) {
+			    plugin.getLogger().info("Apollo Waypoint API initialized successfully.");
+			}
+
+			if (teamViewerAvailable) {
+			    plugin.getLogger().info("Apollo Team Module API initialized successfully.");
+			}
+
+			return true;
 		} catch (Throwable throwable) {
 			warn("Apollo was detected, but its Nametag API could not be initialized. Lunar nametags remain disabled.",
 					throwable);
@@ -122,6 +134,64 @@ public final class ApolloIntegration {
 	public boolean isWaypointAvailable() {
 		return waypointAvailable;
 	}
+
+    private void initializeTeamViewerSupport(Object moduleManager, ClassLoader loader) {
+        try {
+            Class<?> moduleClass = Class.forName("com.lunarclient.apollo.module.team.TeamModule", true, loader);
+            teamModule = invokeCompatible(moduleManager, "getModule", moduleClass);
+            teamMemberClass = Class.forName("com.lunarclient.apollo.module.team.TeamMember", true, loader);
+            teamViewerAvailable = teamModule != null && teamMemberClass != null
+                    && hasNamedMethod(teamModule.getClass(), "updateTeamMembers", 2)
+                    && hasNamedMethod(teamModule.getClass(), "resetTeamMembers", 1);
+            if (!teamViewerAvailable) throw new IllegalStateException("Apollo Team API methods could not be resolved.");
+        } catch (Throwable throwable) {
+            teamViewerAvailable = false;
+            warn("Apollo Team Module API could not be initialized; clan and ally markers remain disabled.", throwable);
+        }
+    }
+
+    public boolean isTeamViewerAvailable() { return teamViewerAvailable; }
+
+    /** Refreshes one viewer's teammates: own clan in green, allied clans in blue. */
+    public void refreshTeamViewer(ClanService clans, Color clanColor, Color allyColor) {
+        if (!teamViewerAvailable || clans == null || !clans.isReady()) return;
+        for (Player viewer : Bukkit.getOnlinePlayers()) {
+            Object apolloViewer = getApolloPlayer(viewer.getUniqueId());
+            if (apolloViewer == null) continue;
+            Clan own = clans.getClanByMember(viewer.getUniqueId()).orElse(null);
+            if (own == null) {
+                try { invokeCompatible(teamModule, "resetTeamMembers", apolloViewer); }
+                catch (Throwable throwable) { warn("Could not reset Lunar team markers for " + viewer.getName() + ".", throwable); }
+                continue;
+            }
+            List<Object> members = new ArrayList<>();
+            for (UUID memberId : own.getMembers().keySet()) addTeamMember(members, viewer, memberId, clanColor);
+            for (UUID allyId : own.getAllies()) {
+                Clan ally = clans.getClan(allyId).orElse(null);
+                if (ally == null) continue;
+                for (UUID memberId : ally.getMembers().keySet()) addTeamMember(members, viewer, memberId, allyColor);
+            }
+            try {
+                Method update = findCompatibleMethod(teamModule.getClass(), "updateTeamMembers", 2, apolloViewer, members);
+                if (update == null) throw new NoSuchMethodException("TeamModule.updateTeamMembers");
+                invokeMethod(update, teamModule, apolloViewer, members);
+            } catch (Throwable throwable) { warn("Could not update Lunar team markers for " + viewer.getName() + ".", throwable); }
+        }
+    }
+
+    private void addTeamMember(List<Object> output, Player viewer, UUID memberId, Color color) {
+        if (viewer.getUniqueId().equals(memberId)) return;
+        Player member = Bukkit.getPlayer(memberId);
+        if (member == null || !viewer.canSee(member) || !viewer.getWorld().equals(member.getWorld())) return;
+        try {
+            Object builder = teamMemberClass.getMethod("builder").invoke(null);
+            invokeBuilder(builder, "playerUuid", memberId);
+            invokeBuilder(builder, "markerColor", color);
+            output.add(builder.getClass().getMethod("build").invoke(builder));
+        } catch (Throwable throwable) {
+            warn("Could not build Lunar team marker for " + memberId + ".", throwable);
+        }
+    }
 
 	/** Displays or updates a server-managed waypoint for one Lunar viewer. */
     public boolean displayWaypoint(Object apolloViewer, String name, Location location, Color color,

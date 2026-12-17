@@ -127,6 +127,7 @@ public final class WaypointConfig {
         changed |= addDefaultWaypoint(waypoints, "spawn-end", "End Spawn", "#AA55FF");
         changed |= addDefaultWaypoint(waypoints, "exit-nether", "Nether Exit", "#55FFFF");
         changed |= addDefaultWaypoint(waypoints, "exit-end", "End Exit", "#FFFF55");
+        changed |= addDefaultWaypoint(waypoints, "clan-rally", "<player>'s rally", "#FFAA00");
 
         if (changed) {
             configManager.saveConfig(FILE);

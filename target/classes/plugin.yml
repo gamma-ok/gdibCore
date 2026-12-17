@@ -99,6 +99,10 @@ commands:
     description: View the top 10 players for a statistic.
     usage: /leaderboard <type>
     aliases: [lb]
+  clan:
+    description: Manage your clan, members, alliances and chat.
+    usage: /clan <create|rename|tag|invite|accept|leave|ally|chat|pvp|info|stats|top|list|help>
+    aliases: [clans, c]
   itemstack:
     description: Complete the held item stack.
     usage: /itemstack [amount]
@@ -138,6 +142,7 @@ commands:
   tphere:
     description: Bring a player to your location.
     usage: /tphere <player>
+    aliases: [s]
   back:
     description: Return to your previous location.
     usage: /back

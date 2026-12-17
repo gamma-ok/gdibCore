@@ -1,0 +1,66 @@
+clans:
+  name:
+    min-length: 3
+    max-length: 8
+  tag:
+    min-length: 3
+    max-length: 8
+    deny-colors:
+      - "&k"
+      - "&m"
+      - "&n"
+  default:
+    max-members: 10
+    max-allies: 3
+  members:
+    remove-contributed-points-on-leave: true
+  create-cost: 0.0
+
+points:
+  kill-points: 2.0
+  death-points: 0.5
+  capture-koth: 25.0
+
+progression:
+  kill-xp: 25
+  koth-xp: 200
+  death-xp: 5
+  base-xp: 100
+  increase-per-level: 25
+
+chat:
+  clan-format: "&3(Clan) {player}: &e{message}"
+  ally-format: "&9(Ally) &7({clan}) &9{player}: &e{message}"
+
+invitations:
+  timeout-seconds: 60
+
+confirmations:
+  timeout-seconds: 10
+
+rally:
+  duration-seconds: 180
+
+combat:
+  protect-members: true
+  protect-allies: true
+
+placeholders:
+  clan-display:
+    color: "&7"
+    brackets:
+      enabled: true
+
+information:
+  member-list:
+    tooltip-enabled: true
+    online-color: "&a"
+    offline-color: "&7"
+    show-clan-kills: true
+    kills-format: "&2[<kills>]"
+
+progress-bar:
+  identifier: "|"
+  total-blocks: 20
+  completed-color: "&a"
+  incomplete-color: "&7"

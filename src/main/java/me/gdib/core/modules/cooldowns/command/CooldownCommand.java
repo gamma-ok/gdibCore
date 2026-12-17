@@ -44,7 +44,15 @@ public final class CooldownCommand implements CoreCommand {
     @Override public String getName() { return "cooldown"; }
     @Override public String getDescription() { return "Reset or inspect player cooldowns."; }
     @Override public String getUsage() {
-        return "§cUsage: /cooldown help";
+        return "/cooldown <reset|check>";
+    }
+
+    @Override public String getUsage(CommandContext context) {
+        String sub = context.getArgumentCount() > 0
+                ? context.getArgument(0).toLowerCase(Locale.ROOT) : "";
+        if ("reset".equals(sub)) return "/cooldown reset <action|all> [player]";
+        if ("check".equals(sub)) return "/cooldown check [player]";
+        return "/cooldown <reset|check>";
     }
 
     @Override

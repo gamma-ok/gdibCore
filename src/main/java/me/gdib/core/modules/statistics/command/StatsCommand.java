@@ -7,19 +7,16 @@ import me.gdib.core.common.command.CommandContext;
 import me.gdib.core.common.command.CommandResult;
 import me.gdib.core.common.command.CoreCommand;
 import me.gdib.core.common.message.MessageManager;
-import me.gdib.core.common.placeholder.PlaceholderManager;
 import me.gdib.core.modules.statistics.model.PlayerStats;
 import me.gdib.core.modules.statistics.service.StatsService;
 
 public final class StatsCommand implements CoreCommand {
 	private final StatsService stats;
 	private final MessageManager messages;
-	private final PlaceholderManager placeholders;
 
-	public StatsCommand(StatsService stats, MessageManager messages, PlaceholderManager placeholders) {
+	public StatsCommand(StatsService stats, MessageManager messages) {
 		this.stats = stats;
 		this.messages = messages;
-		this.placeholders = placeholders;
 	}
 
 	@Override
@@ -68,23 +65,19 @@ public final class StatsCommand implements CoreCommand {
 						messages.get("general.player-not-found", java.util.Collections.singletonMap("player", name)));
 				return CommandResult.SUCCESS;
 			}
-			sendStats(sender, target, record);
+			sendStats(sender, record);
 			return CommandResult.SUCCESS;
 		}
 
 		PlayerStats record = stats.getOrCreate(target.getUniqueId(), target.getName());
-		sendStats(sender, target, record);
+		sendStats(sender, record);
 		return CommandResult.SUCCESS;
 	}
 
-	private void sendStats(CommandSender sender, Player onlineTarget, PlayerStats record) {
+	private void sendStats(CommandSender sender, PlayerStats record) {
 		for (String configured : messages.getList("statistic.format")) {
 			String line = messages.format(configured, java.util.Collections.singletonMap("player", record.getName()));
-			if (onlineTarget != null && onlineTarget.isOnline()) {
-				line = placeholders.parse(onlineTarget, line);
-			} else {
-				line = replacePlaceholders(line, record);
-			}
+			line = replacePlaceholders(line, record);
 			sender.sendMessage(line);
 		}
 	}
@@ -93,7 +86,7 @@ public final class StatsCommand implements CoreCommand {
 		String[] keys = { "kills", "deaths", "assists", "kdr", "killstreak", "best_killstreak", "level", "next_level",
 				"level_progress", "level_progress_bar", "xp", "level_xp", "level_xp_required", "xp_to_next", "level_tag" };
 		for (String key : keys)
-			line = line.replace("%gdib_" + key + "%", stats.getPlaceholder(record, key));
+			line = line.replace("<" + key + ">", stats.getPlaceholder(record, key));
 		return line;
 	}
 }

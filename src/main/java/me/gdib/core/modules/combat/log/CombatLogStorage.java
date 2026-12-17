@@ -29,7 +29,21 @@ final class CombatLogStorage {
 		if (plugin == null)
 			throw new IllegalArgumentException("Plugin is required");
 		this.plugin = plugin;
-		this.dataFile = new File(plugin.getDataFolder(), "combat-logs.yml");
+
+		File dataDirectory = new File(plugin.getDataFolder(), "data");
+		File targetFile = new File(dataDirectory, "combat-logs.yml");
+		File legacyFile = new File(plugin.getDataFolder(), "combat-logs.yml");
+
+		if (legacyFile.isFile() && !targetFile.exists()) {
+			if ((!dataDirectory.exists() && !dataDirectory.mkdirs()) || !legacyFile.renameTo(targetFile)) {
+				plugin.getLogger().warning(
+						"CombatLog: could not move legacy combat-logs.yml to the data directory; using the existing file.");
+				this.dataFile = legacyFile;
+				return;
+			}
+		}
+
+		this.dataFile = targetFile;
 	}
 
 	Map<UUID, CombatLogRecord> load() {

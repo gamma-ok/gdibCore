@@ -40,7 +40,14 @@ public final class StatsAdminCommand implements CoreCommand {
 
 	@Override
 	public String getUsage() {
-		return "§cUsage: /statsadmin <player> <stat> <set|add|remove> <amount> | reset <player> [stat]";
+		return "/statsadmin <player> <stat> <set|add|remove> <amount>";
+	}
+
+	@Override
+	public String getUsage(CommandContext context) {
+		if (context.getArgumentCount() > 0 && "reset".equalsIgnoreCase(context.getArgument(0)))
+			return "/statsadmin reset <player> [stat]";
+		return "/statsadmin <player> <stat> <set|add|remove> <amount>";
 	}
 
 	@Override
@@ -58,6 +65,10 @@ public final class StatsAdminCommand implements CoreCommand {
 		}
 		if ("reset".equalsIgnoreCase(context.getArgument(0)))
 			return reset(context);
+		if (context.getArgumentCount() == 1) {
+			sendHelp(sender);
+			return CommandResult.SUCCESS;
+		}
 		return update(context);
 	}
 
@@ -156,8 +167,10 @@ public final class StatsAdminCommand implements CoreCommand {
 			return true;
 		}
 		confirmations.put(key, new PendingConfirmation(fingerprint, now + CONFIRM_WINDOW_NANOS));
-		sender.sendMessage(
-				messages.get("statistic.admin.confirmation-required", java.util.Collections.singletonMap("seconds", "10")));
+		Map<String, String> placeholders = new HashMap<>();
+		placeholders.put("seconds", "10");
+		placeholders.put("action", "statistics admin operation");
+		sender.sendMessage(messages.get("general.confirmation-required", placeholders));
 		return false;
 	}
 

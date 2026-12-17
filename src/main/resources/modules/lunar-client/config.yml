@@ -1,7 +1,3 @@
-# ==========================================
-#          LUNAR CLIENT CONFIGURATION
-# ==========================================
-
 beam: true
 team-viewer: true
 waypoints: true
@@ -20,5 +16,8 @@ nametag:
 
     - text: "&7[&fCPS&7: &b%cps% &7┃ &fPing&7: &b%ping%&7]"
       condition: viewer_staff
+
+    - text: "%gdib_clans_display%"
+      condition: has_clan
 
     - text: "&7[&fKills&7: &b%gdib_kills% &7┃ &fDeaths&7: &b%gdib_deaths%&7]"

@@ -39,13 +39,17 @@ public final class LunarClientModule extends AbstractModule {
     private ApolloIntegration apollo;
     private LunarNametagUpdater updater;
     private LocationMarkerManager markerManager;
+    private me.gdib.core.modules.lunarclient.marker.ClanRallyWaypointManager rallyWaypointManager;
     private CpsTracker cpsTracker;
     private CpsListener cpsListener;
     private int nametagTaskId = -1;
     private int markerSyncTaskId = -1;
+    private int teamViewerTaskId = -1;
+    private int rallyWaypointTaskId = -1;
+    private me.gdib.core.modules.clans.service.ClanService clanService;
 
     public LunarClientModule() {
-        super(new ModuleDescriptor("lunar-client", "Lunar Client integrations.", Arrays.asList("tab", "staffmode"),
+        super(new ModuleDescriptor("lunar-client", "Lunar Client integrations.", Arrays.asList("tab", "staffmode", "clans"),
                 true));
     }
 
@@ -54,16 +58,13 @@ public final class LunarClientModule extends AbstractModule {
         LunarClientConfig config = new LunarClientConfig(context, context.getService(CoreConfig.class));
         boolean nametagEnabled = config.isNametagEnabled();
         boolean markerFeaturesEnabled = config.isBeamEnabled() || config.isWaypointsEnabled();
-        if (config.isTeamViewerEnabled()) {
-            context.getPlugin().getLogger().info("Lunar Client Team Viewer is configured but not active; it will be connected to the clans module when implemented.");
-        }
+        boolean teamViewerEnabled = config.isTeamViewerEnabled();
+        clanService = context.getOptionalService(me.gdib.core.modules.clans.service.ClanService.class).orElse(null);
         WaypointConfig waypointConfig = markerFeaturesEnabled
                 ? new WaypointConfig(context.getService(ConfigManager.class), context.getPlugin().getLogger())
                 : null;
 
-        // Team Viewer is configured here for its later implementation, but it
-        // must not initialize Apollo by itself before that feature is built.
-        if (!nametagEnabled && !markerFeaturesEnabled) {
+        if (!nametagEnabled && !markerFeaturesEnabled && !teamViewerEnabled) {
             context.getPlugin().getLogger().info("Lunar Client integrations are disabled in modules/lunar-client/config.yml.");
             return;
         }
@@ -88,7 +89,42 @@ public final class LunarClientModule extends AbstractModule {
 
         if (markerFeaturesEnabled) {
             initializeLocationMarkers(context, config, waypointConfig);
+            initializeClanRallyWaypoints(context, config, waypointConfig);
         }
+        if (teamViewerEnabled) {
+            me.gdib.core.modules.clans.service.ClanService clans = context
+                    .getOptionalService(me.gdib.core.modules.clans.service.ClanService.class).orElse(null);
+            if (clans == null) {
+                context.getPlugin().getLogger().warning("Lunar Client Team Viewer requires the Clans module.");
+            } else if (!apollo.isTeamViewerAvailable()) {
+                context.getPlugin().getLogger().warning("Lunar Client Team Viewer is disabled because Apollo Team Module is unavailable.");
+            } else {
+                teamViewerTaskId = context.runTimer(() -> apollo.refreshTeamViewer(clans,
+                        new java.awt.Color(0, 255, 85), new java.awt.Color(45, 125, 255)), 1L, 10L);
+                context.getPlugin().getLogger().info("Lunar Client Team Viewer enabled: clan members are green and allies are blue.");
+            }
+        }
+    }
+
+    private void initializeClanRallyWaypoints(ModuleContext context, LunarClientConfig config,
+            WaypointConfig waypointConfig) {
+        me.gdib.core.modules.clans.service.ClanService clans = context
+                .getOptionalService(me.gdib.core.modules.clans.service.ClanService.class).orElse(null);
+        me.gdib.core.modules.clans.service.ClanRallyService rallies = context
+                .getOptionalService(me.gdib.core.modules.clans.service.ClanRallyService.class).orElse(null);
+        me.gdib.core.modules.lunarclient.waypoint.WaypointDefinition definition = waypointConfig.get("clan-rally");
+        if (clans == null || rallies == null || definition == null || !definition.isEnabled()) {
+            context.getPlugin().getLogger().warning("Lunar Client clan rally waypoint is unavailable: check the Clans module and waypoints.yml.");
+            return;
+        }
+        if (!apollo.isWaypointAvailable()) {
+            context.getPlugin().getLogger().warning("Lunar Client clan rally waypoint is disabled because Apollo Waypoint API is unavailable.");
+            return;
+        }
+        rallyWaypointManager = new me.gdib.core.modules.lunarclient.marker.ClanRallyWaypointManager(
+                apollo, clans, rallies, definition, config.isBeamEnabled(), config.isWaypointsEnabled());
+        rallyWaypointTaskId = context.runTimer(rallyWaypointManager::syncOnlinePlayers, 1L, 10L);
+        context.getPlugin().getLogger().info("Lunar Client clan rally waypoint integration enabled.");
     }
 
     private void initializeNametag(ModuleContext context) {
@@ -109,6 +145,8 @@ public final class LunarClientModule extends AbstractModule {
         conditions.register("viewer_staff", pair -> staffMode != null
                 && staffMode.isInStaffMode(pair.getViewer())
                 && !pair.getViewer().getUniqueId().equals(pair.getTarget().getUniqueId()));
+        conditions.register("has_clan", pair -> clanService != null && clanService.isReady()
+                && clanService.getClanByMember(pair.getTarget().getUniqueId()).isPresent());
 
         cpsTracker = new CpsTracker();
         cpsListener = new CpsListener(cpsTracker);
@@ -189,6 +227,10 @@ public final class LunarClientModule extends AbstractModule {
             markerManager.shutdown();
             markerManager = null;
         }
+        if (rallyWaypointManager != null) {
+            rallyWaypointManager.shutdown();
+            rallyWaypointManager = null;
+        }
 
         if (nametagTaskId >= 0) {
             context.cancelTask(nametagTaskId);
@@ -197,6 +239,14 @@ public final class LunarClientModule extends AbstractModule {
         if (markerSyncTaskId >= 0) {
             context.cancelTask(markerSyncTaskId);
             markerSyncTaskId = -1;
+        }
+        if (teamViewerTaskId >= 0) {
+            context.cancelTask(teamViewerTaskId);
+            teamViewerTaskId = -1;
+        }
+        if (rallyWaypointTaskId >= 0) {
+            context.cancelTask(rallyWaypointTaskId);
+            rallyWaypointTaskId = -1;
         }
 
         if (cpsListener != null) {
@@ -218,5 +268,6 @@ public final class LunarClientModule extends AbstractModule {
         conditions = null;
         placeholders = null;
         apollo = null;
+        clanService = null;
     }
 }

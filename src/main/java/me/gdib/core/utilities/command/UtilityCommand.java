@@ -42,48 +42,7 @@ public final class UtilityCommand implements CoreCommand {
 
     @Override
     public String getUsage(CommandContext context) {
-        String group = helpGroup(name);
-        if (group.isEmpty()) return getUsage();
-
-        List<String> configured = core.getService(MessageManager.class).getList("utilities.help." + group);
-        if (configured == null || configured.isEmpty()
-                || configured.get(0).contains("Missing message list:")) return getUsage();
-
-        List<String> visible = new ArrayList<>();
-        int allowedCommandLines = 0;
-        for (String line : configured) {
-            String permission = helpPermission(line);
-            if (permission == null) {
-                visible.add(line);
-                continue;
-            }
-            if (context.getSender().hasPermission(permission)) {
-                allowedCommandLines++;
-                if (line.contains("/killall") && !context.getSender().hasPermission("gdib.command.killall.players"))
-                    line = line.replace("|players", "");
-                visible.add(line);
-            }
-        }
-
-        if (allowedCommandLines == 0)
-            return core.getService(MessageManager.class).get("general.no-permission");
-
-        return String.join("\n", visible);
-    }
-
-    private String helpPermission(String line) {
-        if (line.contains("/killall")) return "gdib.command.killall";
-        if (line.contains("/kill ")) return "gdib.command.kill";
-        if (line.contains("/tp <player> <target>")) return "gdib.command.tp.others";
-        if (line.contains("/tp <x>")) return "gdib.command.tp.coordinates";
-        if (line.contains("/tp <player>")) return "gdib.command.tp";
-        if (line.contains("/tphere")) return "gdib.command.tphere";
-        if (line.contains("/back")) return "gdib.command.back";
-        if (line.contains("/top")) return "gdib.command.top";
-        if (line.contains("/day") || line.contains("/night") || line.contains("/time "))
-            return "gdib.command.time";
-        if (line.contains("/weather")) return "gdib.command.weather";
-        return null;
+        return usage(name);
     }
 
     @Override
@@ -658,14 +617,6 @@ public final class UtilityCommand implements CoreCommand {
     }
 
     private String usage(String cmd) {
-        String group = helpGroup(cmd);
-        if (!group.isEmpty()) {
-            List<String> configured = core.getService(MessageManager.class).getList("utilities.help." + group);
-            if (configured != null && !configured.isEmpty()
-                    && !configured.get(0).contains("Missing message list:")) {
-                return String.join("\n", configured);
-            }
-        }
         switch (cmd) {
             case "itemstack": return "§cUsage: /itemstack [amount]";
             case "itemrename": return "§cUsage: /itemrename <name>";
@@ -694,17 +645,6 @@ public final class UtilityCommand implements CoreCommand {
             case "sudo": return "§cUsage: /sudo <player> <command|message>";
             case "enchant": return "§cUsage: /enchant <enchantment> [level]";
             default: return "§cUsage: /" + cmd;
-        }
-    }
-
-    private String helpGroup(String command) {
-        switch (command) {
-            case "kill": case "killall": return "kill";
-            case "tp": case "tphere": case "back": case "top": return "teleport";
-            case "day": case "night": case "time": case "weather": return "world";
-            case "effect": case "god": case "heal": case "feed": return "player";
-            case "exp": case "enchant": case "repair": case "speed": return "admin";
-            default: return "";
         }
     }
 }

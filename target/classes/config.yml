@@ -20,6 +20,7 @@ modules:
   staffmode: true
   lunar-client: true
   statistic: true
+  clans: true
 
 # ==========================================
 #        LIGHTWEIGHT MODULE SETTINGS

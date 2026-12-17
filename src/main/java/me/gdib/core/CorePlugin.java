@@ -12,6 +12,7 @@ import me.gdib.core.modules.worlds.WorldsModule;
 import me.gdib.core.modules.staffmode.StaffModeModule;
 import me.gdib.core.modules.lunarclient.LunarClientModule;
 import me.gdib.core.modules.statistics.StatisticModule;
+import me.gdib.core.modules.clans.ClansModule;
 import me.gdib.core.utilities.UtilitiesManager;
 import me.gdib.core.common.command.CommandManager;
 import me.gdib.core.common.command.GdibInfoCommand;
@@ -88,6 +89,9 @@ public class CorePlugin extends JavaPlugin {
 
 		// Statistic registers its placeholders before TAB and Scoreboard initialize.
 		context.getModuleManager().registerModule(new StatisticModule());
+
+		// Clans owns clan identity and persistent clan aggregates.
+		context.getModuleManager().registerModule(new ClansModule());
 
 		// Existing module
 		context.getModuleManager().registerModule(new TabModule());

@@ -12,6 +12,7 @@ import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabCompleter;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
 import java.util.stream.Collectors;
 import org.bukkit.command.PluginCommand;
@@ -125,9 +126,13 @@ public final class CommandManager implements CommandExecutor, TabCompleter {
 			case SUCCESS:
 				return true;
 
-			case USAGE_ERROR:
-				sender.sendMessage(coreCommand.getUsage(context));
+			case USAGE_ERROR: {
+				String usage = normalizeUsage(coreCommand.getUsage(context));
+				Map<String, String> usageValues = new HashMap<>();
+				usageValues.put("usage", usage);
+				sender.sendMessage(messages.get("general.command-usage", usageValues));
 				return true;
+			}
 
 			case NO_PERMISSION:
 				sender.sendMessage(messages.get("general.no-permission"));
@@ -182,6 +187,13 @@ public final class CommandManager implements CommandExecutor, TabCompleter {
 		}
 
 		return name.toLowerCase(Locale.ROOT);
+	}
+
+	private String normalizeUsage(String usage) {
+		if (usage == null) return "";
+		String normalized = usage.replaceAll("(?i)§[0-9A-FK-OR]", "").trim();
+		normalized = normalized.replaceFirst("(?i)^usage:\\s*", "").trim();
+		return normalized;
 	}
 
 	private void ensureMainThread() {
