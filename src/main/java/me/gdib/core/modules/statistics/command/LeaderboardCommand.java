@@ -58,8 +58,10 @@ public final class LeaderboardCommand implements CoreCommand {
 		}
 		String type = context.getArgument(0).toLowerCase(Locale.ROOT).replace('_', '-');
 		if (!isAvailable(type)) {
-			sender.sendMessage(messages.get("statistic.errors.invalid-leaderboard-type",
-					java.util.Collections.singletonMap("type", type)));
+			Map<String, String> values = new HashMap<>();
+			values.put("type", type);
+			values.put("available", availableTypes());
+			sender.sendMessage(messages.get("general.invalid-leaderboard-type", values));
 			return CommandResult.SUCCESS;
 		}
 
@@ -118,6 +120,19 @@ public final class LeaderboardCommand implements CoreCommand {
 		default:
 			return false;
 		}
+	}
+
+	private String availableTypes() {
+		List<String> types = new java.util.ArrayList<>();
+		if (config.isKillsEnabled()) types.add("kills");
+		if (config.isDeathsEnabled()) types.add("deaths");
+		if (config.isAssistsEnabled()) types.add("assists");
+		if (config.isKillsEnabled() && config.isDeathsEnabled()) types.add("kdr");
+		if (config.isKillstreakEnabled()) types.add("killstreak");
+		if (config.isBestKillstreakEnabled()) types.add("best-killstreak");
+		types.add("level");
+		types.add("xp");
+		return String.join(", ", types);
 	}
 
 	private void sendHelp(CommandSender sender) {

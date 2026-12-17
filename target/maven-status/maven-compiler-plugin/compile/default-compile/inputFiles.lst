@@ -33,6 +33,7 @@ C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\kernel\Module
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\kernel\ModuleState.java
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\kernel\ServiceRegistry.java
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\clans\ClansModule.java
+C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\clans\command\ClanAdminCommand.java
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\clans\command\ClanCommand.java
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\clans\config\ClanRanksConfig.java
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\clans\config\ClansConfig.java

@@ -48,6 +48,8 @@ public final class ClanMember {
         this.rankId = rankId.trim().toLowerCase(java.util.Locale.ROOT);
     }
 
+    public void resetContributedPoints() { contributedPoints = 0.0; }
+
     public void addContributedPoints(double amount) {
         if (!Double.isFinite(amount))
             throw new IllegalArgumentException("Point contribution must be finite");

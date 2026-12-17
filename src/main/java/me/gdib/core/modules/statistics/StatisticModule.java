@@ -4,6 +4,7 @@ import java.util.Arrays;
 import org.bukkit.event.HandlerList;
 import org.bukkit.plugin.PluginManager;
 import me.gdib.core.common.config.ConfigManager;
+import me.gdib.core.common.config.CoreConfig;
 import me.gdib.core.common.message.MessageManager;
 import me.gdib.core.common.placeholder.PlaceholderManager;
 import me.gdib.core.common.storage.StorageManager;
@@ -60,7 +61,7 @@ public final class StatisticModule extends AbstractModule {
 		registerPlaceholders();
 
 		context.registerCommand(new StatsCommand(statsService, messages));
-		context.registerCommand(new StatsAdminCommand(statsService, messages));
+		context.registerCommand(new StatsAdminCommand(statsService, messages, context.getService(CoreConfig.class)));
 		context.registerCommand(new LeaderboardCommand(statsService, configuration, messages));
 
 		listener = new StatsListener(statsService);

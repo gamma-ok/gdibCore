@@ -88,7 +88,10 @@ public final class ClanRepository {
         for (UUID ally : clan.getAllies()) allies.add(ally.toString());
         yaml.set("allies", allies);
         java.util.List<String> allianceRequests = new java.util.ArrayList<>();
-        for (UUID target : clan.getOutgoingAllianceRequests()) allianceRequests.add(target.toString());
+        for (UUID target : clan.getOutgoingAllianceRequests()) {
+            allianceRequests.add(target.toString());
+            yaml.set("alliance-requests.created-at." + target, clan.getOutgoingAllianceRequestCreatedAt(target));
+        }
         yaml.set("alliance-requests.outgoing", allianceRequests);
         int invitationIndex = 0;
         for (ClanInvitation invitation : clan.getInvitations()) {
@@ -131,7 +134,11 @@ public final class ClanRepository {
             clan.addMember(member);
         }
         for (String rawAllyId : yaml.getStringList("allies")) clan.addAlly(UUID.fromString(rawAllyId));
-        for (String rawTargetId : yaml.getStringList("alliance-requests.outgoing")) clan.addOutgoingAllianceRequest(UUID.fromString(rawTargetId));
+        for (String rawTargetId : yaml.getStringList("alliance-requests.outgoing")) {
+            UUID targetId = UUID.fromString(rawTargetId);
+            clan.addOutgoingAllianceRequest(targetId,
+                    yaml.getLong("alliance-requests.created-at." + rawTargetId, 0L));
+        }
         ConfigurationSection invitations = yaml.getConfigurationSection("invitations");
         if (invitations != null) {
             for (String index : invitations.getKeys(false)) {

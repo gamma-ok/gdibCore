@@ -30,7 +30,6 @@ public final class ClansConfig {
     private final String clanChatFormat;
     private final String allyChatFormat;
     private final int invitationTimeoutSeconds;
-    private final int confirmationTimeoutSeconds;
     private final int rallyDurationSeconds;
     private final boolean protectMembers;
     private final boolean protectAllies;
@@ -77,7 +76,6 @@ public final class ClansConfig {
         clanChatFormat = requiredString(config, "chat.clan-format", "&3(Clan) {player}: &e{message}");
         allyChatFormat = requiredString(config, "chat.ally-format", "&9(Ally) &7({clan}) &9{player}: &e{message}");
         invitationTimeoutSeconds = positiveInt(config, "invitations.timeout-seconds", 60);
-        confirmationTimeoutSeconds = positiveInt(config, "confirmations.timeout-seconds", 10);
         rallyDurationSeconds = positiveInt(config, "rally.duration-seconds", 180);
         protectMembers = config.getBoolean("combat.protect-members", true);
         protectAllies = config.getBoolean("combat.protect-allies", true);
@@ -147,7 +145,6 @@ public final class ClansConfig {
     public String getClanChatFormat() { return clanChatFormat; }
     public String getAllyChatFormat() { return allyChatFormat; }
     public int getInvitationTimeoutSeconds() { return invitationTimeoutSeconds; }
-    public int getConfirmationTimeoutSeconds() { return confirmationTimeoutSeconds; }
     public int getRallyDurationSeconds() { return rallyDurationSeconds; }
     public boolean isProtectMembers() { return protectMembers; }
     public boolean isProtectAllies() { return protectAllies; }

@@ -88,10 +88,10 @@ public final class UtilityCommand implements CoreCommand {
                 default: return CommandResult.ERROR;
             }
         } catch (NumberFormatException ex) {
-            send(sender, "utilities.invalid-number");
+            send(sender, "general.invalid-number");
             return CommandResult.SUCCESS;
         } catch (IllegalArgumentException ex) {
-            send(sender, "utilities.invalid-argument");
+            send(sender, "general.invalid-argument");
             return CommandResult.SUCCESS;
         }
     }
@@ -150,7 +150,7 @@ public final class UtilityCommand implements CoreCommand {
     private CommandResult itemstack(CommandSender s, Player p, String[] a) {
         if (!self(s,p,"itemstack") || a.length>1) return a.length>1?CommandResult.USAGE_ERROR:CommandResult.SUCCESS;
         ItemStack item=p.getItemInHand();
-        if (item==null || item.getType()==Material.AIR) { send(s,"utilities.itemstack.nothing-in-hand"); return CommandResult.SUCCESS; }
+        if (item==null || item.getType()==Material.AIR) { send(s,"utilities.nothing-in-hand"); return CommandResult.SUCCESS; }
         int amount=a.length==0?64:Integer.parseInt(a[0]);
         if(amount<1 || amount>64){ send(s,"utilities.itemstack.invalid-amount"); return CommandResult.SUCCESS; }
         item.setAmount(amount); p.setItemInHand(item); send(s,"utilities.itemstack.success"); return CommandResult.SUCCESS;
@@ -160,7 +160,7 @@ public final class UtilityCommand implements CoreCommand {
         if(!self(s,p,"itemrename")) return CommandResult.SUCCESS;
         if(a.length==0) return CommandResult.USAGE_ERROR;
         ItemStack item=p.getItemInHand();
-        if(item==null || item.getType()==Material.AIR){send(s,"utilities.itemrename.nothing-in-hand");return CommandResult.SUCCESS;}
+        if(item==null || item.getType()==Material.AIR){send(s,"utilities.nothing-in-hand");return CommandResult.SUCCESS;}
         ItemMeta meta=item.getItemMeta();
         meta.setDisplayName(core.getService(TextFormatter.class).colorize(String.join(" ",a)));
         item.setItemMeta(meta); p.setItemInHand(item); send(s,"utilities.itemrename.renamed"); return CommandResult.SUCCESS;
@@ -298,7 +298,7 @@ public final class UtilityCommand implements CoreCommand {
         else { if (!perm(s, "hat.others")) return CommandResult.NO_PERMISSION; target = online(s, a[0]); if (target == null) return CommandResult.SUCCESS; }
         if (p == null) { send(s, "general.player-only"); return CommandResult.SUCCESS; }
         ItemStack hand = p.getItemInHand();
-        if (hand == null || hand.getType() == Material.AIR) { send(s, "utilities.hat.empty"); return CommandResult.SUCCESS; }
+        if (hand == null || hand.getType() == Material.AIR) { send(s, "utilities.nothing-in-hand"); return CommandResult.SUCCESS; }
         ItemStack old = target.getInventory().getHelmet();
         target.getInventory().setHelmet(hand.clone());
         p.setItemInHand(new ItemStack(Material.AIR));
@@ -320,9 +320,14 @@ public final class UtilityCommand implements CoreCommand {
         if(a.length==1){
             long now=System.currentTimeMillis();
             PendingClear pending=CLEAR_CONFIRM.get(senderKey);
+            if (pending != null && pending.expiresAt < now && pending.target.equals(target.getUniqueId())) {
+                send(s, "general.confirmation-expired");
+            }
             if(pending==null || pending.expiresAt<now || !pending.target.equals(target.getUniqueId())){
-                CLEAR_CONFIRM.put(senderKey,new PendingClear(target.getUniqueId(),now+10000L));
-                send(s,"utilities.clearinventory.confirm","player",target.getName());
+                int timeout = core.getService(me.gdib.core.common.config.CoreConfig.class).getConfirmationTimeoutSeconds();
+                CLEAR_CONFIRM.put(senderKey,new PendingClear(target.getUniqueId(),now+timeout*1000L));
+                send(s,"general.confirmation-required","seconds",String.valueOf(timeout),
+                        "action","clear " + target.getName() + "'s inventory and armor");
                 return CommandResult.SUCCESS;
             }
             CLEAR_CONFIRM.remove(senderKey);
@@ -455,7 +460,13 @@ public final class UtilityCommand implements CoreCommand {
     private CommandResult god(CommandSender s,Player p,String[] a) {
         if(a.length>1)return CommandResult.USAGE_ERROR;if(a.length==1){if(!perm(s,"god.others"))return CommandResult.NO_PERMISSION;p=online(s,a[0]);if(p==null)return CommandResult.SUCCESS;}
         else if(!self(s,p,"god"))return CommandResult.SUCCESS;
-        GodState.toggle(p);send(s,"utilities.god.changed","player",p.getName(),"state",GodState.isGod(p)?"enabled":"disabled");return CommandResult.SUCCESS;
+        GodState.toggle(p);
+        boolean enabled = GodState.isGod(p);
+        String state = enabled ? "enabled" : "disabled";
+        send(p, "utilities.god." + state);
+        if (a.length == 1)
+            send(s, "utilities.god." + state + "-other", "player", p.getName());
+        return CommandResult.SUCCESS;
     }
 
     private CommandResult effect(CommandSender s,Player p,String[] a) {
@@ -509,7 +520,7 @@ public final class UtilityCommand implements CoreCommand {
         if (!self(s,p,"enchant")) return CommandResult.SUCCESS;
         ItemStack item = p.getItemInHand();
         if (item == null || item.getType() == Material.AIR) {
-            send(s,"utilities.enchant.no-item");
+            send(s,"utilities.nothing-in-hand");
             return CommandResult.SUCCESS;
         }
 

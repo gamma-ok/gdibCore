@@ -6,6 +6,7 @@ import java.util.Map;
 import org.bukkit.configuration.file.FileConfiguration;
 
 import me.gdib.core.common.config.ConfigManager;
+import me.gdib.core.common.config.CoreConfig;
 import me.gdib.core.common.storage.StorageManager;
 import me.gdib.core.common.placeholder.PlaceholderManager;
 import org.bukkit.entity.Player;
@@ -20,6 +21,7 @@ import me.gdib.core.modules.clans.storage.ClanRepository;
 import me.gdib.core.modules.statistics.service.StatsService;
 import me.gdib.core.common.message.MessageManager;
 import me.gdib.core.modules.clans.command.ClanCommand;
+import me.gdib.core.modules.clans.command.ClanAdminCommand;
 import me.gdib.core.modules.clans.listener.ClanCombatProtectionListener;
 import org.bukkit.event.HandlerList;
 
@@ -30,6 +32,7 @@ public final class ClansModule extends AbstractModule {
     private ClanService clanService;
     private me.gdib.core.modules.clans.service.ClanRallyService rallyService;
     private ClanCommand clanCommand;
+    private ClanAdminCommand clanAdminCommand;
     private ClansConfig configuration;
     private ClanRanksConfig ranksConfiguration;
     private ConfigManager configManager;
@@ -63,9 +66,11 @@ public final class ClansModule extends AbstractModule {
         MessageManager messages = context.getService(MessageManager.class);
         chatListener = new me.gdib.core.modules.clans.listener.ClanChatListener(clanService, configuration, messages);
         context.getPlugin().getServer().getPluginManager().registerEvents(chatListener, context.getPlugin());
-        clanCommand = new ClanCommand(clanService, configuration, ranksConfiguration, messages, chatListener,
+        clanCommand = new ClanCommand(clanService, configuration, context.getService(CoreConfig.class), ranksConfiguration, messages, chatListener,
                 () -> context.getOptionalService(StatsService.class).orElse(null), rallyService);
         context.registerCommand(clanCommand);
+        clanAdminCommand = new ClanAdminCommand(clanService, ranksConfiguration, configuration, context.getService(CoreConfig.class), messages, chatListener, rallyService);
+        context.registerCommand(clanAdminCommand);
         combatProtectionListener = new ClanCombatProtectionListener(clanService, configuration, messages);
         context.getPlugin().getServer().getPluginManager().registerEvents(combatProtectionListener, context.getPlugin());
         progressionListener = new me.gdib.core.modules.clans.listener.ClanProgressionListener(clanService, configuration, messages);
@@ -136,6 +141,7 @@ public final class ClansModule extends AbstractModule {
         }
         unregisterPlaceholders();
         clanCommand = null;
+        clanAdminCommand = null;
         context.unregisterService(ClansConfig.class);
         configuration = null;
         ranksConfiguration = null;

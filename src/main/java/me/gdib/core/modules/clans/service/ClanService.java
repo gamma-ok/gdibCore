@@ -312,8 +312,15 @@ public final class ClanService {
         CompletableFuture<Void> result = new CompletableFuture<>();
         pendingWrites.add(result);
         CompletableFuture<?>[] saves = new CompletableFuture<?>[replacements.size() + 1];
-        for (int i = 0; i < replacements.size(); i++) saves[i] = repository.save(replacements.get(i));
-        saves[saves.length - 1] = CompletableFuture.completedFuture(null);
+        try {
+            for (int i = 0; i < replacements.size(); i++) saves[i] = repository.save(replacements.get(i));
+            saves[saves.length - 1] = CompletableFuture.completedFuture(null);
+        } catch (RuntimeException exception) {
+            pendingClanWrites.remove(clan.getUniqueId());
+            for (Clan other : affected) pendingClanWrites.remove(other.getUniqueId());
+            pendingWrites.remove(result);
+            throw exception;
+        }
         CompletableFuture.allOf(saves).thenCompose(ignored -> repository.delete(clan.getUniqueId()))
                 .whenComplete((ignored, error) -> runSync(() -> {
                     pendingClanWrites.remove(clan.getUniqueId());
@@ -420,7 +427,7 @@ public final class ClanService {
         if (source.getOutgoingAllianceRequests().contains(target.getUniqueId())) throw new IllegalStateException("alliance-request-pending");
         if (target.getOutgoingAllianceRequests().contains(source.getUniqueId()))
             throw new IllegalStateException("incoming-alliance-request");
-        Clan candidate = source.copy(); candidate.addOutgoingAllianceRequest(target.getUniqueId());
+        Clan candidate = source.copy(); candidate.addOutgoingAllianceRequest(target.getUniqueId(), System.currentTimeMillis());
         return persistReplacement(source, candidate, null, null);
     }
 
@@ -476,6 +483,167 @@ public final class ClanService {
         Clan sourceCopy = source.copy(); Clan targetCopy = target.copy();
         sourceCopy.removeAlly(target.getUniqueId()); targetCopy.removeAlly(source.getUniqueId());
         return persistPair(source, sourceCopy, target, targetCopy);
+    }
+
+    // Administrative operations intentionally bypass clan-rank permissions and member limits.
+    public CompletableFuture<Void> adminDeleteClan(String clanName) {
+        requireReady(); requireMainThread();
+        Clan clan = getClanByName(clanName).orElseThrow(() -> new IllegalStateException("clan-not-found"));
+        requireNoPending(clan.getUniqueId());
+        List<Clan> affected = new ArrayList<>();
+        List<Clan> replacements = new ArrayList<>();
+        for (Clan other : clans.values()) {
+            if (other.getUniqueId().equals(clan.getUniqueId())) continue;
+            boolean linked = other.getAllies().contains(clan.getUniqueId())
+                    || other.getOutgoingAllianceRequests().contains(clan.getUniqueId());
+            if (!linked) continue;
+            requireNoPending(other.getUniqueId());
+            Clan copy = other.copy();
+            copy.removeAlly(clan.getUniqueId());
+            copy.removeOutgoingAllianceRequest(clan.getUniqueId());
+            affected.add(other); replacements.add(copy);
+        }
+        pendingClanWrites.add(clan.getUniqueId());
+        for (Clan other : affected) pendingClanWrites.add(other.getUniqueId());
+        CompletableFuture<Void> result = new CompletableFuture<>(); pendingWrites.add(result);
+        CompletableFuture<?>[] saves = new CompletableFuture<?>[replacements.size() + 1];
+        try {
+            for (int i = 0; i < replacements.size(); i++) saves[i] = repository.save(replacements.get(i));
+            saves[saves.length - 1] = CompletableFuture.completedFuture(null);
+        } catch (RuntimeException exception) {
+            pendingClanWrites.remove(clan.getUniqueId());
+            for (Clan other : affected) pendingClanWrites.remove(other.getUniqueId());
+            pendingWrites.remove(result);
+            throw exception;
+        }
+        CompletableFuture.allOf(saves).thenCompose(ignored -> repository.delete(clan.getUniqueId()))
+                .whenComplete((ignored, error) -> runSync(() -> {
+                    pendingClanWrites.remove(clan.getUniqueId());
+                    for (Clan other : affected) pendingClanWrites.remove(other.getUniqueId());
+                    pendingWrites.remove(result);
+                    if (error != null) { result.completeExceptionally(error); return; }
+                    if (closed) { result.completeExceptionally(new IllegalStateException("clan-service-closed")); return; }
+                    clans.remove(clan.getUniqueId()); clansByName.remove(normalizeName(clan.getName()));
+                    for (UUID member : clan.getMembers().keySet()) clansByMember.remove(member);
+                    for (Clan replacement : replacements) clans.put(replacement.getUniqueId(), replacement);
+                    result.complete(null);
+                }, result));
+        return result;
+    }
+
+    public CompletableFuture<Void> adminAddMember(String clanName, UUID playerId, String playerName) {
+        requireReady(); requireMainThread();
+        Clan current = getClanByName(clanName).orElseThrow(() -> new IllegalStateException("clan-not-found"));
+        requireNoPending(current.getUniqueId());
+        if (clansByMember.containsKey(playerId) || pendingPlayers.contains(playerId))
+            throw new IllegalStateException("target-already-in-clan");
+        Clan candidate = current.copy();
+        candidate.addMember(new ClanMember(playerId, playerName, ranks.getDefaultRank().getId(),
+                System.currentTimeMillis(), 0.0, 0L, 0L));
+        pendingPlayers.add(playerId);
+        try {
+            return persistReplacement(current, candidate, () -> clansByMember.put(playerId, current.getUniqueId()), null)
+                    .whenComplete((ignored, error) -> pendingPlayers.remove(playerId));
+        } catch (RuntimeException exception) {
+            pendingPlayers.remove(playerId);
+            throw exception;
+        }
+    }
+
+    public CompletableFuture<Void> adminKickMember(String clanName, UUID playerId, boolean removeContribution) {
+        requireReady(); requireMainThread();
+        Clan current = getClanByName(clanName).orElseThrow(() -> new IllegalStateException("clan-not-found"));
+        requireNoPending(current.getUniqueId());
+        ClanMember target = current.getMember(playerId);
+        if (target == null) throw new IllegalStateException("not-member");
+        if (current.getLeaderId().equals(playerId))
+            throw new IllegalStateException("cannot-kick-leader");
+        Clan candidate = current.copy();
+        if (removeContribution) candidate.removeMemberContribution(playerId);
+        candidate.removeMember(playerId);
+        return persistReplacement(current, candidate, () -> clansByMember.remove(playerId), null);
+    }
+
+    public CompletableFuture<Void> adminSetRank(String clanName, UUID playerId, String rankId) {
+        requireReady(); requireMainThread();
+        ClanRank destination = ranks.getRank(rankId);
+        if (destination == null) throw new IllegalStateException("invalid-rank");
+        Clan current = getClanByName(clanName).orElseThrow(() -> new IllegalStateException("clan-not-found"));
+        requireNoPending(current.getUniqueId());
+        ClanMember target = current.getMember(playerId);
+        if (target == null) throw new IllegalStateException("not-member");
+        Clan candidate = current.copy();
+        if (destination.getId().equals(ranks.getLeaderRank().getId())) {
+            UUID oldLeader = candidate.getLeaderId();
+            if (!oldLeader.equals(playerId)) {
+                ClanRank formerLeaderRank = ranks.getRank("coleader");
+                candidate.getMember(oldLeader).setRankId(formerLeaderRank == null
+                        ? ranks.getDefaultRank().getId() : formerLeaderRank.getId());
+                candidate.getMember(playerId).setRankId(ranks.getLeaderRank().getId());
+                candidate.setLeaderId(playerId);
+            }
+        } else {
+            if (candidate.getLeaderId().equals(playerId))
+                throw new IllegalStateException("leader-rank-required");
+            candidate.getMember(playerId).setRankId(destination.getId());
+        }
+        return persistReplacement(current, candidate, null, null);
+    }
+
+    public CompletableFuture<Void> adminForceAlliance(String firstName, String secondName) {
+        requireReady(); requireMainThread();
+        Clan first = getClanByName(firstName).orElseThrow(() -> new IllegalStateException("clan-not-found"));
+        Clan second = getClanByName(secondName).orElseThrow(() -> new IllegalStateException("target-clan-not-found"));
+        if (first.getUniqueId().equals(second.getUniqueId())) throw new IllegalStateException("cannot-ally-self");
+        requireNoPending(first.getUniqueId()); requireNoPending(second.getUniqueId());
+        if (first.getAllies().contains(second.getUniqueId())) throw new IllegalStateException("already-allied");
+        Clan firstCopy = first.copy(); Clan secondCopy = second.copy();
+        firstCopy.removeOutgoingAllianceRequest(second.getUniqueId());
+        secondCopy.removeOutgoingAllianceRequest(first.getUniqueId());
+        firstCopy.addAlly(second.getUniqueId()); secondCopy.addAlly(first.getUniqueId());
+        return persistPair(first, firstCopy, second, secondCopy);
+    }
+
+    public CompletableFuture<Void> adminBreakAlliance(String firstName, String secondName) {
+        requireReady(); requireMainThread();
+        Clan first = getClanByName(firstName).orElseThrow(() -> new IllegalStateException("clan-not-found"));
+        Clan second = getClanByName(secondName).orElseThrow(() -> new IllegalStateException("target-clan-not-found"));
+        if (first.getUniqueId().equals(second.getUniqueId())) throw new IllegalStateException("cannot-ally-self");
+        requireNoPending(first.getUniqueId()); requireNoPending(second.getUniqueId());
+        boolean related = first.getAllies().contains(second.getUniqueId()) || second.getAllies().contains(first.getUniqueId())
+                || first.getOutgoingAllianceRequests().contains(second.getUniqueId())
+                || second.getOutgoingAllianceRequests().contains(first.getUniqueId());
+        if (!related) throw new IllegalStateException("not-allied");
+        Clan firstCopy = first.copy(); Clan secondCopy = second.copy();
+        firstCopy.removeAlly(second.getUniqueId()); secondCopy.removeAlly(first.getUniqueId());
+        firstCopy.removeOutgoingAllianceRequest(second.getUniqueId()); secondCopy.removeOutgoingAllianceRequest(first.getUniqueId());
+        return persistPair(first, firstCopy, second, secondCopy);
+    }
+
+    public CompletableFuture<Boolean> adminTogglePvp(String clanName) {
+        requireReady(); requireMainThread();
+        Clan current = getClanByName(clanName).orElseThrow(() -> new IllegalStateException("clan-not-found"));
+        requireNoPending(current.getUniqueId());
+        Clan candidate = current.copy(); candidate.setPvpEnabled(!current.isPvpEnabled());
+        boolean enabled = candidate.isPvpEnabled();
+        return persistReplacement(current, candidate, null, null).thenApply(ignored -> enabled);
+    }
+
+    public CompletableFuture<Void> adminUpdateStatistic(String clanName, String statistic, String action, double amount) {
+        requireReady(); requireMainThread();
+        Clan current = getClanByName(clanName).orElseThrow(() -> new IllegalStateException("clan-not-found"));
+        requireNoPending(current.getUniqueId());
+        Clan candidate = current.copy(); candidate.updateStatistic(statistic, action, amount);
+        return persistReplacement(current, candidate, null, null);
+    }
+
+    public CompletableFuture<Void> adminResetStatistics(String clanName, String statistic) {
+        requireReady(); requireMainThread();
+        Clan current = getClanByName(clanName).orElseThrow(() -> new IllegalStateException("clan-not-found"));
+        requireNoPending(current.getUniqueId());
+        Clan candidate = current.copy();
+        if (statistic == null) candidate.resetStatistics(); else candidate.resetStatistic(statistic);
+        return persistReplacement(current, candidate, null, null);
     }
 
     private CompletableFuture<Void> persistPair(Clan first, Clan firstCopy, Clan second, Clan secondCopy) {

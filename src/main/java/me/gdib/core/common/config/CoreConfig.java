@@ -14,6 +14,31 @@ public final class CoreConfig {
 		this.configManager = Objects.requireNonNull(configManager, "ConfigManager cannot be null");
 
 		load();
+		migrateConfirmationTimeout();
+	}
+
+	private void migrateConfirmationTimeout() {
+		final String globalPath = "confirmations.timeout-seconds";
+		final String legacyFile = "modules/clans/config.yml";
+		final String legacyPath = "confirmations.timeout-seconds";
+		FileConfiguration legacy = configManager.loadConfig(legacyFile);
+
+		if (!configManager.containsExplicit("config.yml", globalPath)
+				&& configManager.containsExplicit(legacyFile, legacyPath)) {
+			int legacyValue = legacy.getInt(legacyPath, 10);
+			configuration.set(globalPath, legacyValue > 0 ? legacyValue : 10);
+			configManager.saveConfig("config.yml");
+		}
+
+		if (legacy.contains("confirmations")) {
+			legacy.set("confirmations", null);
+			configManager.saveConfig(legacyFile);
+		}
+	}
+
+	public int getConfirmationTimeoutSeconds() {
+		int timeout = configuration.getInt("confirmations.timeout-seconds", 10);
+		return timeout > 0 ? timeout : 10;
 	}
 
 	public void load() {

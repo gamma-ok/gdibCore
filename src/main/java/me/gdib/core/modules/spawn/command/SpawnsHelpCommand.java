@@ -34,8 +34,8 @@ public final class SpawnsHelpCommand implements CoreCommand {
 
     @Override
     public CommandResult execute(CommandContext context) {
-        if (context.getArgumentCount() != 0) return CommandResult.USAGE_ERROR;
-
+        // /spawns is a help endpoint: unexpected arguments should not produce
+        // a generic usage error; show the available commands instead.
         CommandSender sender = context.getSender();
         boolean canSetSpawn = sender.hasPermission("gdib.command.setspawn");
         boolean canSetExit = sender.hasPermission("gdib.command.setexit");

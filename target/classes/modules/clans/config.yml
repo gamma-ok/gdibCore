@@ -35,8 +35,6 @@ chat:
 invitations:
   timeout-seconds: 60
 
-confirmations:
-  timeout-seconds: 10
 
 rally:
   duration-seconds: 180

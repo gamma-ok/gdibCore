@@ -53,8 +53,9 @@ commands:
     description: Set the custom exit destination for the Nether or End.
     usage: /setexit <nether|end>
   cooldown:
-    description: Reset a player's action cooldown.
+    description: Reset or inspect a player's action cooldowns.
     usage: /cooldown reset <action|all> [player] | /cooldown check [player]
+    aliases: [cooldowns]
   buildmode:
     description: Toggle BuildMode for yourself or another player.
     usage: /buildmode [player]
@@ -76,7 +77,7 @@ commands:
     usage: /socialspy
   vanish:
     description: Toggle vanish.
-    usage: /vanish
+    usage: /vanish [player]
     aliases: [v]
   freeze:
     description: Freeze or unfreeze a player.
@@ -102,7 +103,10 @@ commands:
   clan:
     description: Manage your clan, members, alliances and chat.
     usage: /clan <create|rename|tag|invite|accept|leave|ally|chat|pvp|info|stats|top|list|help>
-    aliases: [clans, c]
+    aliases: [clans]
+  clanadmin:
+    description: Administrate clans, members, relations and statistics.
+    usage: /clanadmin help [page]
   itemstack:
     description: Complete the held item stack.
     usage: /itemstack [amount]
@@ -213,6 +217,12 @@ commands:
     description: Enchant the held item.
     usage: /enchant <enchantment> [level]
 permissions:
+  gdib.command.clan:
+    description: Allows using the clan command and its subcommands.
+    default: op
+  gdib.command.clanadmin:
+    description: Allows full administrative control over clans.
+    default: op
   gdib.command.gamemode:
     description: Allows changing your own game mode.
     default: op
@@ -459,6 +469,9 @@ permissions:
     default: op
   gdib.command.vanish:
     description: Allows toggling vanish.
+    default: op
+  gdib.command.vanish.others:
+    description: Allows toggling vanish for other players.
     default: op
   gdib.command.randomtp:
     description: Allows random teleport.

@@ -20,6 +20,7 @@ public final class Clan {
     private final Map<UUID, ClanMember> members;
     private final Set<UUID> allies;
     private final Set<UUID> outgoingAllianceRequests;
+    private final Map<UUID, Long> outgoingAllianceRequestCreatedAt;
     private final List<ClanInvitation> invitations;
     private double points;
     private long totalXp;
@@ -54,6 +55,7 @@ public final class Clan {
         this.members = new LinkedHashMap<>();
         this.allies = new LinkedHashSet<>();
         this.outgoingAllianceRequests = new LinkedHashSet<>();
+        this.outgoingAllianceRequestCreatedAt = new LinkedHashMap<>();
         this.invitations = new ArrayList<>();
     }
 
@@ -73,8 +75,23 @@ public final class Clan {
     public Map<UUID, ClanMember> getMembers() { return Collections.unmodifiableMap(members); }
     public Set<UUID> getAllies() { return Collections.unmodifiableSet(allies); }
     public Set<UUID> getOutgoingAllianceRequests() { return Collections.unmodifiableSet(outgoingAllianceRequests); }
-    public void addOutgoingAllianceRequest(UUID clanId) { if (clanId == null || uniqueId.equals(clanId)) throw new IllegalArgumentException("Invalid alliance target"); outgoingAllianceRequests.add(clanId); }
-    public void removeOutgoingAllianceRequest(UUID clanId) { outgoingAllianceRequests.remove(clanId); }
+    public long getOutgoingAllianceRequestCreatedAt(UUID clanId) {
+        Long createdAt = outgoingAllianceRequestCreatedAt.get(clanId);
+        return createdAt == null ? 0L : createdAt.longValue();
+    }
+    public void addOutgoingAllianceRequest(UUID clanId) {
+        addOutgoingAllianceRequest(clanId, 0L);
+    }
+    public void addOutgoingAllianceRequest(UUID clanId, long createdAt) {
+        if (clanId == null || uniqueId.equals(clanId) || createdAt < 0L)
+            throw new IllegalArgumentException("Invalid alliance target or timestamp");
+        outgoingAllianceRequests.add(clanId);
+        outgoingAllianceRequestCreatedAt.put(clanId, createdAt);
+    }
+    public void removeOutgoingAllianceRequest(UUID clanId) {
+        outgoingAllianceRequests.remove(clanId);
+        outgoingAllianceRequestCreatedAt.remove(clanId);
+    }
     public List<ClanInvitation> getInvitations() { return Collections.unmodifiableList(invitations); }
     public int getMemberCount() { return members.size(); }
 
@@ -137,6 +154,80 @@ public final class Clan {
     public void removeAlly(UUID clanId) { allies.remove(clanId); }
 
     public void setPvpEnabled(boolean enabled) { pvpEnabled = enabled; }
+
+    public void setPoints(double value) {
+        if (!Double.isFinite(value)) throw new IllegalArgumentException("Clan points must be finite");
+        points = value;
+    }
+
+    public void setKills(long value) { if (value < 0L) throw new IllegalArgumentException("Kills cannot be negative"); kills = value; }
+    public void setDeaths(long value) { if (value < 0L) throw new IllegalArgumentException("Deaths cannot be negative"); deaths = value; }
+    public void setKothCaptures(long value) { if (value < 0L) throw new IllegalArgumentException("KOTH captures cannot be negative"); kothCaptures = value; }
+
+    public void setExperience(long total, long progress, int newLevel) {
+        if (total < 0L || progress < 0L || newLevel < 1) throw new IllegalArgumentException("Invalid clan progression values");
+        totalXp = total;
+        levelXp = progress;
+        level = newLevel;
+    }
+
+    public void resetStatistics() {
+        for (ClanMember member : members.values()) member.resetContributedPoints();
+        kills = 0L;
+        deaths = 0L;
+        kothCaptures = 0L;
+        points = 0.0;
+        totalXp = 0L;
+        levelXp = 0L;
+        level = 1;
+    }
+
+    public void resetStatistic(String statistic) {
+        switch (statistic.toLowerCase(java.util.Locale.ROOT)) {
+        case "kills": setKills(0L); break;
+        case "deaths": setDeaths(0L); break;
+        case "koths": case "koth": case "koth-captures": setKothCaptures(0L); break;
+        case "points":
+            setPoints(0.0);
+            for (ClanMember member : members.values()) member.resetContributedPoints();
+            break;
+        case "xp": case "total-xp": setExperience(0L, 0L, 1); break;
+        case "level": setExperience(totalXp, 0L, 1); break;
+        default: throw new IllegalArgumentException("invalid-stat");
+        }
+    }
+
+    public void updateStatistic(String statistic, String action, double amount) {
+        String stat = statistic.toLowerCase(java.util.Locale.ROOT);
+        String operation = action.toLowerCase(java.util.Locale.ROOT);
+        if (!Double.isFinite(amount) || amount < 0.0) throw new IllegalArgumentException("invalid-number");
+        switch (stat) {
+        case "points": {
+            double value = "set".equals(operation) ? amount : ("add".equals(operation) ? points + amount : points - amount);
+            setPoints(value);
+            break;
+        }
+        case "kills": case "deaths": case "koths": case "koth": case "koth-captures": case "xp": case "total-xp": case "level": {
+            if (amount != Math.rint(amount) || amount > Long.MAX_VALUE) throw new IllegalArgumentException("invalid-number");
+            long value = (long) amount;
+            long current;
+            if ("kills".equals(stat)) current = kills;
+            else if ("deaths".equals(stat)) current = deaths;
+            else if ("koths".equals(stat) || "koth".equals(stat) || "koth-captures".equals(stat)) current = kothCaptures;
+            else if ("level".equals(stat)) current = level;
+            else current = totalXp;
+            long result = "set".equals(operation) ? value : ("add".equals(operation) ? Math.addExact(current, value) : current - value);
+            if (result < 0L) throw new IllegalArgumentException("invalid-number");
+            if ("kills".equals(stat)) setKills(result);
+            else if ("deaths".equals(stat)) setDeaths(result);
+            else if ("koths".equals(stat) || "koth".equals(stat) || "koth-captures".equals(stat)) setKothCaptures(result);
+            else if ("level".equals(stat)) setExperience(totalXp, 0L, Math.toIntExact(Math.max(1L, result)));
+            else setExperience(result, 0L, level);
+            break;
+        }
+        default: throw new IllegalArgumentException("invalid-stat");
+        }
+    }
 
     public void applyPoints(UUID contributorId, double amount) {
         if (!Double.isFinite(amount))
@@ -215,7 +306,7 @@ public final class Clan {
                     member.getJoinedAt(), member.getContributedPoints(), member.getKills(), member.getBestKillstreak()));
         }
         for (UUID ally : allies) copy.addAlly(ally);
-        for (UUID request : outgoingAllianceRequests) copy.addOutgoingAllianceRequest(request);
+        for (UUID request : outgoingAllianceRequests) copy.addOutgoingAllianceRequest(request, getOutgoingAllianceRequestCreatedAt(request));
         for (ClanInvitation invitation : invitations) {
             copy.addInvitation(new ClanInvitation(invitation.getId(), invitation.getClanId(), invitation.getInviterId(),
                     invitation.getInviterName(), invitation.getInviteeId(), invitation.getInviteeName(),

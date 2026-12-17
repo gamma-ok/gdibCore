@@ -7,6 +7,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import me.gdib.core.common.command.CommandContext;
+import me.gdib.core.common.config.CoreConfig;
 import me.gdib.core.common.command.CommandResult;
 import me.gdib.core.common.command.CoreCommand;
 import me.gdib.core.common.message.MessageManager;
@@ -18,14 +19,15 @@ import me.gdib.core.modules.statistics.service.StatsService;
  * resets.
  */
 public final class StatsAdminCommand implements CoreCommand {
-	private static final long CONFIRM_WINDOW_NANOS = 10_000_000_000L;
 	private final StatsService stats;
 	private final MessageManager messages;
+	private final CoreConfig coreConfig;
 	private final Map<String, PendingConfirmation> confirmations = new HashMap<>();
 
-	public StatsAdminCommand(StatsService stats, MessageManager messages) {
+	public StatsAdminCommand(StatsService stats, MessageManager messages, CoreConfig coreConfig) {
 		this.stats = stats;
 		this.messages = messages;
+		this.coreConfig = coreConfig;
 	}
 
 	@Override
@@ -94,7 +96,7 @@ public final class StatsAdminCommand implements CoreCommand {
 		}
 
 		String fingerprint = "reset:" + target.getUniqueId();
-		if (!confirm(context.getSender(), fingerprint))
+		if (!confirm(context.getSender(), fingerprint, "reset all statistics of " + target.getName()))
 			return CommandResult.SUCCESS;
 		stats.resetAll(target);
 		confirmations.remove(senderKey(context.getSender()));
@@ -122,11 +124,11 @@ public final class StatsAdminCommand implements CoreCommand {
 			if (amount < 0)
 				throw new NumberFormatException();
 		} catch (NumberFormatException exception) {
-			senderMessage(context.getSender(), "statistic.errors.invalid-number", "value", context.getArgument(3));
+			senderMessage(context.getSender(), "general.invalid-number", "value", context.getArgument(3));
 			return CommandResult.SUCCESS;
 		}
 		if ("level".equals(stat) && "set".equals(action) && amount < 1) {
-			senderMessage(context.getSender(), "statistic.errors.invalid-number", "value", context.getArgument(3));
+			senderMessage(context.getSender(), "general.invalid-number", "value", context.getArgument(3));
 			return CommandResult.SUCCESS;
 		}
 
@@ -159,17 +161,22 @@ public final class StatsAdminCommand implements CoreCommand {
 		return CommandResult.SUCCESS;
 	}
 
-	private boolean confirm(CommandSender sender, String fingerprint) {
+	private boolean confirm(CommandSender sender, String fingerprint, String action) {
 		String key = senderKey(sender);
 		long now = System.nanoTime();
 		PendingConfirmation pending = confirmations.get(key);
 		if (pending != null && pending.fingerprint.equals(fingerprint) && now <= pending.expiresAt) {
 			return true;
 		}
-		confirmations.put(key, new PendingConfirmation(fingerprint, now + CONFIRM_WINDOW_NANOS));
+		if (pending != null && now > pending.expiresAt) {
+			confirmations.remove(key);
+			sender.sendMessage(messages.get("general.confirmation-expired"));
+		}
+		confirmations.put(key, new PendingConfirmation(fingerprint,
+				now + java.util.concurrent.TimeUnit.SECONDS.toNanos(coreConfig.getConfirmationTimeoutSeconds())));
 		Map<String, String> placeholders = new HashMap<>();
-		placeholders.put("seconds", "10");
-		placeholders.put("action", "statistics admin operation");
+		placeholders.put("seconds", String.valueOf(coreConfig.getConfirmationTimeoutSeconds()));
+		placeholders.put("action", action);
 		sender.sendMessage(messages.get("general.confirmation-required", placeholders));
 		return false;
 	}

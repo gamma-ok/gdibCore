@@ -48,6 +48,7 @@ me\gdib\core\modules\staffmode\listener\StaffModeInteractionListener.class
 me\gdib\core\modules\tab\layout\listener\TabLayoutListener.class
 me\gdib\core\modules\tab\animation\TabPlaceholderResolver.class
 me\gdib\core\modules\staffmode\service\StaffSocialSpyService.class
+me\gdib\core\modules\clans\command\ClanAdminCommand$PendingConfirmation.class
 me\gdib\core\modules\clans\service\ClanService.class
 me\gdib\core\modules\scoreboard\config\ScoreboardConfig$Animation.class
 me\gdib\core\modules\staffmode\service\StaffFreezeService.class
@@ -73,6 +74,7 @@ me\gdib\core\modules\statistics\model\PlayerStats.class
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabPacketAdapter.class
 me\gdib\core\modules\lunarclient\nametag\LunarNametagUpdater.class
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabLayoutTeamSynchronizer$DesiredTeam.class
+me\gdib\core\modules\clans\command\ClanAdminCommand.class
 me\gdib\core\modules\tab\headerfooter\HeaderFooterManager.class
 me\gdib\core\modules\combat\log\CombatLoggerEquipmentSynchronizer.class
 me\gdib\core\modules\tab\layout\TabLayoutBuilder.class
@@ -109,6 +111,7 @@ me\gdib\core\modules\tab\belowname\config\BelowNameObjectiveConfig.class
 me\gdib\core\CorePlugin.class
 me\gdib\core\modules\statistics\command\StatsCommand.class
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabDisplayNameFactory.class
+me\gdib\core\modules\clans\command\ClanCommand$PendingRequestChoice.class
 me\gdib\core\modules\worlds\service\WorldsService.class
 me\gdib\core\modules\staffmode\service\StaffInspectManager.class
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabTeamManager.class

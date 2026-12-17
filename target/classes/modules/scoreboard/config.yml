@@ -37,7 +37,7 @@ footer-animation:
   enabled: true
   interval: 7.5
   lines:
-    - "&7&omc.gdib.me"
+    - "&b&omc.gdib.me"
     - "&9&odsc.gg/gdib"
     - "&a&ostore.gdib.me"
 

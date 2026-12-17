@@ -6,6 +6,10 @@
 settings:
   date-format: "dd MMM yyyy hh:mma"
 
+# Shared confirmation window for destructive or sensitive commands.
+confirmations:
+  timeout-seconds: 10
+
 # ==========================================
 #                  MODULES
 # ==========================================
