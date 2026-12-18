@@ -29,6 +29,8 @@ public final class UtilitiesPlaceholderExpansion extends PlaceholderExpansion {
 	 */
 	private static final Pattern LEGACY_STATISTICS_LEADERBOARD_PATTERN = Pattern
 			.compile("top_(kills|deaths|assists|kdr|killstreak|best-killstreak|level|xp)_([1-9]|10)_(name|value)");
+	private static final Pattern PLAYTIME_LEADERBOARD_PATTERN = Pattern
+			.compile("top_playtime_([1-9]|10)_(name|value)");
 	private static final Pattern ECONOMY_LEADERBOARD_PATTERN = Pattern
 			.compile("top_economy_balance_([1-9]|10)_(name|value)");
 	private static final Pattern ECONOMY_SHORT_LEADERBOARD_PATTERN = Pattern
@@ -79,6 +81,15 @@ public final class UtilitiesPlaceholderExpansion extends PlaceholderExpansion {
 				return "0s";
 			PlaytimeService playtime = core.getOptionalService(PlaytimeService.class).orElse(null);
 			return playtime == null || !playtime.isReady() ? "0s" : playtime.getFormattedPlaytime(player.getUniqueId());
+		}
+
+		Matcher playtimeTop = PLAYTIME_LEADERBOARD_PATTERN.matcher(params.toLowerCase(java.util.Locale.ROOT));
+		if (playtimeTop.matches()) {
+			PlaytimeService playtime = core.getOptionalService(PlaytimeService.class).orElse(null);
+			if (playtime == null || !playtime.isReady())
+				return "name".equals(playtimeTop.group(2)) ? "---" : "0s";
+			return playtime.getLeaderboardPlaceholder(Integer.parseInt(playtimeTop.group(1)),
+					playtimeTop.group(2));
 		}
 
 		if ("nickname".equalsIgnoreCase(params)) {

@@ -1,6 +1,9 @@
 package me.gdib.core.utilities.service;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.List;
 import java.util.LinkedHashMap;
 import java.util.HashMap;
 import java.util.Map;
@@ -24,6 +27,9 @@ public final class PlaytimeService {
 	private final Map<UUID, Long> sessionStartedAt = new HashMap<>();
 	private final Map<UUID, Long> pendingSeconds = new HashMap<>();
 	private final Map<UUID, String> pendingNames = new HashMap<>();
+	private List<LeaderboardEntry> leaderboardCache = Collections.emptyList();
+	private long leaderboardCacheAt;
+	private static final long LEADERBOARD_CACHE_MILLIS = 1000L;
 	private final CompletableFuture<Void> initialization = new CompletableFuture<>();
 	private CompletableFuture<Map<UUID, PlaytimeRecord>> initialLoad;
 	private boolean ready;
@@ -70,6 +76,7 @@ public final class PlaytimeService {
 					}
 					records.clear();
 					records.putAll(loaded);
+					invalidateLeaderboardCache();
 					for (Map.Entry<UUID, String> entry : pendingNames.entrySet()) {
 						PlaytimeRecord record = records.computeIfAbsent(entry.getKey(),
 								id -> new PlaytimeRecord(id, entry.getValue(), 0L));
@@ -111,6 +118,7 @@ public final class PlaytimeService {
 					id -> new PlaytimeRecord(id, player.getName(), 0L));
 			record.setName(player.getName());
 			pendingNames.remove(player.getUniqueId());
+			invalidateLeaderboardCache();
 			persist(record);
 		}
 	}
@@ -127,6 +135,7 @@ public final class PlaytimeService {
 						key -> new PlaytimeRecord(key, player.getName(), 0L));
 				record.setName(player.getName());
 				record.addSeconds(elapsed);
+				invalidateLeaderboardCache();
 				persist(record);
 			} else if (elapsed > 0L) {
 				pendingSeconds.merge(id, elapsed, PlaytimeService::safeAdd);
@@ -148,6 +157,61 @@ public final class PlaytimeService {
 
 	public String getFormattedPlaytime(UUID id) {
 		return format(getSeconds(id));
+	}
+
+	/**
+	 * Returns one position from the global playtime leaderboard. Active sessions
+	 * are included, and the cached snapshot is refreshed at most once per second.
+	 */
+	public String getLeaderboardPlaceholder(int position, String field) {
+		if (!isReady() || position < 1 || position > 10)
+			return "name".equals(field) ? "---" : "0s";
+
+		List<LeaderboardEntry> leaderboard = getLeaderboardSnapshot();
+		if (position > leaderboard.size())
+			return "name".equals(field) ? "---" : "0s";
+
+		LeaderboardEntry entry = leaderboard.get(position - 1);
+		if ("name".equals(field))
+			return entry.name;
+		if ("value".equals(field))
+			return format(entry.seconds);
+		return "0s";
+	}
+
+	private synchronized List<LeaderboardEntry> getLeaderboardSnapshot() {
+		long now = System.currentTimeMillis();
+		if (now - leaderboardCacheAt < LEADERBOARD_CACHE_MILLIS)
+			return leaderboardCache;
+
+		List<LeaderboardEntry> snapshot = new ArrayList<>();
+		for (PlaytimeRecord record : records.values()) {
+			long seconds = getSeconds(record.getUniqueId());
+			if (seconds > 0L)
+				snapshot.add(new LeaderboardEntry(record.getUniqueId(), record.getName(), seconds));
+		}
+		snapshot.sort(Comparator.comparingLong((LeaderboardEntry entry) -> entry.seconds).reversed()
+				.thenComparing(entry -> entry.name, String.CASE_INSENSITIVE_ORDER)
+				.thenComparing(entry -> entry.uniqueId.toString()));
+		leaderboardCache = Collections.unmodifiableList(snapshot);
+		leaderboardCacheAt = now;
+		return leaderboardCache;
+	}
+
+	private synchronized void invalidateLeaderboardCache() {
+		leaderboardCacheAt = 0L;
+	}
+
+	private static final class LeaderboardEntry {
+		private final UUID uniqueId;
+		private final String name;
+		private final long seconds;
+
+		private LeaderboardEntry(UUID uniqueId, String name, long seconds) {
+			this.uniqueId = uniqueId;
+			this.name = name == null || name.isEmpty() ? "Unknown" : name;
+			this.seconds = seconds;
+		}
 	}
 
 	public UUID findPlayerIdByName(String name) {

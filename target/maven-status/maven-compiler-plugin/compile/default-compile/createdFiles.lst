@@ -330,6 +330,7 @@ me\gdib\core\modules\statistics\model\LevelProgress.class
 me\gdib\core\modules\chat\command\ChatSpyCommand.class
 me\gdib\core\modules\spawn\config\SpawnConfig.class
 me\gdib\core\modules\combat\log\CombatLogSessionManager.class
+me\gdib\core\utilities\service\PlaytimeService$LeaderboardEntry.class
 me\gdib\core\modules\staffmode\command\FreezeCommand.class
 me\gdib\core\modules\tab\packet\TabLayoutPacketAdapter.class
 me\gdib\core\modules\spawn\service\SpawnService.class
