@@ -33,6 +33,7 @@ modules:
   lunar-client: true
   statistics: true
   clans: true
+  chat: true
 
 # ==========================================
 #        LIGHTWEIGHT MODULE SETTINGS

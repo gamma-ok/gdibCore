@@ -10,6 +10,7 @@ import me.gdib.core.common.config.CoreConfig;
 import me.gdib.core.common.storage.StorageManager;
 import me.gdib.core.economy.EconomyService;
 import me.gdib.core.common.placeholder.PlaceholderManager;
+import me.gdib.core.common.text.PlayerTextFormatService;
 import org.bukkit.entity.Player;
 import me.gdib.core.kernel.AbstractModule;
 import me.gdib.core.kernel.ModuleContext;
@@ -66,7 +67,8 @@ public final class ClansModule extends AbstractModule {
 		rallyService = new me.gdib.core.modules.clans.service.ClanRallyService(context.getPlugin());
 		context.registerService(me.gdib.core.modules.clans.service.ClanRallyService.class, rallyService);
 		MessageManager messages = context.getService(MessageManager.class);
-		chatListener = new me.gdib.core.modules.clans.listener.ClanChatListener(clanService, configuration, messages);
+		chatListener = new me.gdib.core.modules.clans.listener.ClanChatListener(clanService, configuration, messages,
+                context.getService(PlayerTextFormatService.class));
 		context.getPlugin().getServer().getPluginManager().registerEvents(chatListener, context.getPlugin());
 		clanCommand = new ClanCommand(clanService, context.getService(EconomyService.class), configuration,
 				context.getService(CoreConfig.class), ranksConfiguration, messages, chatListener,
@@ -160,22 +162,31 @@ public final class ClansModule extends AbstractModule {
 	}
 
 	private void registerPlaceholders() {
-		registerPlaceholder("gdib_clans_name", player -> {
+		// Canonical singular identifiers.
+		registerPlaceholder("gdib_clan_name", player -> {
 			Clan clan = clanFor(player);
-			return clan == null ? "" : clan.getName();
+			return clan == null ? "&cNone" : clan.getName();
 		});
-		registerPlaceholder("gdib_clans_tag", player -> {
+		registerPlaceholder("gdib_clan_tag", player -> {
 			Clan clan = clanFor(player);
-			return clan == null || clan.getTag() == null ? "" : clan.getTag();
+			return clan == null || clan.getTag() == null || clan.getTag().trim().isEmpty()
+					? "&cNone" : clan.getTag();
 		});
-		registerPlaceholder("gdib_clans_display", player -> {
+		registerPlaceholder("gdib_clan_display", player -> {
 			Clan clan = clanFor(player);
 			if (clan == null)
 				return "&cNone";
-			String identity = clan.getTag() == null || clan.getTag().trim().isEmpty() ? clan.getName() : clan.getTag();
-			String color = configuration.getClanDisplayColor();
-			return configuration.isClanDisplayBrackets() ? color + "[" + identity + color + "]" : color + identity;
+			return clan.getTag() == null || clan.getTag().trim().isEmpty() ? clan.getName() : clan.getTag();
 		});
+
+		// Backwards-compatible aliases for layouts that used the previous plural keys.
+		registerPlaceholder("gdib_clans_name", player -> placeholderValue(player, "gdib_clan_name"));
+		registerPlaceholder("gdib_clans_tag", player -> placeholderValue(player, "gdib_clan_tag"));
+		registerPlaceholder("gdib_clans_display", player -> placeholderValue(player, "gdib_clan_display"));
+	}
+
+	private String placeholderValue(Player player, String key) {
+		return placeholders.parse(player, "%" + key + "%");
 	}
 
 	private Clan clanFor(Player player) {

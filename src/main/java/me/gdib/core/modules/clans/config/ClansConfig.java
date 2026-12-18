@@ -33,8 +33,6 @@ public final class ClansConfig {
 	private final int rallyDurationSeconds;
 	private final boolean protectMembers;
 	private final boolean protectAllies;
-	private final String clanDisplayColor;
-	private final boolean clanDisplayBrackets;
 	private final boolean memberTooltipEnabled;
 	private final String memberOnlineColor;
 	private final String memberOfflineColor;
@@ -79,8 +77,6 @@ public final class ClansConfig {
 		rallyDurationSeconds = positiveInt(config, "rally.duration-seconds", 180);
 		protectMembers = config.getBoolean("combat.protect-members", true);
 		protectAllies = config.getBoolean("combat.protect-allies", true);
-		clanDisplayColor = Objects.requireNonNull(config.getString("placeholders.clan-display.color", "&7"));
-		clanDisplayBrackets = config.getBoolean("placeholders.clan-display.brackets.enabled", true);
 		memberTooltipEnabled = config.getBoolean("information.member-list.tooltip-enabled", true);
 		memberOnlineColor = Objects.requireNonNull(config.getString("information.member-list.online-color", "&a"));
 		memberOfflineColor = Objects.requireNonNull(config.getString("information.member-list.offline-color", "&7"));
@@ -228,14 +224,6 @@ public final class ClansConfig {
 
 	public boolean isProtectAllies() {
 		return protectAllies;
-	}
-
-	public String getClanDisplayColor() {
-		return clanDisplayColor;
-	}
-
-	public boolean isClanDisplayBrackets() {
-		return clanDisplayBrackets;
 	}
 
 	public boolean isMemberTooltipEnabled() {

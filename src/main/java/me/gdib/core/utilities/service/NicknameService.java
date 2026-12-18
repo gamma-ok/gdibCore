@@ -82,7 +82,7 @@ public final class NicknameService {
 
 		// Color and formatting codes are metadata; only the visible nickname is
 		// validated.
-		String visible = rawNickname.replaceAll("(?i)&[0-9A-FK-OR]", "");
+		String visible = rawNickname.replaceAll("(?i)(?:&|§)[0-9A-FK-OR]", "");
 		if (visible.trim().isEmpty())
 			return "empty";
 		if (visible.matches(".*\\s+.*"))

@@ -1,12 +1,8 @@
-# ==========================================
-#          LUNAR CLIENT WAYPOINTS
-# ==========================================
-
 waypoints:
   spawn-world:
     enabled: true
     name: "Spawn"
-    color: "#00FF00"
+    color: "#55FF55"
     beam: true
     waypoint: true
     show-distance: true
@@ -33,7 +29,7 @@ waypoints:
   exit-nether:
     enabled: true
     name: "Nether Exit"
-    color: "#55FFFF"
+    color: "#FF9999"
     beam: true
     waypoint: true
     show-distance: true
@@ -42,7 +38,7 @@ waypoints:
   exit-end:
     enabled: true
     name: "End Exit"
-    color: "#FFFF55"
+    color: "#D9A6FF"
     beam: true
     waypoint: true
     show-distance: true
@@ -51,7 +47,7 @@ waypoints:
   koth:
     enabled: true
     name: "<name> KOTH"
-    color: "#00FFFF"
+    color: "#FFAA00"
     beam: true
     waypoint: true
     show-distance: true
@@ -60,7 +56,7 @@ waypoints:
   clan-rally:
     enabled: true
     name: "<player>'s rally"
-    color: "#FFAA00"
+    color: "#55FFFF"
     beam: true
     waypoint: true
     show-distance: true

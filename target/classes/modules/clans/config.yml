@@ -35,19 +35,12 @@ chat:
 invitations:
   timeout-seconds: 60
 
-
 rally:
   duration-seconds: 180
 
 combat:
   protect-members: true
   protect-allies: true
-
-placeholders:
-  clan-display:
-    color: "&7"
-    brackets:
-      enabled: true
 
 information:
   member-list:

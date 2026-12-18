@@ -1,0 +1,108 @@
+private-messages:
+  enabled: true
+
+  sender:
+    format: "&e(To %luckperms_prefix% <receiver>&7: &f<message>&e)"
+
+  receiver:
+    format: "&e(From %luckperms_prefix% <sender>&7: &f<message>&e)"
+
+  ignore:
+    enabled: true
+
+  sounds:
+    enabled: true
+    value: "NOTE_PLING"
+
+mentions:
+  enabled: true
+  symbol: "@"
+  highlight-color: "&e"
+
+  sound:
+    enabled: true
+    value: "NOTE_PLING"
+
+join-quit:
+  enabled: true
+
+  join:
+    enabled: true
+    default: "&8[&a&l+&8] &a<player>"
+
+    custom-formats:
+      vip:
+        permission: "gdib.chat.join.vip"
+        format: "&8[&a&l+&8] &8[&aVIP&8] &a<player> &7has joined."
+
+      owner:
+        permission: "gdib.chat.join.owner"
+        format: "&8[&a&l+&8] &8[&4Owner&8] &4<player> &7has joined."
+
+  quit:
+    enabled: true
+    default: "&8[&c&l-&8] &c<player>"
+
+    custom-formats:
+      vip:
+        permission: "gdib.chat.quit.vip"
+        format: "&8[&c&l-&8] &8[&aVIP&8] &a<player> &7has left."
+
+      owner:
+        permission: "gdib.chat.quit.owner"
+        format: "&8[&c&l-&8] &8[&4Owner&8] &4<player> &7has left."
+
+formats:
+  enabled: true
+
+  default:
+    clan: "<gdib_level_tag> &8[&7<gdib_clan_display>&8] %luckperms_prefix% <player>&7: &f<message>"
+    no-clan: "<gdib_level_tag> %luckperms_prefix% <player>&7: &f<message>"
+
+  custom:
+    vip:
+      permission: "gdib.chat.format.vip"
+      clan: "<gdib_level_tag> &8[&7<gdib_clan_display>&8] &8[&aVIP&8] &a<player>&7: &f<message>"
+      no-clan: "<gdib_level_tag> &8[&aVIP&8] &a<player>&7: &f<message>"
+
+    owner:
+      permission: "gdib.chat.format.owner"
+      clan: "<gdib_level_tag> &8[&7<gdib_clan_display>&8] &8[&4Owner&8] &4<player>&7: &f<message>"
+      no-clan: "<gdib_level_tag> &8[&4Owner&8] &4<player>&7: &f<message>"
+
+anti-spam:
+  chat:
+    enabled: true
+    delay: 1
+    block-repetitive-messages: true
+
+  commands:
+    enabled: true
+    delay: 1
+    block-repetitive-commands: true
+
+    whitelist:
+      - "spawn"
+
+anti-advertising:
+  chat:
+    enabled: true
+    block-ips: true
+    block-urls: true
+
+    whitelist-domains:
+      - "example.com"
+      - "discord.gg"
+
+  commands:
+    enabled: true
+    block-ips: true
+    block-urls: true
+
+    whitelist-domains:
+      - "example.com"
+      - "discord.gg"
+
+  punishment:
+    execute-command: true
+    command: "kick <player> No advertising allowed."

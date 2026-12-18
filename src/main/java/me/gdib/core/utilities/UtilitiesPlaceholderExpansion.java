@@ -13,7 +13,6 @@ import me.gdib.core.economy.EconomyService;
 import me.gdib.core.modules.statistics.service.StatsService;
 import me.gdib.core.modules.clans.model.Clan;
 import me.gdib.core.modules.clans.service.ClanService;
-import me.gdib.core.modules.clans.config.ClansConfig;
 import me.gdib.core.utilities.service.PlaytimeService;
 
 /**
@@ -160,18 +159,13 @@ public final class UtilitiesPlaceholderExpansion extends PlaceholderExpansion {
 			Clan clan = clans == null || !clans.isReady() || id == null ? null : clans.getClanByMember(id).orElse(null);
 			String key = params.substring("clans_".length()).toLowerCase(java.util.Locale.ROOT);
 			if ("name".equals(key))
-				return clan == null ? "" : clan.getName();
+				return clan == null ? "&cNone" : clan.getName();
 			if ("tag".equals(key))
-				return clan == null || clan.getTag() == null ? "" : clan.getTag();
+				return clan == null || clan.getTag() == null || clan.getTag().trim().isEmpty() ? "&cNone" : clan.getTag();
 			if ("display".equals(key)) {
 				if (clan == null)
 					return "&cNone";
-				ClansConfig config = core.getOptionalService(ClansConfig.class).orElse(null);
-				String color = config == null ? "&7" : config.getClanDisplayColor();
-				boolean brackets = config != null && config.isClanDisplayBrackets();
-				String identity = clan.getTag() == null || clan.getTag().trim().isEmpty() ? clan.getName()
-						: clan.getTag();
-				return brackets ? color + "[" + identity + color + "]" : color + identity;
+				return clan.getTag() == null || clan.getTag().trim().isEmpty() ? clan.getName() : clan.getTag();
 			}
 			return "";
 		}

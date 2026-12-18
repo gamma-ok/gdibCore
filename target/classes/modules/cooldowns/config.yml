@@ -7,6 +7,9 @@ cooldowns:
       vip:
         permission: "gdib.command.teleport.vip"
         duration: 3
+      owner:
+        permission: "gdib.command.teleport.owner"
+        duration: 0
 
   spawn:
     enabled: true
@@ -16,6 +19,9 @@ cooldowns:
       vip:
         permission: "gdib.command.spawn.vip"
         duration: 3
+      owner:
+        permission: "gdib.command.spawn.owner"
+        duration: 0
 
   combat:
     enabled: true

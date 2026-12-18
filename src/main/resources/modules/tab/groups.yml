@@ -1,4 +1,3 @@
-# Default settings for all groups.
 _DEFAULT_:
   tabprefix: "%luckperms_prefix%"
   tagprefix: "%luckperms_prefix%"
@@ -6,7 +5,6 @@ _DEFAULT_:
   tabsuffix: "%luckperms_suffix%"
   tagsuffix: "%luckperms_suffix%"
 
-# Specific groups
 owner:
   tabprefix: "&8[&4Owner&8] &4"
   tagprefix: "&4"
@@ -20,10 +18,3 @@ vip:
   customtabname: "%gdib_nickname%"
   tabsuffix: "&e ✮"
   tagsuffix: "&e ✰"
-
-user:
-  tabprefix: "&8[&7User&8] &7"
-  tagprefix: "&7"
-  customtabname: "%gdib_nickname%"
-  tabsuffix: ""
-  tagsuffix: ""

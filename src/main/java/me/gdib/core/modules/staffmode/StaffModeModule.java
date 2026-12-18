@@ -53,7 +53,7 @@ public final class StaffModeModule extends AbstractModule {
 		socialSpy = new StaffSocialSpyService(messages, scoreboard);
 		freeze = new StaffFreezeService();
 		staffMode = new StaffModeService(context, scoreboard, items, vanish);
-		staffChat = new StaffChatCommand(messages, scoreboard);
+		staffChat = new StaffChatCommand(messages, scoreboard, context.getService(me.gdib.core.common.text.PlayerTextFormatService.class));
 		WorldsService worlds = context.getOptionalService(WorldsService.class).orElse(null);
 		CombatService combat = context.getOptionalService(CombatService.class).orElse(null);
 		StaffRandomTeleportService randomTeleport = new StaffRandomTeleportService(staffMode, vanish, worlds, combat,

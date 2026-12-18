@@ -32,7 +32,6 @@ socialspy:
     - "r"
     - "reply"
 
-
 inspect:
   title: "&8Inspect: &b%player%"
   enderchest:

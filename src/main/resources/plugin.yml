@@ -91,6 +91,20 @@ commands:
   socialspy:
     description: Toggle SocialSpy.
     usage: /socialspy
+  msg:
+    description: Send a private message.
+    usage: /msg <player> <message>
+    aliases: [tell]
+  reply:
+    description: Reply to the last private message.
+    usage: /reply <message>
+    aliases: [r]
+  ignore:
+    description: Toggle private-message ignoring for a player.
+    usage: /ignore <player>
+  chatspy:
+    description: Toggle moderation-block monitoring.
+    usage: /chatspy
   vanish:
     description: Toggle vanish.
     usage: /vanish [player]
@@ -554,13 +568,21 @@ permissions:
     default: op
   gdib.command.socialspy:
     description: Allows using SocialSpy.
+  gdib.command.msg:
+    description: Allows sending private messages.
+    default: op
+  gdib.command.reply:
+    description: Allows replying to private messages.
+    default: op
+  gdib.command.ignore:
+    description: Allows ignoring private messages from players.
+    default: op
+  gdib.command.chatspy:
+    description: Allows monitoring chat moderation blocks.
     default: op
   gdib.staffmode.teleport:
     description: Allows teleporting from Staff Online.
     default: op
-  gdib.tab.staff:
-    description: Allows access to the staff player section in the TAB layout.
-    default: false
   gdib.command.statistics:
     description: Allows viewing your own statistics.
     default: op
@@ -591,3 +613,28 @@ permissions:
       gdib.command.pay: true
       gdib.command.baltop: true
       gdib.command.eco: true
+
+  gdib.chat.color:
+    default: op
+    description: Allows using Minecraft colors and formatting in global chat.
+  gdib.chat.private.color:
+    default: op
+    description: Allows using Minecraft colors and formatting in private messages.
+  gdib.clan.chat.color:
+    default: op
+    description: Allows using Minecraft colors and formatting in clan and ally chat.
+  gdib.nick.color:
+    default: op
+    description: Allows using Minecraft colors and formatting in player nicknames.
+  gdib.staffchat.color:
+    default: op
+    description: Allows using Minecraft colors and formatting in staff chat.
+  gdib.helpop.color:
+    default: op
+    description: Allows using Minecraft colors and formatting in help requests.
+  gdib.broadcast.color:
+    default: op
+    description: Allows using Minecraft colors and formatting in broadcasts.
+  gdib.chat.mention:
+    default: op
+    description: Allows mentioning players in global chat.

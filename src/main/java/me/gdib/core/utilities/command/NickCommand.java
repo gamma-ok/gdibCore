@@ -12,16 +12,19 @@ import me.gdib.core.common.command.CommandContext;
 import me.gdib.core.common.command.CommandResult;
 import me.gdib.core.common.command.CoreCommand;
 import me.gdib.core.common.message.MessageManager;
+import me.gdib.core.common.text.PlayerTextFormatService;
 import me.gdib.core.utilities.service.NicknameService;
 
 /** Sets or removes a permanent display nickname. */
 public final class NickCommand implements CoreCommand {
 	private final NicknameService nicknames;
 	private final MessageManager messages;
+	private final PlayerTextFormatService playerTextFormat;
 
-	public NickCommand(NicknameService nicknames, MessageManager messages) {
+	public NickCommand(NicknameService nicknames, MessageManager messages, PlayerTextFormatService playerTextFormat) {
 		this.nicknames = nicknames;
 		this.messages = messages;
+		this.playerTextFormat = playerTextFormat;
 	}
 
 	@Override
@@ -89,6 +92,13 @@ public final class NickCommand implements CoreCommand {
 			} else {
 				sender.sendMessage(messages.get("utilities.nick.removed"));
 			}
+			return CommandResult.SUCCESS;
+		}
+
+		if (playerTextFormat.containsFormatCodes(nickname)
+				&& sender instanceof Player
+				&& !playerTextFormat.canUseFormatCodes((Player) sender, nickname, "gdib.nick.color")) {
+			sender.sendMessage(messages.get("utilities.nick.color-no-permission"));
 			return CommandResult.SUCCESS;
 		}
 

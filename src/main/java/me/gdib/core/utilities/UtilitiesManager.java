@@ -91,7 +91,8 @@ public final class UtilitiesManager {
 				context.getPlugin().getLogger().info("[Utilities] Nickname service initialized.");
 			}
 		});
-		register(new NickCommand(nicknameService, context.getService(MessageManager.class)));
+		register(new NickCommand(nicknameService, context.getService(MessageManager.class),
+                context.getService(me.gdib.core.common.text.PlayerTextFormatService.class)));
 
 		String[] utilityCommands = { "itemstack", "itemrename", "enderchest", "checkinv", "feed", "heal", "workbench",
 				"anvil", "ping", "tp", "tphere", "back", "repair", "hat", "clearinventory", "trash", "near", "speed",

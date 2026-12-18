@@ -24,6 +24,7 @@ import me.gdib.core.common.storage.StorageConfig;
 import me.gdib.core.common.storage.StorageInitializer;
 import me.gdib.core.common.storage.StorageManager;
 import me.gdib.core.common.text.TextFormatter;
+import me.gdib.core.common.text.PlayerTextFormatService;
 
 public final class CoreContext {
 
@@ -100,6 +101,8 @@ public final class CoreContext {
 		// Text formatting system
 		TextFormatter textFormatter = new TextFormatter();
 		registerService(TextFormatter.class, textFormatter);
+
+		registerService(PlayerTextFormatService.class, new PlayerTextFormatService());
 	}
 
 	// =========================================================

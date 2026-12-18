@@ -6,6 +6,7 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import me.gdib.core.common.command.*;
 import me.gdib.core.common.message.MessageManager;
+import me.gdib.core.common.text.PlayerTextFormatService;
 import me.gdib.core.modules.scoreboard.context.ScoreboardContextService;
 import me.gdib.core.modules.staffmode.service.StaffChatBridge;
 
@@ -13,14 +14,16 @@ public final class StaffChatCommand implements CoreCommand, StaffChatBridge {
 	private final Set<UUID> toggled = java.util.concurrent.ConcurrentHashMap.newKeySet();
 	private final MessageManager messages;
 	private final ScoreboardContextService scoreboards;
+	private final PlayerTextFormatService playerTextFormat;
 
 	public StaffChatCommand(MessageManager messages) {
-		this(messages, null);
+		this(messages, null, null);
 	}
 
-	public StaffChatCommand(MessageManager messages, ScoreboardContextService scoreboards) {
+	public StaffChatCommand(MessageManager messages, ScoreboardContextService scoreboards, PlayerTextFormatService playerTextFormat) {
 		this.messages = messages;
 		this.scoreboards = scoreboards;
+		this.playerTextFormat = playerTextFormat;
 	}
 
 	public String getName() {
@@ -61,7 +64,7 @@ public final class StaffChatCommand implements CoreCommand, StaffChatBridge {
 	public void send(Player sender, String message) {
 		Map<String, String> values = new HashMap<>();
 		values.put("player", sender.getName());
-		values.put("message", message);
+		values.put("message", playerTextFormat == null ? message : playerTextFormat.formatInput(sender, message, "gdib.staffchat.color"));
 		String f = messages.get("staffchat.format", values);
 		for (Player p : Bukkit.getOnlinePlayers())
 			if (p.hasPermission("gdib.command.staffchat"))

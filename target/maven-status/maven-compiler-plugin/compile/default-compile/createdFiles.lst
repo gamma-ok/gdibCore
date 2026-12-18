@@ -102,6 +102,7 @@ me\gdib\core\modules\tab\presentation\integration\LuckPermsGroupProviderFactory.
 me\gdib\core\modules\statistics\service\StatsService.class
 me\gdib\core\modules\tab\animation\TabAnimation.class
 me\gdib\core\modules\cooldowns\config\CooldownsConfig$CooldownDefinition.class
+me\gdib\core\utilities\command\TeleportRequestCommand$PendingTeleport.class
 me\gdib\core\modules\scoreboard\placeholder\ScoreboardPlaceholderResolver.class
 me\gdib\core\modules\tab\belowname\packet\v1_8_R3\V1_8_R3BelowNamePacketAdapter.class
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabTeamPacketFactory.class

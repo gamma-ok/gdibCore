@@ -78,6 +78,28 @@ public final class PlaceholderManager {
 		return result;
 	}
 
+	/** Resolves gdibCore placeholders written as <key>. Existing %key% parsing remains unchanged. */
+	public String parseAngle(Player player, String text) {
+		Objects.requireNonNull(text, "Text cannot be null");
+		if (!Bukkit.isPrimaryThread()) {
+			throw new IllegalStateException("Placeholder parsing must be executed on the main server thread.");
+		}
+		Map<String, Function<Player, String>> snapshot;
+		synchronized (this) {
+			snapshot = new LinkedHashMap<>(placeholders);
+		}
+		String result = text;
+		for (Map.Entry<String, Function<Player, String>> entry : snapshot.entrySet()) {
+			String token = "<" + entry.getKey() + ">";
+			if (result.contains(token)) {
+				String value = Objects.requireNonNull(entry.getValue().apply(player),
+						"Placeholder provider returned null: " + entry.getKey());
+				result = result.replace(token, value);
+			}
+		}
+		return result;
+	}
+
 	// =========================================================
 	// INFORMATION
 	// =========================================================

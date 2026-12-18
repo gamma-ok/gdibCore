@@ -710,6 +710,9 @@ public final class UtilityCommand implements CoreCommand {
 		if (!perm(s, "helpop"))
 			return CommandResult.NO_PERMISSION;
 		String message = String.join(" ", a);
+		if (s instanceof Player)
+			message = core.getService(me.gdib.core.common.text.PlayerTextFormatService.class)
+					.formatInput((Player) s, message, "gdib.helpop.color");
 		for (Player staff : Bukkit.getOnlinePlayers())
 			if (staff.hasPermission("gdib.command.helpop.receive"))
 				staff.sendMessage(core.getService(MessageManager.class).get("utilities.helpop.format",
@@ -754,8 +757,11 @@ public final class UtilityCommand implements CoreCommand {
 			return CommandResult.USAGE_ERROR;
 		if (!perm(s, "broadcast"))
 			return CommandResult.NO_PERMISSION;
-		core.getService(MessageManager.class)
-				.broadcast(core.getService(TextFormatter.class).colorize(String.join(" ", a)));
+		String message = String.join(" ", a);
+		if (s instanceof Player)
+			message = core.getService(me.gdib.core.common.text.PlayerTextFormatService.class)
+					.formatInput((Player) s, message, "gdib.broadcast.color");
+		core.getService(MessageManager.class).broadcast(message);
 		return CommandResult.SUCCESS;
 	}
 

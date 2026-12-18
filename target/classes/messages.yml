@@ -261,6 +261,7 @@ utilities:
     other: "&b▶ &e<player>'s &7playtime&8: &b<playtime>"
     loading: "&e⚠ &ePlaytime data is still loading. &7Please try again shortly."
   nick:
+    color-no-permission: "&c✖ &cYou don't have permission to use colors in nicknames."
     changed: "&a✔ &7Your nickname is now <nickname>&7."
     changed-other: "&a✔ &7The nickname of &b<player> &7is now <nickname>&7."
     removed: "&a✔ &7Your nickname has been removed."
@@ -480,12 +481,12 @@ clans:
     denied-color: "&c✖ &cThe color or formatting code &e<code> &cis not allowed."
 
   members:
-    joined: "&a&l+ &a<player> &7has joined the clan."
+    joined: "&a+ &a<player> &7has joined the clan."
     left: "&c✖ &7You have left the clan &e<clan>&7."
-    left-broadcast: "&c&l- &e<player> &7has left the clan."
+    left-broadcast: "&c- &e<player> &7has left the clan."
     kicked: "&c✖ &cYou have been kicked from &e<clan> &cby &e<player>&c."
     kicked-by: "&a✔ &7You kicked &e<member> &7from your clan."
-    kicked-broadcast: "&c&l- &e<member> &7was kicked from the clan by &e<player>&7."
+    kicked-broadcast: "&c- &e<member> &7was kicked from the clan by &e<player>&7."
     full: "&c✖ &cYour clan has reached its member limit."
     leader-transfer-required: "&c✖ &cYou must transfer leadership before leaving the clan."
     not-member: "&c✖ &cThat player is not a member of your clan."
@@ -552,13 +553,13 @@ clans:
   progression:
     kill:
       - " "
-      - "    &a▲ &a+<points> points &8┃ &a+<xp> XP"
+      - "    &a▲    &a<points> points &8┃ &a+<xp> XP    &a▲"
       - "&e<player> &7eliminated an enemy."
       - "&7Clan totals&8: &b<total_points> points &8┃ &b<total_xp> XP"
       - " "
     death:
       - " "
-      - "    &c▼ &c-<points> points &8┃ &c-<xp> XP"
+      - "    &c▼    &c<points> points &8┃ &c-<xp> XP    &c▼"
       - "&e<player> &7was killed by an enemy."
       - "&7Clan totals&8: &b<total_points> points &8┃ &b<total_xp> XP"
       - " "
@@ -701,3 +702,27 @@ clans:
     clan-loading: "&e⚠ &eClan data is still loading. &7Please try again in a moment."
     invalid-state: "&c✖ &cThat action cannot be performed in the clan's current state."
     no-pending-requests: "&c✖ &cYou do not have any pending clan invitations or alliance requests."
+
+chat:
+  private-messages:
+    cannot-message-self: "&c✖ &cYou cannot send a private message to yourself."
+    target-ignored: "&c✖ &cThis player is not accepting your private messages."
+    no-reply-target: "&c✖ &cYou have nobody to reply to."
+    ignore:
+      ignored: "&a✔ &7You are now ignoring &e<player>&7."
+      unignored: "&a✔ &7You are no longer ignoring &e<player>&7."
+
+  anti-spam:
+    chat-delay: "&c✖ &cPlease wait &e<seconds> seconds &cbefore sending another message."
+    command-delay: "&c✖ &cPlease wait &e<seconds> seconds &cbefore executing another command."
+    repetitive-message: "&c✖ &cYou cannot send repetitive messages."
+    repetitive-command: "&c✖ &cYou cannot execute repetitive commands."
+
+  anti-advertising:
+    blocked-chat: "&c✖ &cYour message contains prohibited advertising."
+    blocked-command: "&c✖ &cThis command contains prohibited advertising."
+
+  chatspy:
+    enabled: "&a✔ &7ChatSpy &aenabled&7."
+    disabled: "&c✖ &7ChatSpy &cdisabled&7."
+    format: "&c&lCHATSPY &8┃ &e<player> &7blocked by &c<module> &8┃ &f<content>"

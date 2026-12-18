@@ -14,6 +14,7 @@ import org.bukkit.event.player.AsyncPlayerChatEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 
 import me.gdib.core.common.message.MessageManager;
+import me.gdib.core.common.text.PlayerTextFormatService;
 import me.gdib.core.modules.clans.config.ClansConfig;
 import me.gdib.core.modules.clans.model.Clan;
 import me.gdib.core.modules.clans.model.ClanPermission;
@@ -31,12 +32,14 @@ public final class ClanChatListener implements Listener {
 	private final ClanService clans;
 	private final ClansConfig config;
 	private final MessageManager messages;
+	private final PlayerTextFormatService playerTextFormat;
 	private final Map<UUID, Mode> modes = new ConcurrentHashMap<>();
 
-	public ClanChatListener(ClanService clans, ClansConfig config, MessageManager messages) {
+	public ClanChatListener(ClanService clans, ClansConfig config, MessageManager messages, PlayerTextFormatService playerTextFormat) {
 		this.clans = clans;
 		this.config = config;
 		this.messages = messages;
+		this.playerTextFormat = playerTextFormat;
 	}
 
 	public boolean toggle(UUID playerId, boolean ally) {
@@ -100,9 +103,10 @@ public final class ClanChatListener implements Listener {
 				return;
 			}
 			String formatted;
+			String safeMessage = playerTextFormat.formatInput(sender, rawMessage, "gdib.clan.chat.color");
 			if (mode == Mode.CLAN) {
 				formatted = messages.format(config.getClanChatFormat().replace("{player}", sender.getName())
-						.replace("{message}", rawMessage));
+						.replace("{message}", safeMessage));
 				for (UUID memberId : clan.getMembers().keySet()) {
 					Player recipient = Bukkit.getPlayer(memberId);
 					if (recipient != null)
@@ -110,7 +114,7 @@ public final class ClanChatListener implements Listener {
 				}
 			} else {
 				formatted = config.getAllyChatFormat().replace("{clan}", clan.getName())
-						.replace("{player}", sender.getName()).replace("{message}", rawMessage);
+						.replace("{player}", sender.getName()).replace("{message}", safeMessage);
 				formatted = messages.format(formatted);
 				Set<UUID> recipients = new java.util.HashSet<>();
 				recipients.addAll(clan.getMembers().keySet());

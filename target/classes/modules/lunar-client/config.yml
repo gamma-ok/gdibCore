@@ -5,19 +5,19 @@ waypoints: true
 nametag:
   enabled: true
   format:
-    - text: "&7[StaffMode]"
+    - text: "&8[&9StaffMode&8]"
       condition: staffmode
 
-    - text: "&7[BuildMode]"
+    - text: "&8[&aBuildMode&8]"
       condition: buildmode
 
-    - text: "&7[&fFreeze Timer&7: &b%freeze_time%&7]"
+    - text: "&8[&fFreeze Timer&7: &c%freeze_time%&8]"
       condition: frozen
 
-    - text: "&7[&fCPS&7: &b%cps% &7┃ &fPing&7: &b%ping%&7]"
+    - text: "&8[&fCPS&7: &b%cps% &8┃ &fPing&7: &b%ping%&8]"
       condition: viewer_staff
 
-    - text: "%gdib_clans_display%"
+    - text: "&8[&7%gdib_clans_display%&8]"
       condition: has_clan
 
-    - text: "&7[&fKills&7: &b%gdib_kills% &7┃ &fDeaths&7: &b%gdib_deaths%&7]"
+    - text: "&8[&fKills&7: &a%gdib_kills% &8┃ &fDeaths&7: &c%gdib_deaths%&8]"
