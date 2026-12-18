@@ -14,315 +14,243 @@ softdepend:
 
 commands:
   balance:
-    permission: gdib.command.balance
     description: View your balance or another player's balance.
     usage: /balance [player]
     aliases: [bal, money]
   pay:
-    permission: gdib.command.pay
     description: Transfer money to another online player.
     usage: /pay <player> <amount>
   baltop:
-    permission: gdib.command.baltop
     description: Display the richest known player accounts.
     usage: /baltop
     aliases: [balancetop]
   eco:
-    permission: gdib.command.eco
     description: Manage player economy accounts.
     usage: /eco <give|take|set|reset|help>
     aliases: [economy]
   gamemode:
-    permission: gdib.command.gamemode
     description: Change a player's game mode.
     usage: /gamemode <survival|creative|adventure|spectator|s|c|a|sp|0|1|2|3> [player]
     aliases: [gm]
   gms:
-    permission: gdib.command.gamemode
     description: Set your game mode to Survival.
     usage: /gms
   gmc:
-    permission: gdib.command.gamemode
     description: Set your game mode to Creative.
     usage: /gmc
   gma:
-    permission: gdib.command.gamemode
     description: Set your game mode to Adventure.
     usage: /gma
   gmsp:
-    permission: gdib.command.gamemode
     description: Set your game mode to Spectator.
     usage: /gmsp
   fly:
-    permission: gdib.command.fly
     description: Toggle flight mode for yourself or another player.
     usage: /fly [player]
   playtime:
-    permission: gdib.command.playtime
     description: View accumulated playtime.
     usage: /playtime [player]
   nick:
-    permission: gdib.command.nick
     description: Set or remove a permanent display nickname.
     usage: /nick <nickname|off> [player]
   gdib:
-    permission: gdib.command.info
     description: Display gdibCore and server information.
     usage: /gdib
   spawn:
-    permission: gdib.command.spawn
     description: Teleport to the server spawn.
     usage: /spawn [player]
   spawns:
-    permission: gdib.command.spawns
     description: Display Spawns module commands.
     usage: /spawns
   setspawn:
-    permission: gdib.command.setspawn
     description: Set a dimension spawn location.
     usage: /setspawn [world|nether|end]
   setexit:
-    permission: gdib.command.setexit
     description: Set the custom exit destination for the Nether or End.
     usage: /setexit <nether|end>
   cooldown:
-    permission: gdib.command.cooldown
     description: Reset or inspect a player's action cooldowns.
     usage: /cooldown reset <action|all> [player] | /cooldown check [player]
     aliases: [cooldowns]
   buildmode:
-    permission: gdib.command.buildmode
     description: Toggle BuildMode for yourself or another player.
     usage: /buildmode [player]
     aliases: [build]
   staffmode:
-    permission: gdib.command.staffmode
     description: Toggle StaffMode.
     usage: /staffmode
     aliases: [staff]
   modmode:
-    permission: gdib.command.staffmode
     description: Toggle StaffMode.
     usage: /modmode
     aliases: [mod]
   staffchat:
-    permission: gdib.command.staffchat
     description: Toggle staff chat.
     usage: /staffchat
     aliases: [sc]
   socialspy:
-    permission: gdib.command.socialspy
     description: Toggle SocialSpy.
     usage: /socialspy
   vanish:
-    permission: gdib.command.vanish
     description: Toggle vanish.
     usage: /vanish [player]
     aliases: [v]
   freeze:
-    permission: gdib.command.freeze
     description: Freeze or unfreeze a player.
     usage: /freeze <player>
   randomtp:
-    permission: gdib.command.randomtp
     description: Teleport to a random non-staff player.
     usage: /randomtp
     aliases: [rtp]
   inspect:
-    permission: gdib.command.inspect
     description: Inspect a player's inventory and status.
     usage: /inspect <player>
   statistics:
-    permission: gdib.command.statistics
     description: View PvP statistics.
     usage: /statistics [player]
     aliases: [stats]
   statsadmin:
-    permission: gdib.command.statsadmin
     description: Manage player statistics.
     usage: /statsadmin <player> <stat> <set|add|remove> <amount> | reset <player> [stat]
   leaderboard:
-    permission: gdib.command.leaderboard
     description: View the top 10 players for a statistic.
     usage: /leaderboard <type>
     aliases: [lb]
   clan:
-    permission: gdib.command.clan
     description: Manage your clan, members, alliances and chat.
     usage: /clan <create|rename|tag|invite|accept|leave|ally|chat|pvp|info|stats|top|list|help>
     aliases: [clans]
   clanadmin:
-    permission: gdib.command.clanadmin
     description: Administrate clans, members, relations and statistics.
     usage: /clanadmin help [page]
   itemstack:
-    permission: gdib.command.itemstack
     description: Complete the held item stack.
     usage: /itemstack [amount]
     aliases: [more]
   itemrename:
-    permission: gdib.command.itemrename
     description: Rename the held item.
     usage: /itemrename <name>
     aliases: [rename]
   enderchest:
-    permission: gdib.command.enderchest
     description: Open your or another player's Ender Chest.
     usage: /enderchest [player]
     aliases: [ec]
   checkinv:
-    permission: gdib.command.checkinv
     description: View another player's inventory.
     usage: /checkinv <player>
     aliases: [invsee]
   feed:
-    permission: gdib.command.feed
     description: Restore hunger.
     usage: /feed [player]
   heal:
-    permission: gdib.command.heal
     description: Restore health, hunger and clear potion effects.
     usage: /heal [player]
   workbench:
-    permission: gdib.command.workbench
     description: Open a virtual workbench.
     usage: /workbench
     aliases: [wb, craft]
   anvil:
-    permission: gdib.command.anvil
     description: Open a virtual anvil.
     usage: /anvil
   ping:
-    permission: gdib.command.ping
     description: View player latency.
     usage: /ping [player]
   tp:
-    permission: gdib.command.tp
     description: Teleport to a player or coordinates.
     usage: /tp <player> | <player> <target> | <x> <y> <z>
     aliases: [teleport]
   tphere:
-    permission: gdib.command.tphere
     description: Bring a player to your location.
     usage: /tphere <player>
     aliases: [s]
   tpa:
-    permission: gdib.command.tpa
     description: Request to teleport to another player.
     usage: /tpa <player>
   tpaall:
-    permission: gdib.command.tpaall
     description: Send teleport requests to all players to come to a player.
     usage: /tpaall <player>
   tpaccept:
-    permission: gdib.command.tpaccept
     description: Accept an incoming teleport request.
     usage: /tpaccept [player|*]
   tpahere:
-    permission: gdib.command.tpahere
     description: Request another player to teleport to you.
     usage: /tpahere <player>
   tpall:
-    permission: gdib.command.tpall
     description: Teleport all players to you or another player.
     usage: /tpall [player]
   tpauto:
-    permission: gdib.command.tpauto
     description: Toggle automatic acceptance of teleport requests.
     usage: /tpauto [player]
   tpacancel:
-    permission: gdib.command.tpacancel
     description: Cancel your outgoing teleport requests.
     usage: /tpacancel [player]
   back:
-    permission: gdib.command.back
     description: Return to your previous location.
     usage: /back
   repair:
-    permission: gdib.command.repair
     description: Repair the held item or all inventory and armor items.
     usage: /repair [hand|all]
     aliases: [fix]
   hat:
-    permission: gdib.command.hat
     description: Wear the held item as a helmet.
     usage: /hat [player]
   clearinventory:
-    permission: gdib.command.clearinventory
     description: Clear inventory and armor after confirmation.
     usage: /clearinventory [player]
     aliases: [clearinv, clear, invclear]
   trash:
-    permission: gdib.command.trash
     description: Open a temporary trash inventory.
     usage: /trash
   near:
-    permission: gdib.command.near
     description: List nearby players.
     usage: /near [radius]
   speed:
-    permission: gdib.command.speed
     description: Change walk or fly speed.
     usage: /speed <value> [walk|fly] [player]
   skull:
-    permission: gdib.command.skull
     description: Get a player head.
     usage: /skull [player]
   helpop:
-    permission: gdib.command.helpop
     description: Send a help request to online staff.
     usage: /helpop <message>
   day:
-    permission: gdib.command.time
     description: Set world time to day.
     usage: /day [world]
   night:
-    permission: gdib.command.time
     description: Set world time to night.
     usage: /night [world]
   time:
-    permission: gdib.command.time
     description: Change world time.
     usage: /time <day|night|ticks> [world]
   broadcast:
-    permission: gdib.command.broadcast
     description: Broadcast a message.
     usage: /broadcast <message>
     aliases: [bc]
   kill:
-    permission: gdib.command.kill
     description: Kill a player.
     usage: /kill <player>
   killall:
-    permission: gdib.command.killall
     description: Remove mobs, animals, monsters or players.
     usage: /killall <mobs|animals|monsters|players>
   god:
-    permission: gdib.command.god
     description: Toggle god mode.
     usage: /god [player]
   effect:
-    permission: gdib.command.effect
     description: Apply a potion effect.
     usage: /effect <effect> <seconds> [level] [player]
   weather:
-    permission: gdib.command.weather
     description: Change world weather.
     usage: /weather <clear|rain|thunder> [world]
   top:
-    permission: gdib.command.top
     description: Teleport to the highest safe location.
     usage: /top
   exp:
-    permission: gdib.command.exp
     description: Add or set player experience.
     usage: /exp <add|set> <amount> [player]
   sudo:
-    permission: gdib.command.sudo
     description: Execute a command or chat as another player.
     usage: /sudo <player> <command|message>
   enchant:
-    permission: gdib.command.enchant
     description: Enchant the held item.
     usage: /enchant <enchantment> [level]
 permissions:

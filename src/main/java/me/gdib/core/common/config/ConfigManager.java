@@ -147,8 +147,8 @@ public final class ConfigManager {
 	}
 
 	/**
-	 * Checks whether a path is explicitly present in the YAML file on disk.
-	 * Unlike a loaded FileConfiguration, this does not include embedded defaults.
+	 * Checks whether a path is explicitly present in the YAML file on disk. Unlike
+	 * a loaded FileConfiguration, this does not include embedded defaults.
 	 */
 	public boolean containsExplicit(String fileName, String path) {
 
@@ -174,16 +174,17 @@ public final class ConfigManager {
 		return configurations.containsKey(fileName);
 	}
 
-
 	/**
 	 * Applies the embedded resource as defaults without replacing values already
-	 * customized by the server owner. Missing defaults are included on the next save.
+	 * customized by the server owner. Missing defaults are included on the next
+	 * save.
 	 */
 	private void applyDefaults(String fileName, FileConfiguration configuration) {
 		try (InputStream resource = plugin.getResource(fileName)) {
-			if (resource == null) return;
-			YamlConfiguration defaults = YamlConfiguration.loadConfiguration(
-					new InputStreamReader(resource, StandardCharsets.UTF_8));
+			if (resource == null)
+				return;
+			YamlConfiguration defaults = YamlConfiguration
+					.loadConfiguration(new InputStreamReader(resource, StandardCharsets.UTF_8));
 			configuration.setDefaults(defaults);
 			configuration.options().copyDefaults(true);
 		} catch (RuntimeException exception) {

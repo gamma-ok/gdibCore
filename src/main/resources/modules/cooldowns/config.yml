@@ -1,4 +1,13 @@
 cooldowns:
+  teleport:
+    enabled: true
+    display: " &b&l┃ &fTeleport&7: &b{time}s"
+    duration: 5
+    permissions:
+      vip:
+        permission: "gdib.command.teleport.vip"
+        duration: 3
+
   spawn:
     enabled: true
     display: " &b&l┃ &fSpawn&7: &a{time}s"

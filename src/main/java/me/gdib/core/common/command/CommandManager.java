@@ -159,9 +159,11 @@ public final class CommandManager implements CommandExecutor, TabCompleter {
 	public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
 		ensureMainThread();
 		CoreCommand coreCommand = commands.get(normalizeName(command.getName()));
-		if (coreCommand == null) return Collections.emptyList();
+		if (coreCommand == null)
+			return Collections.emptyList();
 		List<String> candidates = coreCommand.tabComplete(new CommandContext(sender, args));
-		if (candidates == null || args.length == 0) return Collections.emptyList();
+		if (candidates == null || args.length == 0)
+			return Collections.emptyList();
 		String prefix = args[args.length - 1].toLowerCase(Locale.ROOT);
 		return candidates.stream().filter(value -> value != null && value.toLowerCase(Locale.ROOT).startsWith(prefix))
 				.distinct().sorted(String.CASE_INSENSITIVE_ORDER).collect(Collectors.toList());
@@ -190,7 +192,8 @@ public final class CommandManager implements CommandExecutor, TabCompleter {
 	}
 
 	private String normalizeUsage(String usage) {
-		if (usage == null) return "";
+		if (usage == null)
+			return "";
 		String normalized = usage.replaceAll("(?i)§[0-9A-FK-OR]", "").trim();
 		normalized = normalized.replaceFirst("(?i)^usage:\\s*", "").trim();
 		return normalized;

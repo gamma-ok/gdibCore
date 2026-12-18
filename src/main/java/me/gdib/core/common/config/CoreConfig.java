@@ -41,7 +41,9 @@ public final class CoreConfig {
 		return timeout > 0 ? timeout : 10;
 	}
 
-	/** Whether /pay requires the player to repeat the command to confirm a transfer. */
+	/**
+	 * Whether /pay requires the player to repeat the command to confirm a transfer.
+	 */
 	public boolean isPayConfirmationRequired() {
 		return configuration.getBoolean("economy.pay.require-confirmation", true);
 	}
@@ -84,10 +86,8 @@ public final class CoreConfig {
 		String path = "modules." + normalizedName;
 
 		// Migrate older module identifiers without changing their enabled state.
-		if ("statistics".equals(normalizedName)
-				&& !configManager.containsExplicit("config.yml", path)) {
-			String legacyPath = configManager.containsExplicit("config.yml", "modules.statistic")
-					? "modules.statistic"
+		if ("statistics".equals(normalizedName) && !configManager.containsExplicit("config.yml", path)) {
+			String legacyPath = configManager.containsExplicit("config.yml", "modules.statistic") ? "modules.statistic"
 					: (configManager.containsExplicit("config.yml", "modules.stats") ? "modules.stats" : null);
 			if (legacyPath != null) {
 				boolean legacyEnabled = configuration.getBoolean(legacyPath, defaultValue);
@@ -98,11 +98,11 @@ public final class CoreConfig {
 			}
 		}
 
-        // Preserve the previous module toggle for existing installations.
-        if ("spawns".equals(normalizedName) && !configuration.contains(path)
-                && configuration.contains("modules.spawn")) {
-            return configuration.getBoolean("modules.spawn", defaultValue);
-        }
+		// Preserve the previous module toggle for existing installations.
+		if ("spawns".equals(normalizedName) && !configuration.contains(path)
+				&& configuration.contains("modules.spawn")) {
+			return configuration.getBoolean("modules.spawn", defaultValue);
+		}
 
 		return configuration.getBoolean(path, defaultValue);
 	}

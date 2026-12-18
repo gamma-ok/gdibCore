@@ -32,6 +32,7 @@ public final class RandomTpCommand implements CoreCommand {
 	@Override
 	public CommandResult execute(CommandContext context) {
 		CommandSender sender = context.getSender();
+		if (!sender.hasPermission("gdib.command.randomtp")) return CommandResult.NO_PERMISSION;
 		if (!(sender instanceof Player)) {
 			sender.sendMessage("§cThis command can only be used in-game.");
 			return CommandResult.SUCCESS;

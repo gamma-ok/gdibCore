@@ -8,6 +8,9 @@ import org.bukkit.plugin.PluginManager;
 
 import me.gdib.core.common.command.CommandManager;
 import me.gdib.core.common.command.CoreCommand;
+import me.gdib.core.common.event.EventBus;
+import me.gdib.core.modules.cooldowns.event.CooldownEndedEvent;
+import java.util.function.Consumer;
 import me.gdib.core.common.message.MessageManager;
 import me.gdib.core.common.config.CoreConfig;
 import me.gdib.core.common.text.TextFormatter;
@@ -46,6 +49,7 @@ public final class UtilitiesManager {
     private GodModeListener godModeListener;
     private DeathMessageRuleListener deathMessageRuleListener;
     private TeleportRequestCommand teleportRequestListener;
+    private Consumer<CooldownEndedEvent> teleportCooldownListener;
     private UtilitiesPlaceholderExpansion placeholderExpansion;
     private int playtimeTaskId = -1;
     private boolean nicknamePlaceholderRegistered;
@@ -101,6 +105,8 @@ public final class UtilitiesManager {
         for (String commandName : teleportRequestCommands) register(new TeleportRequestCommand(context, commandName));
         teleportRequestListener = new TeleportRequestCommand(context, "tpa");
         pluginManager.registerEvents(teleportRequestListener, context.getPlugin());
+        teleportCooldownListener = teleportRequestListener::onCooldownEnded;
+        context.getService(EventBus.class).subscribe(CooldownEndedEvent.class, teleportCooldownListener);
 
         inventoryAccessListener = new InventoryAccessListener(context.getPlugin());
         godModeListener = new GodModeListener();
@@ -178,8 +184,13 @@ public final class UtilitiesManager {
             godModeListener = null;
         }
         if (teleportRequestListener != null) {
+            teleportRequestListener.shutdown();
             HandlerList.unregisterAll(teleportRequestListener);
             teleportRequestListener = null;
+        }
+        if (teleportCooldownListener != null) {
+            context.getService(EventBus.class).unsubscribe(CooldownEndedEvent.class, teleportCooldownListener);
+            teleportCooldownListener = null;
         }
         TeleportRequestCommand.clearRuntimeState();
         if (deathMessageRuleListener != null) {

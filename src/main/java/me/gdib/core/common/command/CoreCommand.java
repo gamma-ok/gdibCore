@@ -13,5 +13,8 @@ public interface CoreCommand {
 	}
 
 	CommandResult execute(CommandContext context);
-	default java.util.List<String> tabComplete(CommandContext context) { return java.util.Collections.emptyList(); }
+
+	default java.util.List<String> tabComplete(CommandContext context) {
+		return java.util.Collections.emptyList();
+	}
 }

@@ -101,7 +101,8 @@ public final class MySQLProvider implements StorageProvider {
 
 	@Override
 	public synchronized CompletableFuture<Map<String, String>> loadAll(String prefix) {
-		if (prefix == null) throw new IllegalArgumentException("Storage prefix cannot be null");
+		if (prefix == null)
+			throw new IllegalArgumentException("Storage prefix cannot be null");
 		return submit(conn -> {
 			String sql = "SELECT data_key, data_value FROM core_data WHERE LEFT(data_key, ?) = ?";
 			Map<String, String> values = new LinkedHashMap<>();
@@ -109,7 +110,8 @@ public final class MySQLProvider implements StorageProvider {
 				statement.setInt(1, prefix.length());
 				statement.setString(2, prefix);
 				try (ResultSet result = statement.executeQuery()) {
-					while (result.next()) values.put(result.getString("data_key"), result.getString("data_value"));
+					while (result.next())
+						values.put(result.getString("data_key"), result.getString("data_value"));
 				}
 			}
 			return values;
