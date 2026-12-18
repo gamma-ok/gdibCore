@@ -8,7 +8,10 @@ import org.bukkit.Location;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffect;
 
-/** Mutable runtime snapshot for a player currently represented by a combat logger. */
+/**
+ * Mutable runtime snapshot for a player currently represented by a combat
+ * logger.
+ */
 final class CombatLogRecord {
 	final UUID playerId;
 	final String playerName;
@@ -27,9 +30,8 @@ final class CombatLogRecord {
 	boolean deathPending;
 
 	CombatLogRecord(UUID playerId, String playerName, UUID zombieId, Location location, Location lastLocation,
-			String worldName, ItemStack[] contents, ItemStack[] armor, int heldSlot, double health,
-			double maxHealth, List<PotionEffect> effects, double combatDurationSeconds, long expiresAt,
-			boolean deathPending) {
+			String worldName, ItemStack[] contents, ItemStack[] armor, int heldSlot, double health, double maxHealth,
+			List<PotionEffect> effects, double combatDurationSeconds, long expiresAt, boolean deathPending) {
 		this.playerId = playerId;
 		this.playerName = playerName;
 		this.zombieId = zombieId;

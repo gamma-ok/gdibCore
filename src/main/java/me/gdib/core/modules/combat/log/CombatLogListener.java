@@ -18,44 +18,44 @@ import me.gdib.core.modules.combat.config.CombatConfig;
 
 /** Bukkit event adapter for the CombatLog session lifecycle. */
 public final class CombatLogListener implements Listener {
-    private final CombatLogSessionManager sessionManager;
+	private final CombatLogSessionManager sessionManager;
 
-    public CombatLogListener(ModuleContext context, Plugin plugin, CombatService combat, CombatConfig config,
-            MessageManager messages) {
-        this.sessionManager = new CombatLogSessionManager(context, plugin, combat, config, messages);
-    }
+	public CombatLogListener(ModuleContext context, Plugin plugin, CombatService combat, CombatConfig config,
+			MessageManager messages) {
+		this.sessionManager = new CombatLogSessionManager(context, plugin, combat, config, messages);
+	}
 
-    @EventHandler(priority = EventPriority.LOWEST)
-    public void onQuit(PlayerQuitEvent event) {
-        sessionManager.handleQuit(event);
-    }
+	@EventHandler(priority = EventPriority.LOWEST)
+	public void onQuit(PlayerQuitEvent event) {
+		sessionManager.handleQuit(event);
+	}
 
-    @EventHandler(priority = EventPriority.MONITOR)
-    public void onJoin(PlayerJoinEvent event) {
-        sessionManager.handleJoin(event);
-    }
+	@EventHandler(priority = EventPriority.MONITOR)
+	public void onJoin(PlayerJoinEvent event) {
+		sessionManager.handleJoin(event);
+	}
 
-    @EventHandler(priority = EventPriority.MONITOR)
-    public void onCombatLoggerRespawn(PlayerRespawnEvent event) {
-        sessionManager.handleRespawn(event);
-    }
+	@EventHandler(priority = EventPriority.MONITOR)
+	public void onCombatLoggerRespawn(PlayerRespawnEvent event) {
+		sessionManager.handleRespawn(event);
+	}
 
-    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
-    public void onLoggerDamaged(EntityDamageEvent event) {
-        sessionManager.handleLoggerDamaged(event);
-    }
+	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	public void onLoggerDamaged(EntityDamageEvent event) {
+		sessionManager.handleLoggerDamaged(event);
+	}
 
-    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
-    public void onLoggerAttack(EntityDamageByEntityEvent event) {
-        sessionManager.handleLoggerAttack(event);
-    }
+	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	public void onLoggerAttack(EntityDamageByEntityEvent event) {
+		sessionManager.handleLoggerAttack(event);
+	}
 
-    @EventHandler(priority = EventPriority.HIGHEST)
-    public void onLoggerDeath(EntityDeathEvent event) {
-        sessionManager.handleLoggerDeath(event);
-    }
+	@EventHandler(priority = EventPriority.HIGHEST)
+	public void onLoggerDeath(EntityDeathEvent event) {
+		sessionManager.handleLoggerDeath(event);
+	}
 
-    public void shutdown() {
-        sessionManager.shutdown();
-    }
+	public void shutdown() {
+		sessionManager.shutdown();
+	}
 }

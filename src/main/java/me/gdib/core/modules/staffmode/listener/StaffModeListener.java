@@ -23,8 +23,8 @@ public final class StaffModeListener implements Listener {
 	private final org.bukkit.configuration.file.FileConfiguration config;
 	private final Map<UUID, String> lastPrivateMessageTarget = new HashMap<>();
 
-	public StaffModeListener(ModuleContext context, StaffModeService staff, StaffItemManager items, StaffVanishService vanish,
-			StaffSocialSpyService spy, StaffFreezeService freeze, StaffChatBridge staffChat,
+	public StaffModeListener(ModuleContext context, StaffModeService staff, StaffItemManager items,
+			StaffVanishService vanish, StaffSocialSpyService spy, StaffFreezeService freeze, StaffChatBridge staffChat,
 			MessageManager messages, org.bukkit.configuration.file.FileConfiguration config) {
 		this.context = context;
 		this.staff = staff;

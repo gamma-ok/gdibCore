@@ -51,8 +51,10 @@ public class CorePlugin extends JavaPlugin {
 			// 1. Initialize the central context and shared services.
 			context = new CoreContext(this);
 
-			// Optional Vault integration is exposed through gdibCore's shared economy contract.
-			economyManager = new EconomyManager(this, context.getService(me.gdib.core.common.storage.StorageManager.class),
+			// Optional Vault integration is exposed through gdibCore's shared economy
+			// contract.
+			economyManager = new EconomyManager(this,
+					context.getService(me.gdib.core.common.storage.StorageManager.class),
 					context.getService(CoreConfig.class).getConfiguration().getString("economy-system", "DEFAULT"));
 			context.registerService(EconomyService.class, economyManager);
 			economyManager.start();
@@ -72,10 +74,14 @@ public class CorePlugin extends JavaPlugin {
 
 			// Register the root information command.
 			context.getService(CommandManager.class).registerCommand(new GdibInfoCommand(this));
-			context.getService(CommandManager.class).registerCommand(new BalanceCommand(economyManager, context.getService(MessageManager.class)));
-			context.getService(CommandManager.class).registerCommand(new PayCommand(this, economyManager, context.getService(MessageManager.class), coreConfig));
-			context.getService(CommandManager.class).registerCommand(new BaltopCommand(economyManager, context.getService(MessageManager.class)));
-			context.getService(CommandManager.class).registerCommand(new EconomyAdminCommand(economyManager, context.getService(MessageManager.class), coreConfig));
+			context.getService(CommandManager.class)
+					.registerCommand(new BalanceCommand(economyManager, context.getService(MessageManager.class)));
+			context.getService(CommandManager.class).registerCommand(
+					new PayCommand(this, economyManager, context.getService(MessageManager.class), coreConfig));
+			context.getService(CommandManager.class)
+					.registerCommand(new BaltopCommand(economyManager, context.getService(MessageManager.class)));
+			context.getService(CommandManager.class).registerCommand(
+					new EconomyAdminCommand(economyManager, context.getService(MessageManager.class), coreConfig));
 
 			// Utilities are built into gdibCore and are not toggleable modules.
 			utilitiesManager = new UtilitiesManager(context);

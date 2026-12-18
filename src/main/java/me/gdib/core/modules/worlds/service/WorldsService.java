@@ -177,7 +177,10 @@ public final class WorldsService implements Listener {
 			event.setCancelled(true);
 	}
 
-	/** Prevents explosion block damage in protected worlds without cancelling entity damage. */
+	/**
+	 * Prevents explosion block damage in protected worlds without cancelling entity
+	 * damage.
+	 */
 	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void onEntityExplode(EntityExplodeEvent event) {
 		if (!canMobGrief && isWorldAllowed(event.getLocation().getWorld()))

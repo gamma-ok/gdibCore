@@ -59,13 +59,15 @@ public final class ClanCommand implements CoreCommand {
 	private static final class PendingLeaderConfirmation {
 		private final UUID targetId;
 		private final long expiresAt;
+
 		private PendingLeaderConfirmation(UUID targetId, long expiresAt) {
 			this.targetId = targetId;
 			this.expiresAt = expiresAt;
 		}
 	}
 
-	public ClanCommand(ClanService clans, EconomyService economy, ClansConfig config, CoreConfig coreConfig, ClanRanksConfig ranks, MessageManager messages,
+	public ClanCommand(ClanService clans, EconomyService economy, ClansConfig config, CoreConfig coreConfig,
+			ClanRanksConfig ranks, MessageManager messages,
 			me.gdib.core.modules.clans.listener.ClanChatListener chatListener,
 			Supplier<StatsService> playerStatsSupplier,
 			me.gdib.core.modules.clans.service.ClanRallyService rallyService) {
@@ -236,8 +238,8 @@ public final class ClanCommand implements CoreCommand {
 			refundClanCreation(player, cost, exception, player);
 			return CommandResult.SUCCESS;
 		}
-		creation.whenComplete((ignored, error) -> Bukkit.getScheduler().runTask(
-				Bukkit.getPluginManager().getPlugin("gdibCore"), () -> {
+		creation.whenComplete((ignored, error) -> Bukkit.getScheduler()
+				.runTask(Bukkit.getPluginManager().getPlugin("gdibCore"), () -> {
 					if (error == null) {
 						if (player.isOnline()) {
 							send(player, "clans.create.success", map("name", name));
@@ -322,19 +324,22 @@ public final class ClanCommand implements CoreCommand {
 			return CommandResult.SUCCESS;
 		}
 		final String inviteeName = targetName;
-		CompletableFuture<Void> invitationWrite = clans.invite(clan.getUniqueId(), player.getUniqueId(), player.getName(), targetId,
-				inviteeName, config.getInvitationTimeoutSeconds());
+		CompletableFuture<Void> invitationWrite = clans.invite(clan.getUniqueId(), player.getUniqueId(),
+				player.getName(), targetId, inviteeName, config.getInvitationTimeoutSeconds());
 		invitationWrite.whenComplete((ignored, error) -> {
-			if (error != null) return;
+			if (error != null)
+				return;
 			Bukkit.getScheduler().runTask(Bukkit.getPluginManager().getPlugin("gdibCore"), () -> {
 				Clan updated = clans.getClan(clan.getUniqueId()).orElse(null);
 				ClanInvitation invitation = updated == null ? null : updated.getPendingInvitation(targetId);
-				if (invitation != null) scheduleInvitationExpiration(invitation);
+				if (invitation != null)
+					scheduleInvitationExpiration(invitation);
 			});
 		});
 		complete(player, invitationWrite, () -> {
 			send(player, "clans.invitations.sent", map("player", inviteeName));
-			if (onlineTarget != null) send(onlineTarget, "clans.invitations.received", map("clan", clan.getName()));
+			if (onlineTarget != null)
+				send(onlineTarget, "clans.invitations.received", map("clan", clan.getName()));
 		});
 		return CommandResult.SUCCESS;
 	}
@@ -404,7 +409,8 @@ public final class ClanCommand implements CoreCommand {
 		final long deadline = System.currentTimeMillis() + coreConfig.getConfirmationTimeoutSeconds() * 1000L;
 		pendingDisbandConfirmations.put(confirmer, deadline);
 		scheduleDisbandExpiration(confirmer, deadline);
-		send(player, "general.confirmation-required", map("seconds", coreConfig.getConfirmationTimeoutSeconds(), "action", "/clan disband"));
+		send(player, "general.confirmation-required",
+				map("seconds", coreConfig.getConfirmationTimeoutSeconds(), "action", "/clan disband"));
 	}
 
 	private void scheduleDisbandExpiration(final UUID confirmer, final long deadline) {
@@ -412,7 +418,8 @@ public final class ClanCommand implements CoreCommand {
 		long delayTicks = Math.max(1L, (remainingMillis + 49L) / 50L);
 		Bukkit.getScheduler().runTaskLater(Bukkit.getPluginManager().getPlugin("gdibCore"), () -> {
 			Long current = pendingDisbandConfirmations.get(confirmer);
-			if (current == null || current.longValue() != deadline) return;
+			if (current == null || current.longValue() != deadline)
+				return;
 			if (System.currentTimeMillis() < deadline) {
 				// Bukkit schedules in ticks; a callback can run a few milliseconds
 				// before the wall-clock deadline. Recheck instead of losing expiry.
@@ -421,7 +428,8 @@ public final class ClanCommand implements CoreCommand {
 			}
 			pendingDisbandConfirmations.remove(confirmer);
 			Player online = Bukkit.getPlayer(confirmer);
-			if (online != null) send(online, "general.confirmation-expired");
+			if (online != null)
+				send(online, "general.confirmation-expired");
 		}, delayTicks);
 	}
 
@@ -438,15 +446,20 @@ public final class ClanCommand implements CoreCommand {
 		long delayMillis = Math.max(0L, invitation.getExpiresAt() - System.currentTimeMillis());
 		long delayTicks = Math.max(1L, (delayMillis + 49L) / 50L);
 		Bukkit.getScheduler().runTaskLater(Bukkit.getPluginManager().getPlugin("gdibCore"), () -> {
-			if (!clans.isReady()) return;
+			if (!clans.isReady())
+				return;
 			try {
 				clans.expireInvitation(invitation.getClanId(), invitation.getId()).whenComplete((expired, error) -> {
-					if (error != null || !Boolean.TRUE.equals(expired)) return;
+					if (error != null || !Boolean.TRUE.equals(expired))
+						return;
 					Bukkit.getScheduler().runTask(Bukkit.getPluginManager().getPlugin("gdibCore"), () -> {
 						Player invitee = Bukkit.getPlayer(invitation.getInviteeId());
-						if (invitee != null) send(invitee, "clans.invitations.expired");
+						if (invitee != null)
+							send(invitee, "clans.invitations.expired");
 						Player inviter = Bukkit.getPlayer(invitation.getInviterId());
-						if (inviter != null) send(inviter, "clans.invitations.expired-notice", map("player", invitation.getInviteeName()));
+						if (inviter != null)
+							send(inviter, "clans.invitations.expired-notice",
+									map("player", invitation.getInviteeName()));
 					});
 				}).exceptionally(error -> {
 					if (clans.getClan(invitation.getClanId()).isPresent())
@@ -454,8 +467,10 @@ public final class ClanCommand implements CoreCommand {
 					return null;
 				});
 			} catch (IllegalStateException ignored) {
-				// Retry only while the clan still exists; an accepted or disbanded invitation needs no timer.
-				if (clans.getClan(invitation.getClanId()).isPresent()) scheduleInvitationExpirationRetry(invitation);
+				// Retry only while the clan still exists; an accepted or disbanded invitation
+				// needs no timer.
+				if (clans.getClan(invitation.getClanId()).isPresent())
+					scheduleInvitationExpirationRetry(invitation);
 			}
 		}, delayTicks);
 	}
@@ -505,8 +520,7 @@ public final class ClanCommand implements CoreCommand {
 				() -> {
 					Player online = Bukkit.getPlayer(target.getUniqueId());
 					if (online != null)
-						send(online, "clans.members.kicked",
-								map("clan", clan.getName(), "player", player.getName()));
+						send(online, "clans.members.kicked", map("clan", clan.getName(), "player", player.getName()));
 					send(player, "clans.members.kicked-by", map("member", target.getName()));
 					broadcast(clan, "clans.members.kicked-broadcast",
 							map("member", target.getName(), "player", player.getName()), target.getUniqueId(),
@@ -560,7 +574,8 @@ public final class ClanCommand implements CoreCommand {
 		long now = System.currentTimeMillis();
 		PendingLeaderConfirmation pending = pendingLeaderConfirmations.get(player.getUniqueId());
 		if (pending == null || !pending.targetId.equals(target.getUniqueId()) || now >= pending.expiresAt) {
-			if (pending != null && now >= pending.expiresAt) send(player, "general.confirmation-expired");
+			if (pending != null && now >= pending.expiresAt)
+				send(player, "general.confirmation-expired");
 			final UUID actorId = player.getUniqueId();
 			final UUID targetId = target.getUniqueId();
 			final long deadline = now + coreConfig.getConfirmationTimeoutSeconds() * 1000L;
@@ -570,17 +585,20 @@ public final class ClanCommand implements CoreCommand {
 				if (pendingLeaderConfirmations.get(actorId) == confirmation && System.currentTimeMillis() >= deadline) {
 					pendingLeaderConfirmations.remove(actorId);
 					Player online = Bukkit.getPlayer(actorId);
-					if (online != null) send(online, "general.confirmation-expired");
+					if (online != null)
+						send(online, "general.confirmation-expired");
 				}
 			}, coreConfig.getConfirmationTimeoutSeconds() * 20L);
-			send(player, "general.confirmation-required", map("seconds", coreConfig.getConfirmationTimeoutSeconds(), "action", "/clan setleader " + target.getName()));
+			send(player, "general.confirmation-required", map("seconds", coreConfig.getConfirmationTimeoutSeconds(),
+					"action", "/clan setleader " + target.getName()));
 			return CommandResult.SUCCESS;
 		}
 		pendingLeaderConfirmations.remove(player.getUniqueId());
 		complete(player, clans.transferLeader(player.getUniqueId(), target.getUniqueId()), () -> {
 			send(player, "clans.ranks.leader-transferred", map("player", target.getName()));
 			Player online = Bukkit.getPlayer(target.getUniqueId());
-			if (online != null) send(online, "clans.ranks.leader-transferred", map("player", target.getName()));
+			if (online != null)
+				send(online, "clans.ranks.leader-transferred", map("player", target.getName()));
 		});
 		return CommandResult.SUCCESS;
 	}
@@ -629,8 +647,7 @@ public final class ClanCommand implements CoreCommand {
 		for (Clan source : clans.getAllClans()) {
 			for (ClanInvitation invitation : source.getInvitations()) {
 				if (invitation.getInviteeId().equals(player.getUniqueId())
-						&& invitation.getStatus() == ClanInvitation.Status.PENDING
-						&& invitation.getExpiresAt() > now
+						&& invitation.getStatus() == ClanInvitation.Status.PENDING && invitation.getExpiresAt() > now
 						&& (latest == null || invitation.getCreatedAt() > latest.createdAt)) {
 					latest = new PendingRequestChoice(source, false, invitation.getCreatedAt());
 				}
@@ -976,8 +993,8 @@ public final class ClanCommand implements CoreCommand {
 					for (UUID id : clan.getMembers().keySet())
 						if (Bukkit.getPlayer(id) != null)
 							online++;
-					send(player, "clans.list.entry", map("pos", i + 1, "clan", clan.getName(),
-							"online", online, "total", clan.getMemberCount()));
+					send(player, "clans.list.entry", map("pos", i + 1, "clan", clan.getName(), "online", online,
+							"total", clan.getMemberCount()));
 				}
 			} else if (line.contains("<max>")) {
 				player.sendMessage(messages.format(line, map("page", page, "max", max)));
@@ -991,16 +1008,30 @@ public final class ClanCommand implements CoreCommand {
 	private String expectedUsage(String sub, CommandContext c) {
 		int count = c.getArgumentCount();
 		String usage = null;
-		if (Arrays.asList("create", "rename", "invite", "uninvite", "accept", "join", "kick", "promote", "demote", "setleader", "ally", "unally").contains(sub)) {
-			usage = "/clan " + sub + " <" + (Arrays.asList("create", "rename").contains(sub) ? "name" : Arrays.asList("invite", "uninvite", "kick", "promote", "demote", "setleader").contains(sub) ? "player" : "clan|player") + ">";
-			if (count != 2) return usage;
+		if (Arrays.asList("create", "rename", "invite", "uninvite", "accept", "join", "kick", "promote", "demote",
+				"setleader", "ally", "unally").contains(sub)) {
+			usage = "/clan " + sub + " <" + (Arrays.asList("create", "rename").contains(sub) ? "name"
+					: Arrays.asList("invite", "uninvite", "kick", "promote", "demote", "setleader").contains(sub)
+							? "player"
+							: "clan|player")
+					+ ">";
+			if (count != 2)
+				return usage;
 		}
-		if ("deny".equals(sub)) return count == 1 ? null : "/clan deny";
-		if ("break".equals(sub)) return count == 3 && "ally".equalsIgnoreCase(c.getArgument(1)) ? null : "/clan break ally <clan|player>";
-		if ("tag".equals(sub)) return count == 2 ? null : "/clan tag <tag|clear>";
-		if ("disband".equals(sub) || "leave".equals(sub) || "rally".equals(sub) || "pvp".equals(sub) || "ff".equals(sub)) return count == 1 ? null : "/clan " + sub;
-		if ("chat".equals(sub)) return count == 1 || (count == 2 && "ally".equalsIgnoreCase(c.getArgument(1))) ? null : "/clan chat [ally]";
-		if (Arrays.asList("info", "information", "who", "show", "stats", "statistics", "top", "leaderboard", "lb", "list", "help").contains(sub)) return count <= 2 ? null : "/clan " + sub + " [argument]";
+		if ("deny".equals(sub))
+			return count == 1 ? null : "/clan deny";
+		if ("break".equals(sub))
+			return count == 3 && "ally".equalsIgnoreCase(c.getArgument(1)) ? null : "/clan break ally <clan|player>";
+		if ("tag".equals(sub))
+			return count == 2 ? null : "/clan tag <tag|clear>";
+		if ("disband".equals(sub) || "leave".equals(sub) || "rally".equals(sub) || "pvp".equals(sub)
+				|| "ff".equals(sub))
+			return count == 1 ? null : "/clan " + sub;
+		if ("chat".equals(sub))
+			return count == 1 || (count == 2 && "ally".equalsIgnoreCase(c.getArgument(1))) ? null : "/clan chat [ally]";
+		if (Arrays.asList("info", "information", "who", "show", "stats", "statistics", "top", "leaderboard", "lb",
+				"list", "help").contains(sub))
+			return count <= 2 ? null : "/clan " + sub + " [argument]";
 		return null;
 	}
 
@@ -1037,11 +1068,10 @@ public final class ClanCommand implements CoreCommand {
 				String.format(Locale.US, "%.2f", clan.getPoints()), "position", clanPosition(clan), "pvp",
 				messages.get(clan.isPvpEnabled() ? "status.enabled" : "status.disabled"), "kills", clan.getKills(),
 				"deaths", clan.getDeaths(), "kdr", ratio(clan.getKills(), clan.getDeaths()), "koths",
-				clan.getKothCaptures(), "level", clan.getLevel(), "xp", clan.getTotalXp(),
-				"level_xp", clan.getLevelXp(), "level_xp_required", clanXpRequired(clan),
-				"next_level", clan.getLevel() + 1, "level_progress", clanProgressPercent(clan),
-				"level_progress_bar", clanProgressBar(clan),
-				"xp_to_next", Math.max(0L, clanXpRequired(clan) - clan.getLevelXp()), "tag",
+				clan.getKothCaptures(), "level", clan.getLevel(), "xp", clan.getTotalXp(), "level_xp",
+				clan.getLevelXp(), "level_xp_required", clanXpRequired(clan), "next_level", clan.getLevel() + 1,
+				"level_progress", clanProgressPercent(clan), "level_progress_bar", clanProgressBar(clan), "xp_to_next",
+				Math.max(0L, clanXpRequired(clan) - clan.getLevelXp()), "tag",
 				clan.getTag() == null ? "" : clan.getTag(), "coleaders", rankNames(clan, "coleader"), "captains",
 				rankNames(clan, "captain"), "members", rankNames(clan, "member"), "allies", allyNames(clan),
 				"best_killstreak", bestStreak(clan), "killstreak_value", bestStreak(clan), "killstreak_player",
@@ -1255,10 +1285,11 @@ public final class ClanCommand implements CoreCommand {
 	private void refundClanCreation(Player chargedPlayer, double amount, Throwable creationError, Player notifyPlayer) {
 		EconomyResult refund = economy.deposit(chargedPlayer.getUniqueId(), amount);
 		if (!refund.isSuccess()) {
-			Bukkit.getLogger().severe("[gdibCore] Clan creation failed and the creation-fee refund also failed for "
-					+ chargedPlayer.getName() + " (" + chargedPlayer.getUniqueId() + "). Amount: " + amount
-					+ ". Economy provider: " + economy.getProviderName() + ". Creation error: " + rootMessage(creationError)
-					+ ". Refund error: " + refund.getMessage());
+			Bukkit.getLogger()
+					.severe("[gdibCore] Clan creation failed and the creation-fee refund also failed for "
+							+ chargedPlayer.getName() + " (" + chargedPlayer.getUniqueId() + "). Amount: " + amount
+							+ ". Economy provider: " + economy.getProviderName() + ". Creation error: "
+							+ rootMessage(creationError) + ". Refund error: " + refund.getMessage());
 			if (notifyPlayer != null && notifyPlayer.isOnline())
 				send(notifyPlayer, "clans.create.refund-failed", map("cost", economy.format(amount)));
 			return;
@@ -1283,9 +1314,10 @@ public final class ClanCommand implements CoreCommand {
 	}
 
 	private <T> void complete(Player player, CompletableFuture<T> future, Consumer<T> success) {
-		future.whenComplete((value, error) -> Bukkit.getScheduler()
-				.runTask(Bukkit.getPluginManager().getPlugin("gdibCore"), () -> {
-					if (!player.isOnline()) return;
+		future.whenComplete(
+				(value, error) -> Bukkit.getScheduler().runTask(Bukkit.getPluginManager().getPlugin("gdibCore"), () -> {
+					if (!player.isOnline())
+						return;
 					if (error != null) {
 						sendError(player, rootMessage(error));
 						return;
@@ -1427,41 +1459,50 @@ public final class ClanCommand implements CoreCommand {
 	@Override
 	public List<String> tabComplete(CommandContext context) {
 		if (context.getArgumentCount() == 1)
-			return Arrays.asList("create", "rename", "tag", "disband", "invite", "uninvite", "accept",
-					"join", "deny", "leave", "kick", "promote", "demote", "setleader", "ally", "unally",
-					"break", "chat", "pvp", "ff", "rally", "info", "information", "who", "show", "stats",
-					"statistics", "top", "leaderboard", "lb", "list", "help");
+			return Arrays.asList("create", "rename", "tag", "disband", "invite", "uninvite", "accept", "join", "deny",
+					"leave", "kick", "promote", "demote", "setleader", "ally", "unally", "break", "chat", "pvp", "ff",
+					"rally", "info", "information", "who", "show", "stats", "statistics", "top", "leaderboard", "lb",
+					"list", "help");
 		if (context.getArgumentCount() == 2 && context.getArgument(0) != null) {
 			String sub = context.getArgument(0).toLowerCase(Locale.ROOT);
-			if ("tag".equals(sub)) return Collections.singletonList("clear");
+			if ("tag".equals(sub))
+				return Collections.singletonList("clear");
 			if ("invite".equals(sub)) {
 				List<String> names = new ArrayList<>();
-				for (Player online : Bukkit.getOnlinePlayers()) names.add(online.getName());
+				for (Player online : Bukkit.getOnlinePlayers())
+					names.add(online.getName());
 				return names;
 			}
-			if ("break".equals(sub)) return Collections.singletonList("ally");
-			if (Arrays.asList("ally", "accept", "join", "unally", "info", "information", "who", "show",
-					"stats", "statistics").contains(sub)) {
+			if ("break".equals(sub))
+				return Collections.singletonList("ally");
+			if (Arrays.asList("ally", "accept", "join", "unally", "info", "information", "who", "show", "stats",
+					"statistics").contains(sub)) {
 				List<String> names = new ArrayList<>();
-				for (Clan clan : clans.getAllClans()) names.add(clan.getName());
+				for (Clan clan : clans.getAllClans())
+					names.add(clan.getName());
 				return names;
 			}
 			if (Arrays.asList("uninvite", "kick", "promote", "demote", "setleader").contains(sub)) {
-				if (!(context.getSender() instanceof Player)) return Collections.emptyList();
+				if (!(context.getSender() instanceof Player))
+					return Collections.emptyList();
 				Clan clan = clans.getClanByMember(((Player) context.getSender()).getUniqueId()).orElse(null);
-				if (clan == null) return Collections.emptyList();
+				if (clan == null)
+					return Collections.emptyList();
 				List<String> names = new ArrayList<>();
-				for (ClanMember member : clan.getMembers().values()) names.add(member.getName());
+				for (ClanMember member : clan.getMembers().values())
+					names.add(member.getName());
 				return names;
 			}
 			if (Arrays.asList("top", "leaderboard", "lb").contains(sub))
 				return Arrays.asList("points", "kills", "deaths", "kdr", "koths", "level", "xp", "best-killstreak");
-			if ("help".equals(sub) || "list".equals(sub)) return Arrays.asList("1", "2", "3", "4");
+			if ("help".equals(sub) || "list".equals(sub))
+				return Arrays.asList("1", "2", "3", "4");
 		}
 		if (context.getArgumentCount() == 3 && "break".equalsIgnoreCase(context.getArgument(0))
 				&& "ally".equalsIgnoreCase(context.getArgument(1))) {
 			List<String> names = new ArrayList<>();
-			for (Clan clan : clans.getAllClans()) names.add(clan.getName());
+			for (Clan clan : clans.getAllClans())
+				names.add(clan.getName());
 			return names;
 		}
 		return Collections.emptyList();

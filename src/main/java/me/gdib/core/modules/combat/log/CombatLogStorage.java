@@ -64,12 +64,12 @@ final class CombatLogStorage {
 								yaml.getDouble(path + "z"), (float) yaml.getDouble(path + "yaw"),
 								(float) yaml.getDouble(path + "pitch"));
 				Location last = world == null ? initial
-						: new Location(world,
-								yaml.getDouble(path + "last-x", initial == null ? 0.0D : initial.getX()),
+						: new Location(world, yaml.getDouble(path + "last-x", initial == null ? 0.0D : initial.getX()),
 								yaml.getDouble(path + "last-y", initial == null ? 0.0D : initial.getY()),
 								yaml.getDouble(path + "last-z", initial == null ? 0.0D : initial.getZ()),
 								(float) yaml.getDouble(path + "last-yaw", initial == null ? 0.0D : initial.getYaw()),
-								(float) yaml.getDouble(path + "last-pitch", initial == null ? 0.0D : initial.getPitch()));
+								(float) yaml.getDouble(path + "last-pitch",
+										initial == null ? 0.0D : initial.getPitch()));
 
 				List<ItemStack> contents = readItems(yaml.getList(path + "inventory"));
 				List<ItemStack> armor = readItems(yaml.getList(path + "armor"));
@@ -79,9 +79,9 @@ final class CombatLogStorage {
 				CombatLogRecord record = new CombatLogRecord(playerId, yaml.getString(path + "name", "Unknown"),
 						zombieId, initial, last, worldName, contents.toArray(new ItemStack[0]),
 						armor.toArray(new ItemStack[0]), yaml.getInt(path + "held-slot", 0),
-						yaml.getDouble(path + "health", 20.0D), yaml.getDouble(path + "max-health", 20.0D),
-						effects, yaml.getDouble(path + "combat-duration", 30.0D),
-						yaml.getLong(path + "expires-at"), yaml.getBoolean(path + "death-pending", false));
+						yaml.getDouble(path + "health", 20.0D), yaml.getDouble(path + "max-health", 20.0D), effects,
+						yaml.getDouble(path + "combat-duration", 30.0D), yaml.getLong(path + "expires-at"),
+						yaml.getBoolean(path + "death-pending", false));
 				records.put(playerId, record);
 			} catch (Exception exception) {
 				plugin.getLogger().log(Level.WARNING, "CombatLog: invalid pending record '" + key + "'.", exception);

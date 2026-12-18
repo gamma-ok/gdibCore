@@ -5,9 +5,9 @@ import org.bukkit.entity.Player;
 
 /** Minimal staff-chat operations consumed by StaffMode components. */
 public interface StaffChatBridge {
-    boolean isEnabled(Player player);
+	boolean isEnabled(Player player);
 
-    void send(Player sender, String message);
+	void send(Player sender, String message);
 
-    void remove(UUID playerId);
+	void remove(UUID playerId);
 }

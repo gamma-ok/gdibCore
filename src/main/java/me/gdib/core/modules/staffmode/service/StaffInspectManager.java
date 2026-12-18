@@ -12,19 +12,21 @@ import org.bukkit.potion.PotionEffect;
 import me.gdib.core.kernel.ModuleContext;
 import me.gdib.core.common.message.MessageManager;
 
-/** Manages read-only player inventory inspections and their refresh lifecycle. */
+/**
+ * Manages read-only player inventory inspections and their refresh lifecycle.
+ */
 public final class StaffInspectManager implements Listener {
-    private final ModuleContext context;
-    private final MessageManager messages;
-    private final org.bukkit.configuration.file.FileConfiguration config;
-    private final Map<UUID, InspectSession> inspectSessions = new HashMap<>();
+	private final ModuleContext context;
+	private final MessageManager messages;
+	private final org.bukkit.configuration.file.FileConfiguration config;
+	private final Map<UUID, InspectSession> inspectSessions = new HashMap<>();
 
-    public StaffInspectManager(ModuleContext context, MessageManager messages,
-            org.bukkit.configuration.file.FileConfiguration config) {
-        this.context = Objects.requireNonNull(context, "ModuleContext cannot be null");
-        this.messages = Objects.requireNonNull(messages, "MessageManager cannot be null");
-        this.config = Objects.requireNonNull(config, "FileConfiguration cannot be null");
-    }
+	public StaffInspectManager(ModuleContext context, MessageManager messages,
+			org.bukkit.configuration.file.FileConfiguration config) {
+		this.context = Objects.requireNonNull(context, "ModuleContext cannot be null");
+		this.messages = Objects.requireNonNull(messages, "MessageManager cannot be null");
+		this.config = Objects.requireNonNull(config, "FileConfiguration cannot be null");
+	}
 
 	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = false)
 	public void onInventoryClick(InventoryClickEvent e) {
@@ -81,7 +83,6 @@ public final class StaffInspectManager implements Listener {
 		});
 	}
 
-
 	public void openInspect(Player viewer, Player target) {
 		if (viewer == null || target == null || !viewer.isOnline() || !target.isOnline())
 			return;
@@ -97,8 +98,7 @@ public final class StaffInspectManager implements Listener {
 	}
 
 	private void openEnderChest(Player viewer, Player target) {
-		if (!viewer.hasPermission("gdib.command.inspect")
-				|| !viewer.hasPermission("gdib.command.inspect.enderchest")) {
+		if (!viewer.hasPermission("gdib.command.inspect") || !viewer.hasPermission("gdib.command.inspect.enderchest")) {
 			messages.send(viewer, "general.no-permission", Collections.<String, String>emptyMap());
 			return;
 		}
@@ -298,8 +298,8 @@ public final class StaffInspectManager implements Listener {
 		}
 	}
 
-    @EventHandler(priority = EventPriority.MONITOR)
-    public void onQuit(PlayerQuitEvent event) {
-        closeInspect(event.getPlayer().getUniqueId());
-    }
+	@EventHandler(priority = EventPriority.MONITOR)
+	public void onQuit(PlayerQuitEvent event) {
+		closeInspect(event.getPlayer().getUniqueId());
+	}
 }

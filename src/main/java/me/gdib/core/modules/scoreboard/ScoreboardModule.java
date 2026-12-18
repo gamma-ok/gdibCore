@@ -324,10 +324,10 @@ public final class ScoreboardModule extends AbstractModule {
 	}
 
 	/**
-	 * Refreshes dynamic placeholders once per second without rebuilding the
-	 * Bukkit scoreboard. ScoreboardRenderer.show() diffs the resolved lines and
-	 * only applies entries whose content actually changed. Players already
-	 * covered by the faster cooldown refresh are skipped to avoid duplicate work.
+	 * Refreshes dynamic placeholders once per second without rebuilding the Bukkit
+	 * scoreboard. ScoreboardRenderer.show() diffs the resolved lines and only
+	 * applies entries whose content actually changed. Players already covered by
+	 * the faster cooldown refresh are skipped to avoid duplicate work.
 	 */
 	private void startDynamicRefresh(ModuleContext context) {
 		if (dynamicRefreshTaskId >= 0) {

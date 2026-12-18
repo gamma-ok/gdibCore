@@ -74,7 +74,10 @@ public final class ModuleContext {
 		return coreContext.getOptionalService(serviceClass);
 	}
 
-	/** Registers asynchronous persistence that must finish before core storage closes. */
+	/**
+	 * Registers asynchronous persistence that must finish before core storage
+	 * closes.
+	 */
 	public void trackShutdownTask(String name, CompletableFuture<?> future) {
 		coreContext.trackShutdownTask(descriptor.getName() + ": " + name, future);
 	}
@@ -171,9 +174,9 @@ public final class ModuleContext {
 	}
 
 	/**
-	 * Tracks one-shot tasks only while they are pending or running.
-	 * The completion guard handles async tasks that finish before their ID
-	 * has been returned by Bukkit's scheduler.
+	 * Tracks one-shot tasks only while they are pending or running. The completion
+	 * guard handles async tasks that finish before their ID has been returned by
+	 * Bukkit's scheduler.
 	 */
 	private int scheduleOneShot(Runnable task, TaskScheduler schedulerCall) {
 		Objects.requireNonNull(task, "Task cannot be null");

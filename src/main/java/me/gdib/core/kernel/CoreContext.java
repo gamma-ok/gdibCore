@@ -275,7 +275,10 @@ public final class CoreContext {
 		}
 	}
 
-	/** Registers asynchronous persistence that must finish before the storage provider closes. */
+	/**
+	 * Registers asynchronous persistence that must finish before the storage
+	 * provider closes.
+	 */
 	public synchronized void trackShutdownTask(String name, CompletableFuture<?> future) {
 		Objects.requireNonNull(name, "Shutdown task name cannot be null");
 		Objects.requireNonNull(future, "Shutdown task future cannot be null");
@@ -313,7 +316,8 @@ public final class CoreContext {
 					try {
 						future.join();
 					} catch (Exception failure) {
-						plugin.getLogger().severe("Persistence failed for " + entry.getKey() + ": " + rootMessage(failure));
+						plugin.getLogger()
+								.severe("Persistence failed for " + entry.getKey() + ": " + rootMessage(failure));
 					}
 				}
 			}

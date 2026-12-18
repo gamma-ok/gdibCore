@@ -67,8 +67,7 @@ public final class VanishCommand implements CoreCommand {
 		String state = on ? "enabled" : "disabled";
 		messages.send(target, "vanish." + state, Collections.<String, String>emptyMap());
 		if (other)
-			messages.send(executor, "vanish." + state + "-other",
-					Collections.singletonMap("target", target.getName()));
+			messages.send(executor, "vanish." + state + "-other", Collections.singletonMap("target", target.getName()));
 		return CommandResult.SUCCESS;
 	}
 

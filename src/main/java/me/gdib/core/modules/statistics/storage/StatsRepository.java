@@ -42,8 +42,8 @@ public final class StatsRepository {
 					result.put(id, stats);
 				} catch (Exception exception) {
 					// A malformed individual record must not prevent other players from loading.
-					logger.warning("[Statistic] Skipping malformed player record '" + row.getKey()
-							+ "': " + exception.getMessage());
+					logger.warning("[Statistic] Skipping malformed player record '" + row.getKey() + "': "
+							+ exception.getMessage());
 				}
 			}
 			return result;

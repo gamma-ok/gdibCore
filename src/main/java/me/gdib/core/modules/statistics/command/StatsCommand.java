@@ -84,7 +84,8 @@ public final class StatsCommand implements CoreCommand {
 
 	private String replacePlaceholders(String line, PlayerStats record) {
 		String[] keys = { "kills", "deaths", "assists", "kdr", "killstreak", "best_killstreak", "level", "next_level",
-				"level_progress", "level_progress_bar", "xp", "level_xp", "level_xp_required", "xp_to_next", "level_tag" };
+				"level_progress", "level_progress_bar", "xp", "level_xp", "level_xp_required", "xp_to_next",
+				"level_tag" };
 		for (String key : keys)
 			line = line.replace("<" + key + ">", stats.getPlaceholder(record, key));
 		return line;

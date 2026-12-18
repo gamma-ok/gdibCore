@@ -43,7 +43,8 @@ final class CombatLogSessionManager {
 	private final CombatLogInventoryManager inventoryManager;
 	private final CombatLogVitalsManager vitalsManager;
 
-	CombatLogSessionManager(ModuleContext context, Plugin plugin, CombatService combat, CombatConfig config, MessageManager messages) {
+	CombatLogSessionManager(ModuleContext context, Plugin plugin, CombatService combat, CombatConfig config,
+			MessageManager messages) {
 		if (plugin == null || combat == null || config == null || messages == null)
 			throw new IllegalArgumentException("CombatLog dependencies are required");
 		this.context = java.util.Objects.requireNonNull(context, "ModuleContext cannot be null");
@@ -123,10 +124,9 @@ final class CombatLogSessionManager {
 		vitalsManager.applyToLogger(player, zombie, vitals);
 		zombie.setRemoveWhenFarAway(false);
 		long expiresAt = System.currentTimeMillis() + config.getCombatLogDespawnAfter() * 1000L;
-		CombatLogRecord record = new CombatLogRecord(playerId, player.getName(), zombie.getUniqueId(), location, location,
-				location.getWorld().getName(), contents, armor, heldSlot, vitals.getHealth(), vitals.getMaxHealth(),
-				vitals.getEffects(),
-				savedCombatDuration, expiresAt, false);
+		CombatLogRecord record = new CombatLogRecord(playerId, player.getName(), zombie.getUniqueId(), location,
+				location, location.getWorld().getName(), contents, armor, heldSlot, vitals.getHealth(),
+				vitals.getMaxHealth(), vitals.getEffects(), savedCombatDuration, expiresAt, false);
 		pending.put(playerId, record);
 
 		// The runtime record is authoritative. Equip immediately, then resend native
@@ -322,7 +322,6 @@ final class CombatLogSessionManager {
 		record.lastLocation = zombie.getLocation().clone();
 	}
 
-
 	private void scheduleExpiry(CombatLogRecord record) {
 		loggerManager.scheduleExpiry(record, () -> {
 			CombatLogRecord current = pending.get(record.playerId);
@@ -357,7 +356,6 @@ final class CombatLogSessionManager {
 		savePending();
 	}
 
-
 	private void removeExisting(UUID playerId, boolean removeRecord) {
 		CombatLogRecord record = pending.get(playerId);
 		if (record == null)
@@ -377,7 +375,6 @@ final class CombatLogSessionManager {
 	private void cancelExpiry(UUID playerId) {
 		loggerManager.cancelExpiry(playerId);
 	}
-
 
 	private ItemStack[] cloneItems(ItemStack[] items) {
 		if (items == null)
@@ -420,6 +417,5 @@ final class CombatLogSessionManager {
 		inventoryManager.shutdown();
 		savePending();
 	}
-
 
 }

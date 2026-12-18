@@ -9,8 +9,7 @@ import me.gdib.core.common.message.MessageManager;
 import me.gdib.core.modules.scoreboard.context.ScoreboardContextService;
 import me.gdib.core.modules.staffmode.service.StaffChatBridge;
 
-public final class StaffChatCommand
-		implements CoreCommand, StaffChatBridge {
+public final class StaffChatCommand implements CoreCommand, StaffChatBridge {
 	private final Set<UUID> toggled = java.util.concurrent.ConcurrentHashMap.newKeySet();
 	private final MessageManager messages;
 	private final ScoreboardContextService scoreboards;

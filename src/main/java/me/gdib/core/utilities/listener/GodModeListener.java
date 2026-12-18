@@ -9,8 +9,9 @@ import me.gdib.core.utilities.service.GodState;
 
 /** Cancels damage while a player has temporary god mode enabled. */
 public final class GodModeListener implements Listener {
-    @EventHandler(priority=EventPriority.HIGHEST, ignoreCancelled=true)
-    public void onDamage(EntityDamageEvent event) {
-        if(event.getEntity() instanceof Player && GodState.isGod((Player)event.getEntity())) event.setCancelled(true);
-    }
+	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+	public void onDamage(EntityDamageEvent event) {
+		if (event.getEntity() instanceof Player && GodState.isGod((Player) event.getEntity()))
+			event.setCancelled(true);
+	}
 }

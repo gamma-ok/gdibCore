@@ -175,8 +175,7 @@ public final class CombatImpactListener implements Listener {
 			// A hook that has stopped moving (typically after landing on a block)
 			// must no longer participate in proximity checks. Otherwise a player
 			// walking over its resting position can be mistaken for a hook impact.
-			if (current.getWorld() == track.previous.getWorld()
-					&& current.distanceSquared(track.previous) < 1.0E-4D) {
+			if (current.getWorld() == track.previous.getWorld() && current.distanceSquared(track.previous) < 1.0E-4D) {
 				if (++track.stillTicks >= 2) {
 					hooks.remove(entry.getKey());
 					continue;

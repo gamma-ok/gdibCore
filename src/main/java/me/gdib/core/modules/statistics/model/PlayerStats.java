@@ -74,7 +74,6 @@ public final class PlayerStats {
 		return old;
 	}
 
-
 	public void addXp(long amount) {
 		if (amount > 0)
 			xp = safeAdd(xp, amount);

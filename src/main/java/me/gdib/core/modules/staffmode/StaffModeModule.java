@@ -60,14 +60,14 @@ public final class StaffModeModule extends AbstractModule {
 				messages);
 		inspectManager = new StaffInspectManager(context, messages, moduleConfig);
 		Bukkit.getPluginManager().registerEvents(inspectManager, context.getPlugin());
-		listener = new StaffModeListener(context, staffMode, items, vanish, socialSpy, freeze, staffChat,
-				messages, moduleConfig);
+		listener = new StaffModeListener(context, staffMode, items, vanish, socialSpy, freeze, staffChat, messages,
+				moduleConfig);
 		Bukkit.getPluginManager().registerEvents(listener, context.getPlugin());
 		staffListGUI = new StaffListGUI(staffMode, vanish, socialSpy, staffChat, messages, worlds, combat,
 				moduleConfig);
 		Bukkit.getPluginManager().registerEvents(staffListGUI, context.getPlugin());
-		interactionListener = new StaffModeInteractionListener(staffMode, items, vanish, freeze, messages,
-				worlds, combat, randomTeleport, inspectManager, staffListGUI);
+		interactionListener = new StaffModeInteractionListener(staffMode, items, vanish, freeze, messages, worlds,
+				combat, randomTeleport, inspectManager, staffListGUI);
 		Bukkit.getPluginManager().registerEvents(interactionListener, context.getPlugin());
 		inventoryListener = new StaffModeInventoryListener(context, inspectManager, staffMode, items, vanish, freeze,
 				moduleConfig);

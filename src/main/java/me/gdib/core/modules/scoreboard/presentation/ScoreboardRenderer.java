@@ -89,8 +89,10 @@ public final class ScoreboardRenderer {
 		PlayerBoardState state = new PlayerBoardState(scoreboard, objective, board.getId());
 		for (int index = 0; index < visibleLines; index++) {
 			RenderedLine rendered = lines.get(index);
-			String entry = uniqueEntry(ScoreboardLineSplitter.split(textFormatter.colorize(rendered.text)).getEntry(), index);
-			Team team = addLine(scoreboard, objective, board.getId(), index, rendered.text, entry, visibleLines - index);
+			String entry = uniqueEntry(ScoreboardLineSplitter.split(textFormatter.colorize(rendered.text)).getEntry(),
+					index);
+			Team team = addLine(scoreboard, objective, board.getId(), index, rendered.text, entry,
+					visibleLines - index);
 			state.teams.add(team);
 			state.entries.add(entry);
 			state.lines.add(rendered.text);
@@ -176,7 +178,8 @@ public final class ScoreboardRenderer {
 		for (int index = 0; index < visible; index++) {
 			RenderedLine rendered = lines.get(index);
 			if (index >= state.teams.size()) {
-				String entry = uniqueEntry(ScoreboardLineSplitter.split(textFormatter.colorize(rendered.text)).getEntry(), index);
+				String entry = uniqueEntry(
+						ScoreboardLineSplitter.split(textFormatter.colorize(rendered.text)).getEntry(), index);
 				Team team = addLine(state.scoreboard, state.objective, board.getId(), index, rendered.text, entry,
 						visible - index);
 				state.teams.add(team);
@@ -202,7 +205,8 @@ public final class ScoreboardRenderer {
 		String teamName = "gdc" + index;
 		Team team = scoreboard.registerNewTeam(teamName);
 		team.addEntry(entry);
-		ScoreboardLineSplitter.SplitLine split = ScoreboardLineSplitter.split(textFormatter.colorize(rawLine == null ? "" : rawLine));
+		ScoreboardLineSplitter.SplitLine split = ScoreboardLineSplitter
+				.split(textFormatter.colorize(rawLine == null ? "" : rawLine));
 		applyLine(team, boardId, Integer.toString(index), split);
 		objective.getScore(entry).setScore(score);
 		return team;
@@ -218,11 +222,12 @@ public final class ScoreboardRenderer {
 		team.setSuffix(split.getSuffix());
 		if (split.isTruncated()) {
 			warnOnce("line:" + boardId + ":" + lineKey,
-					"Scoreboard line exceeds the Minecraft 1.8 sidebar capacity: board='" + boardId + "', line=" + lineKey
-							+ ", originalLength=" + split.getOriginalLength() + ", prefix=" + split.getPrefixLength()
-							+ "/" + ScoreboardLineSplitter.PREFIX_LIMIT + ", entry=" + split.getEntryLength()
-							+ "/" + ScoreboardLineSplitter.ENTRY_CONTENT_LIMIT + ", suffix=" + split.getSuffixLength()
-							+ "/" + ScoreboardLineSplitter.SUFFIX_LIMIT + ". The line has been shortened to fit.");
+					"Scoreboard line exceeds the Minecraft 1.8 sidebar capacity: board='" + boardId + "', line="
+							+ lineKey + ", originalLength=" + split.getOriginalLength() + ", prefix="
+							+ split.getPrefixLength() + "/" + ScoreboardLineSplitter.PREFIX_LIMIT + ", entry="
+							+ split.getEntryLength() + "/" + ScoreboardLineSplitter.ENTRY_CONTENT_LIMIT + ", suffix="
+							+ split.getSuffixLength() + "/" + ScoreboardLineSplitter.SUFFIX_LIMIT
+							+ ". The line has been shortened to fit.");
 		}
 	}
 

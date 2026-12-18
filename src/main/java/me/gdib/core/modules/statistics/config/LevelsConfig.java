@@ -45,7 +45,7 @@ public final class LevelsConfig {
 	}
 
 	public static LevelsConfig load(FileConfiguration c, FileConfiguration moduleConfig,
-            java.util.function.Consumer<String> warning) {
+			java.util.function.Consumer<String> warning) {
 		long base = c.getLong("experience.base-xp", 100);
 		long increment = c.getLong("experience.increase-per-level", 25);
 		if (base <= 0) {
@@ -78,7 +78,8 @@ public final class LevelsConfig {
 			warning.accept("levels.yml display.ranges is empty; using a default range.");
 			ranges.add(new Range(ChatColor.GRAY.toString(), "✧"));
 		}
-		return new LevelsConfig(base, increment, rangeSize, blocks, bracketsEnabled, identifier, completed, incomplete, ranges);
+		return new LevelsConfig(base, increment, rangeSize, blocks, bracketsEnabled, identifier, completed, incomplete,
+				ranges);
 	}
 
 	private static String color(String value) {

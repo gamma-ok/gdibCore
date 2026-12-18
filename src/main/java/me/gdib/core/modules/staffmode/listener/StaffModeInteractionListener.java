@@ -27,32 +27,31 @@ import org.bukkit.util.Vector;
 
 /** Handles interactions with the tools provided by StaffMode. */
 public final class StaffModeInteractionListener implements Listener {
-    private final StaffModeService staff;
-    private final StaffItemManager items;
-    private final StaffVanishService vanish;
-    private final StaffFreezeService freeze;
-    private final MessageManager messages;
-    private final WorldsService worlds;
-    private final CombatService combat;
-    private final StaffRandomTeleportService randomTeleport;
-    private final StaffInspectManager inspectManager;
-    private final StaffListGUI staffListGUI;
+	private final StaffModeService staff;
+	private final StaffItemManager items;
+	private final StaffVanishService vanish;
+	private final StaffFreezeService freeze;
+	private final MessageManager messages;
+	private final WorldsService worlds;
+	private final CombatService combat;
+	private final StaffRandomTeleportService randomTeleport;
+	private final StaffInspectManager inspectManager;
+	private final StaffListGUI staffListGUI;
 
-    public StaffModeInteractionListener(StaffModeService staff, StaffItemManager items,
-            StaffVanishService vanish, StaffFreezeService freeze, MessageManager messages,
-            WorldsService worlds, CombatService combat, StaffRandomTeleportService randomTeleport,
-            StaffInspectManager inspectManager, StaffListGUI staffListGUI) {
-        this.staff = staff;
-        this.items = items;
-        this.vanish = vanish;
-        this.freeze = freeze;
-        this.messages = messages;
-        this.worlds = worlds;
-        this.combat = combat;
-        this.randomTeleport = randomTeleport;
-        this.inspectManager = inspectManager;
-        this.staffListGUI = staffListGUI;
-    }
+	public StaffModeInteractionListener(StaffModeService staff, StaffItemManager items, StaffVanishService vanish,
+			StaffFreezeService freeze, MessageManager messages, WorldsService worlds, CombatService combat,
+			StaffRandomTeleportService randomTeleport, StaffInspectManager inspectManager, StaffListGUI staffListGUI) {
+		this.staff = staff;
+		this.items = items;
+		this.vanish = vanish;
+		this.freeze = freeze;
+		this.messages = messages;
+		this.worlds = worlds;
+		this.combat = combat;
+		this.randomTeleport = randomTeleport;
+		this.inspectManager = inspectManager;
+		this.staffListGUI = staffListGUI;
+	}
 
 	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = false)
 	public void onInteract(PlayerInteractEvent e) {
@@ -177,6 +176,7 @@ public final class StaffModeInteractionListener implements Listener {
 			if (online.hasPermission("gdib.staff") && !online.equals(actorPlayer))
 				online.sendMessage(message);
 	}
+
 	private void phase(Player p) {
 		Location eye = p.getEyeLocation();
 		Vector dir = eye.getDirection().normalize();

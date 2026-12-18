@@ -330,7 +330,6 @@ public final class StatsService {
 		return getPlaceholder(stats, key);
 	}
 
-
 	public String formatKdr(PlayerStats stats) {
 		if (stats.getDeaths() == 0)
 			return String.valueOf(stats.getKills());
@@ -557,8 +556,7 @@ public final class StatsService {
 			return CompletableFuture.completedFuture(null);
 		closed = true;
 
-		CompletableFuture<?>[] saves = records.values().stream()
-				.map(repository::save)
+		CompletableFuture<?>[] saves = records.values().stream().map(repository::save)
 				.toArray(CompletableFuture[]::new);
 
 		contributions.clear();

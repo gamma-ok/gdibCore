@@ -9,14 +9,14 @@ import me.gdib.core.utilities.service.NicknameService;
 
 /** Applies stored nicknames when players join. */
 public final class NicknameListener implements Listener {
-    private final NicknameService nicknames;
+	private final NicknameService nicknames;
 
-    public NicknameListener(NicknameService nicknames) {
-        this.nicknames = nicknames;
-    }
+	public NicknameListener(NicknameService nicknames) {
+		this.nicknames = nicknames;
+	}
 
-    @EventHandler(priority = EventPriority.MONITOR)
-    public void onJoin(PlayerJoinEvent event) {
-        nicknames.onJoin(event.getPlayer());
-    }
+	@EventHandler(priority = EventPriority.MONITOR)
+	public void onJoin(PlayerJoinEvent event) {
+		nicknames.onJoin(event.getPlayer());
+	}
 }

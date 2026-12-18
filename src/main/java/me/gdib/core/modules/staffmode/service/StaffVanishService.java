@@ -20,13 +20,12 @@ public final class StaffVanishService {
 		this(items, messages, null, null);
 	}
 
-	public StaffVanishService(StaffItemManager items, MessageManager messages,
-			ScoreboardContextService scoreboards) {
+	public StaffVanishService(StaffItemManager items, MessageManager messages, ScoreboardContextService scoreboards) {
 		this(items, messages, scoreboards, null);
 	}
 
-	public StaffVanishService(StaffItemManager items, MessageManager messages,
-			ScoreboardContextService scoreboards, TabLayoutUpdater tabLayoutUpdater) {
+	public StaffVanishService(StaffItemManager items, MessageManager messages, ScoreboardContextService scoreboards,
+			TabLayoutUpdater tabLayoutUpdater) {
 		this.items = items;
 		this.messages = messages;
 		this.scoreboards = scoreboards;

@@ -58,7 +58,8 @@ public final class CooldownsModule extends AbstractModule {
 				if (template.contains("Missing message:"))
 					messages.send(player, "&aCooldown &e" + action + " &ahas expired.");
 				else
-					messages.send(player, "cooldowns.ended", Collections.singletonMap("action", action.replace('-', ' ')));
+					messages.send(player, "cooldowns.ended",
+							Collections.singletonMap("action", action.replace('-', ' ')));
 			}
 		});
 		PluginManager pluginManager = context.getPlugin().getServer().getPluginManager();

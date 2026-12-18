@@ -124,12 +124,18 @@ public final class LeaderboardCommand implements CoreCommand {
 
 	private String availableTypes() {
 		List<String> types = new java.util.ArrayList<>();
-		if (config.isKillsEnabled()) types.add("kills");
-		if (config.isDeathsEnabled()) types.add("deaths");
-		if (config.isAssistsEnabled()) types.add("assists");
-		if (config.isKillsEnabled() && config.isDeathsEnabled()) types.add("kdr");
-		if (config.isKillstreakEnabled()) types.add("killstreak");
-		if (config.isBestKillstreakEnabled()) types.add("best-killstreak");
+		if (config.isKillsEnabled())
+			types.add("kills");
+		if (config.isDeathsEnabled())
+			types.add("deaths");
+		if (config.isAssistsEnabled())
+			types.add("assists");
+		if (config.isKillsEnabled() && config.isDeathsEnabled())
+			types.add("kdr");
+		if (config.isKillstreakEnabled())
+			types.add("killstreak");
+		if (config.isBestKillstreakEnabled())
+			types.add("best-killstreak");
 		types.add("level");
 		types.add("xp");
 		return String.join(", ", types);

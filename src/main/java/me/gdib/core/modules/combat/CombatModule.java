@@ -88,8 +88,8 @@ public final class CombatModule extends AbstractModule {
 		pluginManager.registerEvents(commandRestriction, context.getPlugin());
 
 		context.registerService(CombatService.class, combatService);
-        context.registerCommand(new CooldownCommand(cooldownService, combatService,
-                cooldownsModule.getConfiguration(), messages));
+		context.registerCommand(
+				new CooldownCommand(cooldownService, combatService, cooldownsModule.getConfiguration(), messages));
 
 		cooldownStartedListener = event -> {
 			CooldownInstance instance = event.getInstance();
@@ -124,7 +124,8 @@ public final class CombatModule extends AbstractModule {
 		context.subscribe(CooldownEndedEvent.class, cooldownEndedListener);
 
 		context.getPlugin().getLogger().info("Combat tagging listeners registered.");
-		context.getPlugin().getLogger().info("Combat services registered; cooldown administration is handled by /cooldown.");
+		context.getPlugin().getLogger()
+				.info("Combat services registered; cooldown administration is handled by /cooldown.");
 		context.getPlugin().getLogger().info("Combat API registered successfully.");
 	}
 

@@ -38,8 +38,8 @@ public final class StatisticModule extends AbstractModule {
 	private final java.util.List<String> ownedPlaceholders = new java.util.ArrayList<>();
 
 	public StatisticModule() {
-		super(new ModuleDescriptor("statistics", "PvP statistics, experience progression and leaderboards.", Arrays.asList(),
-				true));
+		super(new ModuleDescriptor("statistics", "PvP statistics, experience progression and leaderboards.",
+				Arrays.asList(), true));
 	}
 
 	@Override
@@ -50,13 +50,14 @@ public final class StatisticModule extends AbstractModule {
 
 		ConfigManager configManager = context.getService(ConfigManager.class);
 		levelsConfiguration = LevelsConfig.load(configManager.loadConfig("modules/statistics/levels.yml"),
-                context.getModuleConfig().getConfig(),
-                warning -> context.getPlugin().getLogger().warning("[Statistics] " + warning));
+				context.getModuleConfig().getConfig(),
+				warning -> context.getPlugin().getLogger().warning("[Statistics] " + warning));
 
 		MessageManager messages = context.getService(MessageManager.class);
 		placeholders = context.getService(PlaceholderManager.class);
-		statsService = new StatsService(new StatsRepository(context.getService(StorageManager.class),
-				context.getPlugin().getLogger()), configuration, levelsConfiguration, messages);
+		statsService = new StatsService(
+				new StatsRepository(context.getService(StorageManager.class), context.getPlugin().getLogger()),
+				configuration, levelsConfiguration, messages);
 		context.registerService(StatsService.class, statsService);
 
 		registerPlaceholders();
@@ -94,54 +95,54 @@ public final class StatisticModule extends AbstractModule {
 	private void migrateLegacyConfiguration(ModuleContext context) {
 		java.io.File dataFolder = context.getPlugin().getDataFolder();
 		java.io.File currentDirectory = new java.io.File(dataFolder, "modules/statistics");
-		java.io.File[] legacyDirectories = {
-				new java.io.File(dataFolder, "modules/statistic"),
-				new java.io.File(dataFolder, "modules/stats")
-		};
+		java.io.File[] legacyDirectories = { new java.io.File(dataFolder, "modules/statistic"),
+				new java.io.File(dataFolder, "modules/stats") };
 		if (!currentDirectory.exists() && !currentDirectory.mkdirs()) {
 			context.getPlugin().getLogger().warning("[Statistics] Could not create modules/statistics directory.");
 			return;
 		}
 		for (java.io.File legacyDirectory : legacyDirectories) {
-			if (!legacyDirectory.isDirectory()) continue;
+			if (!legacyDirectory.isDirectory())
+				continue;
 			for (String fileName : new String[] { "config.yml", "levels.yml" }) {
 				java.io.File legacyFile = new java.io.File(legacyDirectory, fileName);
 				java.io.File currentFile = new java.io.File(currentDirectory, fileName);
-				if (!legacyFile.isFile() || currentFile.exists()) continue;
+				if (!legacyFile.isFile() || currentFile.exists())
+					continue;
 				try {
 					java.nio.file.Files.copy(legacyFile.toPath(), currentFile.toPath());
-					context.getPlugin().getLogger().info("[Statistics] Migrated "
-							+ legacyFile.getParentFile().getName() + "/" + fileName
-							+ " to modules/statistics/" + fileName + ".");
+					context.getPlugin().getLogger().info("[Statistics] Migrated " + legacyFile.getParentFile().getName()
+							+ "/" + fileName + " to modules/statistics/" + fileName + ".");
 				} catch (java.io.IOException exception) {
-					context.getPlugin().getLogger().warning("[Statistics] Could not migrate " + fileName
-							+ ": " + exception.getMessage());
+					context.getPlugin().getLogger()
+							.warning("[Statistics] Could not migrate " + fileName + ": " + exception.getMessage());
 				}
 			}
 		}
 		java.io.File levelsFile = new java.io.File(currentDirectory, "levels.yml");
 		java.io.File moduleConfigFile = new java.io.File(currentDirectory, "config.yml");
 		if (levelsFile.isFile() && moduleConfigFile.isFile()) {
-			org.bukkit.configuration.file.FileConfiguration levels =
-					org.bukkit.configuration.file.YamlConfiguration.loadConfiguration(levelsFile);
-			org.bukkit.configuration.file.FileConfiguration moduleConfig =
-					org.bukkit.configuration.file.YamlConfiguration.loadConfiguration(moduleConfigFile);
+			org.bukkit.configuration.file.FileConfiguration levels = org.bukkit.configuration.file.YamlConfiguration
+					.loadConfiguration(levelsFile);
+			org.bukkit.configuration.file.FileConfiguration moduleConfig = org.bukkit.configuration.file.YamlConfiguration
+					.loadConfiguration(moduleConfigFile);
 			if (!moduleConfig.contains("progress-bar") && levels.contains("progress-bar")) {
 				moduleConfig.set("progress-bar", levels.getConfigurationSection("progress-bar").getValues(false));
 				try {
 					moduleConfig.save(moduleConfigFile);
 					context.getPlugin().getLogger().info("[Statistics] Migrated progress-bar settings to config.yml.");
 				} catch (java.io.IOException exception) {
-					context.getPlugin().getLogger().warning("[Statistics] Could not migrate progress-bar settings: "
-							+ exception.getMessage());
+					context.getPlugin().getLogger()
+							.warning("[Statistics] Could not migrate progress-bar settings: " + exception.getMessage());
 				}
 			}
 			if (levels.contains("progress-bar")) {
 				levels.set("progress-bar", null);
-				try { levels.save(levelsFile); }
-				catch (java.io.IOException exception) {
-					context.getPlugin().getLogger().warning("[Statistics] Could not clean progress-bar from levels.yml: "
-							+ exception.getMessage());
+				try {
+					levels.save(levelsFile);
+				} catch (java.io.IOException exception) {
+					context.getPlugin().getLogger().warning(
+							"[Statistics] Could not clean progress-bar from levels.yml: " + exception.getMessage());
 				}
 			}
 		}
@@ -160,11 +161,14 @@ public final class StatisticModule extends AbstractModule {
 		for (String type : LEADERBOARD_TYPES) {
 			for (int position = 1; position <= 10; position++) {
 				final int rank = position;
-				registerPlaceholder("gdib_top_statistics_" + type + "_" + rank + "_name", player -> statsService == null ? "---"
-						: statsService.getLeaderboardPlaceholder(type, rank, "name"));
-				registerPlaceholder("gdib_top_statistics_" + type + "_" + rank + "_value", player -> statsService == null ? "0"
-						: statsService.getLeaderboardPlaceholder(type, rank, "value"));
-				// Legacy aliases are retained for existing layouts and can be removed in a future breaking release.
+				registerPlaceholder("gdib_top_statistics_" + type + "_" + rank + "_name",
+						player -> statsService == null ? "---"
+								: statsService.getLeaderboardPlaceholder(type, rank, "name"));
+				registerPlaceholder("gdib_top_statistics_" + type + "_" + rank + "_value",
+						player -> statsService == null ? "0"
+								: statsService.getLeaderboardPlaceholder(type, rank, "value"));
+				// Legacy aliases are retained for existing layouts and can be removed in a
+				// future breaking release.
 				registerPlaceholder("gdib_top_" + type + "_" + rank + "_name", player -> statsService == null ? "---"
 						: statsService.getLeaderboardPlaceholder(type, rank, "name"));
 				registerPlaceholder("gdib_top_" + type + "_" + rank + "_value", player -> statsService == null ? "0"

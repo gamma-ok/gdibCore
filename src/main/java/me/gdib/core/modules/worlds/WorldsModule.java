@@ -47,8 +47,8 @@ public final class WorldsModule extends AbstractModule {
 
 		worldsService = new WorldsService(context.getPlugin(), messages, spawnService, allowedWorlds,
 				config.getBoolean("worlds.can-build", false), config.getBoolean("worlds.can-break", false),
-				config.getBoolean("worlds.fall-damage", true),
-                config.getBoolean("worlds.can-mob-grief", false), context);
+				config.getBoolean("worlds.fall-damage", true), config.getBoolean("worlds.can-mob-grief", false),
+				context);
 
 		context.getPlugin().getServer().getPluginManager().registerEvents(worldsService, context.getPlugin());
 		context.registerService(WorldsService.class, worldsService);
