@@ -321,6 +321,7 @@ public final class TabModule extends AbstractModule {
 		// 3. Initialize the objective manager.
 		belowNameObjectiveManager = new BelowNameObjectiveManager(belowNameObjectiveConfig, packetAdapter,
 				tabPlaceholderService, context.getService(TextFormatter.class), playerManager);
+		context.registerService(BelowNameObjectiveManager.class, belowNameObjectiveManager);
 
 		// 4. Initialize the updater.
 		belowNameObjectiveUpdater = new BelowNameObjectiveUpdater(context, belowNameObjectiveManager);
@@ -590,6 +591,7 @@ public final class TabModule extends AbstractModule {
 		}
 
 		// 13. Release presentation groups.
+		context.unregisterService(BelowNameObjectiveManager.class);
 		context.unregisterService(TabNametagPresentationService.class);
 		nametagPresentationService = null;
 		presentationGroupResolver = null;

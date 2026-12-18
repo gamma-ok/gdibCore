@@ -5,6 +5,7 @@ me\gdib\core\modules\clans\listener\ClanProgressionListener.class
 me\gdib\core\modules\staffmode\command\StaffChatCommand.class
 me\gdib\core\modules\staffmode\service\StaffInspectManager$InspectSession.class
 me\gdib\core\modules\scoreboard\context\ScoreboardContext.class
+me\gdib\core\modules\chat\ChatModule.class
 me\gdib\core\modules\combat\config\CombatConfig.class
 me\gdib\core\modules\statistics\service\StatsService$DamageContribution.class
 me\gdib\core\modules\combat\listener\CombatDamageListener.class
@@ -22,6 +23,7 @@ me\gdib\core\modules\tab\headerfooter\HeaderFooterListener.class
 me\gdib\core\economy\command\EconomyAdminCommand$PendingConfirmation.class
 me\gdib\core\economy\EconomyService.class
 me\gdib\core\modules\lunarclient\cps\CpsListener.class
+me\gdib\core\common\text\PlayerTextFormatService.class
 me\gdib\core\modules\staffmode\service\StaffRandomTeleportService.class
 me\gdib\core\modules\clans\command\ClanCommand$2.class
 me\gdib\core\modules\tab\headerfooter\HeaderFooterUpdater.class
@@ -99,7 +101,9 @@ me\gdib\core\modules\clans\config\ClansConfig.class
 me\gdib\core\modules\scoreboard\listener\ScoreboardListener.class
 me\gdib\core\modules\staffmode\service\StaffInspectManager$1.class
 me\gdib\core\modules\tab\presentation\integration\LuckPermsGroupProviderFactory.class
+me\gdib\core\modules\chat\service\ChatSpyService.class
 me\gdib\core\modules\statistics\service\StatsService.class
+me\gdib\core\modules\chat\listener\ChatListener.class
 me\gdib\core\modules\tab\animation\TabAnimation.class
 me\gdib\core\modules\cooldowns\config\CooldownsConfig$CooldownDefinition.class
 me\gdib\core\utilities\command\TeleportRequestCommand$PendingTeleport.class
@@ -132,6 +136,7 @@ me\gdib\core\modules\staffmode\command\RandomTpCommand.class
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabPlayerInfoPacketFactory.class
 me\gdib\core\common\storage\SQLiteProvider.class
 me\gdib\core\modules\combat\log\CombatLogVitalsManager.class
+me\gdib\core\modules\chat\command\ReplyCommand.class
 me\gdib\core\utilities\service\GodState.class
 me\gdib\core\modules\staffmode\service\StaffModeService$Session.class
 me\gdib\core\modules\staffmode\service\StaffFreezeService$Snapshot.class
@@ -177,10 +182,12 @@ me\gdib\core\modules\tab\layout\config\TabLayoutFileConfig$SlotRange.class
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabPresentationFactory.class
 me\gdib\core\modules\statistics\StatisticModule.class
 me\gdib\core\modules\tab\layout\TabPlayerGroupAutoAssignmentManager.class
+me\gdib\core\modules\chat\command\IgnoreCommand.class
 me\gdib\core\modules\combat\api\CombatService.class
 me\gdib\core\modules\combat\restriction\CombatCommandRestriction.class
 me\gdib\core\modules\cooldowns\CooldownsModule.class
 me\gdib\core\modules\staffmode\listener\StaffModeProtectionListener.class
+me\gdib\core\modules\chat\command\MessageCommand.class
 me\gdib\core\modules\statistics\config\LevelsConfig.class
 me\gdib\core\modules\cooldowns\event\CooldownEndedEvent.class
 me\gdib\core\utilities\command\UtilityCommand$PendingClear.class
@@ -213,6 +220,7 @@ me\gdib\core\modules\combat\log\CombatLogInventoryManager.class
 me\gdib\core\modules\tab\belowname\BelowNameObjectiveListener.class
 me\gdib\core\modules\statistics\command\StatsAdminCommand.class
 me\gdib\core\modules\combat\log\CombatLogListener.class
+me\gdib\core\modules\chat\service\ChatPresentationService.class
 me\gdib\core\modules\clans\command\ClanCommand.class
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabLayoutTeamSynchronizer.class
 me\gdib\core\common\placeholder\PlaceholderManager.class
@@ -223,6 +231,7 @@ me\gdib\core\modules\staffmode\service\StaffItemManager.class
 me\gdib\core\modules\scoreboard\presentation\ScoreboardLineSplitter.class
 me\gdib\core\modules\clans\listener\ClanChatListener$Mode.class
 me\gdib\core\modules\spawn\command\SpawnsHelpCommand.class
+me\gdib\core\modules\chat\service\ChatModerationService.class
 me\gdib\core\modules\cooldowns\model\CooldownResult.class
 me\gdib\core\economy\vault\VaultEconomyRegistration.class
 me\gdib\core\modules\clans\service\ClanRallyService$Rally.class
@@ -257,6 +266,7 @@ me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabDisplayNameApplier.class
 me\gdib\core\common\text\TextFormatter.class
 me\gdib\core\modules\combat\log\CombatLogVitalsManager$Snapshot.class
 me\gdib\core\common\storage\MySQLProvider.class
+me\gdib\core\modules\chat\config\ChatConfig.class
 me\gdib\core\modules\tab\presentation\TabPresentationSynchronizer.class
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabLayoutFactory.class
 me\gdib\core\common\storage\StorageManager.class
@@ -277,6 +287,7 @@ me\gdib\core\utilities\storage\PlaytimeRepository$PlaytimeRecord.class
 me\gdib\core\utilities\listener\PlaytimeListener.class
 me\gdib\core\modules\cooldowns\command\CooldownCommand.class
 me\gdib\core\modules\scoreboard\cooldown\ScoreboardCooldownProvider.class
+me\gdib\core\modules\chat\service\PrivateMessageService.class
 me\gdib\core\modules\scoreboard\config\ScoreboardConfig.class
 me\gdib\core\modules\scoreboard\animation\ScoreboardAnimationManager.class
 me\gdib\core\common\storage\MySQLProvider$MySQLOperation.class
@@ -313,6 +324,7 @@ me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabPresentationTeamManager$TeamSt
 me\gdib\core\modules\tab\presentation\listener\TabPresentationListener.class
 me\gdib\core\modules\combat\CombatModule.class
 me\gdib\core\modules\statistics\model\LevelProgress.class
+me\gdib\core\modules\chat\command\ChatSpyCommand.class
 me\gdib\core\modules\spawn\config\SpawnConfig.class
 me\gdib\core\modules\combat\log\CombatLogSessionManager.class
 me\gdib\core\modules\staffmode\command\FreezeCommand.class

@@ -207,6 +207,30 @@ public final class BelowNameObjectiveManager {
 		registeredScores.clear();
 	}
 
+	/** Returns whether the configured below-name objective is active. */
+	public boolean isEnabled() {
+		return config.isEnabled();
+	}
+
+	/** Hides the native objective for Lunar viewers; Lunar renders its value as a nametag line. */
+	public void hideForViewer(Player viewer) {
+		if (config.isEnabled()) packetAdapter.hideForViewer(viewer);
+	}
+
+	/** Restores the native objective when a viewer stops using the Lunar override. */
+	public void showForViewer(Player viewer) {
+		if (config.isEnabled()) packetAdapter.showForViewer(viewer);
+	}
+
+	/** Resolves the configured health line for a target, preserving its configured colors and placeholders. */
+	public String resolveHealthLine(Player target) {
+		if (!config.isEnabled() || target == null) return null;
+		String line = config.getValue();
+		line = line.replace(HEALTH_PLACEHOLDER, Integer.toString(getHealthPoints(target)));
+		line = placeholderService.parse(target, line);
+		return textFormatter.colorize(line);
+	}
+
 	private String resolveDisplayName(Player viewer) {
 
 		String displayName = config.getValue();

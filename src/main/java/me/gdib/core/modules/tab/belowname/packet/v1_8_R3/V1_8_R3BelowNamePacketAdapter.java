@@ -58,6 +58,28 @@ public final class V1_8_R3BelowNamePacketAdapter {
 		sendPacket(viewer, new PacketPlayOutScoreboardDisplayObjective(BELOW_NAME_SLOT, objective));
 	}
 
+	/** Hides the below-name objective for a viewer without removing its scores. */
+	public void hideForViewer(Player viewer) {
+		Objects.requireNonNull(viewer, "Viewer cannot be null");
+		ensureMainThread();
+		if (!viewer.isOnline()) return;
+		ScoreboardObjective objective = objectives.get(viewer.getUniqueId());
+		if (objective != null) {
+			sendPacket(viewer, new PacketPlayOutScoreboardDisplayObjective(BELOW_NAME_SLOT, null));
+		}
+	}
+
+	/** Restores the below-name objective for a viewer. */
+	public void showForViewer(Player viewer) {
+		Objects.requireNonNull(viewer, "Viewer cannot be null");
+		ensureMainThread();
+		if (!viewer.isOnline()) return;
+		ScoreboardObjective objective = objectives.get(viewer.getUniqueId());
+		if (objective != null) {
+			sendPacket(viewer, new PacketPlayOutScoreboardDisplayObjective(BELOW_NAME_SLOT, objective));
+		}
+	}
+
 	/**
 	 * Updates the score displayed below a target player's name for a specific
 	 * viewer.

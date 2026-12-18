@@ -20,6 +20,7 @@ C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\common\storag
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\common\storage\StorageManager.java
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\common\storage\StorageProvider.java
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\common\storage\StorageType.java
+C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\common\text\PlayerTextFormatService.java
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\common\text\TextFormatter.java
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\CorePlugin.java
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\economy\command\BalanceCommand.java
@@ -44,6 +45,17 @@ C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\kernel\Module
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\kernel\ModuleManager.java
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\kernel\ModuleState.java
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\kernel\ServiceRegistry.java
+C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\chat\ChatModule.java
+C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\chat\command\ChatSpyCommand.java
+C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\chat\command\IgnoreCommand.java
+C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\chat\command\MessageCommand.java
+C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\chat\command\ReplyCommand.java
+C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\chat\config\ChatConfig.java
+C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\chat\listener\ChatListener.java
+C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\chat\service\ChatModerationService.java
+C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\chat\service\ChatPresentationService.java
+C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\chat\service\ChatSpyService.java
+C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\chat\service\PrivateMessageService.java
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\clans\ClansModule.java
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\clans\command\ClanAdminCommand.java
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\clans\command\ClanCommand.java

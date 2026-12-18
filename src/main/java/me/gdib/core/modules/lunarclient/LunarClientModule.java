@@ -30,6 +30,7 @@ import me.gdib.core.modules.spawn.service.SpawnService;
 import me.gdib.core.modules.staffmode.service.StaffFreezeService;
 import me.gdib.core.modules.staffmode.service.StaffModeService;
 import me.gdib.core.modules.tab.presentation.TabNametagPresentationService;
+import me.gdib.core.modules.tab.belowname.BelowNameObjectiveManager;
 import me.gdib.core.modules.worlds.service.WorldsService;
 
 /** Lunar Client integrations. Apollo remains an optional runtime dependency. */
@@ -177,13 +178,15 @@ public final class LunarClientModule extends AbstractModule {
 			return;
 		}
 
+		BelowNameObjectiveManager belowNameObjective = context
+				.getOptionalService(BelowNameObjectiveManager.class).orElse(null);
 		LunarNametagFormatter formatter = new LunarNametagFormatter(tabPresentation,
 				context.getService(PlaceholderManager.class), conditions, placeholders,
-				context.getService(TextFormatter.class));
+				context.getService(TextFormatter.class), belowNameObjective);
 		context.registerService(LunarNametagFormatter.class, formatter);
 
 		List<NametagLine> lines = config.getNametagLines();
-		updater = new LunarNametagUpdater(apollo, formatter, lines);
+		updater = new LunarNametagUpdater(apollo, formatter, lines, belowNameObjective);
 		nametagTaskId = context.runTimer(updater, 1L, 2L);
 		context.getPlugin().getLogger().info("Lunar Client nametag integration enabled through Apollo.");
 	}
