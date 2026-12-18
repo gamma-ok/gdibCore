@@ -55,11 +55,10 @@ public final class ChatListener implements Listener {
 			Set<UUID> recipientSet = new HashSet<>(recipients);
 			String safeContent = presentation.sanitizeContent(sender, content);
 			String highlighted = presentation.highlightMentions(sender, safeContent, recipientSet);
-			String formatted = presentation.formatChat(sender, highlighted);
 			for (UUID id : recipients) {
 				Player recipient = Bukkit.getPlayer(id);
 				if (recipient != null)
-					recipient.sendMessage(formatted);
+					presentation.sendInteractiveChat(recipient, sender, highlighted);
 			}
 		});
 	}

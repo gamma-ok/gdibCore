@@ -52,6 +52,18 @@ join-quit:
         permission: "gdib.chat.quit.owner"
         format: "&8[&c&l-&8] &8[&4Owner&8] &4<player> &7has left."
 
+player-tooltip:
+  enabled: true
+  hover:
+    - "&fPlayer&7: &e<player>"
+    - "&fClan&7: &b%gdib_clans_name%"
+    - " "
+    - "&fKills&7: &a%gdib_kills% &8┃ &fDeaths&7: &c%gdib_deaths%"
+    - "&fBalance&7: &a$%gdib_balance_short%"
+    - "&fPlaytime&7: &b%gdib_playtime%"
+    - " "
+    - "&b▶ &7Click to send a private message"
+
 formats:
   enabled: true
 
@@ -74,12 +86,12 @@ anti-spam:
   chat:
     enabled: true
     delay: 1
-    block-repetitive-messages: true
+    block-repetitive-messages: false
 
   commands:
     enabled: true
     delay: 1
-    block-repetitive-commands: true
+    block-repetitive-commands: false
 
     whitelist:
       - "spawn"

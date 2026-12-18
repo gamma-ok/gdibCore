@@ -91,6 +91,7 @@ me\gdib\core\common\placeholder\ServerPlaceholderRegistrar.class
 me\gdib\core\utilities\UtilitiesPlaceholderExpansion.class
 me\gdib\core\economy\storage\EconomyHistoryRepository$TransactionRecord.class
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabPresentationTeamManager.class
+me\gdib\core\common\message\InteractiveMessageService$Button.class
 me\gdib\core\economy\command\BalanceCommand.class
 me\gdib\core\modules\lunarclient\marker\ClanRallyWaypointManager$SentRally.class
 me\gdib\core\modules\combat\listener\CombatImpactListener$HookTrack.class
@@ -125,6 +126,7 @@ me\gdib\core\modules\tab\belowname\config\BelowNameObjectiveConfig.class
 me\gdib\core\CorePlugin.class
 me\gdib\core\modules\statistics\command\StatsCommand.class
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabDisplayNameFactory.class
+me\gdib\core\common\message\InteractiveMessageService$Token.class
 me\gdib\core\modules\clans\command\ClanCommand$PendingRequestChoice.class
 me\gdib\core\modules\worlds\service\WorldsService.class
 me\gdib\core\modules\staffmode\service\StaffInspectManager.class
@@ -240,6 +242,7 @@ me\gdib\core\utilities\storage\PlaytimeRepository.class
 me\gdib\core\modules\scoreboard\context\ScoreboardContextManager.class
 me\gdib\core\modules\clans\model\ClanMember.class
 me\gdib\core\modules\staffmode\command\VanishCommand.class
+me\gdib\core\common\message\InteractiveMessageService.class
 me\gdib\core\kernel\AbstractModule.class
 me\gdib\core\modules\lunarclient\marker\LocationMarkerManager$SentWaypoint.class
 me\gdib\core\kernel\ModuleContext$TaskScheduler.class

@@ -4,7 +4,7 @@ lines:
   - "&b&lUser Information"
   - " &b&l┃ &fLevel&7: &b%gdib_level%"
   - " &b&l┃ &fNext Level&7: &b%gdib_next_level% &7(&b%gdib_level_progress%%&7)"
-  - " &b&l┃ &fMoney&7: &a$%gdib_balance_short%"
+  - " &b&l┃ &fBalance&7: &a$%gdib_balance_short%"
   - " &b&l┃ &fClan&7: &b%gdib_clans_name%"
   - "<scoreboard-cooldowns>"
   - "<scoreboard-footer>"

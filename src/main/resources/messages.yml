@@ -494,7 +494,7 @@ clans:
 
   invitations:
     sent: "&a✔ &7Clan invitation sent to &e<player>&7."
-    received: "&e✉ &7You were invited to join &e<clan>&7. Use &a/clan accept <clan> &7to join."
+    received: "&e✉ &7Invite from &e<clan> &8» <accept> <deny>"
     accepted-self: "&a✔ &7You have joined &e<clan>&7."
     denied: "&c✖ &7You declined the invitation from &b<clan>&7."
     denied-notice: "&c✖ &e<player> &7declined your clan invitation."
@@ -506,7 +506,7 @@ clans:
 
   relations:
     ally-requested: "&a✔ &7Alliance request sent to &e<clan>&7."
-    ally-request-received: "&e✉ &e<clan> &7wants to ally with your clan. Use &a/clan ally <clan> &7to accept."
+    ally-request-received: "&e✉ &7Ally request from &e<clan> &8» <accept> <deny>"
     ally-accepted: "&a✔ &7Your clan is now allied with &e<clan>&7."
     ally-accepted-notice: "&a✔ &e<clan> &7accepted your alliance request."
     ally-denied: "&c✖ &7You declined the alliance request from &b<clan>&7."
@@ -713,16 +713,16 @@ chat:
       unignored: "&a✔ &7You are no longer ignoring &e<player>&7."
 
   anti-spam:
-    chat-delay: "&c✖ &cPlease wait &e<seconds> seconds &cbefore sending another message."
-    command-delay: "&c✖ &cPlease wait &e<seconds> seconds &cbefore executing another command."
-    repetitive-message: "&c✖ &cYou cannot send repetitive messages."
-    repetitive-command: "&c✖ &cYou cannot execute repetitive commands."
+    chat-delay: "&c✖ &cWait &e<seconds> seconds &cbefore sending another message."
+    command-delay: "&c✖ &cWait &e<seconds> seconds &cbefore using another command."
+    repetitive-message: "&c✖ &cYou cannot send repetitive messages. &7Try saying something different."
+    repetitive-command: "&c✖ &cYou cannot execute repetitive commands. &7Slow down a little."
 
   anti-advertising:
-    blocked-chat: "&c✖ &cYour message contains prohibited advertising."
-    blocked-command: "&c✖ &cThis command contains prohibited advertising."
+    blocked-chat: "&c✖ &cAdvertising is not allowed. &7Your message was not sent."
+    blocked-command: "&c✖ &cAdvertising is not allowed. &7Command not executed."
 
   chatspy:
     enabled: "&a✔ &7ChatSpy &aenabled&7."
     disabled: "&c✖ &7ChatSpy &cdisabled&7."
-    format: "&c&lCHATSPY &8┃ &e<player> &7blocked by &c<module> &8┃ &f<content>"
+    format: "&c&lCHATSPY &8┃ &e<player> &8[&c<module>&8] &8» &f<content>"

@@ -35,6 +35,20 @@ chat:
 invitations:
   timeout-seconds: 60
 
+interactive-buttons:
+  accept:
+    text: "&8[&a&lACCEPT&8]"
+    hover:
+      - "&aAccept this request"
+      - " "
+      - "&b▶ &7Click to accept"
+  deny:
+    text: "&8[&c&lDECLINE&8]"
+    hover:
+      - "&cDecline this request"
+      - " "
+      - "&b▶ &7Click to decline"
+
 rally:
   duration-seconds: 180
 

@@ -28,6 +28,7 @@ import me.gdib.core.common.config.CoreConfig;
 import me.gdib.core.common.command.CommandResult;
 import me.gdib.core.common.command.CoreCommand;
 import me.gdib.core.common.message.MessageManager;
+import me.gdib.core.common.message.InteractiveMessageService;
 import me.gdib.core.economy.EconomyService;
 import me.gdib.core.economy.EconomyResult;
 import me.gdib.core.modules.clans.config.ClanRanksConfig;
@@ -339,7 +340,8 @@ public final class ClanCommand implements CoreCommand {
 		complete(player, invitationWrite, () -> {
 			send(player, "clans.invitations.sent", map("player", inviteeName));
 			if (onlineTarget != null)
-				send(onlineTarget, "clans.invitations.received", map("clan", clan.getName()));
+				sendRequestMessage(onlineTarget, "clans.invitations.received", map("clan", clan.getName()),
+						"/clan accept " + clan.getName(), "/clan deny " + clan.getName() + " invitation");
 		});
 		return CommandResult.SUCCESS;
 	}
@@ -632,13 +634,18 @@ public final class ClanCommand implements CoreCommand {
 		complete(player, clans.requestAlliance(player.getUniqueId(), target.getName(), config.getDefaultMaxAllies()),
 				() -> {
 					send(player, "clans.relations.ally-requested", map("clan", target.getName()));
-					notifyClan(target, "clans.relations.ally-request-received", map("clan", source.getName()));
+					notifyClanRequest(target, "clans.relations.ally-request-received", map("clan", source.getName()),
+						"/clan ally " + source.getName(), "/clan deny " + source.getName() + " alliance");
 				});
 		return CommandResult.SUCCESS;
 	}
 
 	private CommandResult deny(Player player, CommandContext c) {
-		if (c.getArgumentCount() != 1)
+		if (c.getArgumentCount() < 1 || c.getArgumentCount() > 3)
+			return help(player, c);
+		String requestedClan = c.getArgumentCount() >= 2 ? c.getArgument(1) : null;
+		String requestedType = c.getArgumentCount() == 3 ? c.getArgument(2).toLowerCase(Locale.ROOT) : null;
+		if (requestedType != null && !requestedType.equals("invitation") && !requestedType.equals("alliance"))
 			return help(player, c);
 
 		PendingRequestChoice latest = null;
@@ -646,7 +653,9 @@ public final class ClanCommand implements CoreCommand {
 
 		for (Clan source : clans.getAllClans()) {
 			for (ClanInvitation invitation : source.getInvitations()) {
-				if (invitation.getInviteeId().equals(player.getUniqueId())
+				if ((requestedType == null || requestedType.equals("invitation"))
+						&& (requestedClan == null || source.getName().equalsIgnoreCase(requestedClan))
+						&& invitation.getInviteeId().equals(player.getUniqueId())
 						&& invitation.getStatus() == ClanInvitation.Status.PENDING && invitation.getExpiresAt() > now
 						&& (latest == null || invitation.getCreatedAt() > latest.createdAt)) {
 					latest = new PendingRequestChoice(source, false, invitation.getCreatedAt());
@@ -657,7 +666,9 @@ public final class ClanCommand implements CoreCommand {
 		Clan ownClan = clans.getClanByMember(player.getUniqueId()).orElse(null);
 		if (ownClan != null) {
 			for (Clan source : clans.getAllClans()) {
-				if (!source.getOutgoingAllianceRequests().contains(ownClan.getUniqueId()))
+				if ((requestedType != null && !requestedType.equals("alliance"))
+						|| (requestedClan != null && !source.getName().equalsIgnoreCase(requestedClan))
+						|| !source.getOutgoingAllianceRequests().contains(ownClan.getUniqueId()))
 					continue;
 				long createdAt = source.getOutgoingAllianceRequestCreatedAt(ownClan.getUniqueId());
 				if (latest == null || createdAt > latest.createdAt)
@@ -760,6 +771,25 @@ public final class ClanCommand implements CoreCommand {
 			if (online != null)
 				send(online, path, values);
 		}
+	}
+
+	private void notifyClanRequest(Clan clan, String path, Map<String, String> values, String acceptCommand,
+			String denyCommand) {
+		for (UUID id : clan.getMembers().keySet()) {
+			Player online = Bukkit.getPlayer(id);
+			if (online != null)
+				sendRequestMessage(online, path, values, acceptCommand, denyCommand);
+		}
+	}
+
+	private void sendRequestMessage(Player player, String path, Map<String, String> values, String acceptCommand,
+			String denyCommand) {
+		Map<String, InteractiveMessageService.Button> buttons = new HashMap<>();
+		buttons.put("accept", new InteractiveMessageService.Button(config.getInvitationAcceptText(),
+				config.getInvitationAcceptHover(), acceptCommand));
+		buttons.put("deny", new InteractiveMessageService.Button(config.getInvitationDenyText(),
+				config.getInvitationDenyHover(), denyCommand));
+		InteractiveMessageService.sendTemplate(player, messages.get(path, values), buttons);
 	}
 
 	private CommandResult info(Player player, CommandContext c) {
@@ -1019,7 +1049,7 @@ public final class ClanCommand implements CoreCommand {
 				return usage;
 		}
 		if ("deny".equals(sub))
-			return count == 1 ? null : "/clan deny";
+			return count >= 1 && count <= 3 ? null : "/clan deny [clan] [invitation|alliance]";
 		if ("break".equals(sub))
 			return count == 3 && "ally".equalsIgnoreCase(c.getArgument(1)) ? null : "/clan break ally <clan|player>";
 		if ("tag".equals(sub))
