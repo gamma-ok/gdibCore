@@ -35,11 +35,12 @@ public final class EconomyManager implements EconomyService, Listener {
 	private final Mode mode;
 	private final EconomyService internalProvider;
 	private final EconomyHistoryRepository historyRepository;
+	private final double startingBalance;
 	private volatile EconomyService activeProvider;
 	private VaultEconomyRegistration vaultRegistration;
 	private boolean started;
 
-	public EconomyManager(JavaPlugin plugin, StorageManager storage, String configuredMode) {
+	public EconomyManager(JavaPlugin plugin, StorageManager storage, String configuredMode, double startingBalance) {
 		if (plugin == null || storage == null)
 			throw new IllegalArgumentException("Plugin and storage cannot be null");
 		this.plugin = plugin;
@@ -52,6 +53,7 @@ public final class EconomyManager implements EconomyService, Listener {
 			plugin.getLogger().warning("Invalid economy-system value. Falling back to DEFAULT.");
 		}
 		this.mode = selected;
+		this.startingBalance = Double.isFinite(startingBalance) && startingBalance >= 0.0D ? startingBalance : 0.0D;
 		this.internalProvider = new InternalEconomyProvider(storage);
 		this.historyRepository = new EconomyHistoryRepository(storage, plugin.getLogger());
 		this.activeProvider = mode == Mode.DEFAULT ? internalProvider : null;
@@ -67,12 +69,11 @@ public final class EconomyManager implements EconomyService, Listener {
 				rememberPlayer(account.getKey(), account.getValue());
 			}
 		}
-		for (org.bukkit.entity.Player player : plugin.getServer().getOnlinePlayers()) {
+		for (org.bukkit.entity.Player player : plugin.getServer().getOnlinePlayers())
 			rememberPlayer(player.getUniqueId(), player.getName());
-			if (mode == Mode.DEFAULT)
-				createAccount(player.getUniqueId(), player.getName());
-		}
 		refreshVault();
+		for (org.bukkit.entity.Player player : plugin.getServer().getOnlinePlayers())
+			ensureJoinAccount(player.getUniqueId(), player.getName());
 		if (mode == Mode.DEFAULT)
 			plugin.getLogger().info("Economy mode: DEFAULT (gdibCore internal economy).");
 		else
@@ -91,14 +92,44 @@ public final class EconomyManager implements EconomyService, Listener {
 	@EventHandler
 	public void onPlayerJoin(PlayerJoinEvent event) {
 		rememberPlayer(event.getPlayer().getUniqueId(), event.getPlayer().getName());
-		if (mode == Mode.DEFAULT)
-			createAccount(event.getPlayer().getUniqueId(), event.getPlayer().getName());
+		ensureJoinAccount(event.getPlayer().getUniqueId(), event.getPlayer().getName());
+	}
+
+	/**
+	 * Ensures a joining player has an account and grants starting funds only
+	 * when that account did not exist before this join.
+	 */
+	private synchronized void ensureJoinAccount(UUID id, String name) {
+		if (id == null)
+			return;
+		if (mode == Mode.DEFAULT) {
+			if (!getInternalProvider().createAccount(id, name, startingBalance))
+				plugin.getLogger().warning("Could not initialize economy account for " + name + ".");
+			return;
+		}
+		EconomyService provider = current();
+		if (provider == null || !provider.isAvailable()) {
+			plugin.getLogger().warning("Could not initialize economy account for " + name
+					+ ": Vault provider is not available yet.");
+			return;
+		}
+		boolean existed = provider.hasAccount(id);
+		if (!existed && provider.createAccount(id) && startingBalance > 0.0D) {
+			EconomyResult result = provider.deposit(id, startingBalance);
+			if (!result.isSuccess())
+				plugin.getLogger().warning("Could not grant starting balance to " + name + " through Vault.");
+		}
 	}
 
 	@EventHandler
 	public void onPluginEnable(PluginEnableEvent event) {
-		if (event.getPlugin() != plugin)
-			refreshVault();
+		if (event.getPlugin() == plugin)
+			return;
+		refreshVault();
+		if (mode == Mode.VAULT && isAvailable()) {
+			for (org.bukkit.entity.Player player : plugin.getServer().getOnlinePlayers())
+				ensureJoinAccount(player.getUniqueId(), player.getName());
+		}
 	}
 
 	@EventHandler

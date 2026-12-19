@@ -48,6 +48,7 @@ public final class UtilitiesManager {
 	private InventoryAccessListener inventoryAccessListener;
 	private GodModeListener godModeListener;
 	private DeathMessageRuleListener deathMessageRuleListener;
+	private me.gdib.core.utilities.listener.DeathMessageListener deathMessageListener;
 	private TeleportRequestCommand teleportRequestListener;
 	private Consumer<CooldownEndedEvent> teleportCooldownListener;
 	private UtilitiesPlaceholderExpansion placeholderExpansion;
@@ -117,6 +118,9 @@ public final class UtilitiesManager {
 		for (org.bukkit.World world : context.getPlugin().getServer().getWorlds())
 			deathMessageRuleListener.apply(world);
 		pluginManager.registerEvents(deathMessageRuleListener, context.getPlugin());
+		deathMessageListener = new me.gdib.core.utilities.listener.DeathMessageListener(
+				context.getPlugin(), context, context.getService(MessageManager.class));
+		pluginManager.registerEvents(deathMessageListener, context.getPlugin());
 
 		playtimeService = new PlaytimeService(context.getService(StorageManager.class),
 				context.getService(SchedulerManager.class));
@@ -200,6 +204,10 @@ public final class UtilitiesManager {
 		if (deathMessageRuleListener != null) {
 			HandlerList.unregisterAll(deathMessageRuleListener);
 			deathMessageRuleListener = null;
+		}
+		if (deathMessageListener != null) {
+			HandlerList.unregisterAll(deathMessageListener);
+			deathMessageListener = null;
 		}
 		GodState.clear();
 		UtilityCommand.clearRuntimeState();

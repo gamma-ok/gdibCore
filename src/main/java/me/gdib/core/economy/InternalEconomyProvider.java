@@ -77,7 +77,16 @@ public final class InternalEconomyProvider implements EconomyService {
 	}
 
 	public synchronized boolean createAccount(UUID id, String name) {
-		if (id == null || storage.isClosed())
+		return createAccount(id, name, 0.0D);
+	}
+
+	/**
+	 * Creates a new account with its configured starting balance. Existing
+	 * accounts are never credited again.
+	 */
+	public synchronized boolean createAccount(UUID id, String name, double startingBalance) {
+		if (id == null || storage.isClosed() || !Double.isFinite(startingBalance) || startingBalance < 0.0D
+				|| BigDecimal.valueOf(startingBalance).scale() > SCALE)
 			return false;
 		Account existing = accounts.get(id);
 		if (existing != null) {
@@ -92,7 +101,8 @@ public final class InternalEconomyProvider implements EconomyService {
 			}
 			return true;
 		}
-		Account account = new Account(name == null ? id.toString() : name, BigDecimal.ZERO.setScale(SCALE));
+		Account account = new Account(name == null ? id.toString() : name,
+				BigDecimal.valueOf(startingBalance).setScale(SCALE, RoundingMode.UNNECESSARY));
 		try {
 			persistAccount(id, account);
 		} catch (RuntimeException exception) {

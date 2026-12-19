@@ -56,7 +56,8 @@ public class CorePlugin extends JavaPlugin {
 			// contract.
 			economyManager = new EconomyManager(this,
 					context.getService(me.gdib.core.common.storage.StorageManager.class),
-					context.getService(CoreConfig.class).getConfiguration().getString("economy-system", "DEFAULT"));
+					context.getService(CoreConfig.class).getConfiguration().getString("economy-system", "DEFAULT"),
+					context.getService(CoreConfig.class).getEconomyStartingBalance());
 			context.registerService(EconomyService.class, economyManager);
 			economyManager.start();
 

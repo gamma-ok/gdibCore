@@ -50,6 +50,22 @@ combat:
   instant-death: "&c☠ &e<player> &cdisconnected in combat! &7Their items are at &b<x>, <y>, <z> &7(&b<world>&7)&7."
   zombie-killed: "&c☠ &7The combat zombie of &e<player> &7was killed!"
 
+
+death:
+  no-killer: "%luckperms_prefix%<player>&7[&a%gdib_kills%&7] &ehas died."
+  killer-with-item: "&a&lNEW KILL! %luckperms_prefix% <killer>&7[&a<killer-kills>&7] &fhas killed %luckperms_prefix% <player>&7[&c<player-kills>&7] &fusing &a<item>"
+  killer-without-item: "&a&lNEW KILL! %luckperms_prefix% <killer>&7[&a<killer-kills>&7] &fhas killed %luckperms_prefix% <player>&7[&c<player-kills>&7]"
+
+  causes:
+    fall: "%luckperms_prefix%<player>&7[&a%gdib_kills%&7] &efell from a high place."
+    lava: "%luckperms_prefix%<player>&7[&a%gdib_kills%&7] &etried to swim in lava."
+    fire: "%luckperms_prefix%<player>&7[&a%gdib_kills%&7] &eburned to death."
+    void: "%luckperms_prefix%<player>&7[&a%gdib_kills%&7] &efell into the void."
+    explosion: "%luckperms_prefix%<player>&7[&a%gdib_kills%&7] &ewas blown up."
+    drowning: "%luckperms_prefix%<player>&7[&a%gdib_kills%&7] &edrowned."
+    suffocation: "%luckperms_prefix%<player>&7[&a%gdib_kills%&7] &esuffocated in a wall."
+    other: "%luckperms_prefix%<player>&7[&a%gdib_kills%&7] &edied."
+
 cooldowns:
   help:
     - "&8&m------------------------------"
@@ -585,11 +601,10 @@ clans:
       - " &b▶ &fClan PvP&7: <pvp>"
       - "&8&m------------------------------"
     tooltip:
-      - "&fKills&7: &b<kills>"
-      - "&fDeaths&7: &b<deaths>"
+      - "&fKills&7: &a<kills> &8┃ &fDeaths&7: &c<deaths>"
       - "&fKDR&7: &b<kdr>"
-      - "&fKillstreak&7: &b<killstreak>"
-      - "&fBest Killstreak&7: &b<best_killstreak>"
+      - " "
+      - "&fKillstreak&7: &b<killstreak> &8(&7Best&8: &b<best_killstreak>&8)"
 
   statistics:
     format:

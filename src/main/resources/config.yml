@@ -17,6 +17,7 @@ economy-system: "DEFAULT"
 economy:
   pay:
     require-confirmation: true
+  starting-balance: 1000
 
 # ==========================================
 #                  MODULES

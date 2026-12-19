@@ -48,6 +48,15 @@ public final class CoreConfig {
 		return configuration.getBoolean("economy.pay.require-confirmation", true);
 	}
 
+	/** Starting balance granted only when a player account is first created on join. */
+	public double getEconomyStartingBalance() {
+		double amount = configuration.getDouble("economy.starting-balance", 1000.0D);
+		if (!Double.isFinite(amount) || amount < 0.0D)
+			return 1000.0D;
+		return java.math.BigDecimal.valueOf(amount)
+				.setScale(2, java.math.RoundingMode.HALF_UP).doubleValue();
+	}
+
 	public void load() {
 
 		this.configuration = Objects.requireNonNull(configManager.loadConfig("config.yml"),

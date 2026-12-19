@@ -17,4 +17,4 @@ header-footer:
 
 belowname-objective:
   enabled: true
-  value: "&c❤ %health%"
+  value: "&f%health% &c❤"

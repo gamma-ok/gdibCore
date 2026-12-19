@@ -256,6 +256,7 @@ me\gdib\core\common\storage\StorageConfig.class
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabProfileFactory.class
 me\gdib\core\modules\tab\presentation\TabPresentationUpdater.class
 me\gdib\core\modules\cooldowns\model\CooldownInstance.class
+me\gdib\core\utilities\listener\DeathMessageListener.class
 me\gdib\core\modules\combat\listener\CombatFlightListener.class
 me\gdib\core\modules\clans\model\Clan.class
 me\gdib\core\modules\staffmode\service\StaffModeService$3.class
@@ -293,6 +294,7 @@ me\gdib\core\modules\scoreboard\cooldown\ScoreboardCooldownProvider.class
 me\gdib\core\modules\chat\service\PrivateMessageService.class
 me\gdib\core\modules\scoreboard\config\ScoreboardConfig.class
 me\gdib\core\modules\scoreboard\animation\ScoreboardAnimationManager.class
+me\gdib\core\utilities\listener\DeathMessageListener$1.class
 me\gdib\core\common\storage\MySQLProvider$MySQLOperation.class
 me\gdib\core\modules\staffmode\service\StaffInspectManager$InspectInventoryHolder.class
 me\gdib\core\modules\clans\command\ClanCommand$PendingLeaderConfirmation.class
