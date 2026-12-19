@@ -68,6 +68,9 @@ commands:
   setexit:
     description: Set the custom exit destination for the Nether or End.
     usage: /setexit <nether|end>
+  itemcleaner:
+    description: Clean dropped items from worlds.
+    usage: /itemcleaner [clear]
   cooldown:
     description: Reset or inspect a player's action cooldowns.
     usage: /cooldown reset <action|all> [player] | /cooldown check [player]
@@ -594,6 +597,21 @@ permissions:
     default: op
   gdib.command.statsadmin:
     description: Allows modifying and resetting player statistics.
+    default: op
+  gdib.itemcleaner.use:
+    description: Allows viewing the ItemCleaner command help.
+    default: op
+  gdib.itemcleaner.clear:
+    description: Allows clearing dropped items in the current world.
+    default: op
+  gdib.itemcleaner.clear.world:
+    description: Allows clearing dropped items in a selected dimension world.
+    default: op
+  gdib.itemcleaner.clear.all:
+    description: Allows clearing dropped items in all loaded worlds.
+    default: op
+  gdib.itemcleaner.clear.radius:
+    description: Allows clearing dropped items within a radius.
     default: op
   gdib.command.cooldown:
     description: Allows accessing cooldown command functions.

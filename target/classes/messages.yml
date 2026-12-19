@@ -66,6 +66,24 @@ death:
     suffocation: "%luckperms_prefix%<player>&7[&a%gdib_kills%&7] &esuffocated in a wall."
     other: "%luckperms_prefix%<player>&7[&a%gdib_kills%&7] &edied."
 
+item-cleaner:
+  warning: "&e&lITEM CLEANER &8┃ &7Items will be removed in &c<time> &7seconds."
+  cleaned: "&e&lITEM CLEANER &8┃ &7Removed &a<amount> &7ground items."
+  no-items: "&c✖ &cThere are no ground items to remove."
+  commands:
+    help:
+      - "&8&m------------------------------"
+      - "&b&lItemCleaner Commands"
+      - " "
+      - " &f<> &7= &fRequired &7┃ &f[] &7= &fOptional"
+      - " "
+      - " &7▶ &b/itemcleaner clear &7- &fClear this world."
+      - " &7▶ &b/itemcleaner clear <world> &7- &fClear a world."
+      - " &7▶ &b/itemcleaner clear all &7- &fClear all worlds."
+      - " &7▶ &b/itemcleaner clear radius <amount> &7- &fBy radius."
+      - "&8&m------------------------------"
+    invalid-world: "&c✖ &cInvalid world. &7Available worlds&8: &fworld&7, &fnether &7and &fend&7."
+
 cooldowns:
   help:
     - "&8&m------------------------------"

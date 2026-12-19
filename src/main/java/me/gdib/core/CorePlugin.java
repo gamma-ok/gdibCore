@@ -21,6 +21,7 @@ import me.gdib.core.modules.lunarclient.LunarClientModule;
 import me.gdib.core.modules.statistics.StatisticModule;
 import me.gdib.core.modules.clans.ClansModule;
 import me.gdib.core.modules.chat.ChatModule;
+import me.gdib.core.modules.itemcleaner.ItemCleanerModule;
 import me.gdib.core.utilities.UtilitiesManager;
 import me.gdib.core.common.command.CommandManager;
 import me.gdib.core.common.command.GdibInfoCommand;
@@ -132,6 +133,9 @@ public class CorePlugin extends JavaPlugin {
 		// Spawn consumes CombatService when Combat is enabled, but remains usable
 		// without Combat.
 		context.getModuleManager().registerModule(new SpawnModule());
+
+		// Global dropped-item cleanup.
+		context.getModuleManager().registerModule(new ItemCleanerModule());
 
 		// Global world access, protection and BuildMode.
 		context.getModuleManager().registerModule(new WorldsModule());

@@ -107,6 +107,12 @@ C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\coold
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\cooldowns\permission\CooldownDurationResolution.java
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\cooldowns\permission\CooldownPermissionResolver.java
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\cooldowns\service\CooldownService.java
+C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\itemcleaner\ItemAgeController.java
+C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\itemcleaner\ItemCleanerCommand.java
+C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\itemcleaner\ItemCleanerListener.java
+C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\itemcleaner\ItemCleanerManager.java
+C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\itemcleaner\ItemCleanerModule.java
+C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\itemcleaner\ItemCleanerTask.java
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\lunarclient\condition\ConditionRegistry.java
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\lunarclient\condition\NametagCondition.java
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\lunarclient\config\LunarClientConfig.java

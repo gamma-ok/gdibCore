@@ -22,6 +22,7 @@ me\gdib\core\modules\cooldowns\config\CooldownsConfig$PermissionDuration.class
 me\gdib\core\modules\tab\headerfooter\HeaderFooterListener.class
 me\gdib\core\economy\command\EconomyAdminCommand$PendingConfirmation.class
 me\gdib\core\economy\EconomyService.class
+me\gdib\core\modules\itemcleaner\ItemCleanerListener.class
 me\gdib\core\modules\lunarclient\cps\CpsListener.class
 me\gdib\core\common\text\PlayerTextFormatService.class
 me\gdib\core\modules\staffmode\service\StaffRandomTeleportService.class
@@ -65,6 +66,7 @@ me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabLayoutPacketAdapter.class
 me\gdib\core\modules\scoreboard\ScoreboardModule.class
 me\gdib\core\modules\spawn\command\SetSpawnCommand.class
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabSortKeyFactory.class
+me\gdib\core\modules\itemcleaner\ItemCleanerModule.class
 me\gdib\core\modules\statistics\storage\StatsRepository.class
 me\gdib\core\common\config\ConfigManager.class
 me\gdib\core\kernel\ModuleState.class
@@ -72,6 +74,7 @@ me\gdib\core\modules\clans\command\ClanCommand$3.class
 me\gdib\core\modules\scoreboard\presentation\ScoreboardRenderer$RenderedLine.class
 me\gdib\core\modules\spawn\command\SpawnCommand.class
 me\gdib\core\modules\combat\listener\CombatPotionListener.class
+me\gdib\core\modules\itemcleaner\ItemCleanerManager.class
 me\gdib\core\modules\tab\config\TabConfig.class
 me\gdib\core\modules\tab\presentation\TabNametagPresentationService.class
 me\gdib\core\modules\lunarclient\marker\LocationMarkerManager.class
@@ -107,6 +110,7 @@ me\gdib\core\modules\statistics\service\StatsService.class
 me\gdib\core\modules\chat\listener\ChatListener.class
 me\gdib\core\modules\tab\animation\TabAnimation.class
 me\gdib\core\modules\cooldowns\config\CooldownsConfig$CooldownDefinition.class
+me\gdib\core\modules\itemcleaner\ItemCleanerTask.class
 me\gdib\core\utilities\command\TeleportRequestCommand$PendingTeleport.class
 me\gdib\core\modules\scoreboard\placeholder\ScoreboardPlaceholderResolver.class
 me\gdib\core\modules\tab\belowname\packet\v1_8_R3\V1_8_R3BelowNamePacketAdapter.class
@@ -230,6 +234,7 @@ me\gdib\core\economy\command\PayCommand$PendingTransfer.class
 me\gdib\core\modules\lunarclient\marker\ClanRallyWaypointManager.class
 me\gdib\core\utilities\service\NicknameService.class
 me\gdib\core\modules\staffmode\service\StaffItemManager.class
+me\gdib\core\modules\itemcleaner\ItemAgeController.class
 me\gdib\core\modules\scoreboard\presentation\ScoreboardLineSplitter.class
 me\gdib\core\modules\clans\listener\ClanChatListener$Mode.class
 me\gdib\core\modules\spawn\command\SpawnsHelpCommand.class
@@ -241,6 +246,7 @@ me\gdib\core\modules\worlds\WorldsModule.class
 me\gdib\core\utilities\storage\PlaytimeRepository.class
 me\gdib\core\modules\scoreboard\context\ScoreboardContextManager.class
 me\gdib\core\modules\clans\model\ClanMember.class
+me\gdib\core\modules\itemcleaner\ItemCleanerCommand.class
 me\gdib\core\modules\staffmode\command\VanishCommand.class
 me\gdib\core\common\message\InteractiveMessageService.class
 me\gdib\core\kernel\AbstractModule.class

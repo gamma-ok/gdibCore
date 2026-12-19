@@ -35,6 +35,23 @@ modules:
   statistics: true
   clans: true
   chat: true
+  item-cleaner: true
+
+# ==========================================
+#              ITEM CLEANER
+# ==========================================
+
+item-cleaner:
+  automatic:
+    enabled: true
+    interval: 300
+    warning:
+      enabled: true
+      times:
+        - 60
+        - 30
+        - 10
+        - 5
 
 # ==========================================
 #        LIGHTWEIGHT MODULE SETTINGS
