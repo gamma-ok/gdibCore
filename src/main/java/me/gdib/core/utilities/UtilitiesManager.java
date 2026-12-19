@@ -95,7 +95,7 @@ public final class UtilitiesManager {
 		register(new NickCommand(nicknameService, context.getService(MessageManager.class),
                 context.getService(me.gdib.core.common.text.PlayerTextFormatService.class)));
 
-		String[] utilityCommands = { "itemstack", "itemrename", "enderchest", "checkinv", "feed", "heal", "workbench",
+		String[] utilityCommands = { "itemstack", "itemrename", "itemlore", "enderchest", "checkinv", "feed", "heal", "workbench",
 				"anvil", "ping", "tp", "tphere", "back", "repair", "hat", "clearinventory", "trash", "near", "speed",
 				"skull", "helpop", "day", "night", "time", "broadcast", "kill", "killall", "god", "effect", "weather",
 				"top", "exp", "sudo", "enchant" };

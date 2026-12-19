@@ -148,6 +148,10 @@ commands:
     description: Rename the held item.
     usage: /itemrename <name>
     aliases: [rename]
+  itemlore:
+    description: Add, replace or clear the held item's lore.
+    usage: /itemlore [add|set] <text> | /itemlore clear
+    aliases: [lore]
   enderchest:
     description: Open your or another player's Ender Chest.
     usage: /enderchest [player]
@@ -321,6 +325,9 @@ permissions:
     default: op
   gdib.command.itemrename:
     description: Allows renaming the held item.
+    default: op
+  gdib.command.itemlore:
+    description: Allows editing the held item's lore.
     default: op
   gdib.command.enderchest:
     description: Allows opening your own Ender Chest.

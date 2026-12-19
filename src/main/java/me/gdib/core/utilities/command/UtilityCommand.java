@@ -68,6 +68,8 @@ public final class UtilityCommand implements CoreCommand {
 				return itemstack(sender, player, a);
 			case "itemrename":
 				return itemrename(sender, player, a);
+			case "itemlore":
+				return itemlore(sender, player, a);
 			case "enderchest":
 				return enderchest(sender, player, a);
 			case "checkinv":
@@ -152,6 +154,8 @@ public final class UtilityCommand implements CoreCommand {
 			return Collections.emptyList();
 		int index = a.length - 1;
 		switch (name) {
+		case "itemlore":
+			return index == 0 ? Arrays.asList("add", "set", "clear") : Collections.emptyList();
 		case "hat":
 		case "feed":
 		case "heal":
@@ -266,6 +270,85 @@ public final class UtilityCommand implements CoreCommand {
 		item.setItemMeta(meta);
 		p.setItemInHand(item);
 		send(s, "utilities.itemrename.renamed");
+		return CommandResult.SUCCESS;
+	}
+
+	private CommandResult itemlore(CommandSender s, Player p, String[] a) {
+		if (!self(s, p, "itemlore"))
+			return CommandResult.SUCCESS;
+		if (a.length == 0)
+			return CommandResult.USAGE_ERROR;
+
+		ItemStack item = p.getItemInHand();
+		if (item == null || item.getType() == Material.AIR) {
+			send(s, "utilities.nothing-in-hand");
+			return CommandResult.SUCCESS;
+		}
+
+		String action;
+		int textStart;
+		if ("add".equalsIgnoreCase(a[0]) || "set".equalsIgnoreCase(a[0])
+				|| "clear".equalsIgnoreCase(a[0])) {
+			action = a[0].toLowerCase(Locale.ROOT);
+			textStart = 1;
+		} else {
+			// Without an explicit action, treat the complete argument as an add line.
+			action = "add";
+			textStart = 0;
+		}
+
+		ItemMeta meta = item.getItemMeta();
+		List<String> lore = meta.hasLore() ? new ArrayList<>(meta.getLore()) : new ArrayList<String>();
+
+		if ("clear".equals(action)) {
+			if (a.length != 1)
+				return CommandResult.USAGE_ERROR;
+			if (meta.hasLore())
+				meta.setLore(null);
+			item.setItemMeta(meta);
+			p.setItemInHand(item);
+			send(s, "utilities.itemlore.cleared");
+			return CommandResult.SUCCESS;
+		}
+
+		if ("set".equals(action)) {
+			// Line numbers are one-based; only an existing line can be edited.
+			if (a.length < 3)
+				return CommandResult.USAGE_ERROR;
+
+			final int lineNumber;
+			try {
+				lineNumber = Integer.parseInt(a[1]);
+			} catch (NumberFormatException ex) {
+				send(s, "utilities.itemlore.invalid-line-number");
+				return CommandResult.SUCCESS;
+			}
+
+			if (lineNumber < 1 || lineNumber > lore.size()) {
+				send(s, "utilities.itemlore.line-not-found", "line", String.valueOf(lineNumber));
+				return CommandResult.SUCCESS;
+			}
+
+			String line = core.getService(TextFormatter.class).colorize(
+					String.join(" ", Arrays.copyOfRange(a, 2, a.length)));
+			lore.set(lineNumber - 1, line);
+			meta.setLore(lore);
+			item.setItemMeta(meta);
+			p.setItemInHand(item);
+			send(s, "utilities.itemlore.line-updated", "line", String.valueOf(lineNumber));
+			return CommandResult.SUCCESS;
+		}
+
+		if (a.length <= textStart)
+			return CommandResult.USAGE_ERROR;
+
+		String line = core.getService(TextFormatter.class).colorize(
+				String.join(" ", Arrays.copyOfRange(a, textStart, a.length)));
+		lore.add(line);
+		meta.setLore(lore);
+		item.setItemMeta(meta);
+		p.setItemInHand(item);
+		send(s, "utilities.itemlore.added");
 		return CommandResult.SUCCESS;
 	}
 
@@ -1170,6 +1253,8 @@ public final class UtilityCommand implements CoreCommand {
 			return "§cUsage: /itemstack [amount]";
 		case "itemrename":
 			return "§cUsage: /itemrename <name>";
+		case "itemlore":
+			return "§cUsage: /itemlore [add] <text> | /itemlore set <line> <text> | /itemlore clear";
 		case "enderchest":
 			return "§cUsage: /enderchest [player]";
 		case "checkinv":

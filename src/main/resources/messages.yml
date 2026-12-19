@@ -310,6 +310,12 @@ utilities:
     success: "&a✔ &7Your item stack has been updated."
   itemrename:
     renamed: "&a✔ &7Item renamed successfully."
+  itemlore:
+    added: "&a✔ &7Lore line added successfully."
+    line-updated: "&a✔ &7Lore line &e<line> &7updated successfully."
+    invalid-line-number: "&c✖ &cThe line number must be a valid integer."
+    line-not-found: "&c✖ &cLore line &e<line> &cdoes not exist."
+    cleared: "&a✔ &7Item lore cleared successfully."
   enderchest:
     opened-other: "&b▶ &7You opened the ender chest of &b<player>&7."
   checkinv:
