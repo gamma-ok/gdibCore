@@ -1,0 +1,1343 @@
+title: "&8Kill Milestones"
+rows: 6
+
+navigation:
+  back:
+    slot: 45
+    material: ARROW
+    name: "&e&lBack"
+    lore:
+      - "&7Return to the category menu."
+    action: back
+  overview:
+    slot: 49
+    material: SKULL_ITEM
+    data: 3
+    name: "&e&lMilestones Overview"
+    lore:
+      - "&7Your progress in this category."
+      - ""
+      - "&7Unlocked: &a<unlocked>&7/&a<total>"
+      - "&7Claimed: &a<claimed>&7/&a<total>"
+      - "&7Available: &a<claimable>"
+      - "&7Pending: &e<pending>"
+  close:
+    slot: 53
+    material: BARRIER
+    name: "&c&lClose"
+    lore:
+      - "&7Click to close this menu."
+    action: close
+
+milestones:
+  1:
+    slot: 0
+    requirement: 5
+    display:
+      locked:
+        name: "&c&l5 Kills"
+        lore:
+          - "&7You need 5 kills to unlock this!"
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$2500 Cash"
+          - " &8» &d8x Ender Pearls"
+          - ""
+          - "&c✖ Not unlocked yet."
+      available:
+        name: "&a&l5 Kills"
+        lore:
+          - "&7You have unlocked this milestone!"
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$2500 Cash"
+          - " &8» &d8x Ender Pearls"
+          - ""
+          - "&eClick to claim rewards!"
+      pending:
+        name: "&e&l5 Kills"
+        lore:
+          - "&7You have reached this milestone!"
+          - "&cClaim the previous milestone first."
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$2500 Cash"
+          - " &8» &d8x Ender Pearls"
+          - ""
+          - "&e⚠ Reward pending."
+      claimed:
+        name: "&a&l5 Kills"
+        lore:
+          - "&7You have completed this milestone."
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$2500 Cash"
+          - " &8» &d8x Ender Pearls"
+          - ""
+          - "&a✔ Rewards claimed!"
+    rewards:
+      commands:
+        - "eco give <player> 2500"
+      items:
+        - material: 368
+          amount: 8
+  2:
+    slot: 9
+    requirement: 10
+    display:
+      locked:
+        name: "&c&l10 Kills"
+        lore:
+          - "&7You need 10 kills to unlock this!"
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$5000 Cash"
+          - ""
+          - "&c✖ Not unlocked yet."
+      available:
+        name: "&a&l10 Kills"
+        lore:
+          - "&7You have unlocked this milestone!"
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$5000 Cash"
+          - ""
+          - "&eClick to claim rewards!"
+      pending:
+        name: "&e&l10 Kills"
+        lore:
+          - "&7You have reached this milestone!"
+          - "&cClaim the previous milestone first."
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$5000 Cash"
+          - ""
+          - "&e⚠ Reward pending."
+      claimed:
+        name: "&a&l10 Kills"
+        lore:
+          - "&7You have completed this milestone."
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$5000 Cash"
+          - ""
+          - "&a✔ Rewards claimed!"
+    rewards:
+      commands:
+        - "eco give <player> 5000"
+      items: []
+  3:
+    slot: 18
+    requirement: 15
+    display:
+      locked:
+        name: "&c&l15 Kills"
+        lore:
+          - "&7You need 15 kills to unlock this!"
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$7500 Cash"
+          - ""
+          - "&c✖ Not unlocked yet."
+      available:
+        name: "&a&l15 Kills"
+        lore:
+          - "&7You have unlocked this milestone!"
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$7500 Cash"
+          - ""
+          - "&eClick to claim rewards!"
+      pending:
+        name: "&e&l15 Kills"
+        lore:
+          - "&7You have reached this milestone!"
+          - "&cClaim the previous milestone first."
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$7500 Cash"
+          - ""
+          - "&e⚠ Reward pending."
+      claimed:
+        name: "&a&l15 Kills"
+        lore:
+          - "&7You have completed this milestone."
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$7500 Cash"
+          - ""
+          - "&a✔ Rewards claimed!"
+    rewards:
+      commands:
+        - "eco give <player> 7500"
+      items: []
+  4:
+    slot: 27
+    requirement: 20
+    display:
+      locked:
+        name: "&c&l20 Kills"
+        lore:
+          - "&7You need 20 kills to unlock this!"
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$10000 Cash"
+          - ""
+          - "&c✖ Not unlocked yet."
+      available:
+        name: "&a&l20 Kills"
+        lore:
+          - "&7You have unlocked this milestone!"
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$10000 Cash"
+          - ""
+          - "&eClick to claim rewards!"
+      pending:
+        name: "&e&l20 Kills"
+        lore:
+          - "&7You have reached this milestone!"
+          - "&cClaim the previous milestone first."
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$10000 Cash"
+          - ""
+          - "&e⚠ Reward pending."
+      claimed:
+        name: "&a&l20 Kills"
+        lore:
+          - "&7You have completed this milestone."
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$10000 Cash"
+          - ""
+          - "&a✔ Rewards claimed!"
+    rewards:
+      commands:
+        - "eco give <player> 10000"
+      items: []
+  5:
+    slot: 36
+    requirement: 25
+    display:
+      locked:
+        name: "&c&l25 Kills"
+        lore:
+          - "&7You need 25 kills to unlock this!"
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$12500 Cash"
+          - ""
+          - "&c✖ Not unlocked yet."
+      available:
+        name: "&a&l25 Kills"
+        lore:
+          - "&7You have unlocked this milestone!"
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$12500 Cash"
+          - ""
+          - "&eClick to claim rewards!"
+      pending:
+        name: "&e&l25 Kills"
+        lore:
+          - "&7You have reached this milestone!"
+          - "&cClaim the previous milestone first."
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$12500 Cash"
+          - ""
+          - "&e⚠ Reward pending."
+      claimed:
+        name: "&a&l25 Kills"
+        lore:
+          - "&7You have completed this milestone."
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$12500 Cash"
+          - ""
+          - "&a✔ Rewards claimed!"
+    rewards:
+      commands:
+        - "eco give <player> 12500"
+      items: []
+  6:
+    slot: 37
+    requirement: 30
+    display:
+      locked:
+        name: "&c&l30 Kills"
+        lore:
+          - "&7You need 30 kills to unlock this!"
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$15000 Cash"
+          - ""
+          - "&c✖ Not unlocked yet."
+      available:
+        name: "&a&l30 Kills"
+        lore:
+          - "&7You have unlocked this milestone!"
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$15000 Cash"
+          - ""
+          - "&eClick to claim rewards!"
+      pending:
+        name: "&e&l30 Kills"
+        lore:
+          - "&7You have reached this milestone!"
+          - "&cClaim the previous milestone first."
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$15000 Cash"
+          - ""
+          - "&e⚠ Reward pending."
+      claimed:
+        name: "&a&l30 Kills"
+        lore:
+          - "&7You have completed this milestone."
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$15000 Cash"
+          - ""
+          - "&a✔ Rewards claimed!"
+    rewards:
+      commands:
+        - "eco give <player> 15000"
+      items: []
+  7:
+    slot: 38
+    requirement: 35
+    display:
+      locked:
+        name: "&c&l35 Kills"
+        lore:
+          - "&7You need 35 kills to unlock this!"
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$17500 Cash"
+          - ""
+          - "&c✖ Not unlocked yet."
+      available:
+        name: "&a&l35 Kills"
+        lore:
+          - "&7You have unlocked this milestone!"
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$17500 Cash"
+          - ""
+          - "&eClick to claim rewards!"
+      pending:
+        name: "&e&l35 Kills"
+        lore:
+          - "&7You have reached this milestone!"
+          - "&cClaim the previous milestone first."
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$17500 Cash"
+          - ""
+          - "&e⚠ Reward pending."
+      claimed:
+        name: "&a&l35 Kills"
+        lore:
+          - "&7You have completed this milestone."
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$17500 Cash"
+          - ""
+          - "&a✔ Rewards claimed!"
+    rewards:
+      commands:
+        - "eco give <player> 17500"
+      items: []
+  8:
+    slot: 29
+    requirement: 40
+    display:
+      locked:
+        name: "&c&l40 Kills"
+        lore:
+          - "&7You need 40 kills to unlock this!"
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$20000 Cash"
+          - ""
+          - "&c✖ Not unlocked yet."
+      available:
+        name: "&a&l40 Kills"
+        lore:
+          - "&7You have unlocked this milestone!"
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$20000 Cash"
+          - ""
+          - "&eClick to claim rewards!"
+      pending:
+        name: "&e&l40 Kills"
+        lore:
+          - "&7You have reached this milestone!"
+          - "&cClaim the previous milestone first."
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$20000 Cash"
+          - ""
+          - "&e⚠ Reward pending."
+      claimed:
+        name: "&a&l40 Kills"
+        lore:
+          - "&7You have completed this milestone."
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$20000 Cash"
+          - ""
+          - "&a✔ Rewards claimed!"
+    rewards:
+      commands:
+        - "eco give <player> 20000"
+      items: []
+  9:
+    slot: 20
+    requirement: 45
+    display:
+      locked:
+        name: "&c&l45 Kills"
+        lore:
+          - "&7You need 45 kills to unlock this!"
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$22500 Cash"
+          - ""
+          - "&c✖ Not unlocked yet."
+      available:
+        name: "&a&l45 Kills"
+        lore:
+          - "&7You have unlocked this milestone!"
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$22500 Cash"
+          - ""
+          - "&eClick to claim rewards!"
+      pending:
+        name: "&e&l45 Kills"
+        lore:
+          - "&7You have reached this milestone!"
+          - "&cClaim the previous milestone first."
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$22500 Cash"
+          - ""
+          - "&e⚠ Reward pending."
+      claimed:
+        name: "&a&l45 Kills"
+        lore:
+          - "&7You have completed this milestone."
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$22500 Cash"
+          - ""
+          - "&a✔ Rewards claimed!"
+    rewards:
+      commands:
+        - "eco give <player> 22500"
+      items: []
+  10:
+    slot: 11
+    requirement: 50
+    display:
+      locked:
+        name: "&c&l50 Kills"
+        lore:
+          - "&7You need 50 kills to unlock this!"
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$25000 Cash"
+          - ""
+          - "&c✖ Not unlocked yet."
+      available:
+        name: "&a&l50 Kills"
+        lore:
+          - "&7You have unlocked this milestone!"
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$25000 Cash"
+          - ""
+          - "&eClick to claim rewards!"
+      pending:
+        name: "&e&l50 Kills"
+        lore:
+          - "&7You have reached this milestone!"
+          - "&cClaim the previous milestone first."
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$25000 Cash"
+          - ""
+          - "&e⚠ Reward pending."
+      claimed:
+        name: "&a&l50 Kills"
+        lore:
+          - "&7You have completed this milestone."
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$25000 Cash"
+          - ""
+          - "&a✔ Rewards claimed!"
+    rewards:
+      commands:
+        - "eco give <player> 25000"
+      items: []
+  11:
+    slot: 2
+    requirement: 55
+    display:
+      locked:
+        name: "&c&l55 Kills"
+        lore:
+          - "&7You need 55 kills to unlock this!"
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$27500 Cash"
+          - ""
+          - "&c✖ Not unlocked yet."
+      available:
+        name: "&a&l55 Kills"
+        lore:
+          - "&7You have unlocked this milestone!"
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$27500 Cash"
+          - ""
+          - "&eClick to claim rewards!"
+      pending:
+        name: "&e&l55 Kills"
+        lore:
+          - "&7You have reached this milestone!"
+          - "&cClaim the previous milestone first."
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$27500 Cash"
+          - ""
+          - "&e⚠ Reward pending."
+      claimed:
+        name: "&a&l55 Kills"
+        lore:
+          - "&7You have completed this milestone."
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$27500 Cash"
+          - ""
+          - "&a✔ Rewards claimed!"
+    rewards:
+      commands:
+        - "eco give <player> 27500"
+      items: []
+  12:
+    slot: 3
+    requirement: 60
+    display:
+      locked:
+        name: "&c&l60 Kills"
+        lore:
+          - "&7You need 60 kills to unlock this!"
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$30000 Cash"
+          - ""
+          - "&c✖ Not unlocked yet."
+      available:
+        name: "&a&l60 Kills"
+        lore:
+          - "&7You have unlocked this milestone!"
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$30000 Cash"
+          - ""
+          - "&eClick to claim rewards!"
+      pending:
+        name: "&e&l60 Kills"
+        lore:
+          - "&7You have reached this milestone!"
+          - "&cClaim the previous milestone first."
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$30000 Cash"
+          - ""
+          - "&e⚠ Reward pending."
+      claimed:
+        name: "&a&l60 Kills"
+        lore:
+          - "&7You have completed this milestone."
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$30000 Cash"
+          - ""
+          - "&a✔ Rewards claimed!"
+    rewards:
+      commands:
+        - "eco give <player> 30000"
+      items: []
+  13:
+    slot: 4
+    requirement: 65
+    display:
+      locked:
+        name: "&c&l65 Kills"
+        lore:
+          - "&7You need 65 kills to unlock this!"
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$32500 Cash"
+          - ""
+          - "&c✖ Not unlocked yet."
+      available:
+        name: "&a&l65 Kills"
+        lore:
+          - "&7You have unlocked this milestone!"
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$32500 Cash"
+          - ""
+          - "&eClick to claim rewards!"
+      pending:
+        name: "&e&l65 Kills"
+        lore:
+          - "&7You have reached this milestone!"
+          - "&cClaim the previous milestone first."
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$32500 Cash"
+          - ""
+          - "&e⚠ Reward pending."
+      claimed:
+        name: "&a&l65 Kills"
+        lore:
+          - "&7You have completed this milestone."
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$32500 Cash"
+          - ""
+          - "&a✔ Rewards claimed!"
+    rewards:
+      commands:
+        - "eco give <player> 32500"
+      items: []
+  14:
+    slot: 13
+    requirement: 70
+    display:
+      locked:
+        name: "&c&l70 Kills"
+        lore:
+          - "&7You need 70 kills to unlock this!"
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$35000 Cash"
+          - ""
+          - "&c✖ Not unlocked yet."
+      available:
+        name: "&a&l70 Kills"
+        lore:
+          - "&7You have unlocked this milestone!"
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$35000 Cash"
+          - ""
+          - "&eClick to claim rewards!"
+      pending:
+        name: "&e&l70 Kills"
+        lore:
+          - "&7You have reached this milestone!"
+          - "&cClaim the previous milestone first."
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$35000 Cash"
+          - ""
+          - "&e⚠ Reward pending."
+      claimed:
+        name: "&a&l70 Kills"
+        lore:
+          - "&7You have completed this milestone."
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$35000 Cash"
+          - ""
+          - "&a✔ Rewards claimed!"
+    rewards:
+      commands:
+        - "eco give <player> 35000"
+      items: []
+  15:
+    slot: 22
+    requirement: 75
+    display:
+      locked:
+        name: "&c&l75 Kills"
+        lore:
+          - "&7You need 75 kills to unlock this!"
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$37500 Cash"
+          - ""
+          - "&c✖ Not unlocked yet."
+      available:
+        name: "&a&l75 Kills"
+        lore:
+          - "&7You have unlocked this milestone!"
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$37500 Cash"
+          - ""
+          - "&eClick to claim rewards!"
+      pending:
+        name: "&e&l75 Kills"
+        lore:
+          - "&7You have reached this milestone!"
+          - "&cClaim the previous milestone first."
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$37500 Cash"
+          - ""
+          - "&e⚠ Reward pending."
+      claimed:
+        name: "&a&l75 Kills"
+        lore:
+          - "&7You have completed this milestone."
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$37500 Cash"
+          - ""
+          - "&a✔ Rewards claimed!"
+    rewards:
+      commands:
+        - "eco give <player> 37500"
+      items: []
+  16:
+    slot: 31
+    requirement: 80
+    display:
+      locked:
+        name: "&c&l80 Kills"
+        lore:
+          - "&7You need 80 kills to unlock this!"
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$40000 Cash"
+          - ""
+          - "&c✖ Not unlocked yet."
+      available:
+        name: "&a&l80 Kills"
+        lore:
+          - "&7You have unlocked this milestone!"
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$40000 Cash"
+          - ""
+          - "&eClick to claim rewards!"
+      pending:
+        name: "&e&l80 Kills"
+        lore:
+          - "&7You have reached this milestone!"
+          - "&cClaim the previous milestone first."
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$40000 Cash"
+          - ""
+          - "&e⚠ Reward pending."
+      claimed:
+        name: "&a&l80 Kills"
+        lore:
+          - "&7You have completed this milestone."
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$40000 Cash"
+          - ""
+          - "&a✔ Rewards claimed!"
+    rewards:
+      commands:
+        - "eco give <player> 40000"
+      items: []
+  17:
+    slot: 40
+    requirement: 85
+    display:
+      locked:
+        name: "&c&l85 Kills"
+        lore:
+          - "&7You need 85 kills to unlock this!"
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$42500 Cash"
+          - ""
+          - "&c✖ Not unlocked yet."
+      available:
+        name: "&a&l85 Kills"
+        lore:
+          - "&7You have unlocked this milestone!"
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$42500 Cash"
+          - ""
+          - "&eClick to claim rewards!"
+      pending:
+        name: "&e&l85 Kills"
+        lore:
+          - "&7You have reached this milestone!"
+          - "&cClaim the previous milestone first."
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$42500 Cash"
+          - ""
+          - "&e⚠ Reward pending."
+      claimed:
+        name: "&a&l85 Kills"
+        lore:
+          - "&7You have completed this milestone."
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$42500 Cash"
+          - ""
+          - "&a✔ Rewards claimed!"
+    rewards:
+      commands:
+        - "eco give <player> 42500"
+      items: []
+  18:
+    slot: 41
+    requirement: 90
+    display:
+      locked:
+        name: "&c&l90 Kills"
+        lore:
+          - "&7You need 90 kills to unlock this!"
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$45000 Cash"
+          - ""
+          - "&c✖ Not unlocked yet."
+      available:
+        name: "&a&l90 Kills"
+        lore:
+          - "&7You have unlocked this milestone!"
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$45000 Cash"
+          - ""
+          - "&eClick to claim rewards!"
+      pending:
+        name: "&e&l90 Kills"
+        lore:
+          - "&7You have reached this milestone!"
+          - "&cClaim the previous milestone first."
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$45000 Cash"
+          - ""
+          - "&e⚠ Reward pending."
+      claimed:
+        name: "&a&l90 Kills"
+        lore:
+          - "&7You have completed this milestone."
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$45000 Cash"
+          - ""
+          - "&a✔ Rewards claimed!"
+    rewards:
+      commands:
+        - "eco give <player> 45000"
+      items: []
+  19:
+    slot: 42
+    requirement: 95
+    display:
+      locked:
+        name: "&c&l95 Kills"
+        lore:
+          - "&7You need 95 kills to unlock this!"
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$47500 Cash"
+          - ""
+          - "&c✖ Not unlocked yet."
+      available:
+        name: "&a&l95 Kills"
+        lore:
+          - "&7You have unlocked this milestone!"
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$47500 Cash"
+          - ""
+          - "&eClick to claim rewards!"
+      pending:
+        name: "&e&l95 Kills"
+        lore:
+          - "&7You have reached this milestone!"
+          - "&cClaim the previous milestone first."
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$47500 Cash"
+          - ""
+          - "&e⚠ Reward pending."
+      claimed:
+        name: "&a&l95 Kills"
+        lore:
+          - "&7You have completed this milestone."
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$47500 Cash"
+          - ""
+          - "&a✔ Rewards claimed!"
+    rewards:
+      commands:
+        - "eco give <player> 47500"
+      items: []
+  20:
+    slot: 33
+    requirement: 100
+    display:
+      locked:
+        name: "&c&l100 Kills"
+        lore:
+          - "&7You need 100 kills to unlock this!"
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$50000 Cash"
+          - ""
+          - "&c✖ Not unlocked yet."
+      available:
+        name: "&a&l100 Kills"
+        lore:
+          - "&7You have unlocked this milestone!"
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$50000 Cash"
+          - ""
+          - "&eClick to claim rewards!"
+      pending:
+        name: "&e&l100 Kills"
+        lore:
+          - "&7You have reached this milestone!"
+          - "&cClaim the previous milestone first."
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$50000 Cash"
+          - ""
+          - "&e⚠ Reward pending."
+      claimed:
+        name: "&a&l100 Kills"
+        lore:
+          - "&7You have completed this milestone."
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$50000 Cash"
+          - ""
+          - "&a✔ Rewards claimed!"
+    rewards:
+      commands:
+        - "eco give <player> 50000"
+      items: []
+  21:
+    slot: 24
+    requirement: 105
+    display:
+      locked:
+        name: "&c&l105 Kills"
+        lore:
+          - "&7You need 105 kills to unlock this!"
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$52500 Cash"
+          - ""
+          - "&c✖ Not unlocked yet."
+      available:
+        name: "&a&l105 Kills"
+        lore:
+          - "&7You have unlocked this milestone!"
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$52500 Cash"
+          - ""
+          - "&eClick to claim rewards!"
+      pending:
+        name: "&e&l105 Kills"
+        lore:
+          - "&7You have reached this milestone!"
+          - "&cClaim the previous milestone first."
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$52500 Cash"
+          - ""
+          - "&e⚠ Reward pending."
+      claimed:
+        name: "&a&l105 Kills"
+        lore:
+          - "&7You have completed this milestone."
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$52500 Cash"
+          - ""
+          - "&a✔ Rewards claimed!"
+    rewards:
+      commands:
+        - "eco give <player> 52500"
+      items: []
+  22:
+    slot: 15
+    requirement: 110
+    display:
+      locked:
+        name: "&c&l110 Kills"
+        lore:
+          - "&7You need 110 kills to unlock this!"
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$55000 Cash"
+          - ""
+          - "&c✖ Not unlocked yet."
+      available:
+        name: "&a&l110 Kills"
+        lore:
+          - "&7You have unlocked this milestone!"
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$55000 Cash"
+          - ""
+          - "&eClick to claim rewards!"
+      pending:
+        name: "&e&l110 Kills"
+        lore:
+          - "&7You have reached this milestone!"
+          - "&cClaim the previous milestone first."
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$55000 Cash"
+          - ""
+          - "&e⚠ Reward pending."
+      claimed:
+        name: "&a&l110 Kills"
+        lore:
+          - "&7You have completed this milestone."
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$55000 Cash"
+          - ""
+          - "&a✔ Rewards claimed!"
+    rewards:
+      commands:
+        - "eco give <player> 55000"
+      items: []
+  23:
+    slot: 6
+    requirement: 115
+    display:
+      locked:
+        name: "&c&l115 Kills"
+        lore:
+          - "&7You need 115 kills to unlock this!"
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$57500 Cash"
+          - ""
+          - "&c✖ Not unlocked yet."
+      available:
+        name: "&a&l115 Kills"
+        lore:
+          - "&7You have unlocked this milestone!"
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$57500 Cash"
+          - ""
+          - "&eClick to claim rewards!"
+      pending:
+        name: "&e&l115 Kills"
+        lore:
+          - "&7You have reached this milestone!"
+          - "&cClaim the previous milestone first."
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$57500 Cash"
+          - ""
+          - "&e⚠ Reward pending."
+      claimed:
+        name: "&a&l115 Kills"
+        lore:
+          - "&7You have completed this milestone."
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$57500 Cash"
+          - ""
+          - "&a✔ Rewards claimed!"
+    rewards:
+      commands:
+        - "eco give <player> 57500"
+      items: []
+  24:
+    slot: 7
+    requirement: 120
+    display:
+      locked:
+        name: "&c&l120 Kills"
+        lore:
+          - "&7You need 120 kills to unlock this!"
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$60000 Cash"
+          - ""
+          - "&c✖ Not unlocked yet."
+      available:
+        name: "&a&l120 Kills"
+        lore:
+          - "&7You have unlocked this milestone!"
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$60000 Cash"
+          - ""
+          - "&eClick to claim rewards!"
+      pending:
+        name: "&e&l120 Kills"
+        lore:
+          - "&7You have reached this milestone!"
+          - "&cClaim the previous milestone first."
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$60000 Cash"
+          - ""
+          - "&e⚠ Reward pending."
+      claimed:
+        name: "&a&l120 Kills"
+        lore:
+          - "&7You have completed this milestone."
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$60000 Cash"
+          - ""
+          - "&a✔ Rewards claimed!"
+    rewards:
+      commands:
+        - "eco give <player> 60000"
+      items: []
+  25:
+    slot: 8
+    requirement: 125
+    display:
+      locked:
+        name: "&c&l125 Kills"
+        lore:
+          - "&7You need 125 kills to unlock this!"
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$62500 Cash"
+          - ""
+          - "&c✖ Not unlocked yet."
+      available:
+        name: "&a&l125 Kills"
+        lore:
+          - "&7You have unlocked this milestone!"
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$62500 Cash"
+          - ""
+          - "&eClick to claim rewards!"
+      pending:
+        name: "&e&l125 Kills"
+        lore:
+          - "&7You have reached this milestone!"
+          - "&cClaim the previous milestone first."
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$62500 Cash"
+          - ""
+          - "&e⚠ Reward pending."
+      claimed:
+        name: "&a&l125 Kills"
+        lore:
+          - "&7You have completed this milestone."
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$62500 Cash"
+          - ""
+          - "&a✔ Rewards claimed!"
+    rewards:
+      commands:
+        - "eco give <player> 62500"
+      items: []
+  26:
+    slot: 17
+    requirement: 130
+    display:
+      locked:
+        name: "&c&l130 Kills"
+        lore:
+          - "&7You need 130 kills to unlock this!"
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$65000 Cash"
+          - ""
+          - "&c✖ Not unlocked yet."
+      available:
+        name: "&a&l130 Kills"
+        lore:
+          - "&7You have unlocked this milestone!"
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$65000 Cash"
+          - ""
+          - "&eClick to claim rewards!"
+      pending:
+        name: "&e&l130 Kills"
+        lore:
+          - "&7You have reached this milestone!"
+          - "&cClaim the previous milestone first."
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$65000 Cash"
+          - ""
+          - "&e⚠ Reward pending."
+      claimed:
+        name: "&a&l130 Kills"
+        lore:
+          - "&7You have completed this milestone."
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$65000 Cash"
+          - ""
+          - "&a✔ Rewards claimed!"
+    rewards:
+      commands:
+        - "eco give <player> 65000"
+      items: []
+  27:
+    slot: 26
+    requirement: 135
+    display:
+      locked:
+        name: "&c&l135 Kills"
+        lore:
+          - "&7You need 135 kills to unlock this!"
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$67500 Cash"
+          - ""
+          - "&c✖ Not unlocked yet."
+      available:
+        name: "&a&l135 Kills"
+        lore:
+          - "&7You have unlocked this milestone!"
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$67500 Cash"
+          - ""
+          - "&eClick to claim rewards!"
+      pending:
+        name: "&e&l135 Kills"
+        lore:
+          - "&7You have reached this milestone!"
+          - "&cClaim the previous milestone first."
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$67500 Cash"
+          - ""
+          - "&e⚠ Reward pending."
+      claimed:
+        name: "&a&l135 Kills"
+        lore:
+          - "&7You have completed this milestone."
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$67500 Cash"
+          - ""
+          - "&a✔ Rewards claimed!"
+    rewards:
+      commands:
+        - "eco give <player> 67500"
+      items: []
+  28:
+    slot: 35
+    requirement: 140
+    display:
+      locked:
+        name: "&c&l140 Kills"
+        lore:
+          - "&7You need 140 kills to unlock this!"
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$70000 Cash"
+          - ""
+          - "&c✖ Not unlocked yet."
+      available:
+        name: "&a&l140 Kills"
+        lore:
+          - "&7You have unlocked this milestone!"
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$70000 Cash"
+          - ""
+          - "&eClick to claim rewards!"
+      pending:
+        name: "&e&l140 Kills"
+        lore:
+          - "&7You have reached this milestone!"
+          - "&cClaim the previous milestone first."
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$70000 Cash"
+          - ""
+          - "&e⚠ Reward pending."
+      claimed:
+        name: "&a&l140 Kills"
+        lore:
+          - "&7You have completed this milestone."
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$70000 Cash"
+          - ""
+          - "&a✔ Rewards claimed!"
+    rewards:
+      commands:
+        - "eco give <player> 70000"
+      items: []
+  29:
+    slot: 44
+    requirement: 145
+    display:
+      locked:
+        name: "&c&l145 Kills"
+        lore:
+          - "&7You need 145 kills to unlock this!"
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$72500 Cash"
+          - ""
+          - "&c✖ Not unlocked yet."
+      available:
+        name: "&a&l145 Kills"
+        lore:
+          - "&7You have unlocked this milestone!"
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$72500 Cash"
+          - ""
+          - "&eClick to claim rewards!"
+      pending:
+        name: "&e&l145 Kills"
+        lore:
+          - "&7You have reached this milestone!"
+          - "&cClaim the previous milestone first."
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$72500 Cash"
+          - ""
+          - "&e⚠ Reward pending."
+      claimed:
+        name: "&a&l145 Kills"
+        lore:
+          - "&7You have completed this milestone."
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$72500 Cash"
+          - ""
+          - "&a✔ Rewards claimed!"
+    rewards:
+      commands:
+        - "eco give <player> 72500"
+      items: []

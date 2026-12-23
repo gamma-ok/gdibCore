@@ -15,6 +15,9 @@ import org.bukkit.event.server.PluginEnableEvent;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import me.gdib.core.common.storage.StorageManager;
+import me.gdib.core.common.message.MessageManager;
+import org.bukkit.Bukkit;
+import org.bukkit.entity.Player;
 import me.gdib.core.economy.model.EconomyAccountEntry;
 import me.gdib.core.economy.storage.EconomyHistoryRepository;
 import me.gdib.core.economy.vault.VaultEconomyRegistration;
@@ -36,14 +39,16 @@ public final class EconomyManager implements EconomyService, Listener {
 	private final EconomyService internalProvider;
 	private final EconomyHistoryRepository historyRepository;
 	private final double startingBalance;
+	private final MessageManager messages;
 	private volatile EconomyService activeProvider;
 	private VaultEconomyRegistration vaultRegistration;
 	private boolean started;
 
-	public EconomyManager(JavaPlugin plugin, StorageManager storage, String configuredMode, double startingBalance) {
+	public EconomyManager(JavaPlugin plugin, StorageManager storage, String configuredMode, double startingBalance, MessageManager messages) {
 		if (plugin == null || storage == null)
 			throw new IllegalArgumentException("Plugin and storage cannot be null");
 		this.plugin = plugin;
+		this.messages = messages;
 		Mode selected;
 		try {
 			selected = Mode.valueOf(
@@ -280,6 +285,7 @@ public final class EconomyManager implements EconomyService, Listener {
 					refund.isSuccess() ? "Transfer refunded" : "Transfer and refund failed");
 		}
 		historyRepository.record("TRANSFER", sourceId, targetId, amount, withdrawal.getBalance());
+		notifyReceived(targetId, amount, sourceName);
 		return EconomyResult.of(EconomyResult.Status.SUCCESS, amount, withdrawal.getBalance(), "");
 	}
 
@@ -324,8 +330,10 @@ public final class EconomyManager implements EconomyService, Listener {
 			return EconomyResult.of(EconomyResult.Status.ACCOUNT_NOT_FOUND, amount, 0, "Account could not be created");
 		EconomyService provider = current();
 		EconomyResult result = provider.deposit(playerId, amount);
-		if (result.isSuccess())
+		if (result.isSuccess()) {
 			historyRepository.record("ADMIN_GIVE", actorId, playerId, amount, result.getBalance());
+			notifyReceived(playerId, amount, resolveSenderName(actorId));
+		}
 		return result;
 	}
 
@@ -368,8 +376,10 @@ public final class EconomyManager implements EconomyService, Listener {
 		double difference = newValue.subtract(oldValue).abs().doubleValue();
 		EconomyResult result = comparison > 0 ? provider.deposit(playerId, difference)
 				: provider.withdraw(playerId, difference);
-		if (result.isSuccess())
+		if (result.isSuccess()) {
 			historyRepository.record("ADMIN_SET", actorId, playerId, targetBalance, result.getBalance());
+			if (comparison > 0) notifyReceived(playerId, difference, resolveSenderName(actorId));
+		}
 		return result;
 	}
 
@@ -404,12 +414,28 @@ public final class EconomyManager implements EconomyService, Listener {
 
 	@Override
 	public EconomyResult deposit(UUID id, double amount) {
+		return deposit(id, amount, "Server");
+	}
+
+	/** Deposits funds and identifies the origin in the recipient notification. */
+	public EconomyResult deposit(UUID id, double amount, String senderName) {
+		return depositInternal(id, amount, senderName, true);
+	}
+
+	/** Deposits a system reward without sending the generic economy notification. */
+	public EconomyResult depositSilently(UUID id, double amount) {
+		return depositInternal(id, amount, null, false);
+	}
+
+	private EconomyResult depositInternal(UUID id, double amount, String senderName, boolean notify) {
 		EconomyService p = current();
 		EconomyResult result = p == null
 				? EconomyResult.of(EconomyResult.Status.UNAVAILABLE, amount, 0, "Economy unavailable")
 				: p.deposit(id, amount);
-		if (result.isSuccess())
+		if (result.isSuccess()) {
 			historyRepository.record("DEPOSIT", id, null, amount, result.getBalance());
+			if (notify) notifyReceived(id, amount, senderName);
+		}
 		return result;
 	}
 
@@ -423,4 +449,29 @@ public final class EconomyManager implements EconomyService, Listener {
 			historyRepository.record("WITHDRAW", id, null, amount, result.getBalance());
 		return result;
 	}
+
+	/** Sends one centralized notification after a successful incoming payment. */
+	private void notifyReceived(UUID playerId, double amount, String senderName) {
+		if (messages == null || playerId == null || !Double.isFinite(amount) || amount <= 0.0D) return;
+		Runnable notify = () -> {
+			Player player = Bukkit.getPlayer(playerId);
+			if (player == null || !player.isOnline()) return;
+			java.util.Map<String, String> values = new java.util.HashMap<>();
+			values.put("amount", format(amount));
+			values.put("balance", format(getBalance(playerId)));
+			values.put("sender", senderName == null || senderName.trim().isEmpty() ? "Server" : senderName);
+			player.sendMessage(messages.get("economy.received", values));
+		};
+		if (Bukkit.isPrimaryThread()) notify.run();
+		else Bukkit.getScheduler().runTask(plugin, notify);
+	}
+
+	private String resolveSenderName(UUID actorId) {
+		if (actorId == null) return "Console";
+		Player online = Bukkit.getPlayer(actorId);
+		if (online != null) return online.getName();
+		String known = historyRepository.getKnownAccountName(actorId);
+		return known == null || known.trim().isEmpty() ? "Console" : known;
+	}
+
 }

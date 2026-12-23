@@ -133,6 +133,10 @@ commands:
     description: View the top 10 players for a statistic.
     usage: /leaderboard <type>
     aliases: [lb]
+  milestones:
+    description: Open and administer player and clan milestones.
+    usage: /milestones [help|check|reset]
+    aliases: [milestone]
   clan:
     description: Manage your clan, members, alliances and chat.
     usage: /clan <create|rename|tag|invite|accept|leave|ally|chat|pvp|info|stats|top|list|help>
@@ -602,6 +606,9 @@ permissions:
   gdib.command.leaderboard:
     description: Allows viewing statistics leaderboards.
     default: op
+  gdib.command.milestones:
+    description: Allows opening the milestones menu.
+    default: op
   gdib.command.statsadmin:
     description: Allows modifying and resetting player statistics.
     default: op
@@ -663,3 +670,7 @@ permissions:
   gdib.chat.mention:
     default: op
     description: Allows mentioning players in global chat.
+
+  gdib.command.milestonesadmin:
+    description: Allows inspecting and resetting milestones.
+    default: op

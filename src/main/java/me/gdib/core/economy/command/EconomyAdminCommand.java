@@ -51,7 +51,7 @@ public final class EconomyAdminCommand implements CoreCommand {
 
 	@Override
 	public String getUsage() {
-		return "/eco <give|take|set|reset|help>";
+		return "/eco <give|giveall|take|set|reset|help>";
 	}
 
 	@Override
@@ -61,6 +61,7 @@ public final class EconomyAdminCommand implements CoreCommand {
 		String sub = context.getArgument(0).toLowerCase(Locale.ROOT);
 		if ("give".equals(sub) || "take".equals(sub) || "set".equals(sub))
 			return "/eco " + sub + " <player> <amount>";
+        if ("giveall".equals(sub)) return "/eco giveall <amount>";
 		if ("reset".equals(sub))
 			return "/eco reset <player>";
 		return getUsage();
@@ -82,6 +83,7 @@ public final class EconomyAdminCommand implements CoreCommand {
 		String sub = context.getArgument(0).toLowerCase(Locale.ROOT);
 		if ("give".equals(sub) || "take".equals(sub) || "set".equals(sub))
 			return mutate(context, sub);
+        if ("giveall".equals(sub)) return giveAll(context);
 		if ("reset".equals(sub))
 			return reset(context);
 		sender.sendMessage(
@@ -136,6 +138,37 @@ public final class EconomyAdminCommand implements CoreCommand {
 		EconomyResult result = economy.adminSet(actorId, targetId, targetName, 0.0D);
 		return reportMutation(sender, "reset", targetName, BigDecimal.ZERO, result);
 	}
+
+    private CommandResult giveAll(CommandContext context) {
+        if (context.getArgumentCount() != 2) return CommandResult.USAGE_ERROR;
+        CommandSender sender = context.getSender();
+        BigDecimal amount = parseAmount(sender, context.getArgument(1), false);
+        if (amount == null) return CommandResult.SUCCESS;
+        List<Player> online = new ArrayList<>(Bukkit.getOnlinePlayers());
+        if (online.isEmpty()) {
+            sender.sendMessage(messages.get("economy.admin.giveall-empty"));
+            return CommandResult.SUCCESS;
+        }
+        List<String> ids = new ArrayList<>();
+        for (Player player : online) ids.add(player.getUniqueId().toString());
+        Collections.sort(ids);
+        String normalized = amount.stripTrailingZeros().toPlainString();
+        String fingerprint = "giveall:" + normalized + ":" + String.join(",", ids);
+        if (!confirm(sender, fingerprint, "/eco giveall " + normalized)) return CommandResult.SUCCESS;
+        int delivered = 0;
+        double value = amount.doubleValue();
+        for (Player player : online) {
+            economy.rememberPlayer(player.getUniqueId(), player.getName());
+            EconomyResult result = economy.adminGive(sender instanceof Player ? ((Player) sender).getUniqueId() : null,
+                    player.getUniqueId(), player.getName(), value);
+            if (result != null && result.isSuccess()) delivered++;
+        }
+        Map<String, String> values = new HashMap<>();
+        values.put("amount", economy.format(value));
+        values.put("count", String.valueOf(delivered));
+        sender.sendMessage(messages.get("economy.admin.giveall-success", values));
+        return CommandResult.SUCCESS;
+    }
 
 	private CommandResult reportMutation(CommandSender sender, String action, String targetName, BigDecimal amount,
 			EconomyResult result) {
@@ -193,6 +226,7 @@ public final class EconomyAdminCommand implements CoreCommand {
 	}
 
 	private boolean confirm(CommandSender sender, String fingerprint, String action) {
+        if (!(sender instanceof Player)) return true;
 		String key = sender instanceof Player ? ((Player) sender).getUniqueId().toString()
 				: "console:" + sender.getName();
 		long now = System.nanoTime();
@@ -222,7 +256,9 @@ public final class EconomyAdminCommand implements CoreCommand {
 	@Override
 	public List<String> tabComplete(CommandContext context) {
 		if (context.getArgumentCount() == 1)
-			return asList("give", "take", "set", "reset", "help");
+			return asList("give", "giveall", "take", "set", "reset", "help");
+        if (context.getArgumentCount() == 2 && "giveall".equalsIgnoreCase(context.getArgument(0)))
+            return Collections.emptyList();
 		if (context.getArgumentCount() == 2 && ("give".equalsIgnoreCase(context.getArgument(0))
 				|| "take".equalsIgnoreCase(context.getArgument(0)) || "set".equalsIgnoreCase(context.getArgument(0))
 				|| "reset".equalsIgnoreCase(context.getArgument(0)))) {

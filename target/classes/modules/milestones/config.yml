@@ -1,0 +1,21 @@
+rewards:
+  automatic: false
+
+  claim:
+    require-previous: true
+
+  items:
+    drop-on-full: true
+
+categories:
+  player:
+    kills: true
+    levels: true
+    killstreak: true
+    playtime: true
+
+  clan:
+    kills: true
+    levels: true
+    killstreak: true
+    koth-captures: false

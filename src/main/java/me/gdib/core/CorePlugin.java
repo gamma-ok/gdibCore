@@ -22,6 +22,7 @@ import me.gdib.core.modules.statistics.StatisticModule;
 import me.gdib.core.modules.clans.ClansModule;
 import me.gdib.core.modules.chat.ChatModule;
 import me.gdib.core.modules.itemcleaner.ItemCleanerModule;
+import me.gdib.core.modules.milestones.MilestonesModule;
 import me.gdib.core.utilities.UtilitiesManager;
 import me.gdib.core.common.command.CommandManager;
 import me.gdib.core.common.command.GdibInfoCommand;
@@ -58,7 +59,8 @@ public class CorePlugin extends JavaPlugin {
 			economyManager = new EconomyManager(this,
 					context.getService(me.gdib.core.common.storage.StorageManager.class),
 					context.getService(CoreConfig.class).getConfiguration().getString("economy-system", "DEFAULT"),
-					context.getService(CoreConfig.class).getEconomyStartingBalance());
+					context.getService(CoreConfig.class).getEconomyStartingBalance(),
+					context.getService(MessageManager.class));
 			context.registerService(EconomyService.class, economyManager);
 			economyManager.start();
 
@@ -119,6 +121,9 @@ public class CorePlugin extends JavaPlugin {
 
 		// Clans owns clan identity and persistent clan aggregates.
 		context.getModuleManager().registerModule(new ClansModule());
+
+		// Milestones consumes the already-registered Statistics and Clans services.
+		context.getModuleManager().registerModule(new MilestonesModule());
 
 		// Existing module
 		context.getModuleManager().registerModule(new TabModule());

@@ -1,0 +1,35 @@
+enabled: true
+
+default:
+  money: 100
+  drop-head: false
+  commands: []
+  items: []
+
+# Profiles are evaluated in YAML order. The last matching permission wins.
+# Keep profiles ordered from the least valuable reward to the most valuable.
+custom:
+  vip:
+    permission: "gdib.rewards.kills.vip"
+    money: 150
+    drop-head: false
+    commands: []
+    items: []
+
+  mvp:
+    permission: "gdib.rewards.kills.mvp"
+    money: 200
+    drop-head: true
+    commands: []
+    items: []
+
+  owner:
+    permission: "gdib.rewards.kills.owner"
+    money: 300
+    drop-head: true
+    commands: []
+    items: []
+
+anti-farming:
+  enabled: true
+  cooldown: 300

@@ -36,6 +36,7 @@ modules:
   clans: true
   chat: true
   item-cleaner: true
+  milestones: true
 
 # ==========================================
 #              ITEM CLEANER

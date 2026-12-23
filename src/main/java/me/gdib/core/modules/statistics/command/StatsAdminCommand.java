@@ -15,8 +15,7 @@ import me.gdib.core.modules.statistics.model.PlayerStats;
 import me.gdib.core.modules.statistics.service.StatsService;
 
 /**
- * Administrative statistics editing with a short confirmation window for full
- * resets.
+ * Administrative statistics editing with repeat-command confirmation for all mutations.
  */
 public final class StatsAdminCommand implements CoreCommand {
 	private final StatsService stats;
@@ -89,7 +88,11 @@ public final class StatsAdminCommand implements CoreCommand {
 				senderMessage(context.getSender(), "statistic.errors.invalid-stat", "stat", context.getArgument(2));
 				return CommandResult.SUCCESS;
 			}
+			String fingerprint = "reset-stat:" + target.getUniqueId() + ":" + stat;
+			if (!confirm(context.getSender(), fingerprint, "reset " + stat + " of " + target.getName()))
+				return CommandResult.SUCCESS;
 			stats.reset(target, stat);
+			confirmations.remove(senderKey(context.getSender()));
 			senderMessage(context.getSender(), "statistic.admin.reset-stat", "stat", display(stat), "player",
 					target.getName());
 			return CommandResult.SUCCESS;
@@ -138,6 +141,10 @@ public final class StatsAdminCommand implements CoreCommand {
 			return CommandResult.SUCCESS;
 		}
 
+		String fingerprint = "update:" + target.getUniqueId() + ":" + stat + ":" + action + ":" + amount;
+		if (!confirm(context.getSender(), fingerprint, action + " " + stat + " for " + target.getName() + " by " + amount))
+			return CommandResult.SUCCESS;
+
 		if ("level".equals(stat)) {
 			if ("set".equals(action))
 				stats.setLevel(target, amount);
@@ -154,6 +161,7 @@ public final class StatsAdminCommand implements CoreCommand {
 				stats.addStat(target, stat, -amount);
 		}
 
+		confirmations.remove(senderKey(context.getSender()));
 		String path = "statistic.admin."
 				+ ("set".equals(action) ? "set-success" : "add".equals(action) ? "add-success" : "remove-success");
 		senderMessage(context.getSender(), path, "stat", display(stat), "player", target.getName(), "value",
@@ -162,10 +170,13 @@ public final class StatsAdminCommand implements CoreCommand {
 	}
 
 	private boolean confirm(CommandSender sender, String fingerprint, String action) {
+        // Console-issued administrative commands are trusted automation (e.g. reward commands).
+        if (!(sender instanceof Player)) return true;
 		String key = senderKey(sender);
 		long now = System.nanoTime();
 		PendingConfirmation pending = confirmations.get(key);
 		if (pending != null && pending.fingerprint.equals(fingerprint) && now <= pending.expiresAt) {
+            confirmations.remove(key);
 			return true;
 		}
 		if (pending != null && now > pending.expiresAt) {

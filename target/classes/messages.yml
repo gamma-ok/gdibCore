@@ -67,7 +67,7 @@ death:
     other: "%luckperms_prefix%<player>&7[&a%gdib_kills%&7] &edied."
 
 item-cleaner:
-  warning: "&e&lITEM CLEANER &8┃ &7Items will be removed in &c<time> &7seconds."
+  warning: "&e&lITEM CLEANER &8┃ &7Items removed in &c<time>s&7."
   cleaned: "&e&lITEM CLEANER &8┃ &7Removed &a<amount> &7ground items."
   no-items: "&c✖ &cThere are no ground items to remove."
   commands:
@@ -91,8 +91,8 @@ cooldowns:
     - " "
     - " &f<> &7= &fRequired &7┃ &f[] &7= &fOptional"
     - " "
-    - " &7▶ &b/cooldown reset <action|all> [player] &7- &fReset an active cooldown."
-    - " &7▶ &b/cooldown check [player] &7- &fView active cooldowns."
+    - " &7▶ &b/cooldown reset <action|all> [player] &7- &fReset cooldowns."
+    - " &7▶ &b/cooldown check [player] &7- &fCheck cooldowns."
     - "&8&m------------------------------"
   active: "&c✖ &cPlease wait &e<time> seconds &cbefore using this action again."
   ended: "&a✔ &7Your &e<action> &7cooldown has expired."
@@ -174,13 +174,10 @@ statistic:
     - " "
     - " &f<> &7= &fRequired &7┃ &f[] &7= &fOptional"
     - " "
-    - " &7▶ &b/statsadmin <player> <stat> set <amount> &7- &fSet a statistic value."
-    - " &7▶ &b/statsadmin <player> <stat> add <amount> &7- &fAdd to a statistic."
-    - " &7▶ &b/statsadmin <player> <stat> remove <amount> &7- &fRemove from a statistic."
-    - " &7▶ &b/statsadmin reset <player> [stat] &7- &fReset one or all statistics."
-    - " "
-    - "&7Editable: &bkills&7, &bdeaths&7, &bassists&7, &bkillstreak&7,"
-    - "&bbest-killstreak&7, &blevel"
+    - " &7▶ &b/statsadmin <player> <stat> set <amount> &7- &fSet a stat."
+    - " &7▶ &b/statsadmin <player> <stat> add <amount> &7- &fAdd to a stat."
+    - " &7▶ &b/statsadmin <player> <stat> remove <amount> &7- &fSubtract from a stat."
+    - " &7▶ &b/statsadmin reset <player> [stat] &7- &fReset stats."
     - "&8&m------------------------------"
 
   admin:
@@ -237,9 +234,10 @@ random-tp:
   teleported: "&a✔ &7Teleported to &e<target>&7."
 
 economy:
+  received: "&a▲ &7You received &a<amount> &7from &e<sender>&7."
   unavailable: "&c✖ &cThe economy is currently unavailable. &7Please contact an administrator."
   account-not-found: "&c✖ &cNo economy account was found for &e<player>&c."
-  invalid-amount: "&c✖ &cEnter a valid positive amount using the currency's supported decimal places."
+  invalid-amount: "&c✖ &cEnter a valid positive amount."
   insufficient-funds: "&c✖ &cYou do not have enough money for this transaction."
   transaction-failed: "&c✖ &cThe transaction could not be completed. &7No transfer was made."
   balance:
@@ -248,7 +246,6 @@ economy:
   pay:
     self: "&c✖ &cYou cannot transfer money to yourself."
     sent: "&c▼ &7You sent &a<amount> &7to &e<player>&7."
-    received: "&a▲ &7You received &a<amount> &7from &e<player>&7."
     refunded: "&c✖ &cThe payment to &e<player> &cfailed. &7Your money was refunded."
     refund-failed: "&c⚠ &cThe payment to &e<player> &cfailed and the automatic refund also failed. Contact an administrator immediately."
   admin:
@@ -258,6 +255,8 @@ economy:
     take-success: "&a✔ &7Removed &c<amount> &7from &e<player>&7. New balance&8: &a<balance>"
     set-success: "&a✔ &7Set the balance of &e<player> &7to &a<balance>&7."
     reset-success: "&a✔ &7Reset the balance of &e<player>&7. New balance&8: &a<balance>"
+    giveall-success: "&a✔ &7Added &a<amount> &7to &e<count> &7online player(s)."
+    giveall-empty: "&c✖ &cThere are no online players to receive money."
     help:
       - "&8&m------------------------------"
       - "&b&lEconomy Admin"
@@ -265,6 +264,7 @@ economy:
       - " &f<> &7= &fRequired &7┃ &f[] &7= &fOptional"
       - " "
       - " &7▶ &b/eco give <player> <amount> &7- &fAdd money."
+      - " &7▶ &b/eco giveall <amount> &7- &fPay all online players."
       - " &7▶ &b/eco take <player> <amount> &7- &fRemove money."
       - " &7▶ &b/eco set <player> <amount> &7- &fSet an exact balance."
       - " &7▶ &b/eco reset <player> &7- &fSet balance to zero."
@@ -313,7 +313,7 @@ utilities:
   itemlore:
     added: "&a✔ &7Lore line added successfully."
     line-updated: "&a✔ &7Lore line &e<line> &7updated successfully."
-    invalid-line-number: "&c✖ &cThe line number must be a valid integer."
+    invalid-line-number: "&c✖ &cInvalid line number. &7Use a whole number."
     line-not-found: "&c✖ &cLore line &e<line> &cdoes not exist."
     cleared: "&a✔ &7Item lore cleared successfully."
   enderchest:
@@ -343,7 +343,7 @@ utilities:
     self: "&c✖ &cYou cannot send a teleport request to yourself."
     sent: "&a✔ &7Teleport request sent to &b<player>&7."
     received: "&b▶ &e<player> &7wants to teleport <type>. &7Use &a/tpaccept <player> &7to accept."
-    received-mass: "&b▶ &e<player> &7has requested that you teleport to them. &7Use &a/tpaccept <player> &7to accept."
+    received-mass: "&b▶ &e<player> &7wants you to teleport to them. &7Use &a/tpaccept <player>&7."
     accepted: "&a✔ &7Teleport request from &b<player> &7accepted."
     accepted-by: "&a✔ &b<player> &7accepted your teleport request."
     auto-accepted: "&a✔ &7Automatically accepted the request from &b<player>&7."
@@ -473,7 +473,7 @@ clans:
       - " "
       - " &7▶ &b/clanadmin add <clan> <player> &7- &fAdd a member."
       - " &7▶ &b/clanadmin kick <clan> <player> &7- &fRemove a member."
-      - " &7▶ &b/clanadmin setrank <clan> <player> <rank> &7- &fChange a member's rank."
+      - " &7▶ &b/clanadmin setrank <clan> <player> <rank> &7- &fSet rank."
       - " "
       - "&7To view other pages, use &b/clanadmin help <page>"
       - "&8&m------------------------------"
@@ -483,13 +483,13 @@ clans:
       - " "
       - " &f<> &7= &fRequired &7┃ &f[] &7= &fOptional"
       - " "
-      - " &7▶ &b/clanadmin ally <clan> <target> &7- &fForce an alliance."
-      - " &7▶ &b/clanadmin break ally <clan> <target> &7- &fForce an alliance break."
-      - " &7▶ &b/clanadmin pvp <clan> &7- &fToggle clan friendly fire."
-      - " &7▶ &b/clanadmin stats <clan> <stat> set <amount> &7- &fSet value."
-      - " &7▶ &b/clanadmin stats <clan> <stat> add <amount> &7- &fAdd value."
-      - " &7▶ &b/clanadmin stats <clan> <stat> remove <amount> &7- &fRemove value."
-      - " &7▶ &b/clanadmin reset <clan> [stat] &7- &fReset clan statistics."
+      - " &7▶ &b/clanadmin ally <clan> <target> &7- &fForce alliance."
+      - " &7▶ &b/clanadmin break ally <clan> <target> &7- &fEnd alliance."
+      - " &7▶ &b/clanadmin pvp <clan> &7- &fToggle clan PvP."
+      - " &7▶ &b/clanadmin stats <clan> <stat> set <amount> &7- &fSet stat."
+      - " &7▶ &b/clanadmin stats <clan> <stat> add <amount> &7- &fAdd stat."
+      - " &7▶ &b/clanadmin stats <clan> <stat> remove <amount> &7- &fRemove stat."
+      - " &7▶ &b/clanadmin reset <clan> [stat] &7- &fReset stats."
       - " "
       - "&7To view other pages, use &b/clanadmin help <page>"
       - "&8&m------------------------------"
@@ -593,13 +593,13 @@ clans:
   progression:
     kill:
       - " "
-      - "    &a▲    &a<points> points &8┃ &a+<xp> XP    &a▲"
+      - "    &a▲    &a+<points> points &8┃ &a+<xp> XP    &a▲"
       - "&e<player> &7eliminated an enemy."
       - "&7Clan totals&8: &b<total_points> points &8┃ &b<total_xp> XP"
       - " "
     death:
       - " "
-      - "    &c▼    &c<points> points &8┃ &c-<xp> XP    &c▼"
+      - "    &c▼    &c-<points> points &8┃ &c-<xp> XP    &c▼"
       - "&e<player> &7was killed by an enemy."
       - "&7Clan totals&8: &b<total_points> points &8┃ &b<total_xp> XP"
       - " "
@@ -693,7 +693,7 @@ clans:
     - " &7▶ &b/clan invite <player> &7- &fInvite an online player."
     - " &7▶ &b/clan uninvite <player> &7- &fCancel an invitation."
     - " &7▶ &b/clan accept <clan|player> &7- &fAccept an invitation."
-    - " &7▶ &b/clan deny &7- &fDecline your most recently received clan invitation or alliance request."
+    - " &7▶ &b/clan deny &7- &fDecline the latest request."
     - " &7▶ &b/clan kick <player> &7- &fRemove a clan member."
     - " &7▶ &b/clan promote <player> &7- &fPromote a member."
     - " &7▶ &b/clan demote <player> &7- &fDemote a member."
@@ -765,3 +765,62 @@ chat:
     enabled: "&a✔ &7ChatSpy &aenabled&7."
     disabled: "&c✖ &7ChatSpy &cdisabled&7."
     format: "&c&lCHATSPY &8┃ &e<player> &8[&c<module>&8] &8» &f<content>"
+
+milestones:
+  progress:
+    unlocked:
+      - " "
+      - "    &6★    &a&lMILESTONE UNLOCKED!    &6★"
+      - "&7You have unlocked &a<milestone>&7!"
+      - "&7Category&8: &e<category>"
+      - "&7Open &e/milestones &7to claim your reward."
+      - " "
+
+  rewards:
+    claimed: "&a✔ &7You claimed the rewards for &e<milestone>&7."
+    claimed-automatic: "&a✔ &7You automatically received the rewards for &e<milestone>&7."
+    pending: "&e⚠ &eReward pending &8┃ &7Claim the previous milestone first."
+    locked: "&c✖ &cMilestone locked &8┃ &7Requirement not reached."
+    already-claimed: "&c✖ &cAlready claimed &8┃ &7You have already collected this reward."
+
+  kill-rewards:
+    money: "&a▲ &7You received &a<money> &7for eliminating &e<victim>&7."
+    anti-farming-blocked: "&c✖ &cReward blocked &8┃ &7You recently killed this player."
+
+  gui:
+    inventory-full: "&c✖ &cInventory full &8┃ &7Make room to claim."
+    claim-failed: "&c✖ &cClaim failed &8┃ &7Contact an administrator."
+
+  errors:
+    loading: "&e⚠ &eMilestone data is still loading. &7Please try again shortly."
+    invalid-category: "&c✖ &cUnknown milestone category&8: &e<category>&c."
+    disabled-category: "&c✖ &cThis milestone category is currently disabled."
+    no-clan: "&c✖ &cYou must belong to a clan to access this category."
+
+  admin:
+    help:
+      - "&8&m------------------------------"
+      - "&b&lMilestones Admin Commands"
+      - " "
+      - " &f<> &7= &fRequired &7┃ &f[] &7= &fOptional"
+      - " "
+      - " &7▶ &b/milestones check <player> <category> <milestone> &7- &fCheck progress."
+      - " &7▶ &b/milestones reset <player> <category> [milestone] &7- &fReset a category."
+      - " &7▶ &b/milestones reset <player|clan> <player|clan|all> &7- &fReset by scope."
+      - "&8&m------------------------------"
+
+    check:
+      header: "&b▶ &fMilestone progress for &b<player>&8:"
+      entry: " &8▪ &f<milestone> &8» &e<progress>&7/&e<requirement> &8┃ &f<state>"
+      not-found: "&c✖ &cThe specified milestone does not exist."
+
+    reset:
+      success: "&a✔ &7Reset &e<category> &7milestones of &e<player>&7."
+
+    errors:
+      invalid-target: "&c✖ &cPlayer data could not be found."
+      target-no-clan: "&c✖ &e<player> &cdoes not belong to a clan."
+      invalid-amount: "&c✖ &cInvalid milestone number. &7Enter a valid number."
+      invalid-action: "&c✖ &cInvalid milestone action. &7Use &fcheck &7or &freset&7."
+      ambiguous-profile: "&c✖ &cAmbiguous reward profile &8┃ &7Check permissions."
+      reset-failed: "&c✖ &cReset failed &8┃ &7See console for details."

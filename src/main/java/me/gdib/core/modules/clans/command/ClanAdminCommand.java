@@ -389,6 +389,16 @@ public final class ClanAdminCommand implements CoreCommand {
 	private CommandResult confirm(CommandContext context, java.util.function.Supplier<CompletableFuture<?>> operation,
 			Runnable success) {
 		CommandSender sender = context.getSender();
+        // Console is the trusted executor for configured/admin automation.
+        if (!(sender instanceof Player)) {
+            try {
+                operation.get().whenComplete((value, error) -> Bukkit.getScheduler()
+                        .runTask(Bukkit.getPluginManager().getPlugin("gdibCore"), () -> {
+                            if (error != null) sendError(sender, rootMessage(error)); else success.run();
+                        }));
+            } catch (RuntimeException ex) { sendError(sender, rootMessage(ex)); }
+            return CommandResult.SUCCESS;
+        }
 		String key = senderKey(sender);
 		String fingerprint = canonical(context);
 		long now = System.currentTimeMillis();

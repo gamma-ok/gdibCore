@@ -210,8 +210,6 @@ public final class PayCommand implements CoreCommand, Listener {
 		values.put("player", confirmedTarget.getName());
 		values.put("amount", economy.format(value));
 		sender.sendMessage(messages.get("economy.pay.sent", values));
-		values.put("player", payer.getName());
-		confirmedTarget.sendMessage(messages.get("economy.pay.received", values));
 		return CommandResult.SUCCESS;
 	}
 

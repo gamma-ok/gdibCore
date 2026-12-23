@@ -1,0 +1,34 @@
+title: "&8Clan Level Milestones"
+rows: 6
+
+navigation:
+  back:
+    slot: 45
+    material: ARROW
+    name: "&e&lBack"
+    lore:
+      - "&7Return to the category menu."
+    action: back
+
+  overview:
+    slot: 49
+    material: BANNER
+    data: 1
+    name: "&e&lClan Milestones Overview"
+    lore:
+      - "&7Your clan's progress."
+      - ""
+      - "&7Unlocked: &a<unlocked>&7/&a<total>"
+      - "&7Claimed: &a<claimed>&7/&a<total>"
+      - "&7Available: &a<claimable>"
+      - "&7Pending: &e<pending>"
+
+  close:
+    slot: 53
+    material: BARRIER
+    name: "&c&lClose"
+    lore:
+      - "&7Click to close this menu."
+    action: close
+
+milestones: {}

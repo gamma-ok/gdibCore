@@ -1,0 +1,218 @@
+gui:
+  filler:
+    enabled: true
+    material: STAINED_GLASS_PANE
+    data: 15
+    name: " "
+    lore: []
+
+  main:
+    title: "&8Milestones"
+    rows: 3
+    items:
+      guide:
+        slot: 4
+        material: BOOK
+        name: "&e&lMilestone Guide"
+        lore:
+          - "&7Milestones are goals that reward"
+          - "&7you for your progress."
+          - " "
+          - "&b▶ &fPlayer&7: your own goals."
+          - "&b▶ &fClan&7: goals shared with your clan."
+          - " "
+          - "&7Reach a requirement to unlock it,"
+          - "&7then claim the rewards in order."
+      player:
+        slot: 11
+        material: SKULL_ITEM
+        data: 3
+        name: "&b&lPlayer Milestones"
+        lore:
+          - "&7View your personal milestones."
+          - "&7Complete objectives and earn rewards."
+          - ""
+          - "&eClick to view!"
+        action: open-player
+      clan:
+        slot: 15
+        material: BANNER
+        data: 1
+        name: "&6&lClan Milestones"
+        lore:
+          - "&7View your clan milestones."
+          - "&7Work together to unlock rewards."
+          - ""
+          - "&eClick to view!"
+        action: open-clan
+      close:
+        slot: 22
+        material: BARRIER
+        name: "&c&lClose"
+        lore:
+          - "&7Click to close this menu."
+        action: close
+
+  player:
+    title: "&8Player Milestones"
+    rows: 3
+    items:
+      kills:
+        slot: 10
+        material: DIAMOND_SWORD
+        name: "&c&lKill Milestones"
+        lore:
+          - "&7Complete milestones by eliminating"
+          - "&7other players."
+          - ""
+          - "&7Unlocked: &a<unlocked>&7/&a<total>"
+          - ""
+          - "&eClick to view!"
+        action: open-player-kills
+      levels:
+        slot: 12
+        material: EXP_BOTTLE
+        name: "&e&lLevel Milestones"
+        lore:
+          - "&7Reach new levels to unlock"
+          - "&7exclusive milestone rewards."
+          - ""
+          - "&7Unlocked: &a<unlocked>&7/&a<total>"
+          - ""
+          - "&eClick to view!"
+        action: open-player-levels
+      killstreak:
+        slot: 14
+        material: BLAZE_POWDER
+        name: "&6&lKillstreak Milestones"
+        lore:
+          - "&7Build killstreaks to unlock"
+          - "&7exclusive milestone rewards."
+          - ""
+          - "&7Unlocked: &a<unlocked>&7/&a<total>"
+          - ""
+          - "&eClick to view!"
+        action: open-player-killstreak
+      playtime:
+        slot: 16
+        material: WATCH
+        name: "&b&lPlaytime Milestones"
+        lore:
+          - "&7Spend time on the server to unlock"
+          - "&7exclusive milestone rewards."
+          - ""
+          - "&7Unlocked: &a<unlocked>&7/&a<total>"
+          - ""
+          - "&eClick to view!"
+        action: open-player-playtime
+      back:
+        slot: 18
+        material: ARROW
+        name: "&e&lBack"
+        lore:
+          - "&7Return to the main menu."
+        action: back
+      close:
+        slot: 26
+        material: BARRIER
+        name: "&c&lClose"
+        lore:
+          - "&7Click to close this menu."
+        action: close
+
+  clan:
+    title: "&8Clan Milestones"
+    rows: 3
+    items:
+      kills:
+        slot: 10
+        material: DIAMOND_SWORD
+        name: "&c&lKill Milestones"
+        lore:
+          - "&7Eliminate players with your clan"
+          - "&7to unlock exclusive rewards."
+          - ""
+          - "&7Unlocked: &a<unlocked>&7/&a<total>"
+          - ""
+          - "&eClick to view!"
+        action: open-clan-kills
+      levels:
+        slot: 12
+        material: EXP_BOTTLE
+        name: "&e&lLevel Milestones"
+        lore:
+          - "&7Increase your clan level"
+          - "&7to unlock exclusive rewards."
+          - ""
+          - "&7Unlocked: &a<unlocked>&7/&a<total>"
+          - ""
+          - "&eClick to view!"
+        action: open-clan-levels
+      killstreak:
+        slot: 14
+        material: BLAZE_POWDER
+        name: "&6&lKillstreak Milestones"
+        lore:
+          - "&7Build killstreaks with your clan"
+          - "&7to unlock exclusive rewards."
+          - ""
+          - "&7Unlocked: &a<unlocked>&7/&a<total>"
+          - ""
+          - "&eClick to view!"
+        action: open-clan-killstreak
+      koth-captures:
+        slot: 16
+        material: BEACON
+        name: "&d&lKoTH Capture Milestones"
+        lore:
+          - "&7Capture KoTHs with your clan"
+          - "&7to unlock exclusive rewards."
+          - ""
+          - "&7Unlocked: &a<unlocked>&7/&a<total>"
+          - ""
+          - "&eClick to view!"
+        action: open-clan-koth-captures
+      back:
+        slot: 18
+        material: ARROW
+        name: "&e&lBack"
+        lore:
+          - "&7Return to the main menu."
+        action: back
+      close:
+        slot: 26
+        material: BARRIER
+        name: "&c&lClose"
+        lore:
+          - "&7Click to close this menu."
+        action: close
+
+  category:
+    states:
+      locked:
+        material: STAINED_GLASS_PANE
+        data: 14
+      available:
+        material: STAINED_GLASS_PANE
+        data: 4
+      pending:
+        material: STAINED_GLASS_PANE
+        data: 1
+      claimed:
+        material: STAINED_GLASS_PANE
+        data: 5
+
+    pagination:
+      enabled: true
+      previous:
+        slot: 47
+        material: ARROW
+        name: "&e&lPrevious Page"
+        lore:
+          - "&7Go to the previous page."
+      next:
+        slot: 51
+        material: ARROW
+        name: "&e&lNext Page"
+        lore:
+          - "&7Go to the next page."

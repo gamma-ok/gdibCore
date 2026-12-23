@@ -1,0 +1,77 @@
+title: "&8Clan Kill Milestones"
+rows: 6
+
+navigation:
+  back:
+    slot: 45
+    material: ARROW
+    name: "&e&lBack"
+    lore:
+      - "&7Return to the category menu."
+    action: back
+  overview:
+    slot: 49
+    material: BANNER
+    data: 1
+    name: "&e&lClan Milestones Overview"
+    lore:
+      - "&7Your clan's progress."
+      - ""
+      - "&7Unlocked: &a<unlocked>&7/&a<total>"
+      - "&7Claimed: &a<claimed>&7/&a<total>"
+      - "&7Available: &a<claimable>"
+      - "&7Pending: &e<pending>"
+  close:
+    slot: 53
+    material: BARRIER
+    name: "&c&lClose"
+    lore:
+      - "&7Click to close this menu."
+    action: close
+
+milestones:
+  1:
+    slot: 0
+    requirement: 25
+    display:
+      locked:
+        name: "&c&l25 Clan Kills"
+        lore:
+          - "&7Your clan needs 25 kills."
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$5000 Cash"
+          - ""
+          - "&c✖ Not unlocked yet."
+      available:
+        name: "&a&l25 Clan Kills"
+        lore:
+          - "&7Your clan has unlocked this milestone!"
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$5000 Cash"
+          - ""
+          - "&eClick to claim rewards!"
+      pending:
+        name: "&e&l25 Clan Kills"
+        lore:
+          - "&7Your clan has reached this milestone!"
+          - "&cYou must claim the previous milestone first!"
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$5000 Cash"
+          - ""
+          - "&ePrevious milestone required."
+      claimed:
+        name: "&a&l25 Clan Kills"
+        lore:
+          - "&7You have claimed this clan reward."
+          - ""
+          - "&7Rewards:"
+          - " &8» &a$5000 Cash"
+          - ""
+          - "&a✔ Rewards claimed!"
+    rewards:
+      commands:
+        - "eco give <player> 5000"
+      items: []

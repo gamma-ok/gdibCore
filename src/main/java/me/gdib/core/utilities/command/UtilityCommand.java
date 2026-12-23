@@ -649,7 +649,7 @@ public final class UtilityCommand implements CoreCommand {
 				return CommandResult.SUCCESS;
 		}
 		String senderKey = s instanceof Player ? ((Player) s).getUniqueId().toString() : "console:" + s.getName();
-		if (a.length == 1) {
+		if (a.length == 1 && s instanceof Player) {
 			long now = System.currentTimeMillis();
 			PendingClear pending = CLEAR_CONFIRM.get(senderKey);
 			if (pending != null && pending.expiresAt < now && pending.target.equals(target.getUniqueId())) {

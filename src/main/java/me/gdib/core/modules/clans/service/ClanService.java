@@ -38,6 +38,8 @@ public final class ClanService {
 	private final Set<String> pendingNames = new HashSet<>();
 	private final Set<UUID> pendingPlayers = new HashSet<>();
 	private final Set<CompletableFuture<?>> pendingWrites = java.util.concurrent.ConcurrentHashMap.newKeySet();
+	private final Set<java.util.function.BiConsumer<UUID, UUID>> memberRemovalListeners = new java.util.LinkedHashSet<>();
+	private final Set<java.util.function.Consumer<Clan>> progressionListeners = new java.util.LinkedHashSet<>();
 	private volatile boolean ready;
 	private volatile boolean closed;
 	private CompletableFuture<Map<UUID, Clan>> loadFuture;
@@ -114,6 +116,39 @@ public final class ClanService {
 
 	public ClanRanksConfig getRanks() {
 		return ranks;
+	}
+
+	/** Registers callbacks invoked after a member removal has been persisted. */
+	public void addMemberRemovalListener(java.util.function.BiConsumer<UUID, UUID> listener) {
+		if (listener != null) memberRemovalListeners.add(listener);
+	}
+
+	public void removeMemberRemovalListener(java.util.function.BiConsumer<UUID, UUID> listener) {
+		memberRemovalListeners.remove(listener);
+	}
+
+	/** Registers callbacks after a clan PvP progression update is persisted. */
+	public void addProgressionListener(java.util.function.Consumer<Clan> listener) {
+		if (listener != null) progressionListeners.add(listener);
+	}
+
+	public void removeProgressionListener(java.util.function.Consumer<Clan> listener) {
+		progressionListeners.remove(listener);
+	}
+
+	private void notifyProgression(Clan clan) {
+		if (clan == null) return;
+		for (java.util.function.Consumer<Clan> listener : new ArrayList<>(progressionListeners)) {
+			try { listener.accept(clan); }
+			catch (RuntimeException exception) { logger.warning("[Clans] Progression listener failed: " + exception.getMessage()); }
+		}
+	}
+
+	private void notifyMemberRemoved(UUID clanId, UUID memberId) {
+		for (java.util.function.BiConsumer<UUID, UUID> listener : new ArrayList<>(memberRemovalListeners)) {
+			try { listener.accept(clanId, memberId); }
+			catch (RuntimeException exception) { logger.warning("[Clans] Member-removal listener failed: " + exception.getMessage()); }
+		}
 	}
 
 	public boolean isPlayerPending(UUID id) {
@@ -340,7 +375,7 @@ public final class ClanService {
 		if (removeContribution)
 			candidate.removeMemberContribution(playerId);
 		candidate.removeMember(playerId);
-		return persistReplacement(current, candidate, () -> clansByMember.remove(playerId), null);
+		return persistReplacement(current, candidate, () -> { clansByMember.remove(playerId); notifyMemberRemoved(current.getUniqueId(), playerId); }, null);
 	}
 
 	public CompletableFuture<Void> kick(UUID actorId, UUID targetId, boolean removeContribution) {
@@ -358,7 +393,7 @@ public final class ClanService {
 		if (removeContribution)
 			candidate.removeMemberContribution(targetId);
 		candidate.removeMember(targetId);
-		return persistReplacement(current, candidate, () -> clansByMember.remove(targetId), null);
+		return persistReplacement(current, candidate, () -> { clansByMember.remove(targetId); notifyMemberRemoved(current.getUniqueId(), targetId); }, null);
 	}
 
 	public CompletableFuture<Void> changeRank(UUID actorId, UUID targetId, boolean promote) {
@@ -446,8 +481,10 @@ public final class ClanService {
 					}
 					clans.remove(clan.getUniqueId());
 					clansByName.remove(normalizeName(clan.getName()));
-					for (UUID memberId : clan.getMembers().keySet())
+					for (UUID memberId : clan.getMembers().keySet()) {
 						clansByMember.remove(memberId);
+						notifyMemberRemoved(clan.getUniqueId(), memberId);
+					}
 					for (Clan replacement : replacements)
 						clans.put(replacement.getUniqueId(), replacement);
 					result.complete(null);
@@ -541,12 +578,15 @@ public final class ClanService {
 		if (killerCopy != null && victimCopy != null) {
 			CompletableFuture<Void> saved = persistPair(killerClan, killerCopy, victimClan, victimCopy);
 			final int gained = levelsGained;
-			return saved.thenApply(ignored -> gained);
+			return saved.thenApply(ignored -> { notifyProgression(killerCopy); return gained; });
 		}
 		Clan original = killerClan != null ? killerClan : victimClan;
 		Clan candidate = killerCopy != null ? killerCopy : victimCopy;
 		final int gained = levelsGained;
-		return persistReplacement(original, candidate, null, null).thenApply(ignored -> gained);
+		return persistReplacement(original, candidate, null, null).thenApply(ignored -> {
+			if (killerCopy != null) notifyProgression(killerCopy);
+			return gained;
+		});
 	}
 
 	public CompletableFuture<Void> requestAlliance(UUID actorId, String targetClanName, int maxAllies) {
@@ -702,8 +742,10 @@ public final class ClanService {
 					}
 					clans.remove(clan.getUniqueId());
 					clansByName.remove(normalizeName(clan.getName()));
-					for (UUID member : clan.getMembers().keySet())
+					for (UUID member : clan.getMembers().keySet()) {
 						clansByMember.remove(member);
+						notifyMemberRemoved(clan.getUniqueId(), member);
+					}
 					for (Clan replacement : replacements)
 						clans.put(replacement.getUniqueId(), replacement);
 					result.complete(null);
@@ -745,7 +787,7 @@ public final class ClanService {
 		if (removeContribution)
 			candidate.removeMemberContribution(playerId);
 		candidate.removeMember(playerId);
-		return persistReplacement(current, candidate, () -> clansByMember.remove(playerId), null);
+		return persistReplacement(current, candidate, () -> { clansByMember.remove(playerId); notifyMemberRemoved(current.getUniqueId(), playerId); }, null);
 	}
 
 	public CompletableFuture<Void> adminSetRank(String clanName, UUID playerId, String rankId) {

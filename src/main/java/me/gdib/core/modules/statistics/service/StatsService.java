@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
+import java.util.function.Consumer;
 import java.util.concurrent.CompletableFuture;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
@@ -31,6 +32,7 @@ public final class StatsService {
 	private final LevelsConfig levels;
 	private final MessageManager messages;
 	private final Map<UUID, PlayerStats> records = new LinkedHashMap<>();
+	private final List<Consumer<UUID>> changeListeners = new ArrayList<>();
 	private final Map<UUID, Map<UUID, DamageContribution>> contributions = new HashMap<>();
 	private final Map<String, Long> arrowCooldowns = new HashMap<>();
 	private final Map<UUID, String> pendingNames = new HashMap<>();
@@ -486,9 +488,30 @@ public final class StatsService {
 		}
 	}
 
+	public void addChangeListener(Consumer<UUID> listener) {
+		if (listener != null && !changeListeners.contains(listener)) changeListeners.add(listener);
+	}
+
+	public void removeChangeListener(Consumer<UUID> listener) {
+		changeListeners.remove(listener);
+	}
+
+	private void notifyStatsChanged(PlayerStats stats) {
+		if (stats == null || changeListeners.isEmpty()) return;
+		for (Consumer<UUID> listener : new ArrayList<>(changeListeners)) {
+			try {
+				listener.accept(stats.getUniqueId());
+			} catch (RuntimeException error) {
+				Bukkit.getLogger().warning("A statistics change listener failed for "
+						+ stats.getUniqueId() + ": " + error.getMessage());
+			}
+		}
+	}
+
 	public void setStat(PlayerStats stats, String stat, long value) {
 		stats.setStat(stat, value);
 		persist(stats);
+		notifyStatsChanged(stats);
 	}
 
 	public void addStat(PlayerStats stats, String stat, long amount) {
@@ -502,12 +525,14 @@ public final class StatsService {
 			next = Math.max(0, current + amount);
 		stats.setStat(stat, next);
 		persist(stats);
+		notifyStatsChanged(stats);
 	}
 
 	public void setLevel(PlayerStats stats, long level) {
 		long boundedLevel = Math.max(1L, Math.min((long) Integer.MAX_VALUE, level));
 		stats.setStat("xp", LevelProgress.requiredForLevel(boundedLevel, levels));
 		persist(stats);
+		notifyStatsChanged(stats);
 	}
 
 	public void addLevels(PlayerStats stats, long amount) {
@@ -528,12 +553,14 @@ public final class StatsService {
 		else {
 			stats.setStat(stat, 0);
 			persist(stats);
+			notifyStatsChanged(stats);
 		}
 	}
 
 	public void resetAll(PlayerStats stats) {
 		stats.resetAll();
 		persist(stats);
+		notifyStatsChanged(stats);
 	}
 
 	private double kdrValue(PlayerStats stats) {
@@ -559,6 +586,7 @@ public final class StatsService {
 		CompletableFuture<?>[] saves = records.values().stream().map(repository::save)
 				.toArray(CompletableFuture[]::new);
 
+		changeListeners.clear();
 		contributions.clear();
 		arrowCooldowns.clear();
 		pendingNames.clear();
