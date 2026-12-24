@@ -350,7 +350,7 @@ public final class ClanService {
 			invitation.setStatus(ClanInvitation.Status.EXPIRED);
 			return persistReplacement(current, candidate, null, null).thenCompose(v -> failed("expired"));
 		}
-		if (candidate.getMemberCount() >= maxMembers)
+		if (candidate.getMemberCount() >= current.getMaxMembers(maxMembers))
 			throw new IllegalStateException("clan-full");
 		invitation.setStatus(ClanInvitation.Status.ACCEPTED);
 		candidate.addMember(new ClanMember(playerId, playerName, ranks.getDefaultRank().getId(),
@@ -751,6 +751,18 @@ public final class ClanService {
 					result.complete(null);
 				}, result));
 		return result;
+	}
+
+	public CompletableFuture<Void> setMaxMembers(UUID clanId, int maxMembers) {
+		requireReady();
+		requireMainThread();
+		Clan current = getClan(clanId).orElseThrow(() -> new IllegalStateException("clan-not-found"));
+		requireNoPending(current.getUniqueId());
+		if (maxMembers < current.getMemberCount())
+			throw new IllegalStateException("member-capacity-below-current");
+		Clan candidate = current.copy();
+		candidate.setMaxMembers(maxMembers);
+		return persistReplacement(current, candidate, null, null);
 	}
 
 	public CompletableFuture<Void> adminAddMember(String clanName, UUID playerId, String playerName) {

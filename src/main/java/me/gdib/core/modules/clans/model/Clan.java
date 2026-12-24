@@ -33,6 +33,8 @@ public final class Clan {
 	private long deaths;
 	private long kothCaptures;
 	private boolean pvpEnabled;
+	/** Zero means that the module default is used. */
+	private int maxMembers;
 
 	public Clan(UUID uniqueId, String name, String tag, UUID leaderId, long createdAt, double points, long totalXp,
 			long levelXp, int level, long kills, long deaths, long kothCaptures, boolean pvpEnabled) {
@@ -152,6 +154,20 @@ public final class Clan {
 
 	public int getMemberCount() {
 		return members.size();
+	}
+
+	public int getMaxMembers(int defaultMaxMembers) {
+		return maxMembers > 0 ? maxMembers : defaultMaxMembers;
+	}
+
+	public int getConfiguredMaxMembers() {
+		return maxMembers;
+	}
+
+	public void setMaxMembers(int maxMembers) {
+		if (maxMembers < 1 || maxMembers < getMemberCount())
+			throw new IllegalArgumentException("invalid-member-capacity");
+		this.maxMembers = maxMembers;
 	}
 
 	public void setName(String name) {
@@ -441,6 +457,7 @@ public final class Clan {
 	public Clan copy() {
 		Clan copy = new Clan(uniqueId, name, tag, leaderId, createdAt, points, totalXp, levelXp, level, kills, deaths,
 				kothCaptures, pvpEnabled);
+		copy.maxMembers = maxMembers;
 		for (ClanMember member : members.values()) {
 			copy.addMember(
 					new ClanMember(member.getUniqueId(), member.getName(), member.getRankId(), member.getJoinedAt(),

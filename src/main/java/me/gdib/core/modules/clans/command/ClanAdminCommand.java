@@ -113,6 +113,8 @@ public final class ClanAdminCommand implements CoreCommand {
 			return "/clanadmin statistics <clan> <stat> <set|add|remove> <amount>";
 		case "reset":
 			return "/clanadmin reset <clan> [stat]";
+		case "slots":
+			return "/clanadmin slots <clan> <add|remove|set> <amount>";
 		default:
 			return getUsage();
 		}
@@ -169,6 +171,8 @@ public final class ClanAdminCommand implements CoreCommand {
 				return stats(context);
 			case "reset":
 				return reset(context);
+			case "slots":
+				return slots(context);
 			default:
 				return help(sender, 1);
 			}
@@ -369,6 +373,45 @@ public final class ClanAdminCommand implements CoreCommand {
 			String path = "clans.admin.statistics." + action + "-success";
 			send(c.getSender(), path, map("clan", clan.getName(), "stat", stat, "value", displayValue));
 		});
+	}
+
+	private CommandResult slots(CommandContext c) {
+		if (c.getArgumentCount() != 4)
+			return CommandResult.USAGE_ERROR;
+		Clan clan = requireClan(c.getArgument(1));
+		String action = lower(c.getArgument(2));
+		if (!Arrays.asList("add", "remove", "set").contains(action)) {
+			send(c.getSender(), "clans.admin.errors.invalid-slots-action");
+			return CommandResult.SUCCESS;
+		}
+		int amount;
+		try {
+			amount = Integer.parseInt(c.getArgument(3));
+			if (amount <= 0)
+				throw new NumberFormatException();
+		} catch (NumberFormatException ex) {
+			send(c.getSender(), "general.invalid-number", map("value", c.getArgument(3)));
+			return CommandResult.SUCCESS;
+		}
+		int current = clan.getMaxMembers(config.getDefaultMaxMembers());
+		final int updated;
+		try {
+			if ("set".equals(action)) updated = amount;
+			else if ("add".equals(action)) updated = Math.addExact(current, amount);
+			else updated = Math.subtractExact(current, amount);
+		} catch (ArithmeticException ex) {
+			send(c.getSender(), "general.invalid-number", map("value", c.getArgument(3)));
+			return CommandResult.SUCCESS;
+		}
+		if (updated < clan.getMemberCount() || updated < 1) {
+			send(c.getSender(), "clans.admin.errors.member-capacity-below-current",
+					map("members", clan.getMemberCount(), "slots", updated));
+			return CommandResult.SUCCESS;
+		}
+		final int newCapacity = updated;
+		return confirm(c, () -> clans.setMaxMembers(clan.getUniqueId(), newCapacity),
+				() -> send(c.getSender(), "clans.admin.slots.success",
+						map("clan", clan.getName(), "slots", newCapacity, "previous", current)));
 	}
 
 	private CommandResult reset(CommandContext c) {
@@ -577,6 +620,10 @@ public final class ClanAdminCommand implements CoreCommand {
 		case "invalid-stat":
 			send(sender, "clans.admin.errors.invalid-stat", map("stat", ""));
 			break;
+		case "invalid-member-capacity":
+		case "member-capacity-below-current":
+			send(sender, "clans.admin.errors.member-capacity-invalid");
+			break;
 		default:
 			send(sender, "clans.errors.invalid-state");
 			break;
@@ -611,7 +658,7 @@ public final class ClanAdminCommand implements CoreCommand {
 		String sub = count > 0 ? lower(context.getArgument(0)) : "";
 		if (count == 1)
 			return Arrays.asList("help", "delete", "rename", "tag", "add", "kick", "setrank", "ally", "break", "pvp",
-					"statistics", "stats", "reset");
+					"statistics", "stats", "reset", "slots");
 		if (count == 2 && "help".equals(sub))
 			return Arrays.asList("1", "2", "3");
 		if (count == 2 && "break".equals(sub))
@@ -623,6 +670,8 @@ public final class ClanAdminCommand implements CoreCommand {
 			return clanNames();
 		if (count == 3 && ("kick".equals(sub) || "setrank".equals(sub)))
 			return memberNames(context.getArgument(1));
+		if (count == 2 && "slots".equals(sub))
+			return clanNames();
 		if (count == 3 && "tag".equals(sub))
 			return Collections.singletonList("clear");
 		if (count == 3 && "add".equals(sub)) {
@@ -637,6 +686,8 @@ public final class ClanAdminCommand implements CoreCommand {
 			return EDITABLE_STATS;
 		if (count == 3 && "reset".equals(sub))
 			return EDITABLE_STATS;
+		if (count == 3 && "slots".equals(sub))
+			return Arrays.asList("add", "remove", "set");
 		if (count == 4 && "setrank".equals(sub))
 			return new ArrayList<>(ranks.getRanks().keySet());
 		if (count == 4 && ("statistics".equals(sub) || "stats".equals(sub)))

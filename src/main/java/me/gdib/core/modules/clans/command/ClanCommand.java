@@ -320,7 +320,7 @@ public final class ClanCommand implements CoreCommand {
 			send(player, path, map("player", targetName));
 			return CommandResult.SUCCESS;
 		}
-		if (clan.getMemberCount() >= config.getDefaultMaxMembers()) {
+		if (clan.getMemberCount() >= clan.getMaxMembers(config.getDefaultMaxMembers())) {
 			send(player, "clans.members.full");
 			return CommandResult.SUCCESS;
 		}

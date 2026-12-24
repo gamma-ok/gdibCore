@@ -1,0 +1,6 @@
+# Maven build output
+/target/
+
+# IDE transient metadata
+/.metadata/
+*.log

@@ -77,6 +77,8 @@ public final class ClanRepository {
 		yaml.set("statistics.deaths", clan.getDeaths());
 		yaml.set("statistics.koth-captures", clan.getKothCaptures());
 		yaml.set("settings.pvp-enabled", clan.isPvpEnabled());
+		if (clan.getConfiguredMaxMembers() > 0)
+			yaml.set("settings.max-members", clan.getConfiguredMaxMembers());
 		for (ClanMember member : clan.getMembers().values()) {
 			String path = "members." + member.getUniqueId().toString();
 			yaml.set(path + ".name", member.getName());
@@ -123,6 +125,9 @@ public final class ClanRepository {
 				yaml.getLong("progression.level-xp"), yaml.getInt("progression.level", 1),
 				yaml.getLong("statistics.kills"), yaml.getLong("statistics.deaths"),
 				yaml.getLong("statistics.koth-captures"), yaml.getBoolean("settings.pvp-enabled", false));
+		int configuredMaxMembers = yaml.getInt("settings.max-members", 0);
+		if (configuredMaxMembers > 0)
+			clan.setMaxMembers(configuredMaxMembers);
 
 		ConfigurationSection members = yaml.getConfigurationSection("members");
 		if (members == null)
