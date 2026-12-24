@@ -20,6 +20,8 @@ import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.SkullMeta;
+
+import me.gdib.core.common.inventory.CustomStackInventory;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import me.gdib.core.common.message.MessageManager;
@@ -136,7 +138,7 @@ public final class MilestoneKillRewardListener implements Listener {
         int index = 0;
         for (Map<?, ?> raw : selected.getMapList("items")) {
             ItemStack item = createItem(raw, killer.getName());
-            if (item != null) killer.getInventory().addItem(item).values().forEach(left -> killer.getWorld().dropItemNaturally(killer.getLocation(), left));
+            if (item != null) CustomStackInventory.add(killer.getInventory(), item).forEach(left -> killer.getWorld().dropItemNaturally(killer.getLocation(), left));
             else plugin.getLogger().warning("[Milestones] Invalid kill reward item at index " + index);
             index++;
         }
@@ -154,7 +156,7 @@ public final class MilestoneKillRewardListener implements Listener {
                 : value == null ? null : Material.matchMaterial(String.valueOf(value));
         if (material == null || material == Material.AIR) return null;
         int amount = raw.get("amount") instanceof Number ? ((Number) raw.get("amount")).intValue() : 1;
-        if (amount < 1 || amount > material.getMaxStackSize()) return null;
+        if (amount < 1 || amount > CustomStackInventory.MAX_ITEM_AMOUNT) return null;
         int data = raw.get("data") instanceof Number ? ((Number) raw.get("data")).intValue() : 0;
         ItemStack item = new ItemStack(material, amount, (short) data);
         ItemMeta meta = item.getItemMeta();

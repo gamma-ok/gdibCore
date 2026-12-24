@@ -1,34 +1,3321 @@
-title: "&8Killstreak Milestones"
+title: '&8Killstreak Milestones'
 rows: 6
-
+pagination:
+  enabled: true
+  pages: 2
+  previous:
+    slot: 45
+    material: ARROW
+    name: '&e&lPrevious Page'
+    lore:
+    - '&7Go to the previous page.'
+  next:
+    slot: 53
+    material: ARROW
+    name: '&e&lNext Page'
+    lore:
+    - '&7Go to the next page.'
 navigation:
   back:
     slot: 45
     material: ARROW
-    name: "&e&lBack"
+    name: '&e&lBack'
     lore:
-      - "&7Return to the category menu."
+    - '&7Return to the category menu.'
     action: back
-
   overview:
     slot: 49
     material: SKULL_ITEM
     data: 3
-    name: "&e&lMilestones Overview"
+    name: '&e&lMilestones Overview'
     lore:
-      - "&7Your progress in this category."
-      - ""
-      - "&7Unlocked: &a<unlocked>&7/&a<total>"
-      - "&7Claimed: &a<claimed>&7/&a<total>"
-      - "&7Available: &a<claimable>"
-      - "&7Pending: &e<pending>"
-
+    - '&7Your progress in this category.'
+    - ''
+    - '&7Unlocked: &a<unlocked>&7/&a<total>'
+    - '&7Claimed: &a<claimed>&7/&a<total>'
+    - '&7Available: &a<claimable>'
+    - '&7Pending: &e<pending>'
   close:
     slot: 53
     material: BARRIER
-    name: "&c&lClose"
+    name: '&c&lClose'
     lore:
-      - "&7Click to close this menu."
+    - '&7Click to close this menu.'
     action: close
-
-milestones: {}
+milestones:
+  1:
+    slot: 0
+    page: 1
+    requirement: 3
+    display:
+      locked:
+        name: '&c&l3 Killstreak'
+        lore:
+        - '&7You need a killstreak of 3 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$350 Cash'
+        - ' &8» &b16x Bread'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l3 Killstreak'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$350 Cash'
+        - ' &8» &b16x Bread'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l3 Killstreak'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$350 Cash'
+        - ' &8» &b16x Bread'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l3 Killstreak'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$350 Cash'
+        - ' &8» &b16x Bread'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 350
+      items:
+      - material: BREAD
+        amount: 16
+  2:
+    slot: 9
+    page: 1
+    requirement: 5
+    display:
+      locked:
+        name: '&c&l5 Killstreak'
+        lore:
+        - '&7You need a killstreak of 5 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$450 Cash'
+        - ' &8» &b16x Steak'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l5 Killstreak'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$450 Cash'
+        - ' &8» &b16x Steak'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l5 Killstreak'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$450 Cash'
+        - ' &8» &b16x Steak'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l5 Killstreak'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$450 Cash'
+        - ' &8» &b16x Steak'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 450
+      items:
+      - material: COOKED_BEEF
+        amount: 16
+  3:
+    slot: 18
+    page: 1
+    requirement: 7
+    display:
+      locked:
+        name: '&c&l7 Killstreak'
+        lore:
+        - '&7You need a killstreak of 7 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$600 Cash'
+        - ' &8» &b16x Golden Carrots'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l7 Killstreak'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$600 Cash'
+        - ' &8» &b16x Golden Carrots'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l7 Killstreak'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$600 Cash'
+        - ' &8» &b16x Golden Carrots'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l7 Killstreak'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$600 Cash'
+        - ' &8» &b16x Golden Carrots'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 600
+      items:
+      - material: GOLDEN_CARROT
+        amount: 16
+  4:
+    slot: 27
+    page: 1
+    requirement: 10
+    display:
+      locked:
+        name: '&c&l10 Killstreak'
+        lore:
+        - '&7You need a killstreak of 10 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$750 Cash'
+        - ' &8» &b8x Ender Pearls'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l10 Killstreak'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$750 Cash'
+        - ' &8» &b8x Ender Pearls'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l10 Killstreak'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$750 Cash'
+        - ' &8» &b8x Ender Pearls'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l10 Killstreak'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$750 Cash'
+        - ' &8» &b8x Ender Pearls'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 750
+      items:
+      - material: ENDER_PEARL
+        amount: 8
+  5:
+    slot: 36
+    page: 1
+    requirement: 13
+    display:
+      locked:
+        name: '&c&l13 Killstreak'
+        lore:
+        - '&7You need a killstreak of 13 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$950 Cash'
+        - ' &8» &6&lStreakkeeper'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l13 Killstreak'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$950 Cash'
+        - ' &8» &6&lStreakkeeper'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l13 Killstreak'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$950 Cash'
+        - ' &8» &6&lStreakkeeper'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l13 Killstreak'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$950 Cash'
+        - ' &8» &6&lStreakkeeper'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 950
+      items:
+      - material: IRON_SWORD
+        amount: 1
+        name: '&6&lStreakkeeper'
+        lore:
+        - '&r'
+        - '&7A blade earned through'
+        - '&7consistent victories.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          DAMAGE_ALL: 3
+          DURABILITY: 3
+  6:
+    slot: 37
+    page: 1
+    requirement: 16
+    display:
+      locked:
+        name: '&c&l16 Killstreak'
+        lore:
+        - '&7You need a killstreak of 16 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,150 Cash'
+        - ' &8» &b16x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l16 Killstreak'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,150 Cash'
+        - ' &8» &b16x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l16 Killstreak'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,150 Cash'
+        - ' &8» &b16x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l16 Killstreak'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,150 Cash'
+        - ' &8» &b16x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 1150
+      items:
+      - material: EXP_BOTTLE
+        amount: 16
+  7:
+    slot: 38
+    page: 1
+    requirement: 20
+    display:
+      locked:
+        name: '&c&l20 Killstreak'
+        lore:
+        - '&7You need a killstreak of 20 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,300 Cash'
+        - ' &8» &e16x Iron Ingots'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l20 Killstreak'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,300 Cash'
+        - ' &8» &e16x Iron Ingots'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l20 Killstreak'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,300 Cash'
+        - ' &8» &e16x Iron Ingots'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l20 Killstreak'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,300 Cash'
+        - ' &8» &e16x Iron Ingots'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 1300
+      items:
+      - material: IRON_INGOT
+        amount: 16
+  8:
+    slot: 29
+    page: 1
+    requirement: 24
+    display:
+      locked:
+        name: '&c&l24 Killstreak'
+        lore:
+        - '&7You need a killstreak of 24 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,550 Cash'
+        - ' &8» &e16x Gold Ingots'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l24 Killstreak'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,550 Cash'
+        - ' &8» &e16x Gold Ingots'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l24 Killstreak'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,550 Cash'
+        - ' &8» &e16x Gold Ingots'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l24 Killstreak'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,550 Cash'
+        - ' &8» &e16x Gold Ingots'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 1550
+      items:
+      - material: GOLD_INGOT
+        amount: 16
+  9:
+    slot: 20
+    page: 1
+    requirement: 28
+    display:
+      locked:
+        name: '&c&l28 Killstreak'
+        lore:
+        - '&7You need a killstreak of 28 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,750 Cash'
+        - ' &8» &e4x Diamonds'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l28 Killstreak'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,750 Cash'
+        - ' &8» &e4x Diamonds'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l28 Killstreak'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,750 Cash'
+        - ' &8» &e4x Diamonds'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l28 Killstreak'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,750 Cash'
+        - ' &8» &e4x Diamonds'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 1750
+      items:
+      - material: DIAMOND
+        amount: 4
+  10:
+    slot: 11
+    page: 1
+    requirement: 32
+    display:
+      locked:
+        name: '&c&l32 Killstreak'
+        lore:
+        - '&7You need a killstreak of 32 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,000 Cash'
+        - ' &8» &a&lStreakguard Chestplate'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l32 Killstreak'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,000 Cash'
+        - ' &8» &a&lStreakguard Chestplate'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l32 Killstreak'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,000 Cash'
+        - ' &8» &a&lStreakguard Chestplate'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l32 Killstreak'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,000 Cash'
+        - ' &8» &a&lStreakguard Chestplate'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 2000
+      items:
+      - material: IRON_CHESTPLATE
+        amount: 1
+        name: '&a&lStreakguard Chestplate'
+        lore:
+        - '&r'
+        - '&7The first armor forged'
+        - '&7by an unbroken fighter.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 2
+          DURABILITY: 2
+  11:
+    slot: 2
+    page: 1
+    requirement: 37
+    display:
+      locked:
+        name: '&c&l37 Killstreak'
+        lore:
+        - '&7You need a killstreak of 37 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,250 Cash'
+        - ' &8» &e16x Obsidian'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l37 Killstreak'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,250 Cash'
+        - ' &8» &e16x Obsidian'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l37 Killstreak'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,250 Cash'
+        - ' &8» &e16x Obsidian'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l37 Killstreak'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,250 Cash'
+        - ' &8» &e16x Obsidian'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 2250
+      items:
+      - material: OBSIDIAN
+        amount: 16
+  12:
+    slot: 3
+    page: 1
+    requirement: 42
+    display:
+      locked:
+        name: '&c&l42 Killstreak'
+        lore:
+        - '&7You need a killstreak of 42 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,500 Cash'
+        - ' &8» &b16x Ender Pearls'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l42 Killstreak'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,500 Cash'
+        - ' &8» &b16x Ender Pearls'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l42 Killstreak'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,500 Cash'
+        - ' &8» &b16x Ender Pearls'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l42 Killstreak'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,500 Cash'
+        - ' &8» &b16x Ender Pearls'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 2500
+      items:
+      - material: ENDER_PEARL
+        amount: 16
+  13:
+    slot: 4
+    page: 1
+    requirement: 48
+    display:
+      locked:
+        name: '&c&l48 Killstreak'
+        lore:
+        - '&7You need a killstreak of 48 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,800 Cash'
+        - ' &8» &b4x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l48 Killstreak'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,800 Cash'
+        - ' &8» &b4x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l48 Killstreak'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,800 Cash'
+        - ' &8» &b4x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l48 Killstreak'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,800 Cash'
+        - ' &8» &b4x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 2800
+      items:
+      - material: GOLDEN_APPLE
+        amount: 4
+  14:
+    slot: 13
+    page: 1
+    requirement: 54
+    display:
+      locked:
+        name: '&c&l54 Killstreak'
+        lore:
+        - '&7You need a killstreak of 54 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$3,050 Cash'
+        - ' &8» &b32x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l54 Killstreak'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$3,050 Cash'
+        - ' &8» &b32x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l54 Killstreak'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$3,050 Cash'
+        - ' &8» &b32x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l54 Killstreak'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$3,050 Cash'
+        - ' &8» &b32x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 3050
+      items:
+      - material: EXP_BOTTLE
+        amount: 32
+  15:
+    slot: 22
+    page: 1
+    requirement: 60
+    display:
+      locked:
+        name: '&c&l60 Killstreak'
+        lore:
+        - '&7You need a killstreak of 60 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$3,300 Cash'
+        - ' &8» &b&lUnbroken Edge'
+        - ' &8» &b4x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l60 Killstreak'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$3,300 Cash'
+        - ' &8» &b&lUnbroken Edge'
+        - ' &8» &b4x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l60 Killstreak'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$3,300 Cash'
+        - ' &8» &b&lUnbroken Edge'
+        - ' &8» &b4x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l60 Killstreak'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$3,300 Cash'
+        - ' &8» &b&lUnbroken Edge'
+        - ' &8» &b4x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 3300
+      items:
+      - material: DIAMOND_SWORD
+        amount: 1
+        name: '&b&lUnbroken Edge'
+        lore:
+        - '&r'
+        - '&7A diamond blade shaped'
+        - '&7by relentless victories.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          DAMAGE_ALL: 4
+          DURABILITY: 4
+      - material: GOLDEN_APPLE
+        amount: 4
+  16:
+    slot: 31
+    page: 1
+    requirement: 67
+    display:
+      locked:
+        name: '&c&l67 Killstreak'
+        lore:
+        - '&7You need a killstreak of 67 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$3,650 Cash'
+        - ' &8» &e16x Emeralds'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l67 Killstreak'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$3,650 Cash'
+        - ' &8» &e16x Emeralds'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l67 Killstreak'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$3,650 Cash'
+        - ' &8» &e16x Emeralds'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l67 Killstreak'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$3,650 Cash'
+        - ' &8» &e16x Emeralds'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 3650
+      items:
+      - material: EMERALD
+        amount: 16
+  17:
+    slot: 40
+    page: 1
+    requirement: 74
+    display:
+      locked:
+        name: '&c&l74 Killstreak'
+        lore:
+        - '&7You need a killstreak of 74 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$3,950 Cash'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l74 Killstreak'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$3,950 Cash'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l74 Killstreak'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$3,950 Cash'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l74 Killstreak'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$3,950 Cash'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 3950
+      items:
+      - material: GOLDEN_APPLE
+        amount: 8
+  18:
+    slot: 41
+    page: 1
+    requirement: 82
+    display:
+      locked:
+        name: '&c&l82 Killstreak'
+        lore:
+        - '&7You need a killstreak of 82 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$4,250 Cash'
+        - ' &8» &e12x Diamonds'
+        - ' &8» &b4x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l82 Killstreak'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$4,250 Cash'
+        - ' &8» &e12x Diamonds'
+        - ' &8» &b4x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l82 Killstreak'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$4,250 Cash'
+        - ' &8» &e12x Diamonds'
+        - ' &8» &b4x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l82 Killstreak'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$4,250 Cash'
+        - ' &8» &e12x Diamonds'
+        - ' &8» &b4x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 4250
+      items:
+      - material: DIAMOND
+        amount: 12
+      - material: GOLDEN_APPLE
+        amount: 4
+  19:
+    slot: 42
+    page: 1
+    requirement: 90
+    display:
+      locked:
+        name: '&c&l90 Killstreak'
+        lore:
+        - '&7You need a killstreak of 90 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$4,550 Cash'
+        - ' &8» &e32x Obsidian'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l90 Killstreak'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$4,550 Cash'
+        - ' &8» &e32x Obsidian'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l90 Killstreak'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$4,550 Cash'
+        - ' &8» &e32x Obsidian'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l90 Killstreak'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$4,550 Cash'
+        - ' &8» &e32x Obsidian'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 4550
+      items:
+      - material: OBSIDIAN
+        amount: 32
+  20:
+    slot: 33
+    page: 1
+    requirement: 99
+    display:
+      locked:
+        name: '&c&l99 Killstreak'
+        lore:
+        - '&7You need a killstreak of 99 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$4,850 Cash'
+        - ' &8» &a&lStreakrunner Boots'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l99 Killstreak'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$4,850 Cash'
+        - ' &8» &a&lStreakrunner Boots'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l99 Killstreak'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$4,850 Cash'
+        - ' &8» &a&lStreakrunner Boots'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l99 Killstreak'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$4,850 Cash'
+        - ' &8» &a&lStreakrunner Boots'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 4850
+      items:
+      - material: DIAMOND_BOOTS
+        amount: 1
+        name: '&a&lStreakrunner Boots'
+        lore:
+        - '&r'
+        - '&7Light armor for fighters'
+        - '&7who never lose momentum.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 3
+          DURABILITY: 3
+          PROTECTION_FALL: 3
+  21:
+    slot: 24
+    page: 1
+    requirement: 108
+    display:
+      locked:
+        name: '&c&l108 Killstreak'
+        lore:
+        - '&7You need a killstreak of 108 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$5,250 Cash'
+        - ' &8» &e16x Diamonds'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l108 Killstreak'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$5,250 Cash'
+        - ' &8» &e16x Diamonds'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l108 Killstreak'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$5,250 Cash'
+        - ' &8» &e16x Diamonds'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l108 Killstreak'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$5,250 Cash'
+        - ' &8» &e16x Diamonds'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 5250
+      items:
+      - material: DIAMOND
+        amount: 16
+  22:
+    slot: 15
+    page: 1
+    requirement: 118
+    display:
+      locked:
+        name: '&c&l118 Killstreak'
+        lore:
+        - '&7You need a killstreak of 118 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$5,600 Cash'
+        - ' &8» &e24x Emeralds'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l118 Killstreak'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$5,600 Cash'
+        - ' &8» &e24x Emeralds'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l118 Killstreak'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$5,600 Cash'
+        - ' &8» &e24x Emeralds'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l118 Killstreak'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$5,600 Cash'
+        - ' &8» &e24x Emeralds'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 5600
+      items:
+      - material: EMERALD
+        amount: 24
+  23:
+    slot: 6
+    page: 1
+    requirement: 128
+    display:
+      locked:
+        name: '&c&l128 Killstreak'
+        lore:
+        - '&7You need a killstreak of 128 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$5,950 Cash'
+        - ' &8» &b12x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l128 Killstreak'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$5,950 Cash'
+        - ' &8» &b12x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l128 Killstreak'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$5,950 Cash'
+        - ' &8» &b12x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l128 Killstreak'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$5,950 Cash'
+        - ' &8» &b12x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 5950
+      items:
+      - material: GOLDEN_APPLE
+        amount: 12
+  24:
+    slot: 7
+    page: 1
+    requirement: 139
+    display:
+      locked:
+        name: '&c&l139 Killstreak'
+        lore:
+        - '&7You need a killstreak of 139 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$6,300 Cash'
+        - ' &8» &b64x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l139 Killstreak'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$6,300 Cash'
+        - ' &8» &b64x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l139 Killstreak'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$6,300 Cash'
+        - ' &8» &b64x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l139 Killstreak'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$6,300 Cash'
+        - ' &8» &b64x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 6300
+      items:
+      - material: EXP_BOTTLE
+        amount: 64
+  25:
+    slot: 8
+    page: 1
+    requirement: 150
+    display:
+      locked:
+        name: '&c&l150 Killstreak'
+        lore:
+        - '&7You need a killstreak of 150 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$6,700 Cash'
+        - ' &8» &b&lStreakshot'
+        - ' &8» &b32x Arrows'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l150 Killstreak'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$6,700 Cash'
+        - ' &8» &b&lStreakshot'
+        - ' &8» &b32x Arrows'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l150 Killstreak'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$6,700 Cash'
+        - ' &8» &b&lStreakshot'
+        - ' &8» &b32x Arrows'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l150 Killstreak'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$6,700 Cash'
+        - ' &8» &b&lStreakshot'
+        - ' &8» &b32x Arrows'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 6700
+      items:
+      - material: BOW
+        amount: 1
+        name: '&b&lStreakshot'
+        lore:
+        - '&r'
+        - '&7A precision bow for'
+        - '&7seasoned combatants.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          ARROW_DAMAGE: 4
+          ARROW_FIRE: 1
+          DURABILITY: 4
+      - material: ARROW
+        amount: 32
+  26:
+    slot: 17
+    page: 1
+    requirement: 162
+    display:
+      locked:
+        name: '&c&l162 Killstreak'
+        lore:
+        - '&7You need a killstreak of 162 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$7,100 Cash'
+        - ' &8» &e48x Obsidian'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l162 Killstreak'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$7,100 Cash'
+        - ' &8» &e48x Obsidian'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l162 Killstreak'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$7,100 Cash'
+        - ' &8» &e48x Obsidian'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l162 Killstreak'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$7,100 Cash'
+        - ' &8» &e48x Obsidian'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 7100
+      items:
+      - material: OBSIDIAN
+        amount: 48
+  27:
+    slot: 26
+    page: 1
+    requirement: 175
+    display:
+      locked:
+        name: '&c&l175 Killstreak'
+        lore:
+        - '&7You need a killstreak of 175 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$7,500 Cash'
+        - ' &8» &e32x Emeralds'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l175 Killstreak'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$7,500 Cash'
+        - ' &8» &e32x Emeralds'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l175 Killstreak'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$7,500 Cash'
+        - ' &8» &e32x Emeralds'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l175 Killstreak'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$7,500 Cash'
+        - ' &8» &e32x Emeralds'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 7500
+      items:
+      - material: EMERALD
+        amount: 32
+  28:
+    slot: 35
+    page: 1
+    requirement: 188
+    display:
+      locked:
+        name: '&c&l188 Killstreak'
+        lore:
+        - '&7You need a killstreak of 188 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$7,900 Cash'
+        - ' &8» &b16x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l188 Killstreak'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$7,900 Cash'
+        - ' &8» &b16x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l188 Killstreak'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$7,900 Cash'
+        - ' &8» &b16x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l188 Killstreak'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$7,900 Cash'
+        - ' &8» &b16x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 7900
+      items:
+      - material: GOLDEN_APPLE
+        amount: 16
+  29:
+    slot: 44
+    page: 1
+    requirement: 202
+    display:
+      locked:
+        name: '&c&l202 Killstreak'
+        lore:
+        - '&7You need a killstreak of 202 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$8,350 Cash'
+        - ' &8» &5&lStalwart Armor'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l202 Killstreak'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$8,350 Cash'
+        - ' &8» &5&lStalwart Armor'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l202 Killstreak'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$8,350 Cash'
+        - ' &8» &5&lStalwart Armor'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l202 Killstreak'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$8,350 Cash'
+        - ' &8» &5&lStalwart Armor'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 8350
+      items:
+      - material: DIAMOND_CHESTPLATE
+        amount: 1
+        name: '&5&lStalwart Armor'
+        lore:
+        - '&r'
+        - '&7A reinforced defense'
+        - '&7for an enduring warrior.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 5
+          DURABILITY: 5
+      - material: GOLDEN_APPLE
+        amount: 8
+  30:
+    slot: 0
+    page: 2
+    requirement: 217
+    display:
+      locked:
+        name: '&c&l217 Killstreak'
+        lore:
+        - '&7You need a killstreak of 217 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$8,750 Cash'
+        - ' &8» &e40x Emeralds'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l217 Killstreak'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$8,750 Cash'
+        - ' &8» &e40x Emeralds'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l217 Killstreak'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$8,750 Cash'
+        - ' &8» &e40x Emeralds'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l217 Killstreak'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$8,750 Cash'
+        - ' &8» &e40x Emeralds'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 8750
+      items:
+      - material: EMERALD
+        amount: 40
+  31:
+    slot: 9
+    page: 2
+    requirement: 232
+    display:
+      locked:
+        name: '&c&l232 Killstreak'
+        lore:
+        - '&7You need a killstreak of 232 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$9,250 Cash'
+        - ' &8» &e64x Obsidian'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l232 Killstreak'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$9,250 Cash'
+        - ' &8» &e64x Obsidian'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l232 Killstreak'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$9,250 Cash'
+        - ' &8» &e64x Obsidian'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l232 Killstreak'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$9,250 Cash'
+        - ' &8» &e64x Obsidian'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 9250
+      items:
+      - material: OBSIDIAN
+        amount: 64
+  32:
+    slot: 18
+    page: 2
+    requirement: 248
+    display:
+      locked:
+        name: '&c&l248 Killstreak'
+        lore:
+        - '&7You need a killstreak of 248 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$9,650 Cash'
+        - ' &8» &b20x Golden Apples'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l248 Killstreak'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$9,650 Cash'
+        - ' &8» &b20x Golden Apples'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l248 Killstreak'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$9,650 Cash'
+        - ' &8» &b20x Golden Apples'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l248 Killstreak'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$9,650 Cash'
+        - ' &8» &b20x Golden Apples'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 9650
+      items:
+      - material: GOLDEN_APPLE
+        amount: 20
+      - material: GOLDEN_APPLE
+        amount: 8
+  33:
+    slot: 27
+    page: 2
+    requirement: 265
+    display:
+      locked:
+        name: '&c&l265 Killstreak'
+        lore:
+        - '&7You need a killstreak of 265 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$10,150 Cash'
+        - ' &8» &e40x Diamonds'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l265 Killstreak'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$10,150 Cash'
+        - ' &8» &e40x Diamonds'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l265 Killstreak'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$10,150 Cash'
+        - ' &8» &e40x Diamonds'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l265 Killstreak'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$10,150 Cash'
+        - ' &8» &e40x Diamonds'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 10150
+      items:
+      - material: DIAMOND
+        amount: 40
+  34:
+    slot: 36
+    page: 2
+    requirement: 283
+    display:
+      locked:
+        name: '&c&l283 Killstreak'
+        lore:
+        - '&7You need a killstreak of 283 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$10,600 Cash'
+        - ' &8» &6&lWarlord''s Visage'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l283 Killstreak'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$10,600 Cash'
+        - ' &8» &6&lWarlord''s Visage'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l283 Killstreak'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$10,600 Cash'
+        - ' &8» &6&lWarlord''s Visage'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l283 Killstreak'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$10,600 Cash'
+        - ' &8» &6&lWarlord''s Visage'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 10600
+      items:
+      - material: DIAMOND_HELMET
+        amount: 1
+        name: '&6&lWarlord''s Visage'
+        lore:
+        - '&r'
+        - '&7A battle-worn crown'
+        - '&7of proven dominance.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 5
+          DURABILITY: 5
+  35:
+    slot: 37
+    page: 2
+    requirement: 302
+    display:
+      locked:
+        name: '&c&l302 Killstreak'
+        lore:
+        - '&7You need a killstreak of 302 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$11,100 Cash'
+        - ' &8» &b64x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l302 Killstreak'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$11,100 Cash'
+        - ' &8» &b64x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l302 Killstreak'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$11,100 Cash'
+        - ' &8» &b64x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l302 Killstreak'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$11,100 Cash'
+        - ' &8» &b64x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 11100
+      items:
+      - material: EXP_BOTTLE
+        amount: 64
+  36:
+    slot: 38
+    page: 2
+    requirement: 322
+    display:
+      locked:
+        name: '&c&l322 Killstreak'
+        lore:
+        - '&7You need a killstreak of 322 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$11,550 Cash'
+        - ' &8» &e48x Diamonds'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l322 Killstreak'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$11,550 Cash'
+        - ' &8» &e48x Diamonds'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l322 Killstreak'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$11,550 Cash'
+        - ' &8» &e48x Diamonds'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l322 Killstreak'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$11,550 Cash'
+        - ' &8» &e48x Diamonds'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 11550
+      items:
+      - material: DIAMOND
+        amount: 48
+  37:
+    slot: 29
+    page: 2
+    requirement: 343
+    display:
+      locked:
+        name: '&c&l343 Killstreak'
+        lore:
+        - '&7You need a killstreak of 343 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$12,100 Cash'
+        - ' &8» &b24x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l343 Killstreak'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$12,100 Cash'
+        - ' &8» &b24x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l343 Killstreak'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$12,100 Cash'
+        - ' &8» &b24x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l343 Killstreak'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$12,100 Cash'
+        - ' &8» &b24x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 12100
+      items:
+      - material: GOLDEN_APPLE
+        amount: 24
+  38:
+    slot: 20
+    page: 2
+    requirement: 365
+    display:
+      locked:
+        name: '&c&l365 Killstreak'
+        lore:
+        - '&7You need a killstreak of 365 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$12,600 Cash'
+        - ' &8» &6&lWarlord''s Greaves'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l365 Killstreak'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$12,600 Cash'
+        - ' &8» &6&lWarlord''s Greaves'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l365 Killstreak'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$12,600 Cash'
+        - ' &8» &6&lWarlord''s Greaves'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l365 Killstreak'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$12,600 Cash'
+        - ' &8» &6&lWarlord''s Greaves'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 12600
+      items:
+      - material: DIAMOND_LEGGINGS
+        amount: 1
+        name: '&6&lWarlord''s Greaves'
+        lore:
+        - '&r'
+        - '&7Armor reserved for'
+        - '&7the relentless.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 5
+          DURABILITY: 5
+  39:
+    slot: 11
+    page: 2
+    requirement: 388
+    display:
+      locked:
+        name: '&c&l388 Killstreak'
+        lore:
+        - '&7You need a killstreak of 388 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$13,150 Cash'
+        - ' &8» &e56x Diamonds'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l388 Killstreak'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$13,150 Cash'
+        - ' &8» &e56x Diamonds'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l388 Killstreak'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$13,150 Cash'
+        - ' &8» &e56x Diamonds'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l388 Killstreak'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$13,150 Cash'
+        - ' &8» &e56x Diamonds'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 13150
+      items:
+      - material: DIAMOND
+        amount: 56
+  40:
+    slot: 2
+    page: 2
+    requirement: 412
+    display:
+      locked:
+        name: '&c&l412 Killstreak'
+        lore:
+        - '&7You need a killstreak of 412 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$13,650 Cash'
+        - ' &8» &e56x Emeralds'
+        - ' &8» &b3x Potion of Strength II'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l412 Killstreak'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$13,650 Cash'
+        - ' &8» &e56x Emeralds'
+        - ' &8» &b3x Potion of Strength II'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l412 Killstreak'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$13,650 Cash'
+        - ' &8» &e56x Emeralds'
+        - ' &8» &b3x Potion of Strength II'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l412 Killstreak'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$13,650 Cash'
+        - ' &8» &e56x Emeralds'
+        - ' &8» &b3x Potion of Strength II'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 13650
+      items:
+      - material: EMERALD
+        amount: 56
+      - material: POTION
+        amount: 3
+        data: 8261
+  41:
+    slot: 3
+    page: 2
+    requirement: 437
+    display:
+      locked:
+        name: '&c&l437 Killstreak'
+        lore:
+        - '&7You need a killstreak of 437 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$14,200 Cash'
+        - ' &8» &b32x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l437 Killstreak'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$14,200 Cash'
+        - ' &8» &b32x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l437 Killstreak'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$14,200 Cash'
+        - ' &8» &b32x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l437 Killstreak'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$14,200 Cash'
+        - ' &8» &b32x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 14200
+      items:
+      - material: GOLDEN_APPLE
+        amount: 32
+  42:
+    slot: 4
+    page: 2
+    requirement: 463
+    display:
+      locked:
+        name: '&c&l463 Killstreak'
+        lore:
+        - '&7You need a killstreak of 463 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$14,750 Cash'
+        - ' &8» &e64x Diamonds'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l463 Killstreak'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$14,750 Cash'
+        - ' &8» &e64x Diamonds'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l463 Killstreak'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$14,750 Cash'
+        - ' &8» &e64x Diamonds'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l463 Killstreak'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$14,750 Cash'
+        - ' &8» &e64x Diamonds'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 14750
+      items:
+      - material: DIAMOND
+        amount: 64
+  43:
+    slot: 13
+    page: 2
+    requirement: 490
+    display:
+      locked:
+        name: '&c&l490 Killstreak'
+        lore:
+        - '&7You need a killstreak of 490 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$15,300 Cash'
+        - ' &8» &5&lWarlord''s Fang'
+        - ' &8» &b16x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l490 Killstreak'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$15,300 Cash'
+        - ' &8» &5&lWarlord''s Fang'
+        - ' &8» &b16x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l490 Killstreak'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$15,300 Cash'
+        - ' &8» &5&lWarlord''s Fang'
+        - ' &8» &b16x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l490 Killstreak'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$15,300 Cash'
+        - ' &8» &5&lWarlord''s Fang'
+        - ' &8» &b16x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 15300
+      items:
+      - material: DIAMOND_SWORD
+        amount: 1
+        name: '&5&lWarlord''s Fang'
+        lore:
+        - '&r'
+        - '&7A fearsome weapon carried'
+        - '&7by masters of the battlefield.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          DAMAGE_ALL: 7
+          FIRE_ASPECT: 2
+          KNOCKBACK: 2
+          DURABILITY: 7
+      - material: GOLDEN_APPLE
+        amount: 16
+  44:
+    slot: 22
+    page: 2
+    requirement: 518
+    display:
+      locked:
+        name: '&c&l518 Killstreak'
+        lore:
+        - '&7You need a killstreak of 518 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$15,850 Cash'
+        - ' &8» &e64x Emeralds'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l518 Killstreak'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$15,850 Cash'
+        - ' &8» &e64x Emeralds'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l518 Killstreak'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$15,850 Cash'
+        - ' &8» &e64x Emeralds'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l518 Killstreak'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$15,850 Cash'
+        - ' &8» &e64x Emeralds'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 15850
+      items:
+      - material: EMERALD
+        amount: 64
+  45:
+    slot: 31
+    page: 2
+    requirement: 547
+    display:
+      locked:
+        name: '&c&l547 Killstreak'
+        lore:
+        - '&7You need a killstreak of 547 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$16,500 Cash'
+        - ' &8» &b40x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l547 Killstreak'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$16,500 Cash'
+        - ' &8» &b40x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l547 Killstreak'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$16,500 Cash'
+        - ' &8» &b40x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l547 Killstreak'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$16,500 Cash'
+        - ' &8» &b40x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 16500
+      items:
+      - material: GOLDEN_APPLE
+        amount: 40
+  46:
+    slot: 40
+    page: 2
+    requirement: 577
+    display:
+      locked:
+        name: '&c&l577 Killstreak'
+        lore:
+        - '&7You need a killstreak of 577 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$17,050 Cash'
+        - ' &8» &e64x Diamonds'
+        - ' &8» &b16x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l577 Killstreak'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$17,050 Cash'
+        - ' &8» &e64x Diamonds'
+        - ' &8» &b16x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l577 Killstreak'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$17,050 Cash'
+        - ' &8» &e64x Diamonds'
+        - ' &8» &b16x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l577 Killstreak'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$17,050 Cash'
+        - ' &8» &e64x Diamonds'
+        - ' &8» &b16x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 17050
+      items:
+      - material: DIAMOND
+        amount: 64
+      - material: GOLDEN_APPLE
+        amount: 16
+  47:
+    slot: 41
+    page: 2
+    requirement: 608
+    display:
+      locked:
+        name: '&c&l608 Killstreak'
+        lore:
+        - '&7You need a killstreak of 608 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$17,700 Cash'
+        - ' &8» &e64x Emeralds'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l608 Killstreak'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$17,700 Cash'
+        - ' &8» &e64x Emeralds'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l608 Killstreak'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$17,700 Cash'
+        - ' &8» &e64x Emeralds'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l608 Killstreak'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$17,700 Cash'
+        - ' &8» &e64x Emeralds'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 17700
+      items:
+      - material: EMERALD
+        amount: 64
+  48:
+    slot: 42
+    page: 2
+    requirement: 640
+    display:
+      locked:
+        name: '&c&l640 Killstreak'
+        lore:
+        - '&7You need a killstreak of 640 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$18,250 Cash'
+        - ' &8» &c&lApex Striders'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l640 Killstreak'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$18,250 Cash'
+        - ' &8» &c&lApex Striders'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l640 Killstreak'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$18,250 Cash'
+        - ' &8» &c&lApex Striders'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l640 Killstreak'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$18,250 Cash'
+        - ' &8» &c&lApex Striders'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 18250
+      items:
+      - material: DIAMOND_BOOTS
+        amount: 1
+        name: '&c&lApex Striders'
+        lore:
+        - '&r'
+        - '&7The final step toward'
+        - '&7absolute dominance.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 7
+          DURABILITY: 7
+          PROTECTION_FALL: 5
+  49:
+    slot: 33
+    page: 2
+    requirement: 673
+    display:
+      locked:
+        name: '&c&l673 Killstreak'
+        lore:
+        - '&7You need a killstreak of 673 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$18,900 Cash'
+        - ' &8» &b48x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l673 Killstreak'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$18,900 Cash'
+        - ' &8» &b48x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l673 Killstreak'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$18,900 Cash'
+        - ' &8» &b48x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l673 Killstreak'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$18,900 Cash'
+        - ' &8» &b48x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 18900
+      items:
+      - material: GOLDEN_APPLE
+        amount: 48
+  50:
+    slot: 24
+    page: 2
+    requirement: 707
+    display:
+      locked:
+        name: '&c&l707 Killstreak'
+        lore:
+        - '&7You need a killstreak of 707 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$19,500 Cash'
+        - ' &8» &e64x Diamonds'
+        - ' &8» &b3x Potion of Regeneration II'
+        - ' &8» &b3x Potion of Swiftness II'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l707 Killstreak'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$19,500 Cash'
+        - ' &8» &e64x Diamonds'
+        - ' &8» &b3x Potion of Regeneration II'
+        - ' &8» &b3x Potion of Swiftness II'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l707 Killstreak'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$19,500 Cash'
+        - ' &8» &e64x Diamonds'
+        - ' &8» &b3x Potion of Regeneration II'
+        - ' &8» &b3x Potion of Swiftness II'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l707 Killstreak'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$19,500 Cash'
+        - ' &8» &e64x Diamonds'
+        - ' &8» &b3x Potion of Regeneration II'
+        - ' &8» &b3x Potion of Swiftness II'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 19500
+      items:
+      - material: DIAMOND
+        amount: 64
+      - material: POTION
+        amount: 3
+        data: 8266
+      - material: POTION
+        amount: 3
+        data: 8257
+  51:
+    slot: 15
+    page: 2
+    requirement: 742
+    display:
+      locked:
+        name: '&c&l742 Killstreak'
+        lore:
+        - '&7You need a killstreak of 742 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$20,150 Cash'
+        - ' &8» &e64x Emeralds'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l742 Killstreak'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$20,150 Cash'
+        - ' &8» &e64x Emeralds'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l742 Killstreak'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$20,150 Cash'
+        - ' &8» &e64x Emeralds'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l742 Killstreak'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$20,150 Cash'
+        - ' &8» &e64x Emeralds'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 20150
+      items:
+      - material: EMERALD
+        amount: 64
+  52:
+    slot: 6
+    page: 2
+    requirement: 778
+    display:
+      locked:
+        name: '&c&l778 Killstreak'
+        lore:
+        - '&7You need a killstreak of 778 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$20,850 Cash'
+        - ' &8» &c&lApex Bulwark'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l778 Killstreak'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$20,850 Cash'
+        - ' &8» &c&lApex Bulwark'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l778 Killstreak'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$20,850 Cash'
+        - ' &8» &c&lApex Bulwark'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l778 Killstreak'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$20,850 Cash'
+        - ' &8» &c&lApex Bulwark'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 20850
+      items:
+      - material: DIAMOND_CHESTPLATE
+        amount: 1
+        name: '&c&lApex Bulwark'
+        lore:
+        - '&r'
+        - '&7A near-legendary defense'
+        - '&7earned through a monumental streak.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 8
+          DURABILITY: 8
+  53:
+    slot: 7
+    page: 2
+    requirement: 815
+    display:
+      locked:
+        name: '&c&l815 Killstreak'
+        lore:
+        - '&7You need a killstreak of 815 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$21,500 Cash'
+        - ' &8» &e64x Diamonds'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l815 Killstreak'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$21,500 Cash'
+        - ' &8» &e64x Diamonds'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l815 Killstreak'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$21,500 Cash'
+        - ' &8» &e64x Diamonds'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l815 Killstreak'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$21,500 Cash'
+        - ' &8» &e64x Diamonds'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 21500
+      items:
+      - material: DIAMOND
+        amount: 64
+  54:
+    slot: 8
+    page: 2
+    requirement: 853
+    display:
+      locked:
+        name: '&c&l853 Killstreak'
+        lore:
+        - '&7You need a killstreak of 853 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$22,200 Cash'
+        - ' &8» &e64x Obsidian'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l853 Killstreak'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$22,200 Cash'
+        - ' &8» &e64x Obsidian'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l853 Killstreak'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$22,200 Cash'
+        - ' &8» &e64x Obsidian'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l853 Killstreak'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$22,200 Cash'
+        - ' &8» &e64x Obsidian'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 22200
+      items:
+      - material: OBSIDIAN
+        amount: 64
+  55:
+    slot: 17
+    page: 2
+    requirement: 892
+    display:
+      locked:
+        name: '&c&l892 Killstreak'
+        lore:
+        - '&7You need a killstreak of 892 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$22,900 Cash'
+        - ' &8» &b32x Golden Apples'
+        - ' &8» &58x Enchanted Golden Apples'
+        - ' &8» &b3x Potion of Regeneration II'
+        - ' &8» &b3x Potion of Strength II'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l892 Killstreak'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$22,900 Cash'
+        - ' &8» &b32x Golden Apples'
+        - ' &8» &58x Enchanted Golden Apples'
+        - ' &8» &b3x Potion of Regeneration II'
+        - ' &8» &b3x Potion of Strength II'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l892 Killstreak'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$22,900 Cash'
+        - ' &8» &b32x Golden Apples'
+        - ' &8» &58x Enchanted Golden Apples'
+        - ' &8» &b3x Potion of Regeneration II'
+        - ' &8» &b3x Potion of Strength II'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l892 Killstreak'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$22,900 Cash'
+        - ' &8» &b32x Golden Apples'
+        - ' &8» &58x Enchanted Golden Apples'
+        - ' &8» &b3x Potion of Regeneration II'
+        - ' &8» &b3x Potion of Strength II'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 22900
+      items:
+      - material: GOLDEN_APPLE
+        amount: 32
+      - material: GOLDEN_APPLE
+        amount: 8
+        data: 1
+      - material: POTION
+        amount: 3
+        data: 8266
+      - material: POTION
+        amount: 3
+        data: 8261
+  56:
+    slot: 26
+    page: 2
+    requirement: 932
+    display:
+      locked:
+        name: '&c&l932 Killstreak'
+        lore:
+        - '&7You need a killstreak of 932 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$23,600 Cash'
+        - ' &8» &e64x Diamonds'
+        - ' &8» &b24x Golden Apples'
+        - ' &8» &54x Enchanted Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l932 Killstreak'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$23,600 Cash'
+        - ' &8» &e64x Diamonds'
+        - ' &8» &b24x Golden Apples'
+        - ' &8» &54x Enchanted Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l932 Killstreak'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$23,600 Cash'
+        - ' &8» &e64x Diamonds'
+        - ' &8» &b24x Golden Apples'
+        - ' &8» &54x Enchanted Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l932 Killstreak'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$23,600 Cash'
+        - ' &8» &e64x Diamonds'
+        - ' &8» &b24x Golden Apples'
+        - ' &8» &54x Enchanted Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 23600
+      items:
+      - material: DIAMOND
+        amount: 64
+      - material: GOLDEN_APPLE
+        amount: 24
+      - material: GOLDEN_APPLE
+        amount: 4
+        data: 1
+  57:
+    slot: 35
+    page: 2
+    requirement: 973
+    display:
+      locked:
+        name: '&c&l973 Killstreak'
+        lore:
+        - '&7You need a killstreak of 973 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$24,300 Cash'
+        - ' &8» &b64x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l973 Killstreak'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$24,300 Cash'
+        - ' &8» &b64x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l973 Killstreak'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$24,300 Cash'
+        - ' &8» &b64x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l973 Killstreak'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$24,300 Cash'
+        - ' &8» &b64x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 24300
+      items:
+      - material: GOLDEN_APPLE
+        amount: 64
+  58:
+    slot: 44
+    page: 2
+    requirement: 1015
+    display:
+      locked:
+        name: '&c&l1015 Killstreak'
+        lore:
+        - '&7You need a killstreak of 1015 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$25,000 Cash'
+        - ' &8» &d&lLegend''s End ✦'
+        - ' &8» &b32x Golden Apples'
+        - ' &8» &516x Enchanted Golden Apples'
+        - ' &8» &b5x Potion of Regeneration II'
+        - ' &8» &b5x Potion of Strength II'
+        - ' &8» &b5x Potion of Swiftness II'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l1015 Killstreak'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$25,000 Cash'
+        - ' &8» &d&lLegend''s End ✦'
+        - ' &8» &b32x Golden Apples'
+        - ' &8» &516x Enchanted Golden Apples'
+        - ' &8» &b5x Potion of Regeneration II'
+        - ' &8» &b5x Potion of Strength II'
+        - ' &8» &b5x Potion of Swiftness II'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l1015 Killstreak'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$25,000 Cash'
+        - ' &8» &d&lLegend''s End ✦'
+        - ' &8» &b32x Golden Apples'
+        - ' &8» &516x Enchanted Golden Apples'
+        - ' &8» &b5x Potion of Regeneration II'
+        - ' &8» &b5x Potion of Strength II'
+        - ' &8» &b5x Potion of Swiftness II'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l1015 Killstreak'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$25,000 Cash'
+        - ' &8» &d&lLegend''s End ✦'
+        - ' &8» &b32x Golden Apples'
+        - ' &8» &516x Enchanted Golden Apples'
+        - ' &8» &b5x Potion of Regeneration II'
+        - ' &8» &b5x Potion of Strength II'
+        - ' &8» &b5x Potion of Swiftness II'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 25000
+      items:
+      - material: DIAMOND_SWORD
+        amount: 1
+        name: '&d&lLegend''s End ✦'
+        lore:
+        - '&r'
+        - '&7The ultimate symbol of an'
+        - '&7impossibly enduring killstreak.'
+        - '&r'
+        - '&e✦ 1015 Killstreak'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          DAMAGE_ALL: 12
+          FIRE_ASPECT: 3
+          KNOCKBACK: 2
+          DURABILITY: 10
+      - material: GOLDEN_APPLE
+        amount: 32
+      - material: GOLDEN_APPLE
+        amount: 16
+        data: 1
+      - material: POTION
+        amount: 5
+        data: 8266
+      - material: POTION
+        amount: 5
+        data: 8261
+      - material: POTION
+        amount: 5
+        data: 8257

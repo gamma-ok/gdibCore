@@ -1043,15 +1043,15 @@ public final class UtilityCommand implements CoreCommand {
 		}
 
 		if (a.length == 0) {
-			List<String> compatible = new ArrayList<>();
+			List<String> available = new ArrayList<>();
 			for (Enchantment enchant : Enchantment.values()) {
-				if (enchant != null && enchant.canEnchantItem(item))
-					compatible.add(enchantDisplayName(enchant));
+				if (enchant != null)
+					available.add(enchantDisplayName(enchant));
 			}
-			if (compatible.isEmpty())
-				send(s, "utilities.enchant.none-compatible");
+			if (available.isEmpty())
+				send(s, "utilities.enchant.none-available");
 			else
-				send(s, "utilities.enchant.available", "enchants", String.join(", ", compatible));
+				send(s, "utilities.enchant.available", "enchants", String.join(", ", available));
 			return CommandResult.SUCCESS;
 		}
 
@@ -1113,13 +1113,21 @@ public final class UtilityCommand implements CoreCommand {
 			send(s, "utilities.enchant.invalid");
 			return CommandResult.SUCCESS;
 		}
-		if (!enchant.canEnchantItem(item)) {
-			send(s, "utilities.enchant.incompatible");
+		int level = a.length == 2 ? Integer.parseInt(a[1]) : 1;
+		if (level < 0 || level > 127)
+			return CommandResult.USAGE_ERROR;
+		if (level == 0) {
+			if (!item.getEnchantments().containsKey(enchant)) {
+				send(s, "utilities.enchant.not-applied", "enchantment", enchantDisplayName(enchant));
+				return CommandResult.SUCCESS;
+			}
+			item.removeEnchantment(enchant);
+			p.setItemInHand(item);
+			p.updateInventory();
+			send(s, "utilities.enchant.removed", "enchantment", enchantDisplayName(enchant));
 			return CommandResult.SUCCESS;
 		}
-		int level = a.length == 2 ? Integer.parseInt(a[1]) : 1;
-		if (level < 1 || level > 127)
-			return CommandResult.USAGE_ERROR;
+		// Unsafe enchantments intentionally allow any registered enchantment on any item.
 		item.addUnsafeEnchantment(enchant, level);
 		p.setItemInHand(item);
 		p.updateInventory();

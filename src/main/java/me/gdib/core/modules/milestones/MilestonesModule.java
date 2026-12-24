@@ -312,13 +312,16 @@ public final class MilestonesModule extends AbstractModule {
     private void validateMenuAndDefinitions(ModuleContext context) {
         FileConfiguration menus = configManager.getConfig("modules/milestones/menus.yml");
         if (menus == null) throw new IllegalStateException("[Milestones] Missing menus.yml");
+
         for (String menu : Arrays.asList("main", "player", "clan")) {
             String base = "gui." + menu;
             int rows = menus.getInt(base + ".rows", 0);
-            if (rows < 1 || rows > 6) throw new IllegalStateException("[Milestones] Invalid row count at " + base);
+            if (rows < 1 || rows > 6)
+                throw new IllegalStateException("[Milestones] Invalid row count at " + base);
             java.util.Set<Integer> occupied = new java.util.HashSet<>();
             org.bukkit.configuration.ConfigurationSection items = menus.getConfigurationSection(base + ".items");
-            if (items == null) throw new IllegalStateException("[Milestones] Missing items at " + base);
+            if (items == null)
+                throw new IllegalStateException("[Milestones] Missing items at " + base);
             for (String key : items.getKeys(false)) {
                 int slot = menus.getInt(base + ".items." + key + ".slot", -1);
                 if (slot < 0 || slot >= rows * 9 || !occupied.add(slot))
@@ -327,78 +330,111 @@ public final class MilestonesModule extends AbstractModule {
                 validateMaterial(material, base + ".items." + key + ".material");
             }
         }
+
         for (String file : CATEGORY_FILES) {
             FileConfiguration category = configManager.getConfig(file);
-            if (category == null) throw new IllegalStateException("[Milestones] Missing category file " + file);
-            if (category.getInt("rows", 0) != 6) throw new IllegalStateException("[Milestones] Category inventory must have six rows: " + file);
-            java.util.Set<Integer> occupied = new java.util.HashSet<>();
-            for (String control : Arrays.asList("back", "overview", "close")) {
-                String controlPath = "navigation." + control;
-                int slot = category.getInt(controlPath + ".slot", -1);
-                if (slot < 45 || slot > 53 || !occupied.add(slot))
-                    throw new IllegalStateException("[Milestones] Invalid or duplicated navigation slot in " + file + ": " + control);
-                validateMaterial(category.getString(controlPath + ".material"), file + "." + controlPath + ".material");
+            if (category == null)
+                throw new IllegalStateException("[Milestones] Missing category file " + file);
+            if (category.getInt("rows", 0) != 6)
+                throw new IllegalStateException("[Milestones] Category inventory must have six rows: " + file);
+
+            // Navigation uses two shared slots: Back/Previous on the left and
+            // Next/Close on the right. Overview remains independent.
+            String pagination = "pagination";
+            boolean paginationEnabled = category.getBoolean(pagination + ".enabled", true);
+            int pages = Math.max(1, category.getInt(pagination + ".pages", 1));
+            if (!paginationEnabled) pages = 1;
+
+            int leftSlot = category.getInt(pagination + ".previous.slot",
+                    category.getInt("navigation.back.slot", 45));
+            int rightSlot = category.getInt(pagination + ".next.slot",
+                    category.getInt("navigation.close.slot", 53));
+            int overviewSlot = category.getInt("navigation.overview.slot", 49);
+
+            if (leftSlot < 45 || leftSlot > 53 || rightSlot < 45 || rightSlot > 53
+                    || leftSlot == rightSlot || overviewSlot < 45 || overviewSlot > 53
+                    || overviewSlot == leftSlot || overviewSlot == rightSlot) {
+                throw new IllegalStateException("[Milestones] Invalid category navigation slots in " + file);
             }
+
+            for (String control : Arrays.asList("back", "overview", "close")) {
+                String path = "navigation." + control;
+                validateMaterial(category.getString(path + ".material"), file + "." + path + ".material");
+            }
+            if (paginationEnabled) {
+                validateMaterial(category.getString(pagination + ".previous.material"),
+                        file + "." + pagination + ".previous.material");
+                validateMaterial(category.getString(pagination + ".next.material"),
+                        file + "." + pagination + ".next.material");
+            }
+
             org.bukkit.configuration.ConfigurationSection definitions = category.getConfigurationSection("milestones");
             if (definitions == null) continue;
+
             java.util.Set<Integer> milestoneIds = new java.util.HashSet<>();
+            java.util.Map<Integer, java.util.Set<Integer>> occupiedByPage = new java.util.HashMap<>();
             long previousRequirement = -1L;
             java.util.List<Integer> ordered = new java.util.ArrayList<>();
+
             for (String rawId : definitions.getKeys(false)) {
                 int id;
-                try { id = Integer.parseInt(rawId); } catch (NumberFormatException ex) { throw new IllegalStateException("[Milestones] Invalid milestone ID " + rawId + " in " + file); }
-                if (id <= 0 || !milestoneIds.add(id)) throw new IllegalStateException("[Milestones] Invalid milestone ID " + rawId + " in " + file);
-                ordered.add(id);
-                int slot = category.getInt("milestones." + rawId + ".slot", -1);
-                if (slot < 0 || slot > 44 || !occupied.add(slot)) throw new IllegalStateException("[Milestones] Invalid or duplicated milestone slot " + slot + " in " + file);
-                long requirement = category.getLong("milestones." + rawId + ".requirement", -1L);
-                if (requirement < 0L) throw new IllegalStateException("[Milestones] Missing/negative requirement for " + rawId + " in " + file);
-                for (String state : Arrays.asList("locked", "available", "pending", "claimed")) {
-                    if (!category.isString("milestones." + rawId + ".display." + state + ".name")
-                            || !category.isList("milestones." + rawId + ".display." + state + ".lore"))
-                        throw new IllegalStateException("[Milestones] Missing display state " + state + " for milestone " + rawId + " in " + file);
+                try {
+                    id = Integer.parseInt(rawId);
+                } catch (NumberFormatException ex) {
+                    throw new IllegalStateException("[Milestones] Invalid milestone ID " + rawId + " in " + file);
                 }
-                if (!category.isConfigurationSection("milestones." + rawId + ".rewards"))
+                if (id <= 0 || !milestoneIds.add(id))
+                    throw new IllegalStateException("[Milestones] Invalid milestone ID " + rawId + " in " + file);
+                ordered.add(id);
+
+                String base = "milestones." + rawId;
+                int slot = category.getInt(base + ".slot", -1);
+                int page = Math.max(1, category.getInt(base + ".page", 1));
+                if (page > pages)
+                    throw new IllegalStateException("[Milestones] Milestone " + rawId + " references page " + page
+                            + " but " + file + " only configures " + pages + " page(s).");
+                if (slot < 0 || slot > 44)
+                    throw new IllegalStateException("[Milestones] Invalid milestone slot " + slot + " in " + file);
+
+                java.util.Set<Integer> pageSlots = occupiedByPage.computeIfAbsent(page,
+                        ignored -> new java.util.HashSet<>());
+                if (!pageSlots.add(slot))
+                    throw new IllegalStateException("[Milestones] Duplicated milestone slot " + slot
+                            + " on page " + page + " in " + file);
+
+                long requirement = category.getLong(base + ".requirement", -1L);
+                if (requirement < 0L)
+                    throw new IllegalStateException("[Milestones] Missing/negative requirement for " + rawId + " in " + file);
+
+                for (String state : Arrays.asList("locked", "available", "pending", "claimed")) {
+                    if (!category.isString(base + ".display." + state + ".name")
+                            || !category.isList(base + ".display." + state + ".lore")) {
+                        throw new IllegalStateException("[Milestones] Missing display state " + state
+                                + " for milestone " + rawId + " in " + file);
+                    }
+                }
+                if (!category.isConfigurationSection(base + ".rewards"))
                     throw new IllegalStateException("[Milestones] Missing rewards for milestone " + rawId + " in " + file);
             }
+
             java.util.Collections.sort(ordered);
             for (Integer id : ordered) {
                 long requirement = category.getLong("milestones." + id + ".requirement", -1L);
-                if (requirement <= previousRequirement) throw new IllegalStateException("[Milestones] Requirements must strictly increase by milestone ID in " + file);
+                if (requirement <= previousRequirement)
+                    throw new IllegalStateException("[Milestones] Requirements must strictly increase by milestone ID in " + file);
                 previousRequirement = requirement;
             }
         }
+
         if (menus.getBoolean("gui.filler.enabled", false))
             validateMaterial(menus.getString("gui.filler.material"), "gui.filler.material");
+
         org.bukkit.configuration.ConfigurationSection states = menus.getConfigurationSection("gui.category.states");
-        if (states == null) throw new IllegalStateException("[Milestones] Missing gui.category.states in menus.yml");
+        if (states == null)
+            throw new IllegalStateException("[Milestones] Missing gui.category.states in menus.yml");
         for (String state : Arrays.asList("locked", "available", "pending", "claimed")) {
-            String material = menus.getString("gui.category.states." + state + ".material");
-            validateMaterial(material, "gui.category.states." + state + ".material");
-        }
-        if (menus.getBoolean("gui.category.pagination.enabled", true)) {
-            String nav = "gui.category.pagination";
-
-            int previous = menus.getInt(nav + ".previous.slot", 47);
-            int next = menus.getInt(nav + ".next.slot", 51);
-
-            if (previous < 45 || previous > 53 || next < 45 || next > 53 || previous == next)
-                throw new IllegalStateException("[Milestones] Invalid pagination slots in menus.yml");
-
-            validateMaterial(
-                    menus.getString(nav + ".previous.material"),
-                    nav + ".previous.material");
-
-            validateMaterial(
-                    menus.getString(nav + ".next.material"),
-                    nav + ".next.material");
-            for (String file : CATEGORY_FILES) {
-                java.util.Set<Integer> occupied = new java.util.HashSet<>();
-                for (String control : Arrays.asList("back", "overview", "close"))
-                    occupied.add(configManager.getConfig(file).getInt("navigation." + control + ".slot", -1));
-                if (occupied.contains(previous) || occupied.contains(next))
-                    throw new IllegalStateException("[Milestones] Pagination slots collide with category navigation in " + file);
-            }
+            validateMaterial(menus.getString("gui.category.states." + state + ".material"),
+                    "gui.category.states." + state + ".material");
         }
     }
 

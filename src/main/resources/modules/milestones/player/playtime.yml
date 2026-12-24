@@ -1,33 +1,3320 @@
-title: "&8Playtime Milestones"
+title: '&8Playtime Milestones'
 rows: 6
-
+pagination:
+  enabled: true
+  pages: 2
+  previous:
+    slot: 45
+    material: ARROW
+    name: '&e&lPrevious Page'
+    lore:
+    - '&7Go to the previous page.'
+  next:
+    slot: 53
+    material: ARROW
+    name: '&e&lNext Page'
+    lore:
+    - '&7Go to the next page.'
 navigation:
   back:
     slot: 45
     material: ARROW
-    name: "&e&lBack"
+    name: '&e&lBack'
     lore:
-      - "&7Return to the category menu."
+    - '&7Return to the category menu.'
     action: back
-
   overview:
     slot: 49
-    material: WATCH
-    name: "&e&lMilestones Overview"
+    material: SKULL_ITEM
+    data: 3
+    name: '&e&lMilestones Overview'
     lore:
-      - "&7Your progress in this category."
-      - ""
-      - "&7Unlocked: &a<unlocked>&7/&a<total>"
-      - "&7Claimed: &a<claimed>&7/&a<total>"
-      - "&7Available: &a<claimable>"
-      - "&7Pending: &e<pending>"
-
+    - '&7Your progress in this category.'
+    - ''
+    - '&7Unlocked: &a<unlocked>&7/&a<total>'
+    - '&7Claimed: &a<claimed>&7/&a<total>'
+    - '&7Available: &a<claimable>'
+    - '&7Pending: &e<pending>'
   close:
     slot: 53
     material: BARRIER
-    name: "&c&lClose"
+    name: '&c&lClose'
     lore:
-      - "&7Click to close this menu."
+    - '&7Click to close this menu.'
     action: close
-
-milestones: {}
+milestones:
+  1:
+    slot: 0
+    page: 1
+    requirement: 1
+    display:
+      locked:
+        name: '&c&l1 hour'
+        lore:
+        - '&7You need 1 hour of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$500 Cash'
+        - ' &8» &b32x Cooked Beef'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l1 hour'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$500 Cash'
+        - ' &8» &b32x Cooked Beef'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l1 hour'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$500 Cash'
+        - ' &8» &b32x Cooked Beef'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l1 hour'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$500 Cash'
+        - ' &8» &b32x Cooked Beef'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 500
+      items:
+      - material: COOKED_BEEF
+        amount: 32
+  2:
+    slot: 9
+    page: 1
+    requirement: 2
+    display:
+      locked:
+        name: '&c&l2 hours'
+        lore:
+        - '&7You need 2 hours of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$600 Cash'
+        - ' &8» &b16x Golden Carrots'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l2 hours'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$600 Cash'
+        - ' &8» &b16x Golden Carrots'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l2 hours'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$600 Cash'
+        - ' &8» &b16x Golden Carrots'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l2 hours'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$600 Cash'
+        - ' &8» &b16x Golden Carrots'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 600
+      items:
+      - material: GOLDEN_CARROT
+        amount: 16
+  3:
+    slot: 18
+    page: 1
+    requirement: 3
+    display:
+      locked:
+        name: '&c&l3 hours'
+        lore:
+        - '&7You need 3 hours of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$750 Cash'
+        - ' &8» &b8x Ender Pearls'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l3 hours'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$750 Cash'
+        - ' &8» &b8x Ender Pearls'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l3 hours'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$750 Cash'
+        - ' &8» &b8x Ender Pearls'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l3 hours'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$750 Cash'
+        - ' &8» &b8x Ender Pearls'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 750
+      items:
+      - material: ENDER_PEARL
+        amount: 8
+  4:
+    slot: 27
+    page: 1
+    requirement: 5
+    display:
+      locked:
+        name: '&c&l5 hours'
+        lore:
+        - '&7You need 5 hours of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$950 Cash'
+        - ' &8» &b16x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l5 hours'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$950 Cash'
+        - ' &8» &b16x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l5 hours'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$950 Cash'
+        - ' &8» &b16x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l5 hours'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$950 Cash'
+        - ' &8» &b16x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 950
+      items:
+      - material: EXP_BOTTLE
+        amount: 16
+  5:
+    slot: 36
+    page: 1
+    requirement: 7
+    display:
+      locked:
+        name: '&c&l7 hours'
+        lore:
+        - '&7You need 7 hours of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,200 Cash'
+        - ' &8» &6&lTimeworn Blade'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l7 hours'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,200 Cash'
+        - ' &8» &6&lTimeworn Blade'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l7 hours'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,200 Cash'
+        - ' &8» &6&lTimeworn Blade'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l7 hours'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,200 Cash'
+        - ' &8» &6&lTimeworn Blade'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 1200
+      items:
+      - material: IRON_SWORD
+        amount: 1
+        name: '&6&lTimeworn Blade'
+        lore:
+        - '&r'
+        - '&7A weapon carried through'
+        - '&7many hours of battle.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          DAMAGE_ALL: 2
+          DURABILITY: 2
+  6:
+    slot: 37
+    page: 1
+    requirement: 10
+    display:
+      locked:
+        name: '&c&l10 hours'
+        lore:
+        - '&7You need 10 hours of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,400 Cash'
+        - ' &8» &b24x Gold Ingots'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l10 hours'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,400 Cash'
+        - ' &8» &b24x Gold Ingots'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l10 hours'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,400 Cash'
+        - ' &8» &b24x Gold Ingots'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l10 hours'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,400 Cash'
+        - ' &8» &b24x Gold Ingots'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 1400
+      items:
+      - material: GOLD_INGOT
+        amount: 24
+  7:
+    slot: 38
+    page: 1
+    requirement: 14
+    display:
+      locked:
+        name: '&c&l14 hours'
+        lore:
+        - '&7You need 14 hours of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,650 Cash'
+        - ' &8» &b4x Diamonds'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l14 hours'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,650 Cash'
+        - ' &8» &b4x Diamonds'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l14 hours'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,650 Cash'
+        - ' &8» &b4x Diamonds'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l14 hours'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,650 Cash'
+        - ' &8» &b4x Diamonds'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 1650
+      items:
+      - material: DIAMOND
+        amount: 4
+  8:
+    slot: 29
+    page: 1
+    requirement: 18
+    display:
+      locked:
+        name: '&c&l18 hours'
+        lore:
+        - '&7You need 18 hours of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,950 Cash'
+        - ' &8» &b16x Emeralds'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l18 hours'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,950 Cash'
+        - ' &8» &b16x Emeralds'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l18 hours'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,950 Cash'
+        - ' &8» &b16x Emeralds'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l18 hours'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,950 Cash'
+        - ' &8» &b16x Emeralds'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 1950
+      items:
+      - material: EMERALD
+        amount: 16
+  9:
+    slot: 20
+    page: 1
+    requirement: 24
+    display:
+      locked:
+        name: '&c&l24 hours'
+        lore:
+        - '&7You need 24 hours of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,250 Cash'
+        - ' &8» &b4x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l24 hours'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,250 Cash'
+        - ' &8» &b4x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l24 hours'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,250 Cash'
+        - ' &8» &b4x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l24 hours'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,250 Cash'
+        - ' &8» &b4x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 2250
+      items:
+      - material: GOLDEN_APPLE
+        amount: 4
+  10:
+    slot: 11
+    page: 1
+    requirement: 30
+    display:
+      locked:
+        name: '&c&l30 hours'
+        lore:
+        - '&7You need 30 hours of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,550 Cash'
+        - ' &8» &6&lVeteran''s Guard'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l30 hours'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,550 Cash'
+        - ' &8» &6&lVeteran''s Guard'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l30 hours'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,550 Cash'
+        - ' &8» &6&lVeteran''s Guard'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l30 hours'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,550 Cash'
+        - ' &8» &6&lVeteran''s Guard'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 2550
+      items:
+      - material: IRON_CHESTPLATE
+        amount: 1
+        name: '&6&lVeteran''s Guard'
+        lore:
+        - '&r'
+        - '&7A sturdy reward for'
+        - '&7a dedicated fighter.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 2
+          DURABILITY: 2
+  11:
+    slot: 2
+    page: 1
+    requirement: 40
+    display:
+      locked:
+        name: '&c&l40 hours'
+        lore:
+        - '&7You need 40 hours of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,850 Cash'
+        - ' &8» &b2x Swiftness Potions'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l40 hours'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,850 Cash'
+        - ' &8» &b2x Swiftness Potions'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l40 hours'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,850 Cash'
+        - ' &8» &b2x Swiftness Potions'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l40 hours'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,850 Cash'
+        - ' &8» &b2x Swiftness Potions'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 2850
+      items:
+      - material: POTION
+        amount: 2
+        data: 8194
+  12:
+    slot: 3
+    page: 1
+    requirement: 50
+    display:
+      locked:
+        name: '&c&l50 hours'
+        lore:
+        - '&7You need 50 hours of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$3,150 Cash'
+        - ' &8» &b2x Strength Potions'
+        - ' &8» &b4x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l50 hours'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$3,150 Cash'
+        - ' &8» &b2x Strength Potions'
+        - ' &8» &b4x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l50 hours'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$3,150 Cash'
+        - ' &8» &b2x Strength Potions'
+        - ' &8» &b4x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l50 hours'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$3,150 Cash'
+        - ' &8» &b2x Strength Potions'
+        - ' &8» &b4x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 3150
+      items:
+      - material: POTION
+        amount: 2
+        data: 8201
+      - material: GOLDEN_APPLE
+        amount: 4
+  13:
+    slot: 4
+    page: 1
+    requirement: 60
+    display:
+      locked:
+        name: '&c&l60 hours'
+        lore:
+        - '&7You need 60 hours of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$3,500 Cash'
+        - ' &8» &b2x Diamond Blocks'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l60 hours'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$3,500 Cash'
+        - ' &8» &b2x Diamond Blocks'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l60 hours'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$3,500 Cash'
+        - ' &8» &b2x Diamond Blocks'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l60 hours'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$3,500 Cash'
+        - ' &8» &b2x Diamond Blocks'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 3500
+      items:
+      - material: DIAMOND_BLOCK
+        amount: 2
+  14:
+    slot: 13
+    page: 1
+    requirement: 75
+    display:
+      locked:
+        name: '&c&l75 hours'
+        lore:
+        - '&7You need 75 hours of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$3,850 Cash'
+        - ' &8» &b4x Gold Blocks'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l75 hours'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$3,850 Cash'
+        - ' &8» &b4x Gold Blocks'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l75 hours'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$3,850 Cash'
+        - ' &8» &b4x Gold Blocks'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l75 hours'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$3,850 Cash'
+        - ' &8» &b4x Gold Blocks'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 3850
+      items:
+      - material: GOLD_BLOCK
+        amount: 4
+  15:
+    slot: 22
+    page: 1
+    requirement: 90
+    display:
+      locked:
+        name: '&c&l90 hours'
+        lore:
+        - '&7You need 90 hours of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$4,200 Cash'
+        - ' &8» &6&lDuskfall Bow'
+        - ' &8» &b4x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l90 hours'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$4,200 Cash'
+        - ' &8» &6&lDuskfall Bow'
+        - ' &8» &b4x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l90 hours'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$4,200 Cash'
+        - ' &8» &6&lDuskfall Bow'
+        - ' &8» &b4x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l90 hours'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$4,200 Cash'
+        - ' &8» &6&lDuskfall Bow'
+        - ' &8» &b4x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 4200
+      items:
+      - material: BOW
+        amount: 1
+        name: '&6&lDuskfall Bow'
+        lore:
+        - '&r'
+        - '&7A reliable bow for'
+        - '&7the long road ahead.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          ARROW_DAMAGE: 3
+          DURABILITY: 2
+      - material: GOLDEN_APPLE
+        amount: 4
+  16:
+    slot: 31
+    page: 1
+    requirement: 110
+    display:
+      locked:
+        name: '&c&l110 hours'
+        lore:
+        - '&7You need 110 hours of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$4,550 Cash'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l110 hours'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$4,550 Cash'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l110 hours'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$4,550 Cash'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l110 hours'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$4,550 Cash'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 4550
+      items:
+      - material: GOLDEN_APPLE
+        amount: 8
+  17:
+    slot: 40
+    page: 1
+    requirement: 130
+    display:
+      locked:
+        name: '&c&l130 hours'
+        lore:
+        - '&7You need 130 hours of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$4,900 Cash'
+        - ' &8» &b16x Ender Pearls'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l130 hours'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$4,900 Cash'
+        - ' &8» &b16x Ender Pearls'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l130 hours'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$4,900 Cash'
+        - ' &8» &b16x Ender Pearls'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l130 hours'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$4,900 Cash'
+        - ' &8» &b16x Ender Pearls'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 4900
+      items:
+      - material: ENDER_PEARL
+        amount: 16
+  18:
+    slot: 41
+    page: 1
+    requirement: 150
+    display:
+      locked:
+        name: '&c&l150 hours'
+        lore:
+        - '&7You need 150 hours of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$5,300 Cash'
+        - ' &8» &b32x Experience Bottles'
+        - ' &8» &b4x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l150 hours'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$5,300 Cash'
+        - ' &8» &b32x Experience Bottles'
+        - ' &8» &b4x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l150 hours'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$5,300 Cash'
+        - ' &8» &b32x Experience Bottles'
+        - ' &8» &b4x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l150 hours'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$5,300 Cash'
+        - ' &8» &b32x Experience Bottles'
+        - ' &8» &b4x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 5300
+      items:
+      - material: EXP_BOTTLE
+        amount: 32
+      - material: GOLDEN_APPLE
+        amount: 4
+  19:
+    slot: 42
+    page: 1
+    requirement: 175
+    display:
+      locked:
+        name: '&c&l175 hours'
+        lore:
+        - '&7You need 175 hours of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$5,650 Cash'
+        - ' &8» &b3x Regeneration Potions'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l175 hours'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$5,650 Cash'
+        - ' &8» &b3x Regeneration Potions'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l175 hours'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$5,650 Cash'
+        - ' &8» &b3x Regeneration Potions'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l175 hours'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$5,650 Cash'
+        - ' &8» &b3x Regeneration Potions'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 5650
+      items:
+      - material: POTION
+        amount: 3
+        data: 8193
+  20:
+    slot: 33
+    page: 1
+    requirement: 200
+    display:
+      locked:
+        name: '&c&l200 hours'
+        lore:
+        - '&7You need 200 hours of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$6,050 Cash'
+        - ' &8» &6&lEndurance Edge'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l200 hours'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$6,050 Cash'
+        - ' &8» &6&lEndurance Edge'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l200 hours'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$6,050 Cash'
+        - ' &8» &6&lEndurance Edge'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l200 hours'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$6,050 Cash'
+        - ' &8» &6&lEndurance Edge'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 6050
+      items:
+      - material: DIAMOND_SWORD
+        amount: 1
+        name: '&6&lEndurance Edge'
+        lore:
+        - '&r'
+        - '&7Forged for those who'
+        - '&7never leave the arena.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          DAMAGE_ALL: 4
+          DURABILITY: 3
+  21:
+    slot: 24
+    page: 1
+    requirement: 225
+    display:
+      locked:
+        name: '&c&l225 hours'
+        lore:
+        - '&7You need 225 hours of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$6,450 Cash'
+        - ' &8» &b32x Cooked Beef'
+        - ' &8» &b4x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l225 hours'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$6,450 Cash'
+        - ' &8» &b32x Cooked Beef'
+        - ' &8» &b4x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l225 hours'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$6,450 Cash'
+        - ' &8» &b32x Cooked Beef'
+        - ' &8» &b4x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l225 hours'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$6,450 Cash'
+        - ' &8» &b32x Cooked Beef'
+        - ' &8» &b4x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 6450
+      items:
+      - material: COOKED_BEEF
+        amount: 32
+      - material: GOLDEN_APPLE
+        amount: 4
+  22:
+    slot: 15
+    page: 1
+    requirement: 250
+    display:
+      locked:
+        name: '&c&l250 hours'
+        lore:
+        - '&7You need 250 hours of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$6,850 Cash'
+        - ' &8» &b16x Golden Carrots'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l250 hours'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$6,850 Cash'
+        - ' &8» &b16x Golden Carrots'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l250 hours'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$6,850 Cash'
+        - ' &8» &b16x Golden Carrots'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l250 hours'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$6,850 Cash'
+        - ' &8» &b16x Golden Carrots'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 6850
+      items:
+      - material: GOLDEN_CARROT
+        amount: 16
+  23:
+    slot: 6
+    page: 1
+    requirement: 275
+    display:
+      locked:
+        name: '&c&l275 hours'
+        lore:
+        - '&7You need 275 hours of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$7,300 Cash'
+        - ' &8» &b8x Ender Pearls'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l275 hours'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$7,300 Cash'
+        - ' &8» &b8x Ender Pearls'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l275 hours'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$7,300 Cash'
+        - ' &8» &b8x Ender Pearls'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l275 hours'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$7,300 Cash'
+        - ' &8» &b8x Ender Pearls'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 7300
+      items:
+      - material: ENDER_PEARL
+        amount: 8
+  24:
+    slot: 7
+    page: 1
+    requirement: 300
+    display:
+      locked:
+        name: '&c&l300 hours'
+        lore:
+        - '&7You need 300 hours of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$7,700 Cash'
+        - ' &8» &b16x Experience Bottles'
+        - ' &8» &b4x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l300 hours'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$7,700 Cash'
+        - ' &8» &b16x Experience Bottles'
+        - ' &8» &b4x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l300 hours'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$7,700 Cash'
+        - ' &8» &b16x Experience Bottles'
+        - ' &8» &b4x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l300 hours'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$7,700 Cash'
+        - ' &8» &b16x Experience Bottles'
+        - ' &8» &b4x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 7700
+      items:
+      - material: EXP_BOTTLE
+        amount: 16
+      - material: GOLDEN_APPLE
+        amount: 4
+  25:
+    slot: 8
+    page: 1
+    requirement: 350
+    display:
+      locked:
+        name: '&c&l350 hours'
+        lore:
+        - '&7You need 350 hours of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$8,100 Cash'
+        - ' &8» &6&lVeteran''s Aegis'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l350 hours'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$8,100 Cash'
+        - ' &8» &6&lVeteran''s Aegis'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l350 hours'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$8,100 Cash'
+        - ' &8» &6&lVeteran''s Aegis'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l350 hours'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$8,100 Cash'
+        - ' &8» &6&lVeteran''s Aegis'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 8100
+      items:
+      - material: DIAMOND_CHESTPLATE
+        amount: 1
+        name: '&6&lVeteran''s Aegis'
+        lore:
+        - '&r'
+        - '&7Proof of long service'
+        - '&7and countless battles.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 4
+          DURABILITY: 3
+  26:
+    slot: 17
+    page: 1
+    requirement: 400
+    display:
+      locked:
+        name: '&c&l400 hours'
+        lore:
+        - '&7You need 400 hours of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$8,550 Cash'
+        - ' &8» &b24x Gold Ingots'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l400 hours'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$8,550 Cash'
+        - ' &8» &b24x Gold Ingots'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l400 hours'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$8,550 Cash'
+        - ' &8» &b24x Gold Ingots'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l400 hours'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$8,550 Cash'
+        - ' &8» &b24x Gold Ingots'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 8550
+      items:
+      - material: GOLD_INGOT
+        amount: 24
+  27:
+    slot: 26
+    page: 1
+    requirement: 450
+    display:
+      locked:
+        name: '&c&l450 hours'
+        lore:
+        - '&7You need 450 hours of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$9,000 Cash'
+        - ' &8» &b4x Diamonds'
+        - ' &8» &b4x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l450 hours'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$9,000 Cash'
+        - ' &8» &b4x Diamonds'
+        - ' &8» &b4x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l450 hours'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$9,000 Cash'
+        - ' &8» &b4x Diamonds'
+        - ' &8» &b4x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l450 hours'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$9,000 Cash'
+        - ' &8» &b4x Diamonds'
+        - ' &8» &b4x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 9000
+      items:
+      - material: DIAMOND
+        amount: 4
+      - material: GOLDEN_APPLE
+        amount: 4
+  28:
+    slot: 35
+    page: 1
+    requirement: 500
+    display:
+      locked:
+        name: '&c&l500 hours'
+        lore:
+        - '&7You need 500 hours of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$9,450 Cash'
+        - ' &8» &b16x Emeralds'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l500 hours'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$9,450 Cash'
+        - ' &8» &b16x Emeralds'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l500 hours'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$9,450 Cash'
+        - ' &8» &b16x Emeralds'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l500 hours'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$9,450 Cash'
+        - ' &8» &b16x Emeralds'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 9450
+      items:
+      - material: EMERALD
+        amount: 16
+  29:
+    slot: 44
+    page: 1
+    requirement: 550
+    display:
+      locked:
+        name: '&c&l550 hours'
+        lore:
+        - '&7You need 550 hours of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$9,900 Cash'
+        - ' &8» &b4x Golden Apples'
+        - ' &8» &e2x Diamond Blocks'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l550 hours'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$9,900 Cash'
+        - ' &8» &b4x Golden Apples'
+        - ' &8» &e2x Diamond Blocks'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l550 hours'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$9,900 Cash'
+        - ' &8» &b4x Golden Apples'
+        - ' &8» &e2x Diamond Blocks'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l550 hours'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$9,900 Cash'
+        - ' &8» &b4x Golden Apples'
+        - ' &8» &e2x Diamond Blocks'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 9900
+      items:
+      - material: GOLDEN_APPLE
+        amount: 4
+      - material: DIAMOND_BLOCK
+        amount: 2
+  30:
+    slot: 0
+    page: 2
+    requirement: 600
+    display:
+      locked:
+        name: '&c&l600 hours'
+        lore:
+        - '&7You need 600 hours of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$10,350 Cash'
+        - ' &8» &6&lWayfarer''s Striders'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l600 hours'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$10,350 Cash'
+        - ' &8» &6&lWayfarer''s Striders'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l600 hours'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$10,350 Cash'
+        - ' &8» &6&lWayfarer''s Striders'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l600 hours'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$10,350 Cash'
+        - ' &8» &6&lWayfarer''s Striders'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 10350
+      items:
+      - material: DIAMOND_BOOTS
+        amount: 1
+        name: '&6&lWayfarer''s Striders'
+        lore:
+        - '&r'
+        - '&7For the player who has'
+        - '&7travelled a long road.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 3
+          PROTECTION_FALL: 3
+          DURABILITY: 3
+      - material: GOLDEN_APPLE
+        amount: 8
+  31:
+    slot: 9
+    page: 2
+    requirement: 650
+    display:
+      locked:
+        name: '&c&l650 hours'
+        lore:
+        - '&7You need 650 hours of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$10,800 Cash'
+        - ' &8» &b2x Swiftness Potions'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l650 hours'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$10,800 Cash'
+        - ' &8» &b2x Swiftness Potions'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l650 hours'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$10,800 Cash'
+        - ' &8» &b2x Swiftness Potions'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l650 hours'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$10,800 Cash'
+        - ' &8» &b2x Swiftness Potions'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 10800
+      items:
+      - material: POTION
+        amount: 2
+        data: 8194
+  32:
+    slot: 18
+    page: 2
+    requirement: 700
+    display:
+      locked:
+        name: '&c&l700 hours'
+        lore:
+        - '&7You need 700 hours of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$11,250 Cash'
+        - ' &8» &b2x Strength Potions'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l700 hours'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$11,250 Cash'
+        - ' &8» &b2x Strength Potions'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l700 hours'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$11,250 Cash'
+        - ' &8» &b2x Strength Potions'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l700 hours'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$11,250 Cash'
+        - ' &8» &b2x Strength Potions'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 11250
+      items:
+      - material: POTION
+        amount: 2
+        data: 8201
+  33:
+    slot: 27
+    page: 2
+    requirement: 750
+    display:
+      locked:
+        name: '&c&l750 hours'
+        lore:
+        - '&7You need 750 hours of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$11,750 Cash'
+        - ' &8» &b2x Diamond Blocks'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l750 hours'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$11,750 Cash'
+        - ' &8» &b2x Diamond Blocks'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l750 hours'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$11,750 Cash'
+        - ' &8» &b2x Diamond Blocks'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l750 hours'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$11,750 Cash'
+        - ' &8» &b2x Diamond Blocks'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 11750
+      items:
+      - material: DIAMOND_BLOCK
+        amount: 2
+      - material: GOLDEN_APPLE
+        amount: 8
+  34:
+    slot: 36
+    page: 2
+    requirement: 800
+    display:
+      locked:
+        name: '&c&l800 hours'
+        lore:
+        - '&7You need 800 hours of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$12,200 Cash'
+        - ' &8» &b4x Gold Blocks'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l800 hours'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$12,200 Cash'
+        - ' &8» &b4x Gold Blocks'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l800 hours'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$12,200 Cash'
+        - ' &8» &b4x Gold Blocks'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l800 hours'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$12,200 Cash'
+        - ' &8» &b4x Gold Blocks'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 12200
+      items:
+      - material: GOLD_BLOCK
+        amount: 4
+  35:
+    slot: 37
+    page: 2
+    requirement: 850
+    display:
+      locked:
+        name: '&c&l850 hours'
+        lore:
+        - '&7You need 850 hours of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$12,700 Cash'
+        - ' &8» &6&lLongwatch'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l850 hours'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$12,700 Cash'
+        - ' &8» &6&lLongwatch'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l850 hours'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$12,700 Cash'
+        - ' &8» &6&lLongwatch'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l850 hours'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$12,700 Cash'
+        - ' &8» &6&lLongwatch'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 12700
+      items:
+      - material: DIAMOND_BOW
+        amount: 1
+        name: '&6&lLongwatch'
+        lore:
+        - '&r'
+        - '&7A mark of patience'
+        - '&7and precision.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          ARROW_DAMAGE: 5
+          ARROW_FIRE: 1
+          DURABILITY: 4
+  36:
+    slot: 38
+    page: 2
+    requirement: 900
+    display:
+      locked:
+        name: '&c&l900 hours'
+        lore:
+        - '&7You need 900 hours of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$13,200 Cash'
+        - ' &8» &b8x Golden Apples'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l900 hours'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$13,200 Cash'
+        - ' &8» &b8x Golden Apples'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l900 hours'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$13,200 Cash'
+        - ' &8» &b8x Golden Apples'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l900 hours'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$13,200 Cash'
+        - ' &8» &b8x Golden Apples'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 13200
+      items:
+      - material: GOLDEN_APPLE
+        amount: 8
+      - material: GOLDEN_APPLE
+        amount: 8
+  37:
+    slot: 29
+    page: 2
+    requirement: 950
+    display:
+      locked:
+        name: '&c&l950 hours'
+        lore:
+        - '&7You need 950 hours of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$13,650 Cash'
+        - ' &8» &b16x Ender Pearls'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l950 hours'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$13,650 Cash'
+        - ' &8» &b16x Ender Pearls'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l950 hours'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$13,650 Cash'
+        - ' &8» &b16x Ender Pearls'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l950 hours'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$13,650 Cash'
+        - ' &8» &b16x Ender Pearls'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 13650
+      items:
+      - material: ENDER_PEARL
+        amount: 16
+  38:
+    slot: 20
+    page: 2
+    requirement: 1000
+    display:
+      locked:
+        name: '&c&l1000 hours'
+        lore:
+        - '&7You need 1000 hours of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$14,150 Cash'
+        - ' &8» &b32x Experience Bottles'
+        - ' &8» &e2x Diamond Blocks'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l1000 hours'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$14,150 Cash'
+        - ' &8» &b32x Experience Bottles'
+        - ' &8» &e2x Diamond Blocks'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l1000 hours'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$14,150 Cash'
+        - ' &8» &b32x Experience Bottles'
+        - ' &8» &e2x Diamond Blocks'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l1000 hours'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$14,150 Cash'
+        - ' &8» &b32x Experience Bottles'
+        - ' &8» &e2x Diamond Blocks'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 14150
+      items:
+      - material: EXP_BOTTLE
+        amount: 32
+      - material: DIAMOND_BLOCK
+        amount: 2
+  39:
+    slot: 11
+    page: 2
+    requirement: 1050
+    display:
+      locked:
+        name: '&c&l1050 hours'
+        lore:
+        - '&7You need 1050 hours of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$14,650 Cash'
+        - ' &8» &b3x Regeneration Potions'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l1050 hours'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$14,650 Cash'
+        - ' &8» &b3x Regeneration Potions'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l1050 hours'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$14,650 Cash'
+        - ' &8» &b3x Regeneration Potions'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l1050 hours'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$14,650 Cash'
+        - ' &8» &b3x Regeneration Potions'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 14650
+      items:
+      - material: POTION
+        amount: 3
+        data: 8193
+      - material: GOLDEN_APPLE
+        amount: 8
+  40:
+    slot: 2
+    page: 2
+    requirement: 1100
+    display:
+      locked:
+        name: '&c&l1100 hours'
+        lore:
+        - '&7You need 1100 hours of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$15,200 Cash'
+        - ' &8» &6&lAegis of Time'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l1100 hours'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$15,200 Cash'
+        - ' &8» &6&lAegis of Time'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l1100 hours'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$15,200 Cash'
+        - ' &8» &6&lAegis of Time'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l1100 hours'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$15,200 Cash'
+        - ' &8» &6&lAegis of Time'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 15200
+      items:
+      - material: DIAMOND_HELMET
+        amount: 1
+        name: '&6&lAegis of Time'
+        lore:
+        - '&r'
+        - '&7A lasting symbol of'
+        - '&7dedication.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 5
+          DURABILITY: 4
+  41:
+    slot: 3
+    page: 2
+    requirement: 1150
+    display:
+      locked:
+        name: '&c&l1150 hours'
+        lore:
+        - '&7You need 1150 hours of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$15,700 Cash'
+        - ' &8» &b32x Cooked Beef'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l1150 hours'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$15,700 Cash'
+        - ' &8» &b32x Cooked Beef'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l1150 hours'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$15,700 Cash'
+        - ' &8» &b32x Cooked Beef'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l1150 hours'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$15,700 Cash'
+        - ' &8» &b32x Cooked Beef'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 15700
+      items:
+      - material: COOKED_BEEF
+        amount: 32
+  42:
+    slot: 4
+    page: 2
+    requirement: 1200
+    display:
+      locked:
+        name: '&c&l1200 hours'
+        lore:
+        - '&7You need 1200 hours of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$16,200 Cash'
+        - ' &8» &b16x Golden Carrots'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l1200 hours'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$16,200 Cash'
+        - ' &8» &b16x Golden Carrots'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l1200 hours'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$16,200 Cash'
+        - ' &8» &b16x Golden Carrots'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l1200 hours'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$16,200 Cash'
+        - ' &8» &b16x Golden Carrots'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 16200
+      items:
+      - material: GOLDEN_CARROT
+        amount: 16
+      - material: GOLDEN_APPLE
+        amount: 8
+  43:
+    slot: 13
+    page: 2
+    requirement: 1250
+    display:
+      locked:
+        name: '&c&l1250 hours'
+        lore:
+        - '&7You need 1250 hours of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$16,700 Cash'
+        - ' &8» &b8x Ender Pearls'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l1250 hours'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$16,700 Cash'
+        - ' &8» &b8x Ender Pearls'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l1250 hours'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$16,700 Cash'
+        - ' &8» &b8x Ender Pearls'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l1250 hours'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$16,700 Cash'
+        - ' &8» &b8x Ender Pearls'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 16700
+      items:
+      - material: ENDER_PEARL
+        amount: 8
+  44:
+    slot: 22
+    page: 2
+    requirement: 1300
+    display:
+      locked:
+        name: '&c&l1300 hours'
+        lore:
+        - '&7You need 1300 hours of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$17,250 Cash'
+        - ' &8» &b16x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l1300 hours'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$17,250 Cash'
+        - ' &8» &b16x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l1300 hours'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$17,250 Cash'
+        - ' &8» &b16x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l1300 hours'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$17,250 Cash'
+        - ' &8» &b16x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 17250
+      items:
+      - material: EXP_BOTTLE
+        amount: 16
+  45:
+    slot: 31
+    page: 2
+    requirement: 1350
+    display:
+      locked:
+        name: '&c&l1350 hours'
+        lore:
+        - '&7You need 1350 hours of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$17,750 Cash'
+        - ' &8» &6&lWarden''s Legguards'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l1350 hours'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$17,750 Cash'
+        - ' &8» &6&lWarden''s Legguards'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l1350 hours'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$17,750 Cash'
+        - ' &8» &6&lWarden''s Legguards'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l1350 hours'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$17,750 Cash'
+        - ' &8» &6&lWarden''s Legguards'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 17750
+      items:
+      - material: DIAMOND_LEGGINGS
+        amount: 1
+        name: '&6&lWarden''s Legguards'
+        lore:
+        - '&r'
+        - '&7Made for those who'
+        - '&7stand their ground.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 5
+          DURABILITY: 4
+      - material: GOLDEN_APPLE
+        amount: 8
+  46:
+    slot: 40
+    page: 2
+    requirement: 1400
+    display:
+      locked:
+        name: '&c&l1400 hours'
+        lore:
+        - '&7You need 1400 hours of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$18,300 Cash'
+        - ' &8» &b24x Gold Ingots'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l1400 hours'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$18,300 Cash'
+        - ' &8» &b24x Gold Ingots'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l1400 hours'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$18,300 Cash'
+        - ' &8» &b24x Gold Ingots'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l1400 hours'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$18,300 Cash'
+        - ' &8» &b24x Gold Ingots'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 18300
+      items:
+      - material: GOLD_INGOT
+        amount: 24
+  47:
+    slot: 41
+    page: 2
+    requirement: 1450
+    display:
+      locked:
+        name: '&c&l1450 hours'
+        lore:
+        - '&7You need 1450 hours of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$18,850 Cash'
+        - ' &8» &b4x Diamonds'
+        - ' &8» &e2x Diamond Blocks'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l1450 hours'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$18,850 Cash'
+        - ' &8» &b4x Diamonds'
+        - ' &8» &e2x Diamond Blocks'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l1450 hours'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$18,850 Cash'
+        - ' &8» &b4x Diamonds'
+        - ' &8» &e2x Diamond Blocks'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l1450 hours'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$18,850 Cash'
+        - ' &8» &b4x Diamonds'
+        - ' &8» &e2x Diamond Blocks'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 18850
+      items:
+      - material: DIAMOND
+        amount: 4
+      - material: DIAMOND_BLOCK
+        amount: 2
+  48:
+    slot: 42
+    page: 2
+    requirement: 1500
+    display:
+      locked:
+        name: '&c&l1500 hours'
+        lore:
+        - '&7You need 1500 hours of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$19,400 Cash'
+        - ' &8» &b16x Emeralds'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l1500 hours'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$19,400 Cash'
+        - ' &8» &b16x Emeralds'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l1500 hours'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$19,400 Cash'
+        - ' &8» &b16x Emeralds'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l1500 hours'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$19,400 Cash'
+        - ' &8» &b16x Emeralds'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 19400
+      items:
+      - material: EMERALD
+        amount: 16
+      - material: GOLDEN_APPLE
+        amount: 8
+  49:
+    slot: 33
+    page: 2
+    requirement: 1550
+    display:
+      locked:
+        name: '&c&l1550 hours'
+        lore:
+        - '&7You need 1550 hours of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$19,950 Cash'
+        - ' &8» &b4x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l1550 hours'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$19,950 Cash'
+        - ' &8» &b4x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l1550 hours'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$19,950 Cash'
+        - ' &8» &b4x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l1550 hours'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$19,950 Cash'
+        - ' &8» &b4x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 19950
+      items:
+      - material: GOLDEN_APPLE
+        amount: 4
+  50:
+    slot: 24
+    page: 2
+    requirement: 1600
+    display:
+      locked:
+        name: '&c&l1600 hours'
+        lore:
+        - '&7You need 1600 hours of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$20,500 Cash'
+        - ' &8» &6&lChrono Reaver'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l1600 hours'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$20,500 Cash'
+        - ' &8» &6&lChrono Reaver'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l1600 hours'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$20,500 Cash'
+        - ' &8» &6&lChrono Reaver'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l1600 hours'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$20,500 Cash'
+        - ' &8» &6&lChrono Reaver'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 20500
+      items:
+      - material: DIAMOND_SWORD
+        amount: 1
+        name: '&6&lChrono Reaver'
+        lore:
+        - '&r'
+        - '&7A blade reserved for'
+        - '&7the truly devoted.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          DAMAGE_ALL: 7
+          FIRE_ASPECT: 2
+          DURABILITY: 6
+  51:
+    slot: 15
+    page: 2
+    requirement: 1650
+    display:
+      locked:
+        name: '&c&l1650 hours'
+        lore:
+        - '&7You need 1650 hours of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$21,050 Cash'
+        - ' &8» &b2x Swiftness Potions'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l1650 hours'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$21,050 Cash'
+        - ' &8» &b2x Swiftness Potions'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l1650 hours'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$21,050 Cash'
+        - ' &8» &b2x Swiftness Potions'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l1650 hours'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$21,050 Cash'
+        - ' &8» &b2x Swiftness Potions'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 21050
+      items:
+      - material: POTION
+        amount: 2
+        data: 8194
+      - material: GOLDEN_APPLE
+        amount: 8
+  52:
+    slot: 6
+    page: 2
+    requirement: 1700
+    display:
+      locked:
+        name: '&c&l1700 hours'
+        lore:
+        - '&7You need 1700 hours of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$21,600 Cash'
+        - ' &8» &b2x Strength Potions'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l1700 hours'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$21,600 Cash'
+        - ' &8» &b2x Strength Potions'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l1700 hours'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$21,600 Cash'
+        - ' &8» &b2x Strength Potions'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l1700 hours'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$21,600 Cash'
+        - ' &8» &b2x Strength Potions'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 21600
+      items:
+      - material: POTION
+        amount: 2
+        data: 8201
+  53:
+    slot: 7
+    page: 2
+    requirement: 1750
+    display:
+      locked:
+        name: '&c&l1750 hours'
+        lore:
+        - '&7You need 1750 hours of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$22,150 Cash'
+        - ' &8» &b2x Diamond Blocks'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l1750 hours'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$22,150 Cash'
+        - ' &8» &b2x Diamond Blocks'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l1750 hours'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$22,150 Cash'
+        - ' &8» &b2x Diamond Blocks'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l1750 hours'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$22,150 Cash'
+        - ' &8» &b2x Diamond Blocks'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 22150
+      items:
+      - material: DIAMOND_BLOCK
+        amount: 2
+  54:
+    slot: 8
+    page: 2
+    requirement: 1800
+    display:
+      locked:
+        name: '&c&l1800 hours'
+        lore:
+        - '&7You need 1800 hours of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$22,700 Cash'
+        - ' &8» &b4x Gold Blocks'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l1800 hours'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$22,700 Cash'
+        - ' &8» &b4x Gold Blocks'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l1800 hours'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$22,700 Cash'
+        - ' &8» &b4x Gold Blocks'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l1800 hours'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$22,700 Cash'
+        - ' &8» &b4x Gold Blocks'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 22700
+      items:
+      - material: GOLD_BLOCK
+        amount: 4
+      - material: GOLDEN_APPLE
+        amount: 8
+  55:
+    slot: 17
+    page: 2
+    requirement: 1850
+    display:
+      locked:
+        name: '&c&l1850 hours'
+        lore:
+        - '&7You need 1850 hours of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$23,300 Cash'
+        - ' &8» &6&lEternal Bulwark'
+        - ' &8» &e2x Diamond Blocks'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l1850 hours'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$23,300 Cash'
+        - ' &8» &6&lEternal Bulwark'
+        - ' &8» &e2x Diamond Blocks'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l1850 hours'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$23,300 Cash'
+        - ' &8» &6&lEternal Bulwark'
+        - ' &8» &e2x Diamond Blocks'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l1850 hours'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$23,300 Cash'
+        - ' &8» &6&lEternal Bulwark'
+        - ' &8» &e2x Diamond Blocks'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 23300
+      items:
+      - material: DIAMOND_CHESTPLATE
+        amount: 1
+        name: '&6&lEternal Bulwark'
+        lore:
+        - '&r'
+        - '&7A rare honor for'
+        - '&7exceptional dedication.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 7
+          DURABILITY: 6
+      - material: DIAMOND_BLOCK
+        amount: 2
+  56:
+    slot: 26
+    page: 2
+    requirement: 1900
+    display:
+      locked:
+        name: '&c&l1900 hours'
+        lore:
+        - '&7You need 1900 hours of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$23,850 Cash'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l1900 hours'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$23,850 Cash'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l1900 hours'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$23,850 Cash'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l1900 hours'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$23,850 Cash'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 23850
+      items:
+      - material: GOLDEN_APPLE
+        amount: 8
+  57:
+    slot: 35
+    page: 2
+    requirement: 1950
+    display:
+      locked:
+        name: '&c&l1950 hours'
+        lore:
+        - '&7You need 1950 hours of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$24,400 Cash'
+        - ' &8» &b16x Ender Pearls'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l1950 hours'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$24,400 Cash'
+        - ' &8» &b16x Ender Pearls'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l1950 hours'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$24,400 Cash'
+        - ' &8» &b16x Ender Pearls'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l1950 hours'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$24,400 Cash'
+        - ' &8» &b16x Ender Pearls'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 24400
+      items:
+      - material: ENDER_PEARL
+        amount: 16
+      - material: GOLDEN_APPLE
+        amount: 8
+  58:
+    slot: 44
+    page: 2
+    requirement: 2000
+    display:
+      locked:
+        name: '&c&l2000 hours'
+        lore:
+        - '&7You need 2000 hours of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$25,000 Cash'
+        - ' &8» &6&lLegacy''s End'
+        - ' &8» &e8x Diamond Blocks'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l2000 hours'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$25,000 Cash'
+        - ' &8» &6&lLegacy''s End'
+        - ' &8» &e8x Diamond Blocks'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l2000 hours'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$25,000 Cash'
+        - ' &8» &6&lLegacy''s End'
+        - ' &8» &e8x Diamond Blocks'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l2000 hours'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$25,000 Cash'
+        - ' &8» &6&lLegacy''s End'
+        - ' &8» &e8x Diamond Blocks'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 25000
+      items:
+      - material: DIAMOND_SWORD
+        amount: 1
+        name: '&6&lLegacy''s End'
+        lore:
+        - '&r'
+        - '&7The ultimate mark of'
+        - '&7two thousand hours.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          DAMAGE_ALL: 10
+          FIRE_ASPECT: 2
+          KNOCKBACK: 2
+          DURABILITY: 8
+      - material: DIAMOND_BLOCK
+        amount: 8

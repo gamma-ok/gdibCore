@@ -15,6 +15,7 @@ import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.meta.SkullMeta;
 
 import me.gdib.core.common.config.ConfigManager;
@@ -152,39 +153,73 @@ public final class MilestonesMenuListener implements Listener {
         FileConfiguration category = categoryConfig(page.scope, page.category);
         ConfigurationSection definitions = category.getConfigurationSection("milestones");
         List<Integer> ids = new ArrayList<>();
-        if (definitions != null) for (String key : definitions.getKeys(false)) {
-            try { ids.add(Integer.parseInt(key)); } catch (NumberFormatException ignored) { }
-        }
-        Collections.sort(ids);
-        int pageSize=45, pages=Math.max(1, (ids.size()+pageSize-1)/pageSize);
-        int current=Math.min(page.page, pages-1);
-        MilestoneRecord record=milestones.getRecord(page.scope, page.owner, page.category);
-        String categoryKey=page.scope.name().toLowerCase(Locale.ROOT)+"-"+page.category;
-        for (int i=current*pageSize; i<Math.min(ids.size(), (current+1)*pageSize); i++) {
-            int id=ids.get(i); String base="milestones."+id;
-            int slot=category.getInt(base+".slot", -1);
-            if (slot<0 || slot>=45 || slot>=inventory.getSize()) continue;
-            String state=stateFor(page, record, id);
-            String display=base+".display."+state;
-            ItemStack item=configuredItem(category, display, player.getName(), record);
-            if (item==null) item=stateItem(menu, state);
-            if (item!=null) { applyDisplay(item, category, display, player.getName(), record); inventory.setItem(slot, item); }
-        }
-        String nav="gui.category.pagination";
-        if (pages>1 && menu.getBoolean(nav+".enabled", true)) {
-            if (current>0) inventory.setItem(menu.getInt(nav+".previous.slot",47), configuredItem(menu,nav+".previous",player.getName(),null));
-            if (current<pages-1) inventory.setItem(menu.getInt(nav+".next.slot",51), configuredItem(menu,nav+".next",player.getName(),null));
-        }
-        for (String control : Arrays.asList("back","overview","close")) {
-            String base="navigation."+control;
-            int slot=category.getInt(base+".slot", control.equals("back")?45:control.equals("overview")?49:53);
-            if (slot>=45 && slot<inventory.getSize()) {
-                ItemStack item=configuredItem(category,base,player.getName(),record);
-                if (item!=null) inventory.setItem(slot,item);
+        if (definitions != null) {
+            for (String key : definitions.getKeys(false)) {
+                try { ids.add(Integer.parseInt(key)); } catch (NumberFormatException ignored) { }
             }
         }
-    }
+        Collections.sort(ids);
 
+        String pagination = "pagination";
+        boolean paginationEnabled = category.getBoolean(pagination + ".enabled", true);
+        int configuredPages = Math.max(1, category.getInt(pagination + ".pages", 1));
+        int pages = paginationEnabled ? configuredPages : 1;
+        int current = Math.max(0, Math.min(page.page, pages - 1));
+
+        MilestoneRecord record = milestones.getRecord(page.scope, page.owner, page.category);
+        for (Integer id : ids) {
+            String base = "milestones." + id;
+            int milestonePage = Math.max(1, category.getInt(base + ".page", 1));
+            if (milestonePage != current + 1) continue;
+
+            int slot = category.getInt(base + ".slot", -1);
+            if (slot < 0 || slot >= 45 || slot >= inventory.getSize()) continue;
+
+            String state = stateFor(page, record, id);
+            String display = base + ".display." + state;
+            ItemStack item = configuredItem(category, display, player.getName(), record);
+            if (item == null) item = stateItem(menu, state);
+            if (item != null) {
+                applyDisplay(item, category, display, player.getName(), record);
+                inventory.setItem(slot, item);
+            }
+        }
+
+        // The same two slots are reused for navigation. On the first page they show
+        // Back + Next, on intermediate pages Previous + Next, and on the last page
+        // Previous + Close. A single-page category shows Back + Close.
+        String previousPath = pagination + ".previous";
+        String nextPath = pagination + ".next";
+        String backPath = "navigation.back";
+        String closePath = "navigation.close";
+        int leftSlot = category.getInt(previousPath + ".slot",
+                category.getInt(backPath + ".slot", 45));
+        int rightSlot = category.getInt(nextPath + ".slot",
+                category.getInt(closePath + ".slot", 53));
+
+        if (current == 0) {
+            ItemStack back = configuredItem(category, backPath, player.getName(), record);
+            if (back != null && leftSlot >= 45 && leftSlot < inventory.getSize()) inventory.setItem(leftSlot, back);
+        } else {
+            ItemStack previous = configuredItem(category, previousPath, player.getName(), record);
+            if (previous != null && leftSlot >= 45 && leftSlot < inventory.getSize()) inventory.setItem(leftSlot, previous);
+        }
+
+        if (current == pages - 1) {
+            ItemStack close = configuredItem(category, closePath, player.getName(), record);
+            if (close != null && rightSlot >= 45 && rightSlot < inventory.getSize()) inventory.setItem(rightSlot, close);
+        } else {
+            ItemStack next = configuredItem(category, nextPath, player.getName(), record);
+            if (next != null && rightSlot >= 45 && rightSlot < inventory.getSize()) inventory.setItem(rightSlot, next);
+        }
+
+        String overviewPath = "navigation.overview";
+        int overviewSlot = category.getInt(overviewPath + ".slot", 49);
+        if (overviewSlot >= 45 && overviewSlot < inventory.getSize()) {
+            ItemStack overview = configuredItem(category, overviewPath, player.getName(), record);
+            if (overview != null) inventory.setItem(overviewSlot, overview);
+        }
+    }
 
     private String stateFor(MenuPage page, MilestoneRecord record, int id) {
         if (record==null || !record.isUnlocked(id)) return "locked";
@@ -217,7 +252,13 @@ public final class MilestonesMenuListener implements Listener {
         String path="gui.category.states."+state;
         Material material=material(menu.getString(path+".material"));
         if(material==null) return null;
-        return new ItemStack(material,1,(short)menu.getInt(path+".data",0));
+        ItemStack item = new ItemStack(material,1,(short)menu.getInt(path+".data",0));
+        ItemMeta meta = item.getItemMeta();
+        if (meta != null) {
+            meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES);
+            item.setItemMeta(meta);
+        }
+        return item;
     }
 
     private ItemStack configuredItem(FileConfiguration config,String path,String playerName,MilestoneRecord record) {
@@ -225,6 +266,7 @@ public final class MilestonesMenuListener implements Listener {
         if(material==null) return null;
         ItemStack item=new ItemStack(material,1,(short)config.getInt(path+".data",0));
         ItemMeta meta=item.getItemMeta(); if(meta==null)return item;
+        meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES);
         if (material == Material.SKULL_ITEM && config.getInt(path + ".data", 0) == 3 && meta instanceof SkullMeta) {
             ((SkullMeta) meta).setOwner(playerName);
         }
@@ -274,8 +316,15 @@ public final class MilestonesMenuListener implements Listener {
         if(page.type.equals("category")) {
             FileConfiguration category=categoryConfig(page.scope,page.category);
             ConfigurationSection defs=category.getConfigurationSection("milestones");
+            boolean paginationEnabled = category.getBoolean("pagination.enabled", true);
+            int pages = paginationEnabled ? Math.max(1, category.getInt("pagination.pages", 1)) : 1;
+            int current = Math.max(0, Math.min(page.page, pages - 1));
             if(defs!=null) for(String key:defs.getKeys(false)) {
                 int id; try{id=Integer.parseInt(key);}catch(NumberFormatException ex){continue;}
+                // Milestone slots are intentionally reused across pages. Resolve clicks
+                // only against milestones rendered on the currently open page.
+                int milestonePage = Math.max(1, category.getInt("milestones." + id + ".page", 1));
+                if (milestonePage != current + 1) continue;
                 if(category.getInt("milestones."+id+".slot",-1)!=slot)continue;
                 activeClaimant.set(player.getUniqueId());
                 String state=stateFor(page,milestones.getRecord(page.scope,page.owner,page.category),id);
@@ -295,12 +344,27 @@ public final class MilestonesMenuListener implements Listener {
                 else player.sendMessage(messages.get("milestones.rewards.locked"));
                 return;
             }
-            if(slot==category.getInt("navigation.back.slot",45)){back(player);return;}
-            if(slot==category.getInt("navigation.close.slot",53)){player.closeInventory();active.remove(player.getUniqueId());history.remove(player.getUniqueId());return;}
-            FileConfiguration menu=menuConfig(); String nav="gui.category.pagination";
-            int pages=(defs==null?0:defs.getKeys(false).size()+44)/45;
-            if(slot==menu.getInt(nav+".previous.slot",47)&&page.page>0){open(player,new MenuPage("category",page.scope,page.owner,page.category,page.page-1),false);return;}
-            if(slot==menu.getInt(nav+".next.slot",51)&&page.page+1<pages){open(player,new MenuPage("category",page.scope,page.owner,page.category,page.page+1),false);return;}
+            String pagination = "pagination";
+            int leftSlot = category.getInt(pagination + ".previous.slot",
+                    category.getInt("navigation.back.slot", 45));
+            int rightSlot = category.getInt(pagination + ".next.slot",
+                    category.getInt("navigation.close.slot", 53));
+
+            if (slot == leftSlot) {
+                if (current == 0) back(player);
+                else open(player, new MenuPage("category", page.scope, page.owner, page.category, current - 1), false);
+                return;
+            }
+            if (slot == rightSlot) {
+                if (current == pages - 1) {
+                    player.closeInventory();
+                    active.remove(player.getUniqueId());
+                    history.remove(player.getUniqueId());
+                } else {
+                    open(player, new MenuPage("category", page.scope, page.owner, page.category, current + 1), false);
+                }
+                return;
+            }
         } else {
             FileConfiguration menu=menuConfig(); ConfigurationSection items=menu.getConfigurationSection("gui."+page.type+".items");
             if(items==null)return;

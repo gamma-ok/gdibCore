@@ -1,34 +1,3359 @@
-title: "&8Level Milestones"
+title: '&8Level Milestones'
 rows: 6
-
+pagination:
+  enabled: true
+  pages: 2
+  previous:
+    slot: 45
+    material: ARROW
+    name: '&e&lPrevious Page'
+    lore:
+    - '&7Go to the previous page.'
+  next:
+    slot: 53
+    material: ARROW
+    name: '&e&lNext Page'
+    lore:
+    - '&7Go to the next page.'
 navigation:
   back:
     slot: 45
     material: ARROW
-    name: "&e&lBack"
+    name: '&e&lBack'
     lore:
-      - "&7Return to the category menu."
+    - '&7Return to the category menu.'
     action: back
-
   overview:
     slot: 49
     material: SKULL_ITEM
     data: 3
-    name: "&e&lMilestones Overview"
+    name: '&e&lMilestones Overview'
     lore:
-      - "&7Your progress in this category."
-      - ""
-      - "&7Unlocked: &a<unlocked>&7/&a<total>"
-      - "&7Claimed: &a<claimed>&7/&a<total>"
-      - "&7Available: &a<claimable>"
-      - "&7Pending: &e<pending>"
-
+    - '&7Your progress in this category.'
+    - ''
+    - '&7Unlocked: &a<unlocked>&7/&a<total>'
+    - '&7Claimed: &a<claimed>&7/&a<total>'
+    - '&7Available: &a<claimable>'
+    - '&7Pending: &e<pending>'
   close:
     slot: 53
     material: BARRIER
-    name: "&c&lClose"
+    name: '&c&lClose'
     lore:
-      - "&7Click to close this menu."
+    - '&7Click to close this menu.'
     action: close
-
-milestones: {}
+milestones:
+  1:
+    slot: 0
+    page: 1
+    requirement: 5
+    display:
+      locked:
+        name: '&c&l5 Levels'
+        lore:
+        - '&7You need level 5 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b16x Bread'
+        - ' &8» &b2x Swiftness Potion'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l5 Levels'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b16x Bread'
+        - ' &8» &b2x Swiftness Potion'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l5 Levels'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b16x Bread'
+        - ' &8» &b2x Swiftness Potion'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l5 Levels'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b16x Bread'
+        - ' &8» &b2x Swiftness Potion'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 1100
+      items:
+      - material: BREAD
+        amount: 16
+      - material: POTION
+        amount: 2
+        data: 8194
+  2:
+    slot: 9
+    page: 1
+    requirement: 10
+    display:
+      locked:
+        name: '&c&l10 Levels'
+        lore:
+        - '&7You need level 10 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b16x Steak'
+        - ' &8» &b8x Golden Carrots'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l10 Levels'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b16x Steak'
+        - ' &8» &b8x Golden Carrots'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l10 Levels'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b16x Steak'
+        - ' &8» &b8x Golden Carrots'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l10 Levels'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b16x Steak'
+        - ' &8» &b8x Golden Carrots'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 1500
+      items:
+      - material: COOKED_BEEF
+        amount: 16
+      - material: GOLDEN_CARROT
+        amount: 8
+  3:
+    slot: 18
+    page: 1
+    requirement: 15
+    display:
+      locked:
+        name: '&c&l15 Levels'
+        lore:
+        - '&7You need level 15 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b16x Golden Carrots'
+        - ' &8» &b16x Arrows'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l15 Levels'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b16x Golden Carrots'
+        - ' &8» &b16x Arrows'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l15 Levels'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b16x Golden Carrots'
+        - ' &8» &b16x Arrows'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l15 Levels'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b16x Golden Carrots'
+        - ' &8» &b16x Arrows'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 1800
+      items:
+      - material: GOLDEN_CARROT
+        amount: 16
+      - material: ARROW
+        amount: 16
+  4:
+    slot: 27
+    page: 1
+    requirement: 20
+    display:
+      locked:
+        name: '&c&l20 Levels'
+        lore:
+        - '&7You need level 20 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b4x Golden Apples'
+        - ' &8» &b2x Regeneration Potion'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l20 Levels'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b4x Golden Apples'
+        - ' &8» &b2x Regeneration Potion'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l20 Levels'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b4x Golden Apples'
+        - ' &8» &b2x Regeneration Potion'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l20 Levels'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b4x Golden Apples'
+        - ' &8» &b2x Regeneration Potion'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 2200
+      items:
+      - material: GOLDEN_APPLE
+        amount: 4
+      - material: POTION
+        amount: 2
+        data: 8193
+  5:
+    slot: 36
+    page: 1
+    requirement: 25
+    display:
+      locked:
+        name: '&c&l25 Levels'
+        lore:
+        - '&7You need level 25 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a&lVeteran''s Blade'
+        - ' &8» &b8x Ender Pearls'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l25 Levels'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a&lVeteran''s Blade'
+        - ' &8» &b8x Ender Pearls'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l25 Levels'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a&lVeteran''s Blade'
+        - ' &8» &b8x Ender Pearls'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l25 Levels'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a&lVeteran''s Blade'
+        - ' &8» &b8x Ender Pearls'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 2600
+      items:
+      - material: IRON_SWORD
+        amount: 1
+        name: '&a&lVeteran''s Blade'
+        lore:
+        - '&r'
+        - '&7A weapon earned through'
+        - '&7dedication and combat.'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          DAMAGE_ALL: 4
+          DURABILITY: 3
+      - material: ENDER_PEARL
+        amount: 8
+  6:
+    slot: 37
+    page: 1
+    requirement: 30
+    display:
+      locked:
+        name: '&c&l30 Levels'
+        lore:
+        - '&7You need level 30 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b16x Ender Pearls'
+        - ' &8» &b2x Fire Resistance Potion'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l30 Levels'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b16x Ender Pearls'
+        - ' &8» &b2x Fire Resistance Potion'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l30 Levels'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b16x Ender Pearls'
+        - ' &8» &b2x Fire Resistance Potion'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l30 Levels'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b16x Ender Pearls'
+        - ' &8» &b2x Fire Resistance Potion'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 2900
+      items:
+      - material: ENDER_PEARL
+        amount: 16
+      - material: POTION
+        amount: 2
+        data: 8195
+  7:
+    slot: 38
+    page: 1
+    requirement: 35
+    display:
+      locked:
+        name: '&c&l35 Levels'
+        lore:
+        - '&7You need level 35 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b32x Iron Ingots'
+        - ' &8» &b8x Gold Ingots'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l35 Levels'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b32x Iron Ingots'
+        - ' &8» &b8x Gold Ingots'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l35 Levels'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b32x Iron Ingots'
+        - ' &8» &b8x Gold Ingots'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l35 Levels'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b32x Iron Ingots'
+        - ' &8» &b8x Gold Ingots'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 3300
+      items:
+      - material: IRON_INGOT
+        amount: 32
+      - material: GOLD_INGOT
+        amount: 8
+  8:
+    slot: 29
+    page: 1
+    requirement: 40
+    display:
+      locked:
+        name: '&c&l40 Levels'
+        lore:
+        - '&7You need level 40 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b24x Gold Ingots'
+        - ' &8» &b16x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l40 Levels'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b24x Gold Ingots'
+        - ' &8» &b16x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l40 Levels'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b24x Gold Ingots'
+        - ' &8» &b16x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l40 Levels'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b24x Gold Ingots'
+        - ' &8» &b16x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 3600
+      items:
+      - material: GOLD_INGOT
+        amount: 24
+      - material: EXP_BOTTLE
+        amount: 16
+  9:
+    slot: 20
+    page: 1
+    requirement: 45
+    display:
+      locked:
+        name: '&c&l45 Levels'
+        lore:
+        - '&7You need level 45 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b8x Diamonds'
+        - ' &8» &b2x Strong Healing Potion'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l45 Levels'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b8x Diamonds'
+        - ' &8» &b2x Strong Healing Potion'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l45 Levels'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b8x Diamonds'
+        - ' &8» &b2x Strong Healing Potion'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l45 Levels'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b8x Diamonds'
+        - ' &8» &b2x Strong Healing Potion'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 4000
+      items:
+      - material: DIAMOND
+        amount: 8
+      - material: POTION
+        amount: 2
+        data: 8261
+  10:
+    slot: 11
+    page: 1
+    requirement: 50
+    display:
+      locked:
+        name: '&c&l50 Levels'
+        lore:
+        - '&7You need level 50 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b&lVeteran''s Helmet'
+        - ' &8» &b4x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l50 Levels'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b&lVeteran''s Helmet'
+        - ' &8» &b4x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l50 Levels'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b&lVeteran''s Helmet'
+        - ' &8» &b4x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l50 Levels'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b&lVeteran''s Helmet'
+        - ' &8» &b4x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 5900
+      items:
+      - material: DIAMOND_HELMET
+        amount: 1
+        name: '&b&lVeteran''s Helmet'
+        lore:
+        - '&r'
+        - '&7A sturdy helmet for'
+        - '&7experienced fighters.'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 4
+          DURABILITY: 4
+      - material: GOLDEN_APPLE
+        amount: 4
+  11:
+    slot: 2
+    page: 1
+    requirement: 55
+    display:
+      locked:
+        name: '&c&l55 Levels'
+        lore:
+        - '&7You need level 55 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b8x Golden Apples'
+        - ' &8» &b2x Extended Swiftness Potion'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l55 Levels'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b8x Golden Apples'
+        - ' &8» &b2x Extended Swiftness Potion'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l55 Levels'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b8x Golden Apples'
+        - ' &8» &b2x Extended Swiftness Potion'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l55 Levels'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b8x Golden Apples'
+        - ' &8» &b2x Extended Swiftness Potion'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 4700
+      items:
+      - material: GOLDEN_APPLE
+        amount: 8
+      - material: POTION
+        amount: 2
+        data: 8226
+  12:
+    slot: 3
+    page: 1
+    requirement: 60
+    display:
+      locked:
+        name: '&c&l60 Levels'
+        lore:
+        - '&7You need level 60 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b32x Experience Bottles'
+        - ' &8» &b16x Fireworks'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l60 Levels'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b32x Experience Bottles'
+        - ' &8» &b16x Fireworks'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l60 Levels'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b32x Experience Bottles'
+        - ' &8» &b16x Fireworks'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l60 Levels'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b32x Experience Bottles'
+        - ' &8» &b16x Fireworks'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 5100
+      items:
+      - material: EXP_BOTTLE
+        amount: 32
+      - material: FIREWORK
+        amount: 16
+  13:
+    slot: 4
+    page: 1
+    requirement: 65
+    display:
+      locked:
+        name: '&c&l65 Levels'
+        lore:
+        - '&7You need level 65 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b16x Ender Pearls'
+        - ' &8» &b32x Arrows'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l65 Levels'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b16x Ender Pearls'
+        - ' &8» &b32x Arrows'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l65 Levels'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b16x Ender Pearls'
+        - ' &8» &b32x Arrows'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l65 Levels'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b16x Ender Pearls'
+        - ' &8» &b32x Arrows'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 5500
+      items:
+      - material: ENDER_PEARL
+        amount: 16
+      - material: ARROW
+        amount: 32
+  14:
+    slot: 13
+    page: 1
+    requirement: 70
+    display:
+      locked:
+        name: '&c&l70 Levels'
+        lore:
+        - '&7You need level 70 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b12x Diamonds'
+        - ' &8» &b24x Gold Ingots'
+        - ' &8» &b4x Emeralds'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l70 Levels'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b12x Diamonds'
+        - ' &8» &b24x Gold Ingots'
+        - ' &8» &b4x Emeralds'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l70 Levels'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b12x Diamonds'
+        - ' &8» &b24x Gold Ingots'
+        - ' &8» &b4x Emeralds'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l70 Levels'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b12x Diamonds'
+        - ' &8» &b24x Gold Ingots'
+        - ' &8» &b4x Emeralds'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 5800
+      items:
+      - material: DIAMOND
+        amount: 12
+      - material: GOLD_INGOT
+        amount: 24
+      - material: EMERALD
+        amount: 4
+  15:
+    slot: 22
+    page: 1
+    requirement: 75
+    display:
+      locked:
+        name: '&c&l75 Levels'
+        lore:
+        - '&7You need level 75 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &e&lMarksman Bow'
+        - ' &8» &b32x Arrows'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l75 Levels'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &e&lMarksman Bow'
+        - ' &8» &b32x Arrows'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l75 Levels'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &e&lMarksman Bow'
+        - ' &8» &b32x Arrows'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l75 Levels'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &e&lMarksman Bow'
+        - ' &8» &b32x Arrows'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 6200
+      items:
+      - material: BOW
+        amount: 1
+        name: '&e&lMarksman Bow'
+        lore:
+        - '&r'
+        - '&7A finely balanced bow'
+        - '&7for precise strikes.'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          ARROW_DAMAGE: 5
+          ARROW_KNOCKBACK: 2
+          DURABILITY: 4
+      - material: ARROW
+        amount: 32
+  16:
+    slot: 31
+    page: 1
+    requirement: 80
+    display:
+      locked:
+        name: '&c&l80 Levels'
+        lore:
+        - '&7You need level 80 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b32x Steak'
+        - ' &8» &b16x Golden Carrots'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l80 Levels'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b32x Steak'
+        - ' &8» &b16x Golden Carrots'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l80 Levels'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b32x Steak'
+        - ' &8» &b16x Golden Carrots'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l80 Levels'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b32x Steak'
+        - ' &8» &b16x Golden Carrots'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 6600
+      items:
+      - material: COOKED_BEEF
+        amount: 32
+      - material: GOLDEN_CARROT
+        amount: 16
+  17:
+    slot: 40
+    page: 1
+    requirement: 85
+    display:
+      locked:
+        name: '&c&l85 Levels'
+        lore:
+        - '&7You need level 85 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b16x Golden Carrots'
+        - ' &8» &b2x Extended Regeneration Potion'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l85 Levels'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b16x Golden Carrots'
+        - ' &8» &b2x Extended Regeneration Potion'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l85 Levels'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b16x Golden Carrots'
+        - ' &8» &b2x Extended Regeneration Potion'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l85 Levels'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b16x Golden Carrots'
+        - ' &8» &b2x Extended Regeneration Potion'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 6900
+      items:
+      - material: GOLDEN_CARROT
+        amount: 16
+      - material: POTION
+        amount: 2
+        data: 8225
+  18:
+    slot: 41
+    page: 1
+    requirement: 90
+    display:
+      locked:
+        name: '&c&l90 Levels'
+        lore:
+        - '&7You need level 90 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b8x Golden Apples'
+        - ' &8» &b8x Ender Pearls'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l90 Levels'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b8x Golden Apples'
+        - ' &8» &b8x Ender Pearls'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l90 Levels'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b8x Golden Apples'
+        - ' &8» &b8x Ender Pearls'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l90 Levels'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b8x Golden Apples'
+        - ' &8» &b8x Ender Pearls'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 7300
+      items:
+      - material: GOLDEN_APPLE
+        amount: 8
+      - material: ENDER_PEARL
+        amount: 8
+  19:
+    slot: 42
+    page: 1
+    requirement: 95
+    display:
+      locked:
+        name: '&c&l95 Levels'
+        lore:
+        - '&7You need level 95 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b48x Experience Bottles'
+        - ' &8» &b4x Diamonds'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l95 Levels'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b48x Experience Bottles'
+        - ' &8» &b4x Diamonds'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l95 Levels'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b48x Experience Bottles'
+        - ' &8» &b4x Diamonds'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l95 Levels'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b48x Experience Bottles'
+        - ' &8» &b4x Diamonds'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 7600
+      items:
+      - material: EXP_BOTTLE
+        amount: 48
+      - material: DIAMOND
+        amount: 4
+  20:
+    slot: 33
+    page: 1
+    requirement: 100
+    display:
+      locked:
+        name: '&c&l100 Levels'
+        lore:
+        - '&7You need level 100 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b&lChampion''s Chestplate'
+        - ' &8» &b4x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l100 Levels'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b&lChampion''s Chestplate'
+        - ' &8» &b4x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l100 Levels'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b&lChampion''s Chestplate'
+        - ' &8» &b4x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l100 Levels'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b&lChampion''s Chestplate'
+        - ' &8» &b4x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 9500
+      items:
+      - material: DIAMOND_CHESTPLATE
+        amount: 1
+        name: '&b&lChampion''s Chestplate'
+        lore:
+        - '&r'
+        - '&7Armor forged for'
+        - '&7seasoned combatants.'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 4
+          DURABILITY: 4
+      - material: GOLDEN_APPLE
+        amount: 4
+  21:
+    slot: 24
+    page: 1
+    requirement: 105
+    display:
+      locked:
+        name: '&c&l105 Levels'
+        lore:
+        - '&7You need level 105 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b32x Iron Ingots'
+        - ' &8» &b16x Gold Ingots'
+        - ' &8» &b32x Arrows'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l105 Levels'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b32x Iron Ingots'
+        - ' &8» &b16x Gold Ingots'
+        - ' &8» &b32x Arrows'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l105 Levels'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b32x Iron Ingots'
+        - ' &8» &b16x Gold Ingots'
+        - ' &8» &b32x Arrows'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l105 Levels'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b32x Iron Ingots'
+        - ' &8» &b16x Gold Ingots'
+        - ' &8» &b32x Arrows'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 8400
+      items:
+      - material: IRON_INGOT
+        amount: 32
+      - material: GOLD_INGOT
+        amount: 16
+      - material: ARROW
+        amount: 32
+  22:
+    slot: 15
+    page: 1
+    requirement: 110
+    display:
+      locked:
+        name: '&c&l110 Levels'
+        lore:
+        - '&7You need level 110 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b32x Gold Ingots'
+        - ' &8» &b2x Extended Fire Resistance Potion'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l110 Levels'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b32x Gold Ingots'
+        - ' &8» &b2x Extended Fire Resistance Potion'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l110 Levels'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b32x Gold Ingots'
+        - ' &8» &b2x Extended Fire Resistance Potion'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l110 Levels'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b32x Gold Ingots'
+        - ' &8» &b2x Extended Fire Resistance Potion'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 8700
+      items:
+      - material: GOLD_INGOT
+        amount: 32
+      - material: POTION
+        amount: 2
+        data: 8227
+  23:
+    slot: 6
+    page: 1
+    requirement: 115
+    display:
+      locked:
+        name: '&c&l115 Levels'
+        lore:
+        - '&7You need level 115 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b12x Diamonds'
+        - ' &8» &b8x Emeralds'
+        - ' &8» &b2x Strong Regeneration Potion'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l115 Levels'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b12x Diamonds'
+        - ' &8» &b8x Emeralds'
+        - ' &8» &b2x Strong Regeneration Potion'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l115 Levels'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b12x Diamonds'
+        - ' &8» &b8x Emeralds'
+        - ' &8» &b2x Strong Regeneration Potion'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l115 Levels'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b12x Diamonds'
+        - ' &8» &b8x Emeralds'
+        - ' &8» &b2x Strong Regeneration Potion'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 9100
+      items:
+      - material: DIAMOND
+        amount: 12
+      - material: EMERALD
+        amount: 8
+      - material: POTION
+        amount: 2
+        data: 8257
+  24:
+    slot: 7
+    page: 1
+    requirement: 120
+    display:
+      locked:
+        name: '&c&l120 Levels'
+        lore:
+        - '&7You need level 120 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b16x Emeralds'
+        - ' &8» &b16x Ender Pearls'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l120 Levels'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b16x Emeralds'
+        - ' &8» &b16x Ender Pearls'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l120 Levels'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b16x Emeralds'
+        - ' &8» &b16x Ender Pearls'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l120 Levels'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b16x Emeralds'
+        - ' &8» &b16x Ender Pearls'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 9400
+      items:
+      - material: EMERALD
+        amount: 16
+      - material: ENDER_PEARL
+        amount: 16
+  25:
+    slot: 8
+    page: 1
+    requirement: 125
+    display:
+      locked:
+        name: '&c&l125 Levels'
+        lore:
+        - '&7You need level 125 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &6&lConqueror''s Sword'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l125 Levels'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &6&lConqueror''s Sword'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l125 Levels'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &6&lConqueror''s Sword'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l125 Levels'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &6&lConqueror''s Sword'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 9800
+      items:
+      - material: DIAMOND_SWORD
+        amount: 1
+        name: '&6&lConqueror''s Sword'
+        lore:
+        - '&r'
+        - '&7A powerful blade forged'
+        - '&7for relentless fighters.'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          DAMAGE_ALL: 6
+          FIRE_ASPECT: 2
+          DURABILITY: 5
+      - material: GOLDEN_APPLE
+        amount: 8
+  26:
+    slot: 17
+    page: 1
+    requirement: 130
+    display:
+      locked:
+        name: '&c&l130 Levels'
+        lore:
+        - '&7You need level 130 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b64x Experience Bottles'
+        - ' &8» &b2x Extended Strength Potion'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l130 Levels'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b64x Experience Bottles'
+        - ' &8» &b2x Extended Strength Potion'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l130 Levels'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b64x Experience Bottles'
+        - ' &8» &b2x Extended Strength Potion'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l130 Levels'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b64x Experience Bottles'
+        - ' &8» &b2x Extended Strength Potion'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 10200
+      items:
+      - material: EXP_BOTTLE
+        amount: 64
+      - material: POTION
+        amount: 2
+        data: 8233
+  27:
+    slot: 26
+    page: 1
+    requirement: 135
+    display:
+      locked:
+        name: '&c&l135 Levels'
+        lore:
+        - '&7You need level 135 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b32x Ender Pearls'
+        - ' &8» &b16x Steak'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l135 Levels'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b32x Ender Pearls'
+        - ' &8» &b16x Steak'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l135 Levels'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b32x Ender Pearls'
+        - ' &8» &b16x Steak'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l135 Levels'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b32x Ender Pearls'
+        - ' &8» &b16x Steak'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 10500
+      items:
+      - material: ENDER_PEARL
+        amount: 32
+      - material: COOKED_BEEF
+        amount: 16
+  28:
+    slot: 35
+    page: 1
+    requirement: 140
+    display:
+      locked:
+        name: '&c&l140 Levels'
+        lore:
+        - '&7You need level 140 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b2x Diamond Blocks'
+        - ' &8» &b16x Emeralds'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l140 Levels'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b2x Diamond Blocks'
+        - ' &8» &b16x Emeralds'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l140 Levels'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b2x Diamond Blocks'
+        - ' &8» &b16x Emeralds'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l140 Levels'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b2x Diamond Blocks'
+        - ' &8» &b16x Emeralds'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 10900
+      items:
+      - material: DIAMOND_BLOCK
+        amount: 2
+      - material: EMERALD
+        amount: 16
+  29:
+    slot: 44
+    page: 1
+    requirement: 145
+    display:
+      locked:
+        name: '&c&l145 Levels'
+        lore:
+        - '&7You need level 145 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b12x Golden Apples'
+        - ' &8» &b2x Extended Regeneration Potion'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l145 Levels'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b12x Golden Apples'
+        - ' &8» &b2x Extended Regeneration Potion'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l145 Levels'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b12x Golden Apples'
+        - ' &8» &b2x Extended Regeneration Potion'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l145 Levels'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b12x Golden Apples'
+        - ' &8» &b2x Extended Regeneration Potion'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 11300
+      items:
+      - material: GOLDEN_APPLE
+        amount: 12
+      - material: POTION
+        amount: 2
+        data: 8225
+  30:
+    slot: 0
+    page: 2
+    requirement: 150
+    display:
+      locked:
+        name: '&c&l150 Levels'
+        lore:
+        - '&7You need level 150 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b&lChampion''s Leggings'
+        - ' &8» &b16x Golden Carrots'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l150 Levels'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b&lChampion''s Leggings'
+        - ' &8» &b16x Golden Carrots'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l150 Levels'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b&lChampion''s Leggings'
+        - ' &8» &b16x Golden Carrots'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l150 Levels'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b&lChampion''s Leggings'
+        - ' &8» &b16x Golden Carrots'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 13100
+      items:
+      - material: DIAMOND_LEGGINGS
+        amount: 1
+        name: '&b&lChampion''s Leggings'
+        lore:
+        - '&r'
+        - '&7Reinforced protection'
+        - '&7for veteran fighters.'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 4
+          DURABILITY: 5
+      - material: GOLDEN_CARROT
+        amount: 16
+  31:
+    slot: 9
+    page: 2
+    requirement: 155
+    display:
+      locked:
+        name: '&c&l155 Levels'
+        lore:
+        - '&7You need level 155 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b24x Golden Carrots'
+        - ' &8» &b2x Extended Swiftness Potion'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l155 Levels'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b24x Golden Carrots'
+        - ' &8» &b2x Extended Swiftness Potion'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l155 Levels'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b24x Golden Carrots'
+        - ' &8» &b2x Extended Swiftness Potion'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l155 Levels'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b24x Golden Carrots'
+        - ' &8» &b2x Extended Swiftness Potion'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 12000
+      items:
+      - material: GOLDEN_CARROT
+        amount: 24
+      - material: POTION
+        amount: 2
+        data: 8226
+  32:
+    slot: 18
+    page: 2
+    requirement: 160
+    display:
+      locked:
+        name: '&c&l160 Levels'
+        lore:
+        - '&7You need level 160 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b12x Golden Apples'
+        - ' &8» &b16x Ender Pearls'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l160 Levels'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b12x Golden Apples'
+        - ' &8» &b16x Ender Pearls'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l160 Levels'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b12x Golden Apples'
+        - ' &8» &b16x Ender Pearls'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l160 Levels'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b12x Golden Apples'
+        - ' &8» &b16x Ender Pearls'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 12400
+      items:
+      - material: GOLDEN_APPLE
+        amount: 12
+      - material: ENDER_PEARL
+        amount: 16
+  33:
+    slot: 27
+    page: 2
+    requirement: 165
+    display:
+      locked:
+        name: '&c&l165 Levels'
+        lore:
+        - '&7You need level 165 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b64x Experience Bottles'
+        - ' &8» &b8x Diamonds'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l165 Levels'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b64x Experience Bottles'
+        - ' &8» &b8x Diamonds'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l165 Levels'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b64x Experience Bottles'
+        - ' &8» &b8x Diamonds'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l165 Levels'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b64x Experience Bottles'
+        - ' &8» &b8x Diamonds'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 12700
+      items:
+      - material: EXP_BOTTLE
+        amount: 64
+      - material: DIAMOND
+        amount: 8
+  34:
+    slot: 36
+    page: 2
+    requirement: 170
+    display:
+      locked:
+        name: '&c&l170 Levels'
+        lore:
+        - '&7You need level 170 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b32x Ender Pearls'
+        - ' &8» &b2x Strong Healing Potion'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l170 Levels'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b32x Ender Pearls'
+        - ' &8» &b2x Strong Healing Potion'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l170 Levels'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b32x Ender Pearls'
+        - ' &8» &b2x Strong Healing Potion'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l170 Levels'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b32x Ender Pearls'
+        - ' &8» &b2x Strong Healing Potion'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 13100
+      items:
+      - material: ENDER_PEARL
+        amount: 32
+      - material: POTION
+        amount: 2
+        data: 8261
+  35:
+    slot: 37
+    page: 2
+    requirement: 175
+    display:
+      locked:
+        name: '&c&l175 Levels'
+        lore:
+        - '&7You need level 175 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b&lChampion''s Boots'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l175 Levels'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b&lChampion''s Boots'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l175 Levels'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b&lChampion''s Boots'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l175 Levels'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b&lChampion''s Boots'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 13400
+      items:
+      - material: DIAMOND_BOOTS
+        amount: 1
+        name: '&b&lChampion''s Boots'
+        lore:
+        - '&r'
+        - '&7Lightweight protection'
+        - '&7for veteran fighters.'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 4
+          PROTECTION_FALL: 4
+          DURABILITY: 4
+      - material: GOLDEN_APPLE
+        amount: 8
+  36:
+    slot: 38
+    page: 2
+    requirement: 180
+    display:
+      locked:
+        name: '&c&l180 Levels'
+        lore:
+        - '&7You need level 180 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b32x Gold Ingots'
+        - ' &8» &b8x Diamonds'
+        - ' &8» &b8x Emeralds'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l180 Levels'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b32x Gold Ingots'
+        - ' &8» &b8x Diamonds'
+        - ' &8» &b8x Emeralds'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l180 Levels'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b32x Gold Ingots'
+        - ' &8» &b8x Diamonds'
+        - ' &8» &b8x Emeralds'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l180 Levels'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b32x Gold Ingots'
+        - ' &8» &b8x Diamonds'
+        - ' &8» &b8x Emeralds'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 13800
+      items:
+      - material: GOLD_INGOT
+        amount: 32
+      - material: DIAMOND
+        amount: 8
+      - material: EMERALD
+        amount: 8
+  37:
+    slot: 29
+    page: 2
+    requirement: 185
+    display:
+      locked:
+        name: '&c&l185 Levels'
+        lore:
+        - '&7You need level 185 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b16x Diamonds'
+        - ' &8» &b2x Strong Strength Potion'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l185 Levels'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b16x Diamonds'
+        - ' &8» &b2x Strong Strength Potion'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l185 Levels'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b16x Diamonds'
+        - ' &8» &b2x Strong Strength Potion'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l185 Levels'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b16x Diamonds'
+        - ' &8» &b2x Strong Strength Potion'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 14200
+      items:
+      - material: DIAMOND
+        amount: 16
+      - material: POTION
+        amount: 2
+        data: 8265
+  38:
+    slot: 20
+    page: 2
+    requirement: 190
+    display:
+      locked:
+        name: '&c&l190 Levels'
+        lore:
+        - '&7You need level 190 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b24x Emeralds'
+        - ' &8» &b32x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l190 Levels'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b24x Emeralds'
+        - ' &8» &b32x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l190 Levels'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b24x Emeralds'
+        - ' &8» &b32x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l190 Levels'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b24x Emeralds'
+        - ' &8» &b32x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 14500
+      items:
+      - material: EMERALD
+        amount: 24
+      - material: EXP_BOTTLE
+        amount: 32
+  39:
+    slot: 11
+    page: 2
+    requirement: 195
+    display:
+      locked:
+        name: '&c&l195 Levels'
+        lore:
+        - '&7You need level 195 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b16x Golden Apples'
+        - ' &8» &b2x Extended Strength Potion'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l195 Levels'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b16x Golden Apples'
+        - ' &8» &b2x Extended Strength Potion'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l195 Levels'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b16x Golden Apples'
+        - ' &8» &b2x Extended Strength Potion'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l195 Levels'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b16x Golden Apples'
+        - ' &8» &b2x Extended Strength Potion'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 14900
+      items:
+      - material: GOLDEN_APPLE
+        amount: 16
+      - material: POTION
+        amount: 2
+        data: 8233
+  40:
+    slot: 2
+    page: 2
+    requirement: 200
+    display:
+      locked:
+        name: '&c&l200 Levels'
+        lore:
+        - '&7You need level 200 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &c&lWarlord Blade'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l200 Levels'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &c&lWarlord Blade'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l200 Levels'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &c&lWarlord Blade'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l200 Levels'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &c&lWarlord Blade'
+        - ' &8» &b8x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 16700
+      items:
+      - material: DIAMOND_SWORD
+        amount: 1
+        name: '&c&lWarlord Blade'
+        lore:
+        - '&r'
+        - '&7A weapon worthy of'
+        - '&7a battlefield commander.'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          DAMAGE_ALL: 7
+          FIRE_ASPECT: 2
+          DURABILITY: 6
+      - material: GOLDEN_APPLE
+        amount: 8
+  41:
+    slot: 3
+    page: 2
+    requirement: 205
+    display:
+      locked:
+        name: '&c&l205 Levels'
+        lore:
+        - '&7You need level 205 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b32x Ender Pearls'
+        - ' &8» &b2x Extended Swiftness Potion'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l205 Levels'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b32x Ender Pearls'
+        - ' &8» &b2x Extended Swiftness Potion'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l205 Levels'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b32x Ender Pearls'
+        - ' &8» &b2x Extended Swiftness Potion'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l205 Levels'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b32x Ender Pearls'
+        - ' &8» &b2x Extended Swiftness Potion'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 15600
+      items:
+      - material: ENDER_PEARL
+        amount: 32
+      - material: POTION
+        amount: 2
+        data: 8226
+  42:
+    slot: 4
+    page: 2
+    requirement: 210
+    display:
+      locked:
+        name: '&c&l210 Levels'
+        lore:
+        - '&7You need level 210 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b2x Emerald Blocks'
+        - ' &8» &b16x Diamonds'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l210 Levels'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b2x Emerald Blocks'
+        - ' &8» &b16x Diamonds'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l210 Levels'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b2x Emerald Blocks'
+        - ' &8» &b16x Diamonds'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l210 Levels'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b2x Emerald Blocks'
+        - ' &8» &b16x Diamonds'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 16000
+      items:
+      - material: EMERALD_BLOCK
+        amount: 2
+      - material: DIAMOND
+        amount: 16
+  43:
+    slot: 13
+    page: 2
+    requirement: 215
+    display:
+      locked:
+        name: '&c&l215 Levels'
+        lore:
+        - '&7You need level 215 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b16x Golden Apples'
+        - ' &8» &b2x Extended Fire Resistance Potion'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l215 Levels'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b16x Golden Apples'
+        - ' &8» &b2x Extended Fire Resistance Potion'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l215 Levels'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b16x Golden Apples'
+        - ' &8» &b2x Extended Fire Resistance Potion'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l215 Levels'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b16x Golden Apples'
+        - ' &8» &b2x Extended Fire Resistance Potion'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 16300
+      items:
+      - material: GOLDEN_APPLE
+        amount: 16
+      - material: POTION
+        amount: 2
+        data: 8227
+  44:
+    slot: 22
+    page: 2
+    requirement: 220
+    display:
+      locked:
+        name: '&c&l220 Levels'
+        lore:
+        - '&7You need level 220 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b32x Steak'
+        - ' &8» &b16x Golden Carrots'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l220 Levels'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b32x Steak'
+        - ' &8» &b16x Golden Carrots'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l220 Levels'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b32x Steak'
+        - ' &8» &b16x Golden Carrots'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l220 Levels'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b32x Steak'
+        - ' &8» &b16x Golden Carrots'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 16700
+      items:
+      - material: COOKED_BEEF
+        amount: 32
+      - material: GOLDEN_CARROT
+        amount: 16
+  45:
+    slot: 31
+    page: 2
+    requirement: 225
+    display:
+      locked:
+        name: '&c&l225 Levels'
+        lore:
+        - '&7You need level 225 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &d&lPhantom Bow'
+        - ' &8» &b64x Arrows'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l225 Levels'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &d&lPhantom Bow'
+        - ' &8» &b64x Arrows'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l225 Levels'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &d&lPhantom Bow'
+        - ' &8» &b64x Arrows'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l225 Levels'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &d&lPhantom Bow'
+        - ' &8» &b64x Arrows'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 17100
+      items:
+      - material: BOW
+        amount: 1
+        name: '&d&lPhantom Bow'
+        lore:
+        - '&r'
+        - '&7A silent bow made'
+        - '&7for deadly accuracy.'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          ARROW_DAMAGE: 6
+          ARROW_FIRE: 1
+          DURABILITY: 5
+      - material: ARROW
+        amount: 64
+  46:
+    slot: 40
+    page: 2
+    requirement: 230
+    display:
+      locked:
+        name: '&c&l230 Levels'
+        lore:
+        - '&7You need level 230 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b24x Golden Apples'
+        - ' &8» &b2x Strong Strength Potion'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l230 Levels'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b24x Golden Apples'
+        - ' &8» &b2x Strong Strength Potion'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l230 Levels'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b24x Golden Apples'
+        - ' &8» &b2x Strong Strength Potion'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l230 Levels'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b24x Golden Apples'
+        - ' &8» &b2x Strong Strength Potion'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 17400
+      items:
+      - material: GOLDEN_APPLE
+        amount: 24
+      - material: POTION
+        amount: 2
+        data: 8265
+  47:
+    slot: 41
+    page: 2
+    requirement: 235
+    display:
+      locked:
+        name: '&c&l235 Levels'
+        lore:
+        - '&7You need level 235 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b64x Experience Bottles'
+        - ' &8» &b12x Diamonds'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l235 Levels'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b64x Experience Bottles'
+        - ' &8» &b12x Diamonds'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l235 Levels'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b64x Experience Bottles'
+        - ' &8» &b12x Diamonds'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l235 Levels'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b64x Experience Bottles'
+        - ' &8» &b12x Diamonds'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 17800
+      items:
+      - material: EXP_BOTTLE
+        amount: 64
+      - material: DIAMOND
+        amount: 12
+  48:
+    slot: 42
+    page: 2
+    requirement: 240
+    display:
+      locked:
+        name: '&c&l240 Levels'
+        lore:
+        - '&7You need level 240 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b32x Ender Pearls'
+        - ' &8» &b2x Strong Healing Potion'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l240 Levels'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b32x Ender Pearls'
+        - ' &8» &b2x Strong Healing Potion'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l240 Levels'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b32x Ender Pearls'
+        - ' &8» &b2x Strong Healing Potion'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l240 Levels'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b32x Ender Pearls'
+        - ' &8» &b2x Strong Healing Potion'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 18200
+      items:
+      - material: ENDER_PEARL
+        amount: 32
+      - material: POTION
+        amount: 2
+        data: 8261
+  49:
+    slot: 33
+    page: 2
+    requirement: 245
+    display:
+      locked:
+        name: '&c&l245 Levels'
+        lore:
+        - '&7You need level 245 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b64x Iron Ingots'
+        - ' &8» &b32x Gold Ingots'
+        - ' &8» &b8x Diamonds'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l245 Levels'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b64x Iron Ingots'
+        - ' &8» &b32x Gold Ingots'
+        - ' &8» &b8x Diamonds'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l245 Levels'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b64x Iron Ingots'
+        - ' &8» &b32x Gold Ingots'
+        - ' &8» &b8x Diamonds'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l245 Levels'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b64x Iron Ingots'
+        - ' &8» &b32x Gold Ingots'
+        - ' &8» &b8x Diamonds'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 18500
+      items:
+      - material: IRON_INGOT
+        amount: 64
+      - material: GOLD_INGOT
+        amount: 32
+      - material: DIAMOND
+        amount: 8
+  50:
+    slot: 24
+    page: 2
+    requirement: 250
+    display:
+      locked:
+        name: '&c&l250 Levels'
+        lore:
+        - '&7You need level 250 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &6&lAscendant Helmet'
+        - ' &8» &b16x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l250 Levels'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &6&lAscendant Helmet'
+        - ' &8» &b16x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l250 Levels'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &6&lAscendant Helmet'
+        - ' &8» &b16x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l250 Levels'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &6&lAscendant Helmet'
+        - ' &8» &b16x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 20400
+      items:
+      - material: DIAMOND_HELMET
+        amount: 1
+        name: '&6&lAscendant Helmet'
+        lore:
+        - '&r'
+        - '&7A mark of mastery'
+        - '&7earned through progress.'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 5
+          DURABILITY: 5
+      - material: GOLDEN_APPLE
+        amount: 16
+  51:
+    slot: 15
+    page: 2
+    requirement: 255
+    display:
+      locked:
+        name: '&c&l255 Levels'
+        lore:
+        - '&7You need level 255 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b4x Gold Blocks'
+        - ' &8» &b16x Diamonds'
+        - ' &8» &b16x Emeralds'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l255 Levels'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b4x Gold Blocks'
+        - ' &8» &b16x Diamonds'
+        - ' &8» &b16x Emeralds'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l255 Levels'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b4x Gold Blocks'
+        - ' &8» &b16x Diamonds'
+        - ' &8» &b16x Emeralds'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l255 Levels'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b4x Gold Blocks'
+        - ' &8» &b16x Diamonds'
+        - ' &8» &b16x Emeralds'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 19200
+      items:
+      - material: GOLD_BLOCK
+        amount: 4
+      - material: DIAMOND
+        amount: 16
+      - material: EMERALD
+        amount: 16
+  52:
+    slot: 6
+    page: 2
+    requirement: 260
+    display:
+      locked:
+        name: '&c&l260 Levels'
+        lore:
+        - '&7You need level 260 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b32x Emeralds'
+        - ' &8» &b2x Strong Swiftness Potion'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l260 Levels'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b32x Emeralds'
+        - ' &8» &b2x Strong Swiftness Potion'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l260 Levels'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b32x Emeralds'
+        - ' &8» &b2x Strong Swiftness Potion'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l260 Levels'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b32x Emeralds'
+        - ' &8» &b2x Strong Swiftness Potion'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 19600
+      items:
+      - material: EMERALD
+        amount: 32
+      - material: POTION
+        amount: 2
+        data: 8258
+  53:
+    slot: 7
+    page: 2
+    requirement: 265
+    display:
+      locked:
+        name: '&c&l265 Levels'
+        lore:
+        - '&7You need level 265 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b32x Golden Apples'
+        - ' &8» &b2x Strong Regeneration Potion'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l265 Levels'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b32x Golden Apples'
+        - ' &8» &b2x Strong Regeneration Potion'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l265 Levels'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b32x Golden Apples'
+        - ' &8» &b2x Strong Regeneration Potion'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l265 Levels'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b32x Golden Apples'
+        - ' &8» &b2x Strong Regeneration Potion'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 20000
+      items:
+      - material: GOLDEN_APPLE
+        amount: 32
+      - material: POTION
+        amount: 2
+        data: 8257
+  54:
+    slot: 8
+    page: 2
+    requirement: 270
+    display:
+      locked:
+        name: '&c&l270 Levels'
+        lore:
+        - '&7You need level 270 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b64x Experience Bottles'
+        - ' &8» &b16x Ender Pearls'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l270 Levels'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b64x Experience Bottles'
+        - ' &8» &b16x Ender Pearls'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l270 Levels'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b64x Experience Bottles'
+        - ' &8» &b16x Ender Pearls'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l270 Levels'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b64x Experience Bottles'
+        - ' &8» &b16x Ender Pearls'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 20300
+      items:
+      - material: EXP_BOTTLE
+        amount: 64
+      - material: ENDER_PEARL
+        amount: 16
+  55:
+    slot: 17
+    page: 2
+    requirement: 275
+    display:
+      locked:
+        name: '&c&l275 Levels'
+        lore:
+        - '&7You need level 275 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &6&lAscendant Chestplate'
+        - ' &8» &b16x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l275 Levels'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &6&lAscendant Chestplate'
+        - ' &8» &b16x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l275 Levels'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &6&lAscendant Chestplate'
+        - ' &8» &b16x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l275 Levels'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &6&lAscendant Chestplate'
+        - ' &8» &b16x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 20700
+      items:
+      - material: DIAMOND_CHESTPLATE
+        amount: 1
+        name: '&6&lAscendant Chestplate'
+        lore:
+        - '&r'
+        - '&7A defensive relic for'
+        - '&7the strongest fighters.'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 5
+          DURABILITY: 6
+      - material: GOLDEN_APPLE
+        amount: 16
+  56:
+    slot: 26
+    page: 2
+    requirement: 280
+    display:
+      locked:
+        name: '&c&l280 Levels'
+        lore:
+        - '&7You need level 280 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b8x Iron Blocks'
+        - ' &8» &b4x Diamond Blocks'
+        - ' &8» &b2x Emerald Blocks'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l280 Levels'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b8x Iron Blocks'
+        - ' &8» &b4x Diamond Blocks'
+        - ' &8» &b2x Emerald Blocks'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l280 Levels'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b8x Iron Blocks'
+        - ' &8» &b4x Diamond Blocks'
+        - ' &8» &b2x Emerald Blocks'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l280 Levels'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b8x Iron Blocks'
+        - ' &8» &b4x Diamond Blocks'
+        - ' &8» &b2x Emerald Blocks'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 21000
+      items:
+      - material: IRON_BLOCK
+        amount: 8
+      - material: DIAMOND_BLOCK
+        amount: 4
+      - material: EMERALD_BLOCK
+        amount: 2
+  57:
+    slot: 35
+    page: 2
+    requirement: 285
+    display:
+      locked:
+        name: '&c&l285 Levels'
+        lore:
+        - '&7You need level 285 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b32x Golden Apples'
+        - ' &8» &b2x Extended Swiftness Potion'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l285 Levels'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b32x Golden Apples'
+        - ' &8» &b2x Extended Swiftness Potion'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l285 Levels'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b32x Golden Apples'
+        - ' &8» &b2x Extended Swiftness Potion'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l285 Levels'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &b32x Golden Apples'
+        - ' &8» &b2x Extended Swiftness Potion'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 21400
+      items:
+      - material: GOLDEN_APPLE
+        amount: 32
+      - material: POTION
+        amount: 2
+        data: 8226
+  58:
+    slot: 44
+    page: 2
+    requirement: 290
+    display:
+      locked:
+        name: '&c&l290 Levels'
+        lore:
+        - '&7You need level 290 to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &d&lEternal Edge ✦'
+        - ' &8» &b32x Golden Apples'
+        - ' &8» &b8x Enchanted Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l290 Levels'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &d&lEternal Edge ✦'
+        - ' &8» &b32x Golden Apples'
+        - ' &8» &b8x Enchanted Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l290 Levels'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &d&lEternal Edge ✦'
+        - ' &8» &b32x Golden Apples'
+        - ' &8» &b8x Enchanted Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l290 Levels'
+        lore:
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &d&lEternal Edge ✦'
+        - ' &8» &b32x Golden Apples'
+        - ' &8» &b8x Enchanted Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 23300
+      items:
+      - material: DIAMOND_SWORD
+        amount: 1
+        name: '&d&lEternal Edge ✦'
+        lore:
+        - '&r'
+        - '&7The final mark of'
+        - '&7a legendary journey.'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          DAMAGE_ALL: 8
+          FIRE_ASPECT: 2
+          DURABILITY: 7
+      - material: GOLDEN_APPLE
+        amount: 32
+      - material: GOLDEN_APPLE
+        amount: 8
+        data: 1

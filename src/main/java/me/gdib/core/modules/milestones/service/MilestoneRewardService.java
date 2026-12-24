@@ -21,6 +21,7 @@ import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import me.gdib.core.common.config.ConfigManager;
+import me.gdib.core.common.inventory.CustomStackInventory;
 import me.gdib.core.economy.EconomyResult;
 import me.gdib.core.economy.EconomyService;
 import me.gdib.core.modules.milestones.model.MilestoneScope;
@@ -208,16 +209,17 @@ public final class MilestoneRewardService {
         }));
         int itemIndex = 0;
         for (Map<?, ?> raw : rewards.getMapList("items")) {
-            final Map<?, ?> definition = raw;
             final int index = itemIndex++;
+            // Validate and materialize every item before the delivery journal is created.
+            final ItemStack configuredItem = createItem(raw, playerName);
+            if (configuredItem == null) throw new IllegalArgumentException("Invalid item definition at index " + index);
             result.add(new Step("item:" + index, (player, clan, id) -> {
                 if (player == null) throw new IllegalStateException("Player is offline");
-                ItemStack item = createItem(definition, player.getName());
-                if (item == null) throw new IllegalStateException("Invalid item definition at index " + index);
-                Map<Integer, ItemStack> leftovers = player.getInventory().addItem(item);
+                ItemStack item = configuredItem.clone();
+                List<ItemStack> leftovers = CustomStackInventory.add(player.getInventory(), item);
                 if (!leftovers.isEmpty()) {
                     if (!dropOnFull) throw new IllegalStateException("Player inventory became full during reward delivery");
-                    for (ItemStack leftover : leftovers.values()) player.getWorld().dropItemNaturally(player.getLocation(), leftover);
+                    for (ItemStack leftover : leftovers) player.getWorld().dropItemNaturally(player.getLocation(), leftover);
                 }
             }));
         }
@@ -245,7 +247,7 @@ public final class MilestoneRewardService {
         for (Map<?, ?> raw : rewards.getMapList("items")) {
             ItemStack item = createItem(raw, player.getName());
             if (item == null) return false;
-            if (!simulated.addItem(item).isEmpty()) return false;
+            if (!CustomStackInventory.add(simulated, item).isEmpty()) return false;
         }
         return true;
     }
@@ -264,7 +266,7 @@ public final class MilestoneRewardService {
         else if (materialValue != null) material = Material.getMaterial(String.valueOf(materialValue).toUpperCase(java.util.Locale.ROOT));
         if (material == null || material == Material.AIR) return null;
         int amount = number(raw.get("amount"), 1);
-        if (amount < 1 || amount > material.getMaxStackSize()) return null;
+        if (amount < 1 || amount > CustomStackInventory.MAX_ITEM_AMOUNT) return null;
         ItemStack item = new ItemStack(material, amount, (short) number(raw.get("data"), 0));
         ItemMeta meta = item.getItemMeta();
         if (meta != null) {
@@ -280,11 +282,41 @@ public final class MilestoneRewardService {
         }
         Object enchants = raw.get("enchantments");
         if (enchants instanceof Map<?, ?>) for (Map.Entry<?, ?> enchant : ((Map<?, ?>) enchants).entrySet()) {
-            Enchantment type = Enchantment.getByName(String.valueOf(enchant.getKey()).toUpperCase(java.util.Locale.ROOT));
+            Enchantment type = resolveEnchantment(String.valueOf(enchant.getKey()));
             if (type == null) throw new IllegalArgumentException("Unknown enchantment: " + enchant.getKey());
             item.addUnsafeEnchantment(type, number(enchant.getValue(), 1));
         }
         return item;
+    }
+
+
+    /** Resolves modern/common enchantment names to the Bukkit 1.8.8 constants. */
+    private Enchantment resolveEnchantment(String input) {
+        String key = input.toUpperCase(java.util.Locale.ROOT).replace('-', '_').replace(' ', '_');
+        switch (key) {
+            case "RESPIRATION": key = "OXYGEN"; break;
+            case "AQUA_AFFINITY": key = "WATER_WORKER"; break;
+            case "SHARPNESS": key = "DAMAGE_ALL"; break;
+            case "SMITE": key = "DAMAGE_UNDEAD"; break;
+            case "BANE_OF_ARTHROPODS": key = "DAMAGE_ARTHROPODS"; break;
+            case "UNBREAKING": key = "DURABILITY"; break;
+            case "EFFICIENCY": key = "DIG_SPEED"; break;
+            case "POWER": key = "ARROW_DAMAGE"; break;
+            case "PUNCH": key = "ARROW_KNOCKBACK"; break;
+            case "FLAME": key = "ARROW_FIRE"; break;
+            case "INFINITY": key = "ARROW_INFINITE"; break;
+            case "PROTECTION": key = "PROTECTION_ENVIRONMENTAL"; break;
+            case "FIRE_PROTECTION": key = "PROTECTION_FIRE"; break;
+            case "FEATHER_FALLING": key = "PROTECTION_FALL"; break;
+            case "BLAST_PROTECTION": key = "PROTECTION_EXPLOSIONS"; break;
+            case "PROJECTILE_PROTECTION": key = "PROTECTION_PROJECTILE"; break;
+            case "FORTUNE": key = "LOOT_BONUS_BLOCKS"; break;
+            case "LOOTING": key = "LOOT_BONUS_MOBS"; break;
+            case "LUCK_OF_THE_SEA": key = "LUCK"; break;
+            default: break;
+        }
+        try { return Enchantment.getByName(key); }
+        catch (Exception ignored) { return null; }
     }
 
     private String replace(String input, String playerName, String clanName, int milestoneId) {

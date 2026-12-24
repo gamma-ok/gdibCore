@@ -415,9 +415,10 @@ utilities:
     success: "&a✔ &7Executed the command as &b<player>&7."
   enchant:
     invalid: "&c✖ &cUnknown enchantment."
-    available: "&b▶ &7Compatible enchantments&8: &f<enchants>"
-    none-compatible: "&c✖ &cThis item has no compatible enchantments."
-    incompatible: "&c✖ &cThat enchantment cannot be applied to this item."
+    available: "&b▶ &7Available enchantments&8: &f<enchants>"
+    none-available: "&c✖ &cNo enchantments are available."
+    removed: "&a✔ &7Enchantment &b<enchantment> &7removed."
+    not-applied: "&e! &7This item does not have the enchantment &b<enchantment>&7."
     success: "&a✔ &7Enchantment applied."
 
 clans:
