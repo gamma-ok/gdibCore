@@ -178,8 +178,8 @@ public final class LunarClientModule extends AbstractModule {
 			return;
 		}
 
-		BelowNameObjectiveManager belowNameObjective = context
-				.getOptionalService(BelowNameObjectiveManager.class).orElse(null);
+		BelowNameObjectiveManager belowNameObjective = context.getOptionalService(BelowNameObjectiveManager.class)
+				.orElse(null);
 		LunarNametagFormatter formatter = new LunarNametagFormatter(tabPresentation,
 				context.getService(PlaceholderManager.class), conditions, placeholders,
 				context.getService(TextFormatter.class), belowNameObjective);

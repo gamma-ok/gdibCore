@@ -70,7 +70,8 @@ public final class StatsListener implements Listener {
 
 	@EventHandler(priority = EventPriority.MONITOR)
 	public void onDeath(PlayerDeathEvent event) {
-		if (!antiFarming.isAllowed(event)) return;
+		if (!antiFarming.isAllowed(event))
+			return;
 		stats.recordDeath(event.getEntity(), event.getEntity().getKiller());
 	}
 }

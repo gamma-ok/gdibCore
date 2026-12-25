@@ -10,28 +10,48 @@ import me.gdib.core.modules.milestones.gui.MilestonesMenuListener;
 
 /** Opens the milestone navigation GUI. */
 public final class MilestonesCommand implements CoreCommand {
-    private final MilestonesMenuListener menus;
-    private final MilestonesAdminCommand admin;
-    public MilestonesCommand(MilestonesMenuListener menus, MilestonesAdminCommand admin) {
-        this.menus = menus;
-        this.admin = admin;
-    }
-    @Override public String getName() { return "milestones"; }
-    @Override public String getDescription() { return "Open player and clan milestones."; }
-    @Override public String getUsage() { return "§cUsage: /milestones [help|check|reset]"; }
-    @Override public String getUsage(CommandContext context) {
-        if (context != null && context.getArgumentCount() > 0) return admin.getUsage(context);
-        return getUsage();
-    }
-    @Override public CommandResult execute(CommandContext context) {
-        CommandSender sender = context.getSender();
-        if (context.getArgumentCount() > 0) return admin.execute(context);
-        if (!(sender instanceof Player)) {
-            sender.sendMessage("§cThis command can only be used in-game.");
-            return CommandResult.SUCCESS;
-        }
-        if (!sender.hasPermission("gdib.command.milestones")) return CommandResult.NO_PERMISSION;
-        menus.openMain((Player) sender);
-        return CommandResult.SUCCESS;
-    }
+	private final MilestonesMenuListener menus;
+	private final MilestonesAdminCommand admin;
+
+	public MilestonesCommand(MilestonesMenuListener menus, MilestonesAdminCommand admin) {
+		this.menus = menus;
+		this.admin = admin;
+	}
+
+	@Override
+	public String getName() {
+		return "milestones";
+	}
+
+	@Override
+	public String getDescription() {
+		return "Open player and clan milestones.";
+	}
+
+	@Override
+	public String getUsage() {
+		return "§cUsage: /milestones [help|check|reset]";
+	}
+
+	@Override
+	public String getUsage(CommandContext context) {
+		if (context != null && context.getArgumentCount() > 0)
+			return admin.getUsage(context);
+		return getUsage();
+	}
+
+	@Override
+	public CommandResult execute(CommandContext context) {
+		CommandSender sender = context.getSender();
+		if (context.getArgumentCount() > 0)
+			return admin.execute(context);
+		if (!(sender instanceof Player)) {
+			sender.sendMessage("§cThis command can only be used in-game.");
+			return CommandResult.SUCCESS;
+		}
+		if (!sender.hasPermission("gdib.command.milestones"))
+			return CommandResult.NO_PERMISSION;
+		menus.openMain((Player) sender);
+		return CommandResult.SUCCESS;
+	}
 }
