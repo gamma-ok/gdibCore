@@ -27,6 +27,7 @@ public final class PlaytimeService {
 	private final Map<UUID, Long> sessionStartedAt = new HashMap<>();
 	private final Map<UUID, Long> pendingSeconds = new HashMap<>();
 	private final Map<UUID, String> pendingNames = new HashMap<>();
+	private final List<java.util.function.Consumer<UUID>> changeListeners = new ArrayList<>();
 	private List<LeaderboardEntry> leaderboardCache = Collections.emptyList();
 	private long leaderboardCacheAt;
 	private static final long LEADERBOARD_CACHE_MILLIS = 1000L;
@@ -154,6 +155,60 @@ public final class PlaytimeService {
 			total = safeAdd(total, Math.max(0L, (System.currentTimeMillis() - started) / 1000L));
 		return total;
 	}
+
+	/**
+	 * Administratively changes accumulated playtime while preserving the active session.
+	 * The session is rebased at the mutation instant so elapsed seconds are never counted twice.
+	 */
+	public synchronized long modifyPlaytime(UUID id, String name, String operation, long amountSeconds) {
+		if (!isReady()) throw new IllegalStateException("Playtime data is not ready.");
+		if (id == null || operation == null || amountSeconds < 0L)
+			throw new IllegalArgumentException("Invalid playtime mutation.");
+
+		long now = System.currentTimeMillis();
+		PlaytimeRecord record = records.computeIfAbsent(id,
+				key -> new PlaytimeRecord(key, name, 0L));
+		if (name != null && !name.isEmpty()) record.setName(name);
+
+		long current = getSeconds(id);
+		long updated;
+		switch (operation.toLowerCase(java.util.Locale.ROOT)) {
+		case "set":
+			updated = amountSeconds;
+			break;
+		case "add":
+			updated = safeAdd(current, amountSeconds);
+			break;
+		case "remove":
+			updated = Math.max(0L, current - Math.min(current, amountSeconds));
+			break;
+		default:
+			throw new IllegalArgumentException("Unsupported playtime operation.");
+		}
+
+		// Store the complete total and restart the active-session clock from now.
+		record = new PlaytimeRecord(id, record.getName(), updated);
+		records.put(id, record);
+		if (sessionStartedAt.containsKey(id)) sessionStartedAt.put(id, now);
+		pendingSeconds.remove(id);
+		pendingNames.remove(id);
+		invalidateLeaderboardCache();
+		persist(record);
+		for (java.util.function.Consumer<UUID> listener : new ArrayList<>(changeListeners)) {
+			try { listener.accept(id); } catch (RuntimeException ignored) { }
+		}
+		return updated;
+	}
+
+	public synchronized void addChangeListener(java.util.function.Consumer<UUID> listener) {
+		if (listener != null && !changeListeners.contains(listener)) changeListeners.add(listener);
+	}
+
+	public synchronized void removeChangeListener(java.util.function.Consumer<UUID> listener) {
+		changeListeners.remove(listener);
+	}
+
+	public static String formatDuration(long seconds) { return format(seconds); }
 
 	public String getFormattedPlaytime(UUID id) {
 		return format(getSeconds(id));

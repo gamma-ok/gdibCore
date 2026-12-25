@@ -41,7 +41,7 @@ public final class V1_8_R3TabPresentationTeamManager {
 	 * only prefix or suffix changes.
 	 */
 	public void register(Player viewer, UUID targetPlayerId, int luckPermsWeight, String profileName, String prefix,
-			String suffix) {
+			String suffix, boolean nameTagVisible) {
 		ensureMainThread();
 
 		Objects.requireNonNull(viewer, "Viewer cannot be null");
@@ -73,22 +73,22 @@ public final class V1_8_R3TabPresentationTeamManager {
 				unregister(viewer, targetPlayerId);
 
 				// Register a new team with the updated weight.
-				register(viewer, targetPlayerId, luckPermsWeight, profileName, prefix, suffix);
+				register(viewer, targetPlayerId, luckPermsWeight, profileName, prefix, suffix, nameTagVisible);
 
 				return;
 			}
 
-			updateProperties(viewer, targetPlayerId, prefix, suffix);
+			updateProperties(viewer, targetPlayerId, prefix, suffix, nameTagVisible);
 
 			return;
 		}
 
 		PacketPlayOutScoreboardTeam packet = packetFactory.createPresentationTeamPacket(targetPlayerId, luckPermsWeight,
-				profileName, prefix, suffix);
+				profileName, prefix, suffix, nameTagVisible);
 
 		packetSender.send(viewer, packet);
 
-		viewerTeams.put(targetPlayerId, new TeamState(profileName, luckPermsWeight, prefix, suffix));
+		viewerTeams.put(targetPlayerId, new TeamState(profileName, luckPermsWeight, prefix, suffix, nameTagVisible));
 	}
 
 	// =====================================================
@@ -100,7 +100,7 @@ public final class V1_8_R3TabPresentationTeamManager {
 	 *
 	 * Does nothing when the properties have not changed.
 	 */
-	public void updateProperties(Player viewer, UUID targetPlayerId, String prefix, String suffix) {
+	public void updateProperties(Player viewer, UUID targetPlayerId, String prefix, String suffix, boolean nameTagVisible) {
 		ensureMainThread();
 
 		Objects.requireNonNull(viewer, "Viewer cannot be null");
@@ -127,17 +127,18 @@ public final class V1_8_R3TabPresentationTeamManager {
 			throw new IllegalStateException("No presentation team is registered for this player.");
 		}
 
-		if (current.prefix.equals(prefix) && current.suffix.equals(suffix)) {
+		if (current.prefix.equals(prefix) && current.suffix.equals(suffix) && current.nameTagVisible == nameTagVisible) {
 			return;
 		}
 
 		PacketPlayOutScoreboardTeam packet = packetFactory.createUpdatePresentationTeamPacket(targetPlayerId,
-				current.luckPermsWeight, prefix, suffix);
+				current.luckPermsWeight, prefix, suffix, nameTagVisible);
 
 		packetSender.send(viewer, packet);
 
 		current.prefix = prefix;
 		current.suffix = suffix;
+		current.nameTagVisible = nameTagVisible;
 	}
 
 	// =====================================================
@@ -351,11 +352,14 @@ public final class V1_8_R3TabPresentationTeamManager {
 
 		private String suffix;
 
-		private TeamState(String profileName, int luckPermsWeight, String prefix, String suffix) {
+		private boolean nameTagVisible;
+
+		private TeamState(String profileName, int luckPermsWeight, String prefix, String suffix, boolean nameTagVisible) {
 			this.profileName = profileName;
 			this.luckPermsWeight = luckPermsWeight;
 			this.prefix = prefix;
 			this.suffix = suffix;
+			this.nameTagVisible = nameTagVisible;
 		}
 	}
 }

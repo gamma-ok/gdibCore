@@ -138,6 +138,8 @@ public final class UtilitiesManager {
 		playtimeTaskId = context.getService(SchedulerManager.class).runTimer(playtimeService::saveSnapshots, 1200L,
 				1200L);
 		register(new PlaytimeCommand(playtimeService, context.getService(MessageManager.class)));
+		register(new me.gdib.core.utilities.command.PlaytimeAdminCommand(
+				playtimeService, context.getService(MessageManager.class), context.getService(CoreConfig.class)));
 
 		PlaceholderManager placeholders = context.getService(PlaceholderManager.class);
 		placeholders.register("gdib_playtime", player -> playtimeService.getFormattedPlaytime(player));

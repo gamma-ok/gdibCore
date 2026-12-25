@@ -1,4 +1,5 @@
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\common\animation\AnimationManager.java
+C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\common\combat\AntiFarmingService.java
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\common\command\CommandContext.java
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\common\command\CommandManager.java
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\common\command\CommandResult.java
@@ -7,6 +8,7 @@ C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\common\comman
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\common\config\ConfigManager.java
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\common\config\CoreConfig.java
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\common\event\EventBus.java
+C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\common\inventory\CustomStackInventory.java
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\common\message\InteractiveMessageService.java
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\common\message\MessageManager.java
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\common\placeholder\PlaceholderManager.java
@@ -271,6 +273,7 @@ C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\world
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\utilities\command\FlyCommand.java
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\utilities\command\GamemodeCommand.java
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\utilities\command\NickCommand.java
+C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\utilities\command\PlaytimeAdminCommand.java
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\utilities\command\PlaytimeCommand.java
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\utilities\command\TeleportRequestCommand.java
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\utilities\command\UtilityCommand.java

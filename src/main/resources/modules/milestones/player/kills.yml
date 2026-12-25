@@ -8,20 +8,20 @@ pagination:
     material: ARROW
     name: '&e&lPrevious Page'
     lore:
-      - '&7Go to the previous page.'
+    - '&7Go to the previous page.'
   next:
     slot: 53
     material: ARROW
     name: '&e&lNext Page'
     lore:
-      - '&7Go to the next page.'
+    - '&7Go to the next page.'
 navigation:
   back:
     slot: 45
     material: ARROW
     name: '&e&lBack'
     lore:
-      - '&7Return to the category menu.'
+    - '&7Return to the category menu.'
     action: back
   overview:
     slot: 49
@@ -29,18 +29,18 @@ navigation:
     data: 3
     name: '&e&lMilestones Overview'
     lore:
-      - '&7Your progress in this category.'
-      - ''
-      - '&7Unlocked: &a<unlocked>&7/&a<total>'
-      - '&7Claimed: &a<claimed>&7/&a<total>'
-      - '&7Available: &a<claimable>'
-      - '&7Pending: &e<pending>'
+    - '&7Your progress in this category.'
+    - ''
+    - '&7Unlocked: &a<unlocked>&7/&a<total>'
+    - '&7Claimed: &a<claimed>&7/&a<total>'
+    - '&7Available: &a<claimable>'
+    - '&7Pending: &e<pending>'
   close:
     slot: 53
     material: BARRIER
     name: '&c&lClose'
     lore:
-      - '&7Click to close this menu.'
+    - '&7Click to close this menu.'
     action: close
 milestones:
   1:
@@ -51,50 +51,68 @@ milestones:
       locked:
         name: '&c&l5 Kills'
         lore:
-          - '&7You need 5 kills to unlock this!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$1,100 Cash'
-          - ' &8» &b8x Ender Pearls'
-          - ''
-          - '&c✖ Not unlocked yet.'
+        - '&7You need 5 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,260 Cash'
+        - ' &8» &b7x Diamonds'
+        - ' &8» &68x Gold Ingots'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &d2x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
       available:
         name: '&a&l5 Kills'
         lore:
-          - '&7You have unlocked this milestone!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$1,100 Cash'
-          - ' &8» &b8x Ender Pearls'
-          - ''
-          - '&eClick to claim rewards!'
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,260 Cash'
+        - ' &8» &b7x Diamonds'
+        - ' &8» &68x Gold Ingots'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &d2x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
       pending:
         name: '&e&l5 Kills'
         lore:
-          - '&7You have reached this milestone!'
-          - '&cClaim the previous milestone first.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$1,100 Cash'
-          - ' &8» &b8x Ender Pearls'
-          - ''
-          - '&e⚠ Reward pending.'
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,260 Cash'
+        - ' &8» &b7x Diamonds'
+        - ' &8» &68x Gold Ingots'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &d2x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
       claimed:
         name: '&a&l5 Kills'
         lore:
-          - '&7You have completed this milestone.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$1,100 Cash'
-          - ' &8» &b8x Ender Pearls'
-          - ''
-          - '&a✔ Rewards claimed!'
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,260 Cash'
+        - ' &8» &b7x Diamonds'
+        - ' &8» &68x Gold Ingots'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &d2x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
     rewards:
       commands:
-        - eco give <player> 1100
+      - eco give <player> 1260
       items:
-        - material: ENDER_PEARL
-          amount: 8
+      - material: DIAMOND
+        amount: 7
+      - material: GOLD_INGOT
+        amount: 8
+      - material: GOLDEN_APPLE
+        amount: 2
+      - material: EXP_BOTTLE
+        amount: 2
   2:
     slot: 9
     page: 1
@@ -103,50 +121,63 @@ milestones:
       locked:
         name: '&c&l10 Kills'
         lore:
-          - '&7You need 10 kills to unlock this!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$1,500 Cash'
-          - ' &8» &b16x Golden Carrots'
-          - ''
-          - '&c✖ Not unlocked yet.'
+        - '&7You need 10 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,630 Cash'
+        - ' &8» &28x Emeralds'
+        - ' &8» &f8x Iron Ingots'
+        - ' &8» &d2x Potion of Swiftness II'
+        - ''
+        - '&c✖ Not unlocked yet.'
       available:
         name: '&a&l10 Kills'
         lore:
-          - '&7You have unlocked this milestone!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$1,500 Cash'
-          - ' &8» &b16x Golden Carrots'
-          - ''
-          - '&eClick to claim rewards!'
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,630 Cash'
+        - ' &8» &28x Emeralds'
+        - ' &8» &f8x Iron Ingots'
+        - ' &8» &d2x Potion of Swiftness II'
+        - ''
+        - '&eClick to claim rewards!'
       pending:
         name: '&e&l10 Kills'
         lore:
-          - '&7You have reached this milestone!'
-          - '&cClaim the previous milestone first.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$1,500 Cash'
-          - ' &8» &b16x Golden Carrots'
-          - ''
-          - '&e⚠ Reward pending.'
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,630 Cash'
+        - ' &8» &28x Emeralds'
+        - ' &8» &f8x Iron Ingots'
+        - ' &8» &d2x Potion of Swiftness II'
+        - ''
+        - '&e⚠ Reward pending.'
       claimed:
         name: '&a&l10 Kills'
         lore:
-          - '&7You have completed this milestone.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$1,500 Cash'
-          - ' &8» &b16x Golden Carrots'
-          - ''
-          - '&a✔ Rewards claimed!'
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,630 Cash'
+        - ' &8» &28x Emeralds'
+        - ' &8» &f8x Iron Ingots'
+        - ' &8» &d2x Potion of Swiftness II'
+        - ''
+        - '&a✔ Rewards claimed!'
     rewards:
       commands:
-        - eco give <player> 1500
+      - eco give <player> 1630
       items:
-        - material: GOLDEN_CARROT
-          amount: 16
+      - material: EMERALD
+        amount: 8
+      - material: IRON_INGOT
+        amount: 8
+      - material: POTION
+        data: 8226
+        amount: 2
   3:
     slot: 18
     page: 1
@@ -155,50 +186,69 @@ milestones:
       locked:
         name: '&c&l15 Kills'
         lore:
-          - '&7You need 15 kills to unlock this!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$1,800 Cash'
-          - ' &8» &b4x Golden Apples'
-          - ''
-          - '&c✖ Not unlocked yet.'
+        - '&7You need 15 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,060 Cash'
+        - ' &8» &68x Gold Ingots'
+        - ' &8» &b9x Diamonds'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
       available:
         name: '&a&l15 Kills'
         lore:
-          - '&7You have unlocked this milestone!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$1,800 Cash'
-          - ' &8» &b4x Golden Apples'
-          - ''
-          - '&eClick to claim rewards!'
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,060 Cash'
+        - ' &8» &68x Gold Ingots'
+        - ' &8» &b9x Diamonds'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ''
+        - '&eClick to claim rewards!'
       pending:
         name: '&e&l15 Kills'
         lore:
-          - '&7You have reached this milestone!'
-          - '&cClaim the previous milestone first.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$1,800 Cash'
-          - ' &8» &b4x Golden Apples'
-          - ''
-          - '&e⚠ Reward pending.'
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,060 Cash'
+        - ' &8» &68x Gold Ingots'
+        - ' &8» &b9x Diamonds'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ''
+        - '&e⚠ Reward pending.'
       claimed:
         name: '&a&l15 Kills'
         lore:
-          - '&7You have completed this milestone.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$1,800 Cash'
-          - ' &8» &b4x Golden Apples'
-          - ''
-          - '&a✔ Rewards claimed!'
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,060 Cash'
+        - ' &8» &68x Gold Ingots'
+        - ' &8» &b9x Diamonds'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
     rewards:
       commands:
-        - eco give <player> 1800
+      - eco give <player> 2060
       items:
-        - material: GOLDEN_APPLE
-          amount: 4
+      - material: GOLD_INGOT
+        amount: 8
+      - material: DIAMOND
+        amount: 9
+      - material: GOLDEN_APPLE
+        amount: 2
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 2
   4:
     slot: 27
     page: 1
@@ -207,56 +257,74 @@ milestones:
       locked:
         name: '&c&l20 Kills'
         lore:
-          - '&7You need 20 kills to unlock this!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$2,200 Cash'
-          - ' &8» &b32x Arrows'
-          - ' &8» &b16x Steak'
-          - ''
-          - '&c✖ Not unlocked yet.'
+        - '&7You need 20 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,520 Cash'
+        - ' &8» &f9x Iron Ingots'
+        - ' &8» &29x Emeralds'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d2x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
       available:
         name: '&a&l20 Kills'
         lore:
-          - '&7You have unlocked this milestone!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$2,200 Cash'
-          - ' &8» &b32x Arrows'
-          - ' &8» &b16x Steak'
-          - ''
-          - '&eClick to claim rewards!'
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,520 Cash'
+        - ' &8» &f9x Iron Ingots'
+        - ' &8» &29x Emeralds'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d2x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
       pending:
         name: '&e&l20 Kills'
         lore:
-          - '&7You have reached this milestone!'
-          - '&cClaim the previous milestone first.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$2,200 Cash'
-          - ' &8» &b32x Arrows'
-          - ' &8» &b16x Steak'
-          - ''
-          - '&e⚠ Reward pending.'
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,520 Cash'
+        - ' &8» &f9x Iron Ingots'
+        - ' &8» &29x Emeralds'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d2x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
       claimed:
         name: '&a&l20 Kills'
         lore:
-          - '&7You have completed this milestone.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$2,200 Cash'
-          - ' &8» &b32x Arrows'
-          - ' &8» &b16x Steak'
-          - ''
-          - '&a✔ Rewards claimed!'
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,520 Cash'
+        - ' &8» &f9x Iron Ingots'
+        - ' &8» &29x Emeralds'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d2x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
     rewards:
       commands:
-        - eco give <player> 2200
+      - eco give <player> 2520
       items:
-        - material: ARROW
-          amount: 32
-        - material: COOKED_BEEF
-          amount: 16
+      - material: IRON_INGOT
+        amount: 9
+      - material: EMERALD
+        amount: 9
+      - material: GOLDEN_APPLE
+        amount: 2
+      - material: ENDER_PEARL
+        amount: 9
+      - material: EXP_BOTTLE
+        amount: 2
   5:
     slot: 36
     page: 1
@@ -265,50 +333,81 @@ milestones:
       locked:
         name: '&c&l25 Kills'
         lore:
-          - '&7You need 25 kills to unlock this!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$2,600 Cash'
-          - ' &8» &b32x Experience Bottles'
-          - ''
-          - '&c✖ Not unlocked yet.'
+        - '&7You need 25 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$3,000 Cash'
+        - ' &8» &b1x &b&lDuelist Bow'
+        - ' &8» &b10x Diamonds'
+        - ' &8» &610x Gold Ingots'
+        - ' &8» &62x Notch Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
       available:
         name: '&a&l25 Kills'
         lore:
-          - '&7You have unlocked this milestone!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$2,600 Cash'
-          - ' &8» &b32x Experience Bottles'
-          - ''
-          - '&eClick to claim rewards!'
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$3,000 Cash'
+        - ' &8» &b1x &b&lDuelist Bow'
+        - ' &8» &b10x Diamonds'
+        - ' &8» &610x Gold Ingots'
+        - ' &8» &62x Notch Apples'
+        - ''
+        - '&eClick to claim rewards!'
       pending:
         name: '&e&l25 Kills'
         lore:
-          - '&7You have reached this milestone!'
-          - '&cClaim the previous milestone first.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$2,600 Cash'
-          - ' &8» &b32x Experience Bottles'
-          - ''
-          - '&e⚠ Reward pending.'
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$3,000 Cash'
+        - ' &8» &b1x &b&lDuelist Bow'
+        - ' &8» &b10x Diamonds'
+        - ' &8» &610x Gold Ingots'
+        - ' &8» &62x Notch Apples'
+        - ''
+        - '&e⚠ Reward pending.'
       claimed:
         name: '&a&l25 Kills'
         lore:
-          - '&7You have completed this milestone.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$2,600 Cash'
-          - ' &8» &b32x Experience Bottles'
-          - ''
-          - '&a✔ Rewards claimed!'
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$3,000 Cash'
+        - ' &8» &b1x &b&lDuelist Bow'
+        - ' &8» &b10x Diamonds'
+        - ' &8» &610x Gold Ingots'
+        - ' &8» &62x Notch Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
     rewards:
       commands:
-        - eco give <player> 2600
+      - eco give <player> 3000
       items:
-        - material: EXP_BOTTLE
-          amount: 32
+      - material: BOW
+        amount: 1
+        name: '&b&lDuelist Bow'
+        lore:
+        - '&r'
+        - '&7A reliable bow for early'
+        - '&7PvP.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          ARROW_DAMAGE: 7
+          ARROW_KNOCKBACK: 1
+          DURABILITY: 7
+          ARROW_FIRE: 1
+      - material: DIAMOND
+        amount: 10
+      - material: GOLD_INGOT
+        amount: 10
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 2
   6:
     slot: 37
     page: 1
@@ -317,51 +416,62 @@ milestones:
       locked:
         name: '&c&l30 Kills'
         lore:
-          - '&7You need 30 kills to unlock this!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$2,900 Cash'
-          - ' &8» &b2x Potion of Swiftness II'
-          - ''
-          - '&c✖ Not unlocked yet.'
+        - '&7You need 30 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$3,500 Cash'
+        - ' &8» &211x Emeralds'
+        - ' &8» &f10x Iron Ingots'
+        - ' &8» &e3x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
       available:
         name: '&a&l30 Kills'
         lore:
-          - '&7You have unlocked this milestone!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$2,900 Cash'
-          - ' &8» &b2x Potion of Swiftness II'
-          - ''
-          - '&eClick to claim rewards!'
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$3,500 Cash'
+        - ' &8» &211x Emeralds'
+        - ' &8» &f10x Iron Ingots'
+        - ' &8» &e3x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
       pending:
         name: '&e&l30 Kills'
         lore:
-          - '&7You have reached this milestone!'
-          - '&cClaim the previous milestone first.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$2,900 Cash'
-          - ' &8» &b2x Potion of Swiftness II'
-          - ''
-          - '&e⚠ Reward pending.'
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$3,500 Cash'
+        - ' &8» &211x Emeralds'
+        - ' &8» &f10x Iron Ingots'
+        - ' &8» &e3x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
       claimed:
         name: '&a&l30 Kills'
         lore:
-          - '&7You have completed this milestone.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$2,900 Cash'
-          - ' &8» &b2x Potion of Swiftness II'
-          - ''
-          - '&a✔ Rewards claimed!'
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$3,500 Cash'
+        - ' &8» &211x Emeralds'
+        - ' &8» &f10x Iron Ingots'
+        - ' &8» &e3x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
     rewards:
       commands:
-        - eco give <player> 2900
+      - eco give <player> 3500
       items:
-        - material: POTION
-          amount: 2
-          data: 8257
+      - material: EMERALD
+        amount: 11
+      - material: IRON_INGOT
+        amount: 10
+      - material: GOLDEN_APPLE
+        amount: 3
   7:
     slot: 38
     page: 1
@@ -370,50 +480,68 @@ milestones:
       locked:
         name: '&c&l35 Kills'
         lore:
-          - '&7You need 35 kills to unlock this!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$3,300 Cash'
-          - ' &8» &e8x Diamonds'
-          - ''
-          - '&c✖ Not unlocked yet.'
+        - '&7You need 35 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$4,000 Cash'
+        - ' &8» &611x Gold Ingots'
+        - ' &8» &b11x Diamonds'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &d3x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
       available:
         name: '&a&l35 Kills'
         lore:
-          - '&7You have unlocked this milestone!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$3,300 Cash'
-          - ' &8» &e8x Diamonds'
-          - ''
-          - '&eClick to claim rewards!'
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$4,000 Cash'
+        - ' &8» &611x Gold Ingots'
+        - ' &8» &b11x Diamonds'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &d3x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
       pending:
         name: '&e&l35 Kills'
         lore:
-          - '&7You have reached this milestone!'
-          - '&cClaim the previous milestone first.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$3,300 Cash'
-          - ' &8» &e8x Diamonds'
-          - ''
-          - '&e⚠ Reward pending.'
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$4,000 Cash'
+        - ' &8» &611x Gold Ingots'
+        - ' &8» &b11x Diamonds'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &d3x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
       claimed:
         name: '&a&l35 Kills'
         lore:
-          - '&7You have completed this milestone.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$3,300 Cash'
-          - ' &8» &e8x Diamonds'
-          - ''
-          - '&a✔ Rewards claimed!'
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$4,000 Cash'
+        - ' &8» &611x Gold Ingots'
+        - ' &8» &b11x Diamonds'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &d3x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
     rewards:
       commands:
-        - eco give <player> 3300
+      - eco give <player> 4000
       items:
-        - material: DIAMOND
-          amount: 8
+      - material: GOLD_INGOT
+        amount: 11
+      - material: DIAMOND
+        amount: 11
+      - material: GOLDEN_APPLE
+        amount: 2
+      - material: EXP_BOTTLE
+        amount: 3
   8:
     slot: 29
     page: 1
@@ -422,58 +550,85 @@ milestones:
       locked:
         name: '&c&l40 Kills'
         lore:
-          - '&7You need 40 kills to unlock this!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$3,600 Cash'
-          - ' &8» &6&lRecruit''s Sword'
-          - ''
-          - '&c✖ Not unlocked yet.'
+        - '&7You need 40 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$4,520 Cash'
+        - ' &8» &b1x &b&lDuelist Sword'
+        - ' &8» &f12x Iron Ingots'
+        - ' &8» &211x Emeralds'
+        - ' &8» &98x Ender Pearls'
+        - ' &8» &d2x Potion of Swiftness II'
+        - ''
+        - '&c✖ Not unlocked yet.'
       available:
         name: '&a&l40 Kills'
         lore:
-          - '&7You have unlocked this milestone!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$3,600 Cash'
-          - ' &8» &6&lRecruit''s Sword'
-          - ''
-          - '&eClick to claim rewards!'
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$4,520 Cash'
+        - ' &8» &b1x &b&lDuelist Sword'
+        - ' &8» &f12x Iron Ingots'
+        - ' &8» &211x Emeralds'
+        - ' &8» &98x Ender Pearls'
+        - ' &8» &d2x Potion of Swiftness II'
+        - ''
+        - '&eClick to claim rewards!'
       pending:
         name: '&e&l40 Kills'
         lore:
-          - '&7You have reached this milestone!'
-          - '&cClaim the previous milestone first.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$3,600 Cash'
-          - ' &8» &6&lRecruit''s Sword'
-          - ''
-          - '&e⚠ Reward pending.'
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$4,520 Cash'
+        - ' &8» &b1x &b&lDuelist Sword'
+        - ' &8» &f12x Iron Ingots'
+        - ' &8» &211x Emeralds'
+        - ' &8» &98x Ender Pearls'
+        - ' &8» &d2x Potion of Swiftness II'
+        - ''
+        - '&e⚠ Reward pending.'
       claimed:
         name: '&a&l40 Kills'
         lore:
-          - '&7You have completed this milestone.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$3,600 Cash'
-          - ' &8» &6&lRecruit''s Sword'
-          - ''
-          - '&a✔ Rewards claimed!'
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$4,520 Cash'
+        - ' &8» &b1x &b&lDuelist Sword'
+        - ' &8» &f12x Iron Ingots'
+        - ' &8» &211x Emeralds'
+        - ' &8» &98x Ender Pearls'
+        - ' &8» &d2x Potion of Swiftness II'
+        - ''
+        - '&a✔ Rewards claimed!'
     rewards:
       commands:
-        - eco give <player> 3600
+      - eco give <player> 4520
       items:
-        - material: IRON_SWORD
-          amount: 1
-          name: '&a&lRecruit''s Sword'
-          lore:
-            - '&r'
-            - '&7A dependable blade for'
-            - '&7an aspiring fighter.'
-          enchantments:
-            DAMAGE_ALL: 3
-            DURABILITY: 3
+      - material: DIAMOND_SWORD
+        amount: 1
+        name: '&b&lDuelist Sword'
+        lore:
+        - '&r'
+        - '&7A dependable blade for'
+        - '&7the rising arena fighter.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          DAMAGE_ALL: 7
+          DURABILITY: 7
+      - material: IRON_INGOT
+        amount: 12
+      - material: EMERALD
+        amount: 11
+      - material: ENDER_PEARL
+        amount: 8
+      - material: POTION
+        data: 8226
+        amount: 2
   9:
     slot: 20
     page: 1
@@ -482,50 +637,69 @@ milestones:
       locked:
         name: '&c&l45 Kills'
         lore:
-          - '&7You need 45 kills to unlock this!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$4,000 Cash'
-          - ' &8» &b8x Golden Apples'
-          - ''
-          - '&c✖ Not unlocked yet.'
+        - '&7You need 45 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$5,050 Cash'
+        - ' &8» &b13x Diamonds'
+        - ' &8» &612x Gold Ingots'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
       available:
         name: '&a&l45 Kills'
         lore:
-          - '&7You have unlocked this milestone!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$4,000 Cash'
-          - ' &8» &b8x Golden Apples'
-          - ''
-          - '&eClick to claim rewards!'
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$5,050 Cash'
+        - ' &8» &b13x Diamonds'
+        - ' &8» &612x Gold Ingots'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ''
+        - '&eClick to claim rewards!'
       pending:
         name: '&e&l45 Kills'
         lore:
-          - '&7You have reached this milestone!'
-          - '&cClaim the previous milestone first.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$4,000 Cash'
-          - ' &8» &b8x Golden Apples'
-          - ''
-          - '&e⚠ Reward pending.'
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$5,050 Cash'
+        - ' &8» &b13x Diamonds'
+        - ' &8» &612x Gold Ingots'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ''
+        - '&e⚠ Reward pending.'
       claimed:
         name: '&a&l45 Kills'
         lore:
-          - '&7You have completed this milestone.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$4,000 Cash'
-          - ' &8» &b8x Golden Apples'
-          - ''
-          - '&a✔ Rewards claimed!'
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$5,050 Cash'
+        - ' &8» &b13x Diamonds'
+        - ' &8» &612x Gold Ingots'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
     rewards:
       commands:
-        - eco give <player> 4000
+      - eco give <player> 5050
       items:
-        - material: GOLDEN_APPLE
-          amount: 8
+      - material: DIAMOND
+        amount: 13
+      - material: GOLD_INGOT
+        amount: 12
+      - material: GOLDEN_APPLE
+        amount: 2
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 2
   10:
     slot: 11
     page: 1
@@ -534,58 +708,75 @@ milestones:
       locked:
         name: '&c&l50 Kills'
         lore:
-          - '&7You need 50 kills to unlock this!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$5,900 Cash'
-          - ' &8» &6&lDuelist''s Helmet'
-          - ''
-          - '&c✖ Not unlocked yet.'
+        - '&7You need 50 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$5,580 Cash'
+        - ' &8» &214x Emeralds'
+        - ' &8» &f12x Iron Ingots'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ' &8» &d3x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
       available:
         name: '&a&l50 Kills'
         lore:
-          - '&7You have unlocked this milestone!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$5,900 Cash'
-          - ' &8» &6&lDuelist''s Helmet'
-          - ''
-          - '&eClick to claim rewards!'
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$5,580 Cash'
+        - ' &8» &214x Emeralds'
+        - ' &8» &f12x Iron Ingots'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ' &8» &d3x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
       pending:
         name: '&e&l50 Kills'
         lore:
-          - '&7You have reached this milestone!'
-          - '&cClaim the previous milestone first.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$5,900 Cash'
-          - ' &8» &6&lDuelist''s Helmet'
-          - ''
-          - '&e⚠ Reward pending.'
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$5,580 Cash'
+        - ' &8» &214x Emeralds'
+        - ' &8» &f12x Iron Ingots'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ' &8» &d3x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
       claimed:
         name: '&a&l50 Kills'
         lore:
-          - '&7You have completed this milestone.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$5,900 Cash'
-          - ' &8» &6&lDuelist''s Helmet'
-          - ''
-          - '&a✔ Rewards claimed!'
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$5,580 Cash'
+        - ' &8» &214x Emeralds'
+        - ' &8» &f12x Iron Ingots'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ' &8» &d3x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
     rewards:
       commands:
-        - eco give <player> 5900
+      - eco give <player> 5580
       items:
-        - material: DIAMOND_HELMET
-          amount: 1
-          name: '&b&lDuelist''s Helmet'
-          lore:
-            - '&r'
-            - '&7The first insignia'
-            - '&7of a true fighter.'
-          enchantments:
-            PROTECTION_ENVIRONMENTAL: 4
-            DURABILITY: 4
+      - material: EMERALD
+        amount: 14
+      - material: IRON_INGOT
+        amount: 12
+      - material: GOLDEN_APPLE
+        amount: 2
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 2
+      - material: EXP_BOTTLE
+        amount: 3
   11:
     slot: 2
     page: 1
@@ -594,50 +785,72 @@ milestones:
       locked:
         name: '&c&l55 Kills'
         lore:
-          - '&7You need 55 kills to unlock this!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$4,700 Cash'
-          - ' &8» &b24x Ender Pearls'
-          - ''
-          - '&c✖ Not unlocked yet.'
+        - '&7You need 55 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$6,120 Cash'
+        - ' &8» &b1x &b&lDuelist Helmet'
+        - ' &8» &615x Gold Ingots'
+        - ' &8» &b13x Diamonds'
+        - ''
+        - '&c✖ Not unlocked yet.'
       available:
         name: '&a&l55 Kills'
         lore:
-          - '&7You have unlocked this milestone!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$4,700 Cash'
-          - ' &8» &b24x Ender Pearls'
-          - ''
-          - '&eClick to claim rewards!'
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$6,120 Cash'
+        - ' &8» &b1x &b&lDuelist Helmet'
+        - ' &8» &615x Gold Ingots'
+        - ' &8» &b13x Diamonds'
+        - ''
+        - '&eClick to claim rewards!'
       pending:
         name: '&e&l55 Kills'
         lore:
-          - '&7You have reached this milestone!'
-          - '&cClaim the previous milestone first.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$4,700 Cash'
-          - ' &8» &b24x Ender Pearls'
-          - ''
-          - '&e⚠ Reward pending.'
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$6,120 Cash'
+        - ' &8» &b1x &b&lDuelist Helmet'
+        - ' &8» &615x Gold Ingots'
+        - ' &8» &b13x Diamonds'
+        - ''
+        - '&e⚠ Reward pending.'
       claimed:
         name: '&a&l55 Kills'
         lore:
-          - '&7You have completed this milestone.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$4,700 Cash'
-          - ' &8» &b24x Ender Pearls'
-          - ''
-          - '&a✔ Rewards claimed!'
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$6,120 Cash'
+        - ' &8» &b1x &b&lDuelist Helmet'
+        - ' &8» &615x Gold Ingots'
+        - ' &8» &b13x Diamonds'
+        - ''
+        - '&a✔ Rewards claimed!'
     rewards:
       commands:
-        - eco give <player> 4700
+      - eco give <player> 6120
       items:
-        - material: ENDER_PEARL
-          amount: 24
+      - material: DIAMOND_HELMET
+        amount: 1
+        name: '&b&lDuelist Helmet'
+        lore:
+        - '&r'
+        - '&7The first insignia'
+        - '&7of a true fighter.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 7
+          DURABILITY: 7
+      - material: GOLD_INGOT
+        amount: 15
+      - material: DIAMOND
+        amount: 13
   12:
     slot: 3
     page: 1
@@ -646,51 +859,68 @@ milestones:
       locked:
         name: '&c&l60 Kills'
         lore:
-          - '&7You need 60 kills to unlock this!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$5,100 Cash'
-          - ' &8» &b2x Potion of Strength II'
-          - ''
-          - '&c✖ Not unlocked yet.'
+        - '&7You need 60 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$6,670 Cash'
+        - ' &8» &f15x Iron Ingots'
+        - ' &8» &213x Emeralds'
+        - ' &8» &e5x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ''
+        - '&c✖ Not unlocked yet.'
       available:
         name: '&a&l60 Kills'
         lore:
-          - '&7You have unlocked this milestone!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$5,100 Cash'
-          - ' &8» &b2x Potion of Strength II'
-          - ''
-          - '&eClick to claim rewards!'
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$6,670 Cash'
+        - ' &8» &f15x Iron Ingots'
+        - ' &8» &213x Emeralds'
+        - ' &8» &e5x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ''
+        - '&eClick to claim rewards!'
       pending:
         name: '&e&l60 Kills'
         lore:
-          - '&7You have reached this milestone!'
-          - '&cClaim the previous milestone first.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$5,100 Cash'
-          - ' &8» &b2x Potion of Strength II'
-          - ''
-          - '&e⚠ Reward pending.'
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$6,670 Cash'
+        - ' &8» &f15x Iron Ingots'
+        - ' &8» &213x Emeralds'
+        - ' &8» &e5x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ''
+        - '&e⚠ Reward pending.'
       claimed:
         name: '&a&l60 Kills'
         lore:
-          - '&7You have completed this milestone.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$5,100 Cash'
-          - ' &8» &b2x Potion of Strength II'
-          - ''
-          - '&a✔ Rewards claimed!'
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$6,670 Cash'
+        - ' &8» &f15x Iron Ingots'
+        - ' &8» &213x Emeralds'
+        - ' &8» &e5x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ''
+        - '&a✔ Rewards claimed!'
     rewards:
       commands:
-        - eco give <player> 5100
+      - eco give <player> 6670
       items:
-        - material: POTION
-          amount: 2
-          data: 8261
+      - material: IRON_INGOT
+        amount: 15
+      - material: EMERALD
+        amount: 13
+      - material: GOLDEN_APPLE
+        amount: 5
+      - material: ENDER_PEARL
+        amount: 9
   13:
     slot: 4
     page: 1
@@ -699,58 +929,68 @@ milestones:
       locked:
         name: '&c&l65 Kills'
         lore:
-          - '&7You need 65 kills to unlock this!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$5,500 Cash'
-          - ' &8» &6&lDuelist''s Chestplate'
-          - ''
-          - '&c✖ Not unlocked yet.'
+        - '&7You need 65 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$7,220 Cash'
+        - ' &8» &b5x Diamond Blocks'
+        - ' &8» &611x Gold Ingots'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &d3x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
       available:
         name: '&a&l65 Kills'
         lore:
-          - '&7You have unlocked this milestone!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$5,500 Cash'
-          - ' &8» &6&lDuelist''s Chestplate'
-          - ''
-          - '&eClick to claim rewards!'
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$7,220 Cash'
+        - ' &8» &b5x Diamond Blocks'
+        - ' &8» &611x Gold Ingots'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &d3x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
       pending:
         name: '&e&l65 Kills'
         lore:
-          - '&7You have reached this milestone!'
-          - '&cClaim the previous milestone first.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$5,500 Cash'
-          - ' &8» &6&lDuelist''s Chestplate'
-          - ''
-          - '&e⚠ Reward pending.'
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$7,220 Cash'
+        - ' &8» &b5x Diamond Blocks'
+        - ' &8» &611x Gold Ingots'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &d3x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
       claimed:
         name: '&a&l65 Kills'
         lore:
-          - '&7You have completed this milestone.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$5,500 Cash'
-          - ' &8» &6&lDuelist''s Chestplate'
-          - ''
-          - '&a✔ Rewards claimed!'
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$7,220 Cash'
+        - ' &8» &b5x Diamond Blocks'
+        - ' &8» &611x Gold Ingots'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &d3x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
     rewards:
       commands:
-        - eco give <player> 5500
+      - eco give <player> 7220
       items:
-        - material: DIAMOND_CHESTPLATE
-          amount: 1
-          name: '&b&lDuelist''s Chestplate'
-          lore:
-            - '&r'
-            - '&7Withstands even the'
-            - '&7toughest battles.'
-          enchantments:
-            PROTECTION_ENVIRONMENTAL: 4
-            DURABILITY: 5
+      - material: DIAMOND_BLOCK
+        amount: 5
+      - material: GOLD_INGOT
+        amount: 11
+      - material: GOLDEN_APPLE
+        amount: 3
+      - material: EXP_BOTTLE
+        amount: 3
   14:
     slot: 13
     page: 1
@@ -759,56 +999,80 @@ milestones:
       locked:
         name: '&c&l70 Kills'
         lore:
-          - '&7You need 70 kills to unlock this!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$5,800 Cash'
-          - ' &8» &b12x Golden Apples'
-          - ' &8» &b32x Steak'
-          - ''
-          - '&c✖ Not unlocked yet.'
+        - '&7You need 70 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$7,780 Cash'
+        - ' &8» &b1x &b&lDuelist Boots'
+        - ' &8» &25x Emerald Blocks'
+        - ' &8» &f5x Iron Blocks'
+        - ' &8» &d1x Splash Potion of Strength'
+        - ''
+        - '&c✖ Not unlocked yet.'
       available:
         name: '&a&l70 Kills'
         lore:
-          - '&7You have unlocked this milestone!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$5,800 Cash'
-          - ' &8» &b12x Golden Apples'
-          - ' &8» &b32x Steak'
-          - ''
-          - '&eClick to claim rewards!'
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$7,780 Cash'
+        - ' &8» &b1x &b&lDuelist Boots'
+        - ' &8» &25x Emerald Blocks'
+        - ' &8» &f5x Iron Blocks'
+        - ' &8» &d1x Splash Potion of Strength'
+        - ''
+        - '&eClick to claim rewards!'
       pending:
         name: '&e&l70 Kills'
         lore:
-          - '&7You have reached this milestone!'
-          - '&cClaim the previous milestone first.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$5,800 Cash'
-          - ' &8» &b12x Golden Apples'
-          - ' &8» &b32x Steak'
-          - ''
-          - '&e⚠ Reward pending.'
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$7,780 Cash'
+        - ' &8» &b1x &b&lDuelist Boots'
+        - ' &8» &25x Emerald Blocks'
+        - ' &8» &f5x Iron Blocks'
+        - ' &8» &d1x Splash Potion of Strength'
+        - ''
+        - '&e⚠ Reward pending.'
       claimed:
         name: '&a&l70 Kills'
         lore:
-          - '&7You have completed this milestone.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$5,800 Cash'
-          - ' &8» &b12x Golden Apples'
-          - ' &8» &b32x Steak'
-          - ''
-          - '&a✔ Rewards claimed!'
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$7,780 Cash'
+        - ' &8» &b1x &b&lDuelist Boots'
+        - ' &8» &25x Emerald Blocks'
+        - ' &8» &f5x Iron Blocks'
+        - ' &8» &d1x Splash Potion of Strength'
+        - ''
+        - '&a✔ Rewards claimed!'
     rewards:
       commands:
-        - eco give <player> 5800
+      - eco give <player> 7780
       items:
-        - material: GOLDEN_APPLE
-          amount: 12
-        - material: COOKED_BEEF
-          amount: 32
+      - material: DIAMOND_BOOTS
+        amount: 1
+        name: '&b&lDuelist Boots'
+        lore:
+        - '&r'
+        - '&7Lightweight diamond'
+        - '&7protection.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 7
+          DURABILITY: 7
+          PROTECTION_FALL: 6
+      - material: EMERALD_BLOCK
+        amount: 5
+      - material: IRON_BLOCK
+        amount: 5
+      - material: POTION
+        data: 16425
+        amount: 1
   15:
     slot: 22
     page: 1
@@ -817,61 +1081,69 @@ milestones:
       locked:
         name: '&c&l75 Kills'
         lore:
-          - '&7You need 75 kills to unlock this!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$6,200 Cash'
-          - ' &8» &6&lSolar Sword'
-          - ''
-          - '&c✖ Not unlocked yet.'
+        - '&7You need 75 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$8,340 Cash'
+        - ' &8» &67x Gold Blocks'
+        - ' &8» &b11x Diamonds'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
       available:
         name: '&a&l75 Kills'
         lore:
-          - '&7You have unlocked this milestone!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$6,200 Cash'
-          - ' &8» &6&lSolar Sword'
-          - ''
-          - '&eClick to claim rewards!'
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$8,340 Cash'
+        - ' &8» &67x Gold Blocks'
+        - ' &8» &b11x Diamonds'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ''
+        - '&eClick to claim rewards!'
       pending:
         name: '&e&l75 Kills'
         lore:
-          - '&7You have reached this milestone!'
-          - '&cClaim the previous milestone first.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$6,200 Cash'
-          - ' &8» &6&lSolar Sword'
-          - ''
-          - '&e⚠ Reward pending.'
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$8,340 Cash'
+        - ' &8» &67x Gold Blocks'
+        - ' &8» &b11x Diamonds'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ''
+        - '&e⚠ Reward pending.'
       claimed:
         name: '&a&l75 Kills'
         lore:
-          - '&7You have completed this milestone.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$6,200 Cash'
-          - ' &8» &6&lSolar Sword'
-          - ''
-          - '&a✔ Rewards claimed!'
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$8,340 Cash'
+        - ' &8» &67x Gold Blocks'
+        - ' &8» &b11x Diamonds'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
     rewards:
       commands:
-        - eco give <player> 6200
+      - eco give <player> 8340
       items:
-        - material: DIAMOND_SWORD
-          amount: 1
-          name: '&e&lSolar Sword'
-          lore:
-            - '&r'
-            - '&7A blade that shines'
-            - '&7with every victory.'
-            - '&r'
-            - '&8Claimed by: &e<player>'
-          enchantments:
-            DAMAGE_ALL: 5
-            FIRE_ASPECT: 2
-            DURABILITY: 5
+      - material: GOLD_BLOCK
+        amount: 7
+      - material: DIAMOND
+        amount: 11
+      - material: GOLDEN_APPLE
+        amount: 3
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 2
   16:
     slot: 31
     page: 1
@@ -880,51 +1152,74 @@ milestones:
       locked:
         name: '&c&l80 Kills'
         lore:
-          - '&7You need 80 kills to unlock this!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$6,600 Cash'
-          - ' &8» &b2x Potion of Fire Resistance (Extended)'
-          - ''
-          - '&c✖ Not unlocked yet.'
+        - '&7You need 80 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$8,910 Cash'
+        - ' &8» &f5x Iron Blocks'
+        - ' &8» &212x Emeralds'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &98x Ender Pearls'
+        - ' &8» &d4x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
       available:
         name: '&a&l80 Kills'
         lore:
-          - '&7You have unlocked this milestone!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$6,600 Cash'
-          - ' &8» &b2x Potion of Fire Resistance (Extended)'
-          - ''
-          - '&eClick to claim rewards!'
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$8,910 Cash'
+        - ' &8» &f5x Iron Blocks'
+        - ' &8» &212x Emeralds'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &98x Ender Pearls'
+        - ' &8» &d4x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
       pending:
         name: '&e&l80 Kills'
         lore:
-          - '&7You have reached this milestone!'
-          - '&cClaim the previous milestone first.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$6,600 Cash'
-          - ' &8» &b2x Potion of Fire Resistance (Extended)'
-          - ''
-          - '&e⚠ Reward pending.'
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$8,910 Cash'
+        - ' &8» &f5x Iron Blocks'
+        - ' &8» &212x Emeralds'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &98x Ender Pearls'
+        - ' &8» &d4x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
       claimed:
         name: '&a&l80 Kills'
         lore:
-          - '&7You have completed this milestone.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$6,600 Cash'
-          - ' &8» &b2x Potion of Fire Resistance (Extended)'
-          - ''
-          - '&a✔ Rewards claimed!'
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$8,910 Cash'
+        - ' &8» &f5x Iron Blocks'
+        - ' &8» &212x Emeralds'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &98x Ender Pearls'
+        - ' &8» &d4x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
     rewards:
       commands:
-        - eco give <player> 6600
+      - eco give <player> 8910
       items:
-        - material: POTION
-          amount: 2
-          data: 8236
+      - material: IRON_BLOCK
+        amount: 5
+      - material: EMERALD
+        amount: 12
+      - material: GOLDEN_APPLE
+        amount: 3
+      - material: ENDER_PEARL
+        amount: 8
+      - material: EXP_BOTTLE
+        amount: 4
   17:
     slot: 40
     page: 1
@@ -933,58 +1228,72 @@ milestones:
       locked:
         name: '&c&l85 Kills'
         lore:
-          - '&7You need 85 kills to unlock this!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$6,900 Cash'
-          - ' &8» &6&lDuelist''s Leggings'
-          - ''
-          - '&c✖ Not unlocked yet.'
+        - '&7You need 85 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$9,490 Cash'
+        - ' &8» &b1x &b&lDuelist Chestplate'
+        - ' &8» &b5x Diamond Blocks'
+        - ' &8» &65x Gold Blocks'
+        - ''
+        - '&c✖ Not unlocked yet.'
       available:
         name: '&a&l85 Kills'
         lore:
-          - '&7You have unlocked this milestone!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$6,900 Cash'
-          - ' &8» &6&lDuelist''s Leggings'
-          - ''
-          - '&eClick to claim rewards!'
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$9,490 Cash'
+        - ' &8» &b1x &b&lDuelist Chestplate'
+        - ' &8» &b5x Diamond Blocks'
+        - ' &8» &65x Gold Blocks'
+        - ''
+        - '&eClick to claim rewards!'
       pending:
         name: '&e&l85 Kills'
         lore:
-          - '&7You have reached this milestone!'
-          - '&cClaim the previous milestone first.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$6,900 Cash'
-          - ' &8» &6&lDuelist''s Leggings'
-          - ''
-          - '&e⚠ Reward pending.'
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$9,490 Cash'
+        - ' &8» &b1x &b&lDuelist Chestplate'
+        - ' &8» &b5x Diamond Blocks'
+        - ' &8» &65x Gold Blocks'
+        - ''
+        - '&e⚠ Reward pending.'
       claimed:
         name: '&a&l85 Kills'
         lore:
-          - '&7You have completed this milestone.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$6,900 Cash'
-          - ' &8» &6&lDuelist''s Leggings'
-          - ''
-          - '&a✔ Rewards claimed!'
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$9,490 Cash'
+        - ' &8» &b1x &b&lDuelist Chestplate'
+        - ' &8» &b5x Diamond Blocks'
+        - ' &8» &65x Gold Blocks'
+        - ''
+        - '&a✔ Rewards claimed!'
     rewards:
       commands:
-        - eco give <player> 6900
+      - eco give <player> 9490
       items:
-        - material: DIAMOND_LEGGINGS
-          amount: 1
-          name: '&b&lDuelist''s Leggings'
-          lore:
-            - '&r'
-            - '&7Reinforced protection'
-            - '&7for long battles.'
-          enchantments:
-            PROTECTION_ENVIRONMENTAL: 4
-            DURABILITY: 5
+      - material: DIAMOND_CHESTPLATE
+        amount: 1
+        name: '&b&lDuelist Chestplate'
+        lore:
+        - '&r'
+        - '&7Lightweight protection'
+        - '&7for the arena.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 7
+          DURABILITY: 7
+      - material: DIAMOND_BLOCK
+        amount: 5
+      - material: GOLD_BLOCK
+        amount: 5
   18:
     slot: 41
     page: 1
@@ -993,50 +1302,62 @@ milestones:
       locked:
         name: '&c&l90 Kills'
         lore:
-          - '&7You need 90 kills to unlock this!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$7,300 Cash'
-          - ' &8» &b16x Golden Apples'
-          - ''
-          - '&c✖ Not unlocked yet.'
+        - '&7You need 90 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$10,060 Cash'
+        - ' &8» &26x Emerald Blocks'
+        - ' &8» &f12x Iron Ingots'
+        - ' &8» &e5x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
       available:
         name: '&a&l90 Kills'
         lore:
-          - '&7You have unlocked this milestone!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$7,300 Cash'
-          - ' &8» &b16x Golden Apples'
-          - ''
-          - '&eClick to claim rewards!'
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$10,060 Cash'
+        - ' &8» &26x Emerald Blocks'
+        - ' &8» &f12x Iron Ingots'
+        - ' &8» &e5x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
       pending:
         name: '&e&l90 Kills'
         lore:
-          - '&7You have reached this milestone!'
-          - '&cClaim the previous milestone first.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$7,300 Cash'
-          - ' &8» &b16x Golden Apples'
-          - ''
-          - '&e⚠ Reward pending.'
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$10,060 Cash'
+        - ' &8» &26x Emerald Blocks'
+        - ' &8» &f12x Iron Ingots'
+        - ' &8» &e5x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
       claimed:
         name: '&a&l90 Kills'
         lore:
-          - '&7You have completed this milestone.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$7,300 Cash'
-          - ' &8» &b16x Golden Apples'
-          - ''
-          - '&a✔ Rewards claimed!'
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$10,060 Cash'
+        - ' &8» &26x Emerald Blocks'
+        - ' &8» &f12x Iron Ingots'
+        - ' &8» &e5x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
     rewards:
       commands:
-        - eco give <player> 7300
+      - eco give <player> 10060
       items:
-        - material: GOLDEN_APPLE
-          amount: 16
+      - material: EMERALD_BLOCK
+        amount: 6
+      - material: IRON_INGOT
+        amount: 12
+      - material: GOLDEN_APPLE
+        amount: 5
   19:
     slot: 42
     page: 1
@@ -1045,59 +1366,68 @@ milestones:
       locked:
         name: '&c&l95 Kills'
         lore:
-          - '&7You need 95 kills to unlock this!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$7,600 Cash'
-          - ' &8» &6&lDuelist''s Boots'
-          - ''
-          - '&c✖ Not unlocked yet.'
+        - '&7You need 95 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$10,650 Cash'
+        - ' &8» &66x Gold Blocks'
+        - ' &8» &b13x Diamonds'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &d4x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
       available:
         name: '&a&l95 Kills'
         lore:
-          - '&7You have unlocked this milestone!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$7,600 Cash'
-          - ' &8» &6&lDuelist''s Boots'
-          - ''
-          - '&eClick to claim rewards!'
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$10,650 Cash'
+        - ' &8» &66x Gold Blocks'
+        - ' &8» &b13x Diamonds'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &d4x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
       pending:
         name: '&e&l95 Kills'
         lore:
-          - '&7You have reached this milestone!'
-          - '&cClaim the previous milestone first.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$7,600 Cash'
-          - ' &8» &6&lDuelist''s Boots'
-          - ''
-          - '&e⚠ Reward pending.'
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$10,650 Cash'
+        - ' &8» &66x Gold Blocks'
+        - ' &8» &b13x Diamonds'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &d4x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
       claimed:
         name: '&a&l95 Kills'
         lore:
-          - '&7You have completed this milestone.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$7,600 Cash'
-          - ' &8» &6&lDuelist''s Boots'
-          - ''
-          - '&a✔ Rewards claimed!'
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$10,650 Cash'
+        - ' &8» &66x Gold Blocks'
+        - ' &8» &b13x Diamonds'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &d4x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
     rewards:
       commands:
-        - eco give <player> 7600
+      - eco give <player> 10650
       items:
-        - material: DIAMOND_BOOTS
-          amount: 1
-          name: '&b&lDuelist''s Boots'
-          lore:
-            - '&r'
-            - '&7Lightweight protection'
-            - '&7for veteran fighters.'
-          enchantments:
-            PROTECTION_ENVIRONMENTAL: 4
-            PROTECTION_FALL: 4
-            DURABILITY: 4
+      - material: GOLD_BLOCK
+        amount: 6
+      - material: DIAMOND
+        amount: 13
+      - material: GOLDEN_APPLE
+        amount: 3
+      - material: EXP_BOTTLE
+        amount: 4
   20:
     slot: 33
     page: 1
@@ -1106,57 +1436,92 @@ milestones:
       locked:
         name: '&c&l100 Kills'
         lore:
-          - '&7You need 100 kills to unlock this!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$9,500 Cash'
-          - ' &8» &5 2x Enchanted Golden Apples'
-          - ' &8» &b16x Ender Pearls'
-          - ''
-          - '&c✖ Not unlocked yet.'
+        - '&7You need 100 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$11,230 Cash'
+        - ' &8» &b1x &b&lDuelist Leggings'
+        - ' &8» &f6x Iron Blocks'
+        - ' &8» &25x Emerald Blocks'
+        - ' &8» &62x Notch Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d2x Splash Potion of Strength'
+        - ''
+        - '&c✖ Not unlocked yet.'
       available:
         name: '&a&l100 Kills'
         lore:
-          - '&7You have unlocked this milestone!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$9,500 Cash'
-          - ' &8» &5 2x Enchanted Golden Apples'
-          - ' &8» &b16x Ender Pearls'
-          - ''
-          - '&eClick to claim rewards!'
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$11,230 Cash'
+        - ' &8» &b1x &b&lDuelist Leggings'
+        - ' &8» &f6x Iron Blocks'
+        - ' &8» &25x Emerald Blocks'
+        - ' &8» &62x Notch Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d2x Splash Potion of Strength'
+        - ''
+        - '&eClick to claim rewards!'
       pending:
         name: '&e&l100 Kills'
         lore:
-          - '&7You have reached this milestone!'
-          - '&cClaim the previous milestone first.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$9,500 Cash'
-          - ' &8» &5 2x Enchanted Golden Apples'
-          - ' &8» &b16x Ender Pearls'
-          - ''
-          - '&e⚠ Reward pending.'
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$11,230 Cash'
+        - ' &8» &b1x &b&lDuelist Leggings'
+        - ' &8» &f6x Iron Blocks'
+        - ' &8» &25x Emerald Blocks'
+        - ' &8» &62x Notch Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d2x Splash Potion of Strength'
+        - ''
+        - '&e⚠ Reward pending.'
       claimed:
         name: '&a&l100 Kills'
         lore:
-          - '&7You have completed this milestone.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$9,500 Cash'
-          - ' &8» &5 2x Enchanted Golden Apples'
-          - ' &8» &b16x Ender Pearls'
-          - ''
-          - '&a✔ Rewards claimed!'
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$11,230 Cash'
+        - ' &8» &b1x &b&lDuelist Leggings'
+        - ' &8» &f6x Iron Blocks'
+        - ' &8» &25x Emerald Blocks'
+        - ' &8» &62x Notch Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d2x Splash Potion of Strength'
+        - ''
+        - '&a✔ Rewards claimed!'
     rewards:
       commands:
-        - eco give <player> 9500
+      - eco give <player> 11230
       items:
-        - material: GOLDEN_APPLE
-          amount: 2
-          data: 1
-        - material: ENDER_PEARL
-          amount: 16
+      - material: DIAMOND_LEGGINGS
+        amount: 1
+        name: '&b&lDuelist Leggings'
+        lore:
+        - '&r'
+        - '&7Reinforced protection'
+        - '&7for long battles.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 7
+          DURABILITY: 7
+      - material: IRON_BLOCK
+        amount: 6
+      - material: EMERALD_BLOCK
+        amount: 5
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 2
+      - material: ENDER_PEARL
+        amount: 9
+      - material: POTION
+        data: 16425
+        amount: 2
   21:
     slot: 24
     page: 1
@@ -1165,61 +1530,69 @@ milestones:
       locked:
         name: '&c&l105 Kills'
         lore:
-          - '&7You need 105 kills to unlock this!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$8,400 Cash'
-          - ' &8» &6&lConqueror''s Sword'
-          - ''
-          - '&c✖ Not unlocked yet.'
+        - '&7You need 105 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$11,820 Cash'
+        - ' &8» &b10x Diamond Blocks'
+        - ' &8» &613x Gold Ingots'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
       available:
         name: '&a&l105 Kills'
         lore:
-          - '&7You have unlocked this milestone!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$8,400 Cash'
-          - ' &8» &6&lConqueror''s Sword'
-          - ''
-          - '&eClick to claim rewards!'
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$11,820 Cash'
+        - ' &8» &b10x Diamond Blocks'
+        - ' &8» &613x Gold Ingots'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ''
+        - '&eClick to claim rewards!'
       pending:
         name: '&e&l105 Kills'
         lore:
-          - '&7You have reached this milestone!'
-          - '&cClaim the previous milestone first.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$8,400 Cash'
-          - ' &8» &6&lConqueror''s Sword'
-          - ''
-          - '&e⚠ Reward pending.'
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$11,820 Cash'
+        - ' &8» &b10x Diamond Blocks'
+        - ' &8» &613x Gold Ingots'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ''
+        - '&e⚠ Reward pending.'
       claimed:
         name: '&a&l105 Kills'
         lore:
-          - '&7You have completed this milestone.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$8,400 Cash'
-          - ' &8» &6&lConqueror''s Sword'
-          - ''
-          - '&a✔ Rewards claimed!'
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$11,820 Cash'
+        - ' &8» &b10x Diamond Blocks'
+        - ' &8» &613x Gold Ingots'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
     rewards:
       commands:
-        - eco give <player> 8400
+      - eco give <player> 11820
       items:
-        - material: DIAMOND_SWORD
-          amount: 1
-          name: '&6&lConqueror''s Sword'
-          lore:
-            - '&r'
-            - '&7A powerful blade forged'
-            - '&7for relentless fighters.'
-            - '&r'
-            - '&8Claimed by: &e<player>'
-          enchantments:
-            DAMAGE_ALL: 6
-            FIRE_ASPECT: 2
-            DURABILITY: 6
+      - material: DIAMOND_BLOCK
+        amount: 10
+      - material: GOLD_INGOT
+        amount: 13
+      - material: GOLDEN_APPLE
+        amount: 3
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 2
   22:
     slot: 15
     page: 1
@@ -1228,57 +1601,68 @@ milestones:
       locked:
         name: '&c&l110 Kills'
         lore:
-          - '&7You need 110 kills to unlock this!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$8,700 Cash'
-          - ' &8» &b2x Potion of Regeneration II'
-          - ' &8» &b32x Golden Carrots'
-          - ''
-          - '&c✖ Not unlocked yet.'
+        - '&7You need 110 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$12,420 Cash'
+        - ' &8» &26x Emerald Blocks'
+        - ' &8» &f14x Iron Ingots'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &d5x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
       available:
         name: '&a&l110 Kills'
         lore:
-          - '&7You have unlocked this milestone!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$8,700 Cash'
-          - ' &8» &b2x Potion of Regeneration II'
-          - ' &8» &b32x Golden Carrots'
-          - ''
-          - '&eClick to claim rewards!'
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$12,420 Cash'
+        - ' &8» &26x Emerald Blocks'
+        - ' &8» &f14x Iron Ingots'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &d5x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
       pending:
         name: '&e&l110 Kills'
         lore:
-          - '&7You have reached this milestone!'
-          - '&cClaim the previous milestone first.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$8,700 Cash'
-          - ' &8» &b2x Potion of Regeneration II'
-          - ' &8» &b32x Golden Carrots'
-          - ''
-          - '&e⚠ Reward pending.'
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$12,420 Cash'
+        - ' &8» &26x Emerald Blocks'
+        - ' &8» &f14x Iron Ingots'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &d5x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
       claimed:
         name: '&a&l110 Kills'
         lore:
-          - '&7You have completed this milestone.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$8,700 Cash'
-          - ' &8» &b2x Potion of Regeneration II'
-          - ' &8» &b32x Golden Carrots'
-          - ''
-          - '&a✔ Rewards claimed!'
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$12,420 Cash'
+        - ' &8» &26x Emerald Blocks'
+        - ' &8» &f14x Iron Ingots'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &d5x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
     rewards:
       commands:
-        - eco give <player> 8700
+      - eco give <player> 12420
       items:
-        - material: POTION
-          amount: 2
-          data: 8266
-        - material: GOLDEN_CARROT
-          amount: 32
+      - material: EMERALD_BLOCK
+        amount: 6
+      - material: IRON_INGOT
+        amount: 14
+      - material: GOLDEN_APPLE
+        amount: 3
+      - material: EXP_BOTTLE
+        amount: 5
   23:
     slot: 6
     page: 1
@@ -1287,58 +1671,56 @@ milestones:
       locked:
         name: '&c&l115 Kills'
         lore:
-          - '&7You need 115 kills to unlock this!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$9,100 Cash'
-          - ' &8» &6&lWarden''s Chestplate'
-          - ''
-          - '&c✖ Not unlocked yet.'
+        - '&7You need 115 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$13,010 Cash'
+        - ' &8» &67x Gold Blocks'
+        - ' &8» &b5x Diamond Blocks'
+        - ''
+        - '&c✖ Not unlocked yet.'
       available:
         name: '&a&l115 Kills'
         lore:
-          - '&7You have unlocked this milestone!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$9,100 Cash'
-          - ' &8» &6&lWarden''s Chestplate'
-          - ''
-          - '&eClick to claim rewards!'
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$13,010 Cash'
+        - ' &8» &67x Gold Blocks'
+        - ' &8» &b5x Diamond Blocks'
+        - ''
+        - '&eClick to claim rewards!'
       pending:
         name: '&e&l115 Kills'
         lore:
-          - '&7You have reached this milestone!'
-          - '&cClaim the previous milestone first.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$9,100 Cash'
-          - ' &8» &6&lWarden''s Chestplate'
-          - ''
-          - '&e⚠ Reward pending.'
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$13,010 Cash'
+        - ' &8» &67x Gold Blocks'
+        - ' &8» &b5x Diamond Blocks'
+        - ''
+        - '&e⚠ Reward pending.'
       claimed:
         name: '&a&l115 Kills'
         lore:
-          - '&7You have completed this milestone.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$9,100 Cash'
-          - ' &8» &6&lWarden''s Chestplate'
-          - ''
-          - '&a✔ Rewards claimed!'
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$13,010 Cash'
+        - ' &8» &67x Gold Blocks'
+        - ' &8» &b5x Diamond Blocks'
+        - ''
+        - '&a✔ Rewards claimed!'
     rewards:
       commands:
-        - eco give <player> 9100
+      - eco give <player> 13010
       items:
-        - material: DIAMOND_CHESTPLATE
-          amount: 1
-          name: '&6&lWarden''s Chestplate'
-          lore:
-            - '&r'
-            - '&7Armor forged for'
-            - '&7the front line.'
-          enchantments:
-            PROTECTION_ENVIRONMENTAL: 5
-            DURABILITY: 6
+      - material: GOLD_BLOCK
+        amount: 7
+      - material: DIAMOND_BLOCK
+        amount: 5
   24:
     slot: 7
     page: 1
@@ -1347,56 +1729,68 @@ milestones:
       locked:
         name: '&c&l120 Kills'
         lore:
-          - '&7You need 120 kills to unlock this!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$9,400 Cash'
-          - ' &8» &e16x Diamonds'
-          - ' &8» &e8x Emeralds'
-          - ''
-          - '&c✖ Not unlocked yet.'
+        - '&7You need 120 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$13,610 Cash'
+        - ' &8» &f7x Iron Blocks'
+        - ' &8» &214x Emeralds'
+        - ' &8» &e6x Golden Apples'
+        - ' &8» &98x Ender Pearls'
+        - ''
+        - '&c✖ Not unlocked yet.'
       available:
         name: '&a&l120 Kills'
         lore:
-          - '&7You have unlocked this milestone!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$9,400 Cash'
-          - ' &8» &e16x Diamonds'
-          - ' &8» &e8x Emeralds'
-          - ''
-          - '&eClick to claim rewards!'
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$13,610 Cash'
+        - ' &8» &f7x Iron Blocks'
+        - ' &8» &214x Emeralds'
+        - ' &8» &e6x Golden Apples'
+        - ' &8» &98x Ender Pearls'
+        - ''
+        - '&eClick to claim rewards!'
       pending:
         name: '&e&l120 Kills'
         lore:
-          - '&7You have reached this milestone!'
-          - '&cClaim the previous milestone first.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$9,400 Cash'
-          - ' &8» &e16x Diamonds'
-          - ' &8» &e8x Emeralds'
-          - ''
-          - '&e⚠ Reward pending.'
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$13,610 Cash'
+        - ' &8» &f7x Iron Blocks'
+        - ' &8» &214x Emeralds'
+        - ' &8» &e6x Golden Apples'
+        - ' &8» &98x Ender Pearls'
+        - ''
+        - '&e⚠ Reward pending.'
       claimed:
         name: '&a&l120 Kills'
         lore:
-          - '&7You have completed this milestone.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$9,400 Cash'
-          - ' &8» &e16x Diamonds'
-          - ' &8» &e8x Emeralds'
-          - ''
-          - '&a✔ Rewards claimed!'
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$13,610 Cash'
+        - ' &8» &f7x Iron Blocks'
+        - ' &8» &214x Emeralds'
+        - ' &8» &e6x Golden Apples'
+        - ' &8» &98x Ender Pearls'
+        - ''
+        - '&a✔ Rewards claimed!'
     rewards:
       commands:
-        - eco give <player> 9400
+      - eco give <player> 13610
       items:
-        - material: DIAMOND
-          amount: 16
-        - material: EMERALD
-          amount: 8
+      - material: IRON_BLOCK
+        amount: 7
+      - material: EMERALD
+        amount: 14
+      - material: GOLDEN_APPLE
+        amount: 6
+      - material: ENDER_PEARL
+        amount: 8
   25:
     slot: 8
     page: 1
@@ -1405,67 +1799,91 @@ milestones:
       locked:
         name: '&c&l125 Kills'
         lore:
-          - '&7You need 125 kills to unlock this!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$9,800 Cash'
-          - ' &8» &6&lMarksman Bow'
-          - ' &8» &b64x Arrows'
-          - ''
-          - '&c✖ Not unlocked yet.'
+        - '&7You need 125 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$14,220 Cash'
+        - ' &8» &e1x &e&lChampion Helmet'
+        - ' &8» &b6x Diamond Blocks'
+        - ' &8» &615x Gold Ingots'
+        - ' &8» &e5x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d5x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
       available:
         name: '&a&l125 Kills'
         lore:
-          - '&7You have unlocked this milestone!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$9,800 Cash'
-          - ' &8» &6&lMarksman Bow'
-          - ' &8» &b64x Arrows'
-          - ''
-          - '&eClick to claim rewards!'
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$14,220 Cash'
+        - ' &8» &e1x &e&lChampion Helmet'
+        - ' &8» &b6x Diamond Blocks'
+        - ' &8» &615x Gold Ingots'
+        - ' &8» &e5x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d5x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
       pending:
         name: '&e&l125 Kills'
         lore:
-          - '&7You have reached this milestone!'
-          - '&cClaim the previous milestone first.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$9,800 Cash'
-          - ' &8» &6&lMarksman Bow'
-          - ' &8» &b64x Arrows'
-          - ''
-          - '&e⚠ Reward pending.'
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$14,220 Cash'
+        - ' &8» &e1x &e&lChampion Helmet'
+        - ' &8» &b6x Diamond Blocks'
+        - ' &8» &615x Gold Ingots'
+        - ' &8» &e5x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d5x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
       claimed:
         name: '&a&l125 Kills'
         lore:
-          - '&7You have completed this milestone.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$9,800 Cash'
-          - ' &8» &6&lMarksman Bow'
-          - ' &8» &b64x Arrows'
-          - ''
-          - '&a✔ Rewards claimed!'
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$14,220 Cash'
+        - ' &8» &e1x &e&lChampion Helmet'
+        - ' &8» &b6x Diamond Blocks'
+        - ' &8» &615x Gold Ingots'
+        - ' &8» &e5x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d5x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
     rewards:
       commands:
-        - eco give <player> 9800
+      - eco give <player> 14220
       items:
-        - material: BOW
-          amount: 1
-          name: '&e&lMarksman Bow'
-          lore:
-            - '&r'
-            - '&7A finely balanced bow'
-            - '&7for precise strikes.'
-            - '&r'
-            - '&8Claimed by: &e<player>'
-          enchantments:
-            ARROW_DAMAGE: 5
-            ARROW_KNOCKBACK: 2
-            DURABILITY: 5
-        - material: ARROW
-          amount: 64
+      - material: DIAMOND_HELMET
+        amount: 1
+        name: '&e&lChampion Helmet'
+        lore:
+        - '&r'
+        - '&7A reinforced helm for'
+        - '&7seasoned combatants.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 9
+          DURABILITY: 9
+      - material: DIAMOND_BLOCK
+        amount: 6
+      - material: GOLD_INGOT
+        amount: 15
+      - material: GOLDEN_APPLE
+        amount: 5
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 3
+      - material: EXP_BOTTLE
+        amount: 5
   26:
     slot: 17
     page: 1
@@ -1474,58 +1892,63 @@ milestones:
       locked:
         name: '&c&l130 Kills'
         lore:
-          - '&7You need 130 kills to unlock this!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$10,200 Cash'
-          - ' &8» &b2x Potion of Swiftness II'
-          - ' &8» &b2x Potion of Strength II'
-          - ''
-          - '&c✖ Not unlocked yet.'
+        - '&7You need 130 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$14,820 Cash'
+        - ' &8» &29x Emerald Blocks'
+        - ' &8» &f6x Iron Blocks'
+        - ' &8» &d2x Potion of Swiftness II'
+        - ''
+        - '&c✖ Not unlocked yet.'
       available:
         name: '&a&l130 Kills'
         lore:
-          - '&7You have unlocked this milestone!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$10,200 Cash'
-          - ' &8» &b2x Potion of Swiftness II'
-          - ' &8» &b2x Potion of Strength II'
-          - ''
-          - '&eClick to claim rewards!'
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$14,820 Cash'
+        - ' &8» &29x Emerald Blocks'
+        - ' &8» &f6x Iron Blocks'
+        - ' &8» &d2x Potion of Swiftness II'
+        - ''
+        - '&eClick to claim rewards!'
       pending:
         name: '&e&l130 Kills'
         lore:
-          - '&7You have reached this milestone!'
-          - '&cClaim the previous milestone first.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$10,200 Cash'
-          - ' &8» &b2x Potion of Swiftness II'
-          - ' &8» &b2x Potion of Strength II'
-          - ''
-          - '&e⚠ Reward pending.'
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$14,820 Cash'
+        - ' &8» &29x Emerald Blocks'
+        - ' &8» &f6x Iron Blocks'
+        - ' &8» &d2x Potion of Swiftness II'
+        - ''
+        - '&e⚠ Reward pending.'
       claimed:
         name: '&a&l130 Kills'
         lore:
-          - '&7You have completed this milestone.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$10,200 Cash'
-          - ' &8» &b2x Potion of Swiftness II'
-          - ' &8» &b2x Potion of Strength II'
-          - ''
-          - '&a✔ Rewards claimed!'
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$14,820 Cash'
+        - ' &8» &29x Emerald Blocks'
+        - ' &8» &f6x Iron Blocks'
+        - ' &8» &d2x Potion of Swiftness II'
+        - ''
+        - '&a✔ Rewards claimed!'
     rewards:
       commands:
-        - eco give <player> 10200
+      - eco give <player> 14820
       items:
-        - material: POTION
-          amount: 2
-          data: 8257
-        - material: POTION
-          amount: 2
-          data: 8261
+      - material: EMERALD_BLOCK
+        amount: 9
+      - material: IRON_BLOCK
+        amount: 6
+      - material: POTION
+        data: 8226
+        amount: 2
   27:
     slot: 26
     page: 1
@@ -1534,58 +1957,69 @@ milestones:
       locked:
         name: '&c&l135 Kills'
         lore:
-          - '&7You need 135 kills to unlock this!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$10,500 Cash'
-          - ' &8» &6&lWarden''s Helmet'
-          - ''
-          - '&c✖ Not unlocked yet.'
+        - '&7You need 135 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$15,430 Cash'
+        - ' &8» &613x Gold Blocks'
+        - ' &8» &b16x Diamonds'
+        - ' &8» &e5x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
       available:
         name: '&a&l135 Kills'
         lore:
-          - '&7You have unlocked this milestone!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$10,500 Cash'
-          - ' &8» &6&lWarden''s Helmet'
-          - ''
-          - '&eClick to claim rewards!'
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$15,430 Cash'
+        - ' &8» &613x Gold Blocks'
+        - ' &8» &b16x Diamonds'
+        - ' &8» &e5x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ''
+        - '&eClick to claim rewards!'
       pending:
         name: '&e&l135 Kills'
         lore:
-          - '&7You have reached this milestone!'
-          - '&cClaim the previous milestone first.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$10,500 Cash'
-          - ' &8» &6&lWarden''s Helmet'
-          - ''
-          - '&e⚠ Reward pending.'
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$15,430 Cash'
+        - ' &8» &613x Gold Blocks'
+        - ' &8» &b16x Diamonds'
+        - ' &8» &e5x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ''
+        - '&e⚠ Reward pending.'
       claimed:
         name: '&a&l135 Kills'
         lore:
-          - '&7You have completed this milestone.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$10,500 Cash'
-          - ' &8» &6&lWarden''s Helmet'
-          - ''
-          - '&a✔ Rewards claimed!'
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$15,430 Cash'
+        - ' &8» &613x Gold Blocks'
+        - ' &8» &b16x Diamonds'
+        - ' &8» &e5x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
     rewards:
       commands:
-        - eco give <player> 10500
+      - eco give <player> 15430
       items:
-        - material: DIAMOND_HELMET
-          amount: 1
-          name: '&6&lWarden''s Helmet'
-          lore:
-            - '&r'
-            - '&7A reinforced helm for'
-            - '&7seasoned combatants.'
-          enchantments:
-            PROTECTION_ENVIRONMENTAL: 5
-            DURABILITY: 6
+      - material: GOLD_BLOCK
+        amount: 13
+      - material: DIAMOND
+        amount: 16
+      - material: GOLDEN_APPLE
+        amount: 5
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 3
   28:
     slot: 35
     page: 1
@@ -1594,57 +2028,89 @@ milestones:
       locked:
         name: '&c&l140 Kills'
         lore:
-          - '&7You need 140 kills to unlock this!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$10,900 Cash'
-          - ' &8» &5 3x Enchanted Golden Apples'
-          - ' &8» &b16x Golden Apples'
-          - ''
-          - '&c✖ Not unlocked yet.'
+        - '&7You need 140 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$16,040 Cash'
+        - ' &8» &e1x &e&lChampion Rod'
+        - ' &8» &f6x Iron Blocks'
+        - ' &8» &216x Emeralds'
+        - ' &8» &e5x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d6x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
       available:
         name: '&a&l140 Kills'
         lore:
-          - '&7You have unlocked this milestone!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$10,900 Cash'
-          - ' &8» &5 3x Enchanted Golden Apples'
-          - ' &8» &b16x Golden Apples'
-          - ''
-          - '&eClick to claim rewards!'
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$16,040 Cash'
+        - ' &8» &e1x &e&lChampion Rod'
+        - ' &8» &f6x Iron Blocks'
+        - ' &8» &216x Emeralds'
+        - ' &8» &e5x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d6x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
       pending:
         name: '&e&l140 Kills'
         lore:
-          - '&7You have reached this milestone!'
-          - '&cClaim the previous milestone first.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$10,900 Cash'
-          - ' &8» &5 3x Enchanted Golden Apples'
-          - ' &8» &b16x Golden Apples'
-          - ''
-          - '&e⚠ Reward pending.'
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$16,040 Cash'
+        - ' &8» &e1x &e&lChampion Rod'
+        - ' &8» &f6x Iron Blocks'
+        - ' &8» &216x Emeralds'
+        - ' &8» &e5x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d6x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
       claimed:
         name: '&a&l140 Kills'
         lore:
-          - '&7You have completed this milestone.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$10,900 Cash'
-          - ' &8» &5 3x Enchanted Golden Apples'
-          - ' &8» &b16x Golden Apples'
-          - ''
-          - '&a✔ Rewards claimed!'
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$16,040 Cash'
+        - ' &8» &e1x &e&lChampion Rod'
+        - ' &8» &f6x Iron Blocks'
+        - ' &8» &216x Emeralds'
+        - ' &8» &e5x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d6x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
     rewards:
       commands:
-        - eco give <player> 10900
+      - eco give <player> 16040
       items:
-        - material: GOLDEN_APPLE
-          amount: 3
-          data: 1
-        - material: GOLDEN_APPLE
-          amount: 16
+      - material: FISHING_ROD
+        amount: 1
+        name: '&e&lChampion Rod'
+        lore:
+        - '&r'
+        - '&7Control the distance.'
+        - '&7Control the fight.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          DURABILITY: 9
+      - material: IRON_BLOCK
+        amount: 6
+      - material: EMERALD
+        amount: 16
+      - material: GOLDEN_APPLE
+        amount: 5
+      - material: ENDER_PEARL
+        amount: 9
+      - material: EXP_BOTTLE
+        amount: 6
   29:
     slot: 44
     page: 1
@@ -1653,57 +2119,56 @@ milestones:
       locked:
         name: '&c&l145 Kills'
         lore:
-          - '&7You need 145 kills to unlock this!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$11,300 Cash'
-          - ' &8» &6&lTactician''s Rod'
-          - ''
-          - '&c✖ Not unlocked yet.'
+        - '&7You need 145 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$16,660 Cash'
+        - ' &8» &b12x Diamond Blocks'
+        - ' &8» &66x Gold Blocks'
+        - ''
+        - '&c✖ Not unlocked yet.'
       available:
         name: '&a&l145 Kills'
         lore:
-          - '&7You have unlocked this milestone!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$11,300 Cash'
-          - ' &8» &6&lTactician''s Rod'
-          - ''
-          - '&eClick to claim rewards!'
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$16,660 Cash'
+        - ' &8» &b12x Diamond Blocks'
+        - ' &8» &66x Gold Blocks'
+        - ''
+        - '&eClick to claim rewards!'
       pending:
         name: '&e&l145 Kills'
         lore:
-          - '&7You have reached this milestone!'
-          - '&cClaim the previous milestone first.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$11,300 Cash'
-          - ' &8» &6&lTactician''s Rod'
-          - ''
-          - '&e⚠ Reward pending.'
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$16,660 Cash'
+        - ' &8» &b12x Diamond Blocks'
+        - ' &8» &66x Gold Blocks'
+        - ''
+        - '&e⚠ Reward pending.'
       claimed:
         name: '&a&l145 Kills'
         lore:
-          - '&7You have completed this milestone.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$11,300 Cash'
-          - ' &8» &6&lTactician''s Rod'
-          - ''
-          - '&a✔ Rewards claimed!'
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$16,660 Cash'
+        - ' &8» &b12x Diamond Blocks'
+        - ' &8» &66x Gold Blocks'
+        - ''
+        - '&a✔ Rewards claimed!'
     rewards:
       commands:
-        - eco give <player> 11300
+      - eco give <player> 16660
       items:
-        - material: FISHING_ROD
-          amount: 1
-          name: '&e&lTactician''s Rod'
-          lore:
-            - '&r'
-            - '&7A finely tuned rod'
-            - '&7for tactical engagements.'
-          enchantments:
-            DURABILITY: 5
+      - material: DIAMOND_BLOCK
+        amount: 12
+      - material: GOLD_BLOCK
+        amount: 6
   30:
     slot: 0
     page: 2
@@ -1712,56 +2177,69 @@ milestones:
       locked:
         name: '&c&l150 Kills'
         lore:
-          - '&7You need 150 kills to unlock this!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$13,100 Cash'
-          - ' &8» &b32x Ender Pearls'
-          - ' &8» &b16x Golden Apples'
-          - ''
-          - '&c✖ Not unlocked yet.'
+        - '&7You need 150 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$17,270 Cash'
+        - ' &8» &212x Emerald Blocks'
+        - ' &8» &f17x Iron Ingots'
+        - ' &8» &e6x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
       available:
         name: '&a&l150 Kills'
         lore:
-          - '&7You have unlocked this milestone!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$13,100 Cash'
-          - ' &8» &b32x Ender Pearls'
-          - ' &8» &b16x Golden Apples'
-          - ''
-          - '&eClick to claim rewards!'
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$17,270 Cash'
+        - ' &8» &212x Emerald Blocks'
+        - ' &8» &f17x Iron Ingots'
+        - ' &8» &e6x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ''
+        - '&eClick to claim rewards!'
       pending:
         name: '&e&l150 Kills'
         lore:
-          - '&7You have reached this milestone!'
-          - '&cClaim the previous milestone first.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$13,100 Cash'
-          - ' &8» &b32x Ender Pearls'
-          - ' &8» &b16x Golden Apples'
-          - ''
-          - '&e⚠ Reward pending.'
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$17,270 Cash'
+        - ' &8» &212x Emerald Blocks'
+        - ' &8» &f17x Iron Ingots'
+        - ' &8» &e6x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ''
+        - '&e⚠ Reward pending.'
       claimed:
         name: '&a&l150 Kills'
         lore:
-          - '&7You have completed this milestone.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$13,100 Cash'
-          - ' &8» &b32x Ender Pearls'
-          - ' &8» &b16x Golden Apples'
-          - ''
-          - '&a✔ Rewards claimed!'
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$17,270 Cash'
+        - ' &8» &212x Emerald Blocks'
+        - ' &8» &f17x Iron Ingots'
+        - ' &8» &e6x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
     rewards:
       commands:
-        - eco give <player> 13100
+      - eco give <player> 17270
       items:
-        - material: ENDER_PEARL
-          amount: 32
-        - material: GOLDEN_APPLE
-          amount: 16
+      - material: EMERALD_BLOCK
+        amount: 12
+      - material: IRON_INGOT
+        amount: 17
+      - material: GOLDEN_APPLE
+        amount: 6
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 3
   31:
     slot: 9
     page: 2
@@ -1770,58 +2248,84 @@ milestones:
       locked:
         name: '&c&l155 Kills'
         lore:
-          - '&7You need 155 kills to unlock this!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$12,000 Cash'
-          - ' &8» &6&lChampion''s Chestplate'
-          - ''
-          - '&c✖ Not unlocked yet.'
+        - '&7You need 155 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$17,890 Cash'
+        - ' &8» &e1x &e&lChampion Chestplate'
+        - ' &8» &67x Gold Blocks'
+        - ' &8» &b17x Diamonds'
+        - ' &8» &e5x Golden Apples'
+        - ' &8» &d6x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
       available:
         name: '&a&l155 Kills'
         lore:
-          - '&7You have unlocked this milestone!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$12,000 Cash'
-          - ' &8» &6&lChampion''s Chestplate'
-          - ''
-          - '&eClick to claim rewards!'
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$17,890 Cash'
+        - ' &8» &e1x &e&lChampion Chestplate'
+        - ' &8» &67x Gold Blocks'
+        - ' &8» &b17x Diamonds'
+        - ' &8» &e5x Golden Apples'
+        - ' &8» &d6x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
       pending:
         name: '&e&l155 Kills'
         lore:
-          - '&7You have reached this milestone!'
-          - '&cClaim the previous milestone first.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$12,000 Cash'
-          - ' &8» &6&lChampion''s Chestplate'
-          - ''
-          - '&e⚠ Reward pending.'
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$17,890 Cash'
+        - ' &8» &e1x &e&lChampion Chestplate'
+        - ' &8» &67x Gold Blocks'
+        - ' &8» &b17x Diamonds'
+        - ' &8» &e5x Golden Apples'
+        - ' &8» &d6x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
       claimed:
         name: '&a&l155 Kills'
         lore:
-          - '&7You have completed this milestone.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$12,000 Cash'
-          - ' &8» &6&lChampion''s Chestplate'
-          - ''
-          - '&a✔ Rewards claimed!'
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$17,890 Cash'
+        - ' &8» &e1x &e&lChampion Chestplate'
+        - ' &8» &67x Gold Blocks'
+        - ' &8» &b17x Diamonds'
+        - ' &8» &e5x Golden Apples'
+        - ' &8» &d6x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
     rewards:
       commands:
-        - eco give <player> 12000
+      - eco give <player> 17890
       items:
-        - material: DIAMOND_CHESTPLATE
-          amount: 1
-          name: '&6&lChampion''s Chestplate'
-          lore:
-            - '&r'
-            - '&7Armor reserved for'
-            - '&7seasoned champions.'
-          enchantments:
-            PROTECTION_ENVIRONMENTAL: 6
-            DURABILITY: 7
+      - material: DIAMOND_CHESTPLATE
+        amount: 1
+        name: '&e&lChampion Chestplate'
+        lore:
+        - '&r'
+        - '&7A champion''s defense,'
+        - '&7built to endure.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 9
+          DURABILITY: 9
+      - material: GOLD_BLOCK
+        amount: 7
+      - material: DIAMOND
+        amount: 17
+      - material: GOLDEN_APPLE
+        amount: 5
+      - material: EXP_BOTTLE
+        amount: 6
   32:
     slot: 18
     page: 2
@@ -1830,58 +2334,62 @@ milestones:
       locked:
         name: '&c&l160 Kills'
         lore:
-          - '&7You need 160 kills to unlock this!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$12,400 Cash'
-          - ' &8» &b3x Potion of Fire Resistance (Extended)'
-          - ' &8» &b3x Potion of Swiftness II'
-          - ''
-          - '&c✖ Not unlocked yet.'
+        - '&7You need 160 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$18,520 Cash'
+        - ' &8» &f13x Iron Blocks'
+        - ' &8» &26x Emerald Blocks'
+        - ' &8» &99x Ender Pearls'
+        - ''
+        - '&c✖ Not unlocked yet.'
       available:
         name: '&a&l160 Kills'
         lore:
-          - '&7You have unlocked this milestone!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$12,400 Cash'
-          - ' &8» &b3x Potion of Fire Resistance (Extended)'
-          - ' &8» &b3x Potion of Swiftness II'
-          - ''
-          - '&eClick to claim rewards!'
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$18,520 Cash'
+        - ' &8» &f13x Iron Blocks'
+        - ' &8» &26x Emerald Blocks'
+        - ' &8» &99x Ender Pearls'
+        - ''
+        - '&eClick to claim rewards!'
       pending:
         name: '&e&l160 Kills'
         lore:
-          - '&7You have reached this milestone!'
-          - '&cClaim the previous milestone first.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$12,400 Cash'
-          - ' &8» &b3x Potion of Fire Resistance (Extended)'
-          - ' &8» &b3x Potion of Swiftness II'
-          - ''
-          - '&e⚠ Reward pending.'
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$18,520 Cash'
+        - ' &8» &f13x Iron Blocks'
+        - ' &8» &26x Emerald Blocks'
+        - ' &8» &99x Ender Pearls'
+        - ''
+        - '&e⚠ Reward pending.'
       claimed:
         name: '&a&l160 Kills'
         lore:
-          - '&7You have completed this milestone.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$12,400 Cash'
-          - ' &8» &b3x Potion of Fire Resistance (Extended)'
-          - ' &8» &b3x Potion of Swiftness II'
-          - ''
-          - '&a✔ Rewards claimed!'
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$18,520 Cash'
+        - ' &8» &f13x Iron Blocks'
+        - ' &8» &26x Emerald Blocks'
+        - ' &8» &99x Ender Pearls'
+        - ''
+        - '&a✔ Rewards claimed!'
     rewards:
       commands:
-        - eco give <player> 12400
+      - eco give <player> 18520
       items:
-        - material: POTION
-          amount: 3
-          data: 8236
-        - material: POTION
-          amount: 3
-          data: 8257
+      - material: IRON_BLOCK
+        amount: 13
+      - material: EMERALD_BLOCK
+        amount: 6
+      - material: ENDER_PEARL
+        amount: 9
   33:
     slot: 27
     page: 2
@@ -1890,56 +2398,69 @@ milestones:
       locked:
         name: '&c&l165 Kills'
         lore:
-          - '&7You need 165 kills to unlock this!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$12,700 Cash'
-          - ' &8» &e24x Diamonds'
-          - ' &8» &e32x Gold Ingots'
-          - ''
-          - '&c✖ Not unlocked yet.'
+        - '&7You need 165 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$19,140 Cash'
+        - ' &8» &b16x Diamond Blocks'
+        - ' &8» &618x Gold Ingots'
+        - ' &8» &e5x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
       available:
         name: '&a&l165 Kills'
         lore:
-          - '&7You have unlocked this milestone!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$12,700 Cash'
-          - ' &8» &e24x Diamonds'
-          - ' &8» &e32x Gold Ingots'
-          - ''
-          - '&eClick to claim rewards!'
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$19,140 Cash'
+        - ' &8» &b16x Diamond Blocks'
+        - ' &8» &618x Gold Ingots'
+        - ' &8» &e5x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ''
+        - '&eClick to claim rewards!'
       pending:
         name: '&e&l165 Kills'
         lore:
-          - '&7You have reached this milestone!'
-          - '&cClaim the previous milestone first.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$12,700 Cash'
-          - ' &8» &e24x Diamonds'
-          - ' &8» &e32x Gold Ingots'
-          - ''
-          - '&e⚠ Reward pending.'
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$19,140 Cash'
+        - ' &8» &b16x Diamond Blocks'
+        - ' &8» &618x Gold Ingots'
+        - ' &8» &e5x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ''
+        - '&e⚠ Reward pending.'
       claimed:
         name: '&a&l165 Kills'
         lore:
-          - '&7You have completed this milestone.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$12,700 Cash'
-          - ' &8» &e24x Diamonds'
-          - ' &8» &e32x Gold Ingots'
-          - ''
-          - '&a✔ Rewards claimed!'
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$19,140 Cash'
+        - ' &8» &b16x Diamond Blocks'
+        - ' &8» &618x Gold Ingots'
+        - ' &8» &e5x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
     rewards:
       commands:
-        - eco give <player> 12700
+      - eco give <player> 19140
       items:
-        - material: DIAMOND
-          amount: 24
-        - material: GOLD_INGOT
-          amount: 32
+      - material: DIAMOND_BLOCK
+        amount: 16
+      - material: GOLD_INGOT
+        amount: 18
+      - material: GOLDEN_APPLE
+        amount: 5
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 3
   34:
     slot: 36
     page: 2
@@ -1948,61 +2469,84 @@ milestones:
       locked:
         name: '&c&l170 Kills'
         lore:
-          - '&7You need 170 kills to unlock this!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$13,100 Cash'
-          - ' &8» &6&lCrimson Edge'
-          - ''
-          - '&c✖ Not unlocked yet.'
+        - '&7You need 170 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$19,770 Cash'
+        - ' &8» &e1x &e&lChampion Leggings'
+        - ' &8» &27x Emerald Blocks'
+        - ' &8» &f18x Iron Ingots'
+        - ' &8» &e5x Golden Apples'
+        - ' &8» &d8x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
       available:
         name: '&a&l170 Kills'
         lore:
-          - '&7You have unlocked this milestone!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$13,100 Cash'
-          - ' &8» &6&lCrimson Edge'
-          - ''
-          - '&eClick to claim rewards!'
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$19,770 Cash'
+        - ' &8» &e1x &e&lChampion Leggings'
+        - ' &8» &27x Emerald Blocks'
+        - ' &8» &f18x Iron Ingots'
+        - ' &8» &e5x Golden Apples'
+        - ' &8» &d8x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
       pending:
         name: '&e&l170 Kills'
         lore:
-          - '&7You have reached this milestone!'
-          - '&cClaim the previous milestone first.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$13,100 Cash'
-          - ' &8» &6&lCrimson Edge'
-          - ''
-          - '&e⚠ Reward pending.'
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$19,770 Cash'
+        - ' &8» &e1x &e&lChampion Leggings'
+        - ' &8» &27x Emerald Blocks'
+        - ' &8» &f18x Iron Ingots'
+        - ' &8» &e5x Golden Apples'
+        - ' &8» &d8x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
       claimed:
         name: '&a&l170 Kills'
         lore:
-          - '&7You have completed this milestone.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$13,100 Cash'
-          - ' &8» &6&lCrimson Edge'
-          - ''
-          - '&a✔ Rewards claimed!'
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$19,770 Cash'
+        - ' &8» &e1x &e&lChampion Leggings'
+        - ' &8» &27x Emerald Blocks'
+        - ' &8» &f18x Iron Ingots'
+        - ' &8» &e5x Golden Apples'
+        - ' &8» &d8x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
     rewards:
       commands:
-        - eco give <player> 13100
+      - eco give <player> 19770
       items:
-        - material: DIAMOND_SWORD
-          amount: 1
-          name: '&c&lCrimson Edge'
-          lore:
-            - '&r'
-            - '&7A brutal blade made'
-            - '&7for decisive encounters.'
-            - '&r'
-            - '&8Claimed by: &e<player>'
-          enchantments:
-            DAMAGE_ALL: 7
-            FIRE_ASPECT: 3
-            DURABILITY: 7
+      - material: DIAMOND_LEGGINGS
+        amount: 1
+        name: '&e&lChampion Leggings'
+        lore:
+        - '&r'
+        - '&7Reinforced diamond leg'
+        - '&7protection.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 9
+          DURABILITY: 9
+      - material: EMERALD_BLOCK
+        amount: 7
+      - material: IRON_INGOT
+        amount: 18
+      - material: GOLDEN_APPLE
+        amount: 5
+      - material: EXP_BOTTLE
+        amount: 8
   35:
     slot: 37
     page: 2
@@ -2011,57 +2555,70 @@ milestones:
       locked:
         name: '&c&l175 Kills'
         lore:
-          - '&7You need 175 kills to unlock this!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$13,400 Cash'
-          - ' &8» &5 4x Enchanted Golden Apples'
-          - ' &8» &b64x Experience Bottles'
-          - ''
-          - '&c✖ Not unlocked yet.'
+        - '&7You need 175 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$20,400 Cash'
+        - ' &8» &614x Gold Blocks'
+        - ' &8» &b6x Diamond Blocks'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d2x Splash Potion of Healing II'
+        - ''
+        - '&c✖ Not unlocked yet.'
       available:
         name: '&a&l175 Kills'
         lore:
-          - '&7You have unlocked this milestone!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$13,400 Cash'
-          - ' &8» &5 4x Enchanted Golden Apples'
-          - ' &8» &b64x Experience Bottles'
-          - ''
-          - '&eClick to claim rewards!'
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$20,400 Cash'
+        - ' &8» &614x Gold Blocks'
+        - ' &8» &b6x Diamond Blocks'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d2x Splash Potion of Healing II'
+        - ''
+        - '&eClick to claim rewards!'
       pending:
         name: '&e&l175 Kills'
         lore:
-          - '&7You have reached this milestone!'
-          - '&cClaim the previous milestone first.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$13,400 Cash'
-          - ' &8» &5 4x Enchanted Golden Apples'
-          - ' &8» &b64x Experience Bottles'
-          - ''
-          - '&e⚠ Reward pending.'
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$20,400 Cash'
+        - ' &8» &614x Gold Blocks'
+        - ' &8» &b6x Diamond Blocks'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d2x Splash Potion of Healing II'
+        - ''
+        - '&e⚠ Reward pending.'
       claimed:
         name: '&a&l175 Kills'
         lore:
-          - '&7You have completed this milestone.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$13,400 Cash'
-          - ' &8» &5 4x Enchanted Golden Apples'
-          - ' &8» &b64x Experience Bottles'
-          - ''
-          - '&a✔ Rewards claimed!'
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$20,400 Cash'
+        - ' &8» &614x Gold Blocks'
+        - ' &8» &b6x Diamond Blocks'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d2x Splash Potion of Healing II'
+        - ''
+        - '&a✔ Rewards claimed!'
     rewards:
       commands:
-        - eco give <player> 13400
+      - eco give <player> 20400
       items:
-        - material: GOLDEN_APPLE
-          amount: 4
-          data: 1
-        - material: EXP_BOTTLE
-          amount: 64
+      - material: GOLD_BLOCK
+        amount: 14
+      - material: DIAMOND_BLOCK
+        amount: 6
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 3
+      - material: POTION
+        data: 24609
+        amount: 2
   36:
     slot: 38
     page: 2
@@ -2070,58 +2627,68 @@ milestones:
       locked:
         name: '&c&l180 Kills'
         lore:
-          - '&7You need 180 kills to unlock this!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$13,800 Cash'
-          - ' &8» &6&lChampion''s Leggings'
-          - ''
-          - '&c✖ Not unlocked yet.'
+        - '&7You need 180 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$21,030 Cash'
+        - ' &8» &f14x Iron Blocks'
+        - ' &8» &219x Emeralds'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &98x Ender Pearls'
+        - ''
+        - '&c✖ Not unlocked yet.'
       available:
         name: '&a&l180 Kills'
         lore:
-          - '&7You have unlocked this milestone!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$13,800 Cash'
-          - ' &8» &6&lChampion''s Leggings'
-          - ''
-          - '&eClick to claim rewards!'
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$21,030 Cash'
+        - ' &8» &f14x Iron Blocks'
+        - ' &8» &219x Emeralds'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &98x Ender Pearls'
+        - ''
+        - '&eClick to claim rewards!'
       pending:
         name: '&e&l180 Kills'
         lore:
-          - '&7You have reached this milestone!'
-          - '&cClaim the previous milestone first.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$13,800 Cash'
-          - ' &8» &6&lChampion''s Leggings'
-          - ''
-          - '&e⚠ Reward pending.'
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$21,030 Cash'
+        - ' &8» &f14x Iron Blocks'
+        - ' &8» &219x Emeralds'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &98x Ender Pearls'
+        - ''
+        - '&e⚠ Reward pending.'
       claimed:
         name: '&a&l180 Kills'
         lore:
-          - '&7You have completed this milestone.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$13,800 Cash'
-          - ' &8» &6&lChampion''s Leggings'
-          - ''
-          - '&a✔ Rewards claimed!'
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$21,030 Cash'
+        - ' &8» &f14x Iron Blocks'
+        - ' &8» &219x Emeralds'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &98x Ender Pearls'
+        - ''
+        - '&a✔ Rewards claimed!'
     rewards:
       commands:
-        - eco give <player> 13800
+      - eco give <player> 21030
       items:
-        - material: DIAMOND_LEGGINGS
-          amount: 1
-          name: '&6&lChampion''s Leggings'
-          lore:
-            - '&r'
-            - '&7Built to endure'
-            - '&7extended battles.'
-          enchantments:
-            PROTECTION_ENVIRONMENTAL: 6
-            DURABILITY: 7
+      - material: IRON_BLOCK
+        amount: 14
+      - material: EMERALD
+        amount: 19
+      - material: GOLDEN_APPLE
+        amount: 7
+      - material: ENDER_PEARL
+        amount: 8
   37:
     slot: 29
     page: 2
@@ -2130,58 +2697,85 @@ milestones:
       locked:
         name: '&c&l185 Kills'
         lore:
-          - '&7You need 185 kills to unlock this!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$14,200 Cash'
-          - ' &8» &b3x Potion of Strength II'
-          - ' &8» &b3x Potion of Regeneration II'
-          - ''
-          - '&c✖ Not unlocked yet.'
+        - '&7You need 185 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$21,660 Cash'
+        - ' &8» &e1x &e&lChampion Sword'
+        - ' &8» &b9x Diamond Blocks'
+        - ' &8» &619x Gold Ingots'
+        - ' &8» &e6x Golden Apples'
+        - ' &8» &d8x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
       available:
         name: '&a&l185 Kills'
         lore:
-          - '&7You have unlocked this milestone!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$14,200 Cash'
-          - ' &8» &b3x Potion of Strength II'
-          - ' &8» &b3x Potion of Regeneration II'
-          - ''
-          - '&eClick to claim rewards!'
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$21,660 Cash'
+        - ' &8» &e1x &e&lChampion Sword'
+        - ' &8» &b9x Diamond Blocks'
+        - ' &8» &619x Gold Ingots'
+        - ' &8» &e6x Golden Apples'
+        - ' &8» &d8x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
       pending:
         name: '&e&l185 Kills'
         lore:
-          - '&7You have reached this milestone!'
-          - '&cClaim the previous milestone first.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$14,200 Cash'
-          - ' &8» &b3x Potion of Strength II'
-          - ' &8» &b3x Potion of Regeneration II'
-          - ''
-          - '&e⚠ Reward pending.'
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$21,660 Cash'
+        - ' &8» &e1x &e&lChampion Sword'
+        - ' &8» &b9x Diamond Blocks'
+        - ' &8» &619x Gold Ingots'
+        - ' &8» &e6x Golden Apples'
+        - ' &8» &d8x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
       claimed:
         name: '&a&l185 Kills'
         lore:
-          - '&7You have completed this milestone.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$14,200 Cash'
-          - ' &8» &b3x Potion of Strength II'
-          - ' &8» &b3x Potion of Regeneration II'
-          - ''
-          - '&a✔ Rewards claimed!'
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$21,660 Cash'
+        - ' &8» &e1x &e&lChampion Sword'
+        - ' &8» &b9x Diamond Blocks'
+        - ' &8» &619x Gold Ingots'
+        - ' &8» &e6x Golden Apples'
+        - ' &8» &d8x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
     rewards:
       commands:
-        - eco give <player> 14200
+      - eco give <player> 21660
       items:
-        - material: POTION
-          amount: 3
-          data: 8261
-        - material: POTION
-          amount: 3
-          data: 8266
+      - material: DIAMOND_SWORD
+        amount: 1
+        name: '&e&lChampion Sword'
+        lore:
+        - '&r'
+        - '&7A seasoned fighter’s'
+        - '&7weapon.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          DAMAGE_ALL: 9
+          FIRE_ASPECT: 2
+          DURABILITY: 9
+      - material: DIAMOND_BLOCK
+        amount: 9
+      - material: GOLD_INGOT
+        amount: 19
+      - material: GOLDEN_APPLE
+        amount: 6
+      - material: EXP_BOTTLE
+        amount: 8
   38:
     slot: 20
     page: 2
@@ -2190,56 +2784,56 @@ milestones:
       locked:
         name: '&c&l190 Kills'
         lore:
-          - '&7You need 190 kills to unlock this!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$14,500 Cash'
-          - ' &8» &e32x Diamonds'
-          - ' &8» &e16x Emeralds'
-          - ''
-          - '&c✖ Not unlocked yet.'
+        - '&7You need 190 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$22,300 Cash'
+        - ' &8» &217x Emerald Blocks'
+        - ' &8» &f7x Iron Blocks'
+        - ''
+        - '&c✖ Not unlocked yet.'
       available:
         name: '&a&l190 Kills'
         lore:
-          - '&7You have unlocked this milestone!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$14,500 Cash'
-          - ' &8» &e32x Diamonds'
-          - ' &8» &e16x Emeralds'
-          - ''
-          - '&eClick to claim rewards!'
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$22,300 Cash'
+        - ' &8» &217x Emerald Blocks'
+        - ' &8» &f7x Iron Blocks'
+        - ''
+        - '&eClick to claim rewards!'
       pending:
         name: '&e&l190 Kills'
         lore:
-          - '&7You have reached this milestone!'
-          - '&cClaim the previous milestone first.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$14,500 Cash'
-          - ' &8» &e32x Diamonds'
-          - ' &8» &e16x Emeralds'
-          - ''
-          - '&e⚠ Reward pending.'
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$22,300 Cash'
+        - ' &8» &217x Emerald Blocks'
+        - ' &8» &f7x Iron Blocks'
+        - ''
+        - '&e⚠ Reward pending.'
       claimed:
         name: '&a&l190 Kills'
         lore:
-          - '&7You have completed this milestone.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$14,500 Cash'
-          - ' &8» &e32x Diamonds'
-          - ' &8» &e16x Emeralds'
-          - ''
-          - '&a✔ Rewards claimed!'
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$22,300 Cash'
+        - ' &8» &217x Emerald Blocks'
+        - ' &8» &f7x Iron Blocks'
+        - ''
+        - '&a✔ Rewards claimed!'
     rewards:
       commands:
-        - eco give <player> 14500
+      - eco give <player> 22300
       items:
-        - material: DIAMOND
-          amount: 32
-        - material: EMERALD
-          amount: 16
+      - material: EMERALD_BLOCK
+        amount: 17
+      - material: IRON_BLOCK
+        amount: 7
   39:
     slot: 11
     page: 2
@@ -2248,59 +2842,69 @@ milestones:
       locked:
         name: '&c&l195 Kills'
         lore:
-          - '&7You need 195 kills to unlock this!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$14,900 Cash'
-          - ' &8» &6&lChampion''s Boots'
-          - ''
-          - '&c✖ Not unlocked yet.'
+        - '&7You need 195 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$22,940 Cash'
+        - ' &8» &620x Gold Blocks'
+        - ' &8» &b20x Diamonds'
+        - ' &8» &e6x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
       available:
         name: '&a&l195 Kills'
         lore:
-          - '&7You have unlocked this milestone!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$14,900 Cash'
-          - ' &8» &6&lChampion''s Boots'
-          - ''
-          - '&eClick to claim rewards!'
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$22,940 Cash'
+        - ' &8» &620x Gold Blocks'
+        - ' &8» &b20x Diamonds'
+        - ' &8» &e6x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ''
+        - '&eClick to claim rewards!'
       pending:
         name: '&e&l195 Kills'
         lore:
-          - '&7You have reached this milestone!'
-          - '&cClaim the previous milestone first.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$14,900 Cash'
-          - ' &8» &6&lChampion''s Boots'
-          - ''
-          - '&e⚠ Reward pending.'
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$22,940 Cash'
+        - ' &8» &620x Gold Blocks'
+        - ' &8» &b20x Diamonds'
+        - ' &8» &e6x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ''
+        - '&e⚠ Reward pending.'
       claimed:
         name: '&a&l195 Kills'
         lore:
-          - '&7You have completed this milestone.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$14,900 Cash'
-          - ' &8» &6&lChampion''s Boots'
-          - ''
-          - '&a✔ Rewards claimed!'
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$22,940 Cash'
+        - ' &8» &620x Gold Blocks'
+        - ' &8» &b20x Diamonds'
+        - ' &8» &e6x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
     rewards:
       commands:
-        - eco give <player> 14900
+      - eco give <player> 22940
       items:
-        - material: DIAMOND_BOOTS
-          amount: 1
-          name: '&6&lChampion''s Boots'
-          lore:
-            - '&r'
-            - '&7Light armor for'
-            - '&7elite fighters.'
-          enchantments:
-            PROTECTION_ENVIRONMENTAL: 6
-            PROTECTION_FALL: 5
-            DURABILITY: 7
+      - material: GOLD_BLOCK
+        amount: 20
+      - material: DIAMOND
+        amount: 20
+      - material: GOLDEN_APPLE
+        amount: 6
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 3
   40:
     slot: 2
     page: 2
@@ -2309,57 +2913,98 @@ milestones:
       locked:
         name: '&c&l200 Kills'
         lore:
-          - '&7You need 200 kills to unlock this!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$16,700 Cash'
-          - ' &8» &5 5x Enchanted Golden Apples'
-          - ' &8» &b32x Ender Pearls'
-          - ''
-          - '&c✖ Not unlocked yet.'
+        - '&7You need 200 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$23,580 Cash'
+        - ' &8» &e1x &e&lChampion Boots'
+        - ' &8» &f9x Iron Blocks'
+        - ' &8» &220x Emeralds'
+        - ' &8» &e6x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d10x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
       available:
         name: '&a&l200 Kills'
         lore:
-          - '&7You have unlocked this milestone!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$16,700 Cash'
-          - ' &8» &5 5x Enchanted Golden Apples'
-          - ' &8» &b32x Ender Pearls'
-          - ''
-          - '&eClick to claim rewards!'
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$23,580 Cash'
+        - ' &8» &e1x &e&lChampion Boots'
+        - ' &8» &f9x Iron Blocks'
+        - ' &8» &220x Emeralds'
+        - ' &8» &e6x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d10x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
       pending:
         name: '&e&l200 Kills'
         lore:
-          - '&7You have reached this milestone!'
-          - '&cClaim the previous milestone first.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$16,700 Cash'
-          - ' &8» &5 5x Enchanted Golden Apples'
-          - ' &8» &b32x Ender Pearls'
-          - ''
-          - '&e⚠ Reward pending.'
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$23,580 Cash'
+        - ' &8» &e1x &e&lChampion Boots'
+        - ' &8» &f9x Iron Blocks'
+        - ' &8» &220x Emeralds'
+        - ' &8» &e6x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d10x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
       claimed:
         name: '&a&l200 Kills'
         lore:
-          - '&7You have completed this milestone.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$16,700 Cash'
-          - ' &8» &5 5x Enchanted Golden Apples'
-          - ' &8» &b32x Ender Pearls'
-          - ''
-          - '&a✔ Rewards claimed!'
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$23,580 Cash'
+        - ' &8» &e1x &e&lChampion Boots'
+        - ' &8» &f9x Iron Blocks'
+        - ' &8» &220x Emeralds'
+        - ' &8» &e6x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d10x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
     rewards:
       commands:
-        - eco give <player> 16700
+      - eco give <player> 23580
       items:
-        - material: GOLDEN_APPLE
-          amount: 5
-          data: 1
-        - material: ENDER_PEARL
-          amount: 32
+      - material: DIAMOND_BOOTS
+        amount: 1
+        name: '&e&lChampion Boots'
+        lore:
+        - '&r'
+        - '&7A champion never slows.'
+        - '&7A champion never falls.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 9
+          DURABILITY: 9
+          PROTECTION_FALL: 8
+      - material: IRON_BLOCK
+        amount: 9
+      - material: EMERALD
+        amount: 20
+      - material: GOLDEN_APPLE
+        amount: 6
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 3
+      - material: ENDER_PEARL
+        amount: 9
+      - material: EXP_BOTTLE
+        amount: 10
   41:
     slot: 3
     page: 2
@@ -2368,61 +3013,63 @@ milestones:
       locked:
         name: '&c&l205 Kills'
         lore:
-          - '&7You need 205 kills to unlock this!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$15,600 Cash'
-          - ' &8» &6&lWarlord Blade'
-          - ''
-          - '&c✖ Not unlocked yet.'
+        - '&7You need 205 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$24,220 Cash'
+        - ' &8» &b19x Diamond Blocks'
+        - ' &8» &67x Gold Blocks'
+        - ' &8» &d2x Potion of Strength'
+        - ''
+        - '&c✖ Not unlocked yet.'
       available:
         name: '&a&l205 Kills'
         lore:
-          - '&7You have unlocked this milestone!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$15,600 Cash'
-          - ' &8» &6&lWarlord Blade'
-          - ''
-          - '&eClick to claim rewards!'
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$24,220 Cash'
+        - ' &8» &b19x Diamond Blocks'
+        - ' &8» &67x Gold Blocks'
+        - ' &8» &d2x Potion of Strength'
+        - ''
+        - '&eClick to claim rewards!'
       pending:
         name: '&e&l205 Kills'
         lore:
-          - '&7You have reached this milestone!'
-          - '&cClaim the previous milestone first.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$15,600 Cash'
-          - ' &8» &6&lWarlord Blade'
-          - ''
-          - '&e⚠ Reward pending.'
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$24,220 Cash'
+        - ' &8» &b19x Diamond Blocks'
+        - ' &8» &67x Gold Blocks'
+        - ' &8» &d2x Potion of Strength'
+        - ''
+        - '&e⚠ Reward pending.'
       claimed:
         name: '&a&l205 Kills'
         lore:
-          - '&7You have completed this milestone.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$15,600 Cash'
-          - ' &8» &6&lWarlord Blade'
-          - ''
-          - '&a✔ Rewards claimed!'
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$24,220 Cash'
+        - ' &8» &b19x Diamond Blocks'
+        - ' &8» &67x Gold Blocks'
+        - ' &8» &d2x Potion of Strength'
+        - ''
+        - '&a✔ Rewards claimed!'
     rewards:
       commands:
-        - eco give <player> 15600
+      - eco give <player> 24220
       items:
-        - material: DIAMOND_SWORD
-          amount: 1
-          name: '&c&lWarlord Blade'
-          lore:
-            - '&r'
-            - '&7A legendary blade'
-            - '&7for elite combatants.'
-            - '&r'
-            - '&8Claimed by: &e<player>'
-          enchantments:
-            DAMAGE_ALL: 7
-            FIRE_ASPECT: 4
-            DURABILITY: 8
+      - material: DIAMOND_BLOCK
+        amount: 19
+      - material: GOLD_BLOCK
+        amount: 7
+      - material: POTION
+        data: 8257
+        amount: 2
   42:
     slot: 4
     page: 2
@@ -2431,65 +3078,62 @@ milestones:
       locked:
         name: '&c&l210 Kills'
         lore:
-          - '&7You need 210 kills to unlock this!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$16,000 Cash'
-          - ' &8» &b3x Potion of Swiftness II'
-          - ' &8» &b3x Potion of Strength II'
-          - ' &8» &b3x Potion of Fire Resistance (Extended)'
-          - ''
-          - '&c✖ Not unlocked yet.'
+        - '&7You need 210 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$24,860 Cash'
+        - ' &8» &216x Emerald Blocks'
+        - ' &8» &f21x Iron Ingots'
+        - ' &8» &e9x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
       available:
         name: '&a&l210 Kills'
         lore:
-          - '&7You have unlocked this milestone!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$16,000 Cash'
-          - ' &8» &b3x Potion of Swiftness II'
-          - ' &8» &b3x Potion of Strength II'
-          - ' &8» &b3x Potion of Fire Resistance (Extended)'
-          - ''
-          - '&eClick to claim rewards!'
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$24,860 Cash'
+        - ' &8» &216x Emerald Blocks'
+        - ' &8» &f21x Iron Ingots'
+        - ' &8» &e9x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
       pending:
         name: '&e&l210 Kills'
         lore:
-          - '&7You have reached this milestone!'
-          - '&cClaim the previous milestone first.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$16,000 Cash'
-          - ' &8» &b3x Potion of Swiftness II'
-          - ' &8» &b3x Potion of Strength II'
-          - ' &8» &b3x Potion of Fire Resistance (Extended)'
-          - ''
-          - '&e⚠ Reward pending.'
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$24,860 Cash'
+        - ' &8» &216x Emerald Blocks'
+        - ' &8» &f21x Iron Ingots'
+        - ' &8» &e9x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
       claimed:
         name: '&a&l210 Kills'
         lore:
-          - '&7You have completed this milestone.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$16,000 Cash'
-          - ' &8» &b3x Potion of Swiftness II'
-          - ' &8» &b3x Potion of Strength II'
-          - ' &8» &b3x Potion of Fire Resistance (Extended)'
-          - ''
-          - '&a✔ Rewards claimed!'
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$24,860 Cash'
+        - ' &8» &216x Emerald Blocks'
+        - ' &8» &f21x Iron Ingots'
+        - ' &8» &e9x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
     rewards:
       commands:
-        - eco give <player> 16000
+      - eco give <player> 24860
       items:
-        - material: POTION
-          amount: 3
-          data: 8257
-        - material: POTION
-          amount: 3
-          data: 8261
-        - material: POTION
-          amount: 3
-          data: 8236
+      - material: EMERALD_BLOCK
+        amount: 16
+      - material: IRON_INGOT
+        amount: 21
+      - material: GOLDEN_APPLE
+        amount: 9
   43:
     slot: 13
     page: 2
@@ -2498,56 +3142,86 @@ milestones:
       locked:
         name: '&c&l215 Kills'
         lore:
-          - '&7You need 215 kills to unlock this!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$16,300 Cash'
-          - ' &8» &e4x Diamond Blocks'
-          - ' &8» &e2x Emerald Blocks'
-          - ''
-          - '&c✖ Not unlocked yet.'
+        - '&7You need 215 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$25,510 Cash'
+        - ' &8» &e1x &e&lChampion Bow'
+        - ' &8» &610x Gold Blocks'
+        - ' &8» &b21x Diamonds'
+        - ' &8» &e6x Golden Apples'
+        - ' &8» &d10x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
       available:
         name: '&a&l215 Kills'
         lore:
-          - '&7You have unlocked this milestone!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$16,300 Cash'
-          - ' &8» &e4x Diamond Blocks'
-          - ' &8» &e2x Emerald Blocks'
-          - ''
-          - '&eClick to claim rewards!'
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$25,510 Cash'
+        - ' &8» &e1x &e&lChampion Bow'
+        - ' &8» &610x Gold Blocks'
+        - ' &8» &b21x Diamonds'
+        - ' &8» &e6x Golden Apples'
+        - ' &8» &d10x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
       pending:
         name: '&e&l215 Kills'
         lore:
-          - '&7You have reached this milestone!'
-          - '&cClaim the previous milestone first.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$16,300 Cash'
-          - ' &8» &e4x Diamond Blocks'
-          - ' &8» &e2x Emerald Blocks'
-          - ''
-          - '&e⚠ Reward pending.'
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$25,510 Cash'
+        - ' &8» &e1x &e&lChampion Bow'
+        - ' &8» &610x Gold Blocks'
+        - ' &8» &b21x Diamonds'
+        - ' &8» &e6x Golden Apples'
+        - ' &8» &d10x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
       claimed:
         name: '&a&l215 Kills'
         lore:
-          - '&7You have completed this milestone.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$16,300 Cash'
-          - ' &8» &e4x Diamond Blocks'
-          - ' &8» &e2x Emerald Blocks'
-          - ''
-          - '&a✔ Rewards claimed!'
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$25,510 Cash'
+        - ' &8» &e1x &e&lChampion Bow'
+        - ' &8» &610x Gold Blocks'
+        - ' &8» &b21x Diamonds'
+        - ' &8» &e6x Golden Apples'
+        - ' &8» &d10x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
     rewards:
       commands:
-        - eco give <player> 16300
+      - eco give <player> 25510
       items:
-        - material: DIAMOND_BLOCK
-          amount: 4
-        - material: EMERALD_BLOCK
-          amount: 2
+      - material: BOW
+        amount: 1
+        name: '&e&lChampion Bow'
+        lore:
+        - '&r'
+        - '&7A versatile bow for'
+        - '&7champions of the arena.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          ARROW_DAMAGE: 9
+          ARROW_KNOCKBACK: 1
+          ARROW_FIRE: 1
+          DURABILITY: 9
+      - material: GOLD_BLOCK
+        amount: 10
+      - material: DIAMOND
+        amount: 21
+      - material: GOLDEN_APPLE
+        amount: 6
+      - material: EXP_BOTTLE
+        amount: 10
   44:
     slot: 22
     page: 2
@@ -2556,68 +3230,62 @@ milestones:
       locked:
         name: '&c&l220 Kills'
         lore:
-          - '&7You need 220 kills to unlock this!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$16,700 Cash'
-          - ' &8» &6&lStormpiercer'
-          - ' &8» &b64x Arrows'
-          - ''
-          - '&c✖ Not unlocked yet.'
+        - '&7You need 220 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$26,160 Cash'
+        - ' &8» &f20x Iron Blocks'
+        - ' &8» &27x Emerald Blocks'
+        - ' &8» &98x Ender Pearls'
+        - ''
+        - '&c✖ Not unlocked yet.'
       available:
         name: '&a&l220 Kills'
         lore:
-          - '&7You have unlocked this milestone!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$16,700 Cash'
-          - ' &8» &6&lStormpiercer'
-          - ' &8» &b64x Arrows'
-          - ''
-          - '&eClick to claim rewards!'
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$26,160 Cash'
+        - ' &8» &f20x Iron Blocks'
+        - ' &8» &27x Emerald Blocks'
+        - ' &8» &98x Ender Pearls'
+        - ''
+        - '&eClick to claim rewards!'
       pending:
         name: '&e&l220 Kills'
         lore:
-          - '&7You have reached this milestone!'
-          - '&cClaim the previous milestone first.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$16,700 Cash'
-          - ' &8» &6&lStormpiercer'
-          - ' &8» &b64x Arrows'
-          - ''
-          - '&e⚠ Reward pending.'
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$26,160 Cash'
+        - ' &8» &f20x Iron Blocks'
+        - ' &8» &27x Emerald Blocks'
+        - ' &8» &98x Ender Pearls'
+        - ''
+        - '&e⚠ Reward pending.'
       claimed:
         name: '&a&l220 Kills'
         lore:
-          - '&7You have completed this milestone.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$16,700 Cash'
-          - ' &8» &6&lStormpiercer'
-          - ' &8» &b64x Arrows'
-          - ''
-          - '&a✔ Rewards claimed!'
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$26,160 Cash'
+        - ' &8» &f20x Iron Blocks'
+        - ' &8» &27x Emerald Blocks'
+        - ' &8» &98x Ender Pearls'
+        - ''
+        - '&a✔ Rewards claimed!'
     rewards:
       commands:
-        - eco give <player> 16700
+      - eco give <player> 26160
       items:
-        - material: BOW
-          amount: 1
-          name: '&c&lStormpiercer'
-          lore:
-            - '&r'
-            - '&7A masterwork bow built'
-            - '&7for devastating shots.'
-            - '&r'
-            - '&8Claimed by: &e<player>'
-          enchantments:
-            ARROW_DAMAGE: 7
-            ARROW_KNOCKBACK: 2
-            ARROW_FIRE: 1
-            DURABILITY: 8
-        - material: ARROW
-          amount: 64
+      - material: IRON_BLOCK
+        amount: 20
+      - material: EMERALD_BLOCK
+        amount: 7
+      - material: ENDER_PEARL
+        amount: 8
   45:
     slot: 31
     page: 2
@@ -2626,57 +3294,69 @@ milestones:
       locked:
         name: '&c&l225 Kills'
         lore:
-          - '&7You need 225 kills to unlock this!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$17,100 Cash'
-          - ' &8» &5 8x Enchanted Golden Apples'
-          - ' &8» &b32x Golden Apples'
-          - ''
-          - '&c✖ Not unlocked yet.'
+        - '&7You need 225 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$26,800 Cash'
+        - ' &8» &b24x Diamond Blocks'
+        - ' &8» &622x Gold Ingots'
+        - ' &8» &e6x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
       available:
         name: '&a&l225 Kills'
         lore:
-          - '&7You have unlocked this milestone!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$17,100 Cash'
-          - ' &8» &5 8x Enchanted Golden Apples'
-          - ' &8» &b32x Golden Apples'
-          - ''
-          - '&eClick to claim rewards!'
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$26,800 Cash'
+        - ' &8» &b24x Diamond Blocks'
+        - ' &8» &622x Gold Ingots'
+        - ' &8» &e6x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ''
+        - '&eClick to claim rewards!'
       pending:
         name: '&e&l225 Kills'
         lore:
-          - '&7You have reached this milestone!'
-          - '&cClaim the previous milestone first.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$17,100 Cash'
-          - ' &8» &5 8x Enchanted Golden Apples'
-          - ' &8» &b32x Golden Apples'
-          - ''
-          - '&e⚠ Reward pending.'
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$26,800 Cash'
+        - ' &8» &b24x Diamond Blocks'
+        - ' &8» &622x Gold Ingots'
+        - ' &8» &e6x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ''
+        - '&e⚠ Reward pending.'
       claimed:
         name: '&a&l225 Kills'
         lore:
-          - '&7You have completed this milestone.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$17,100 Cash'
-          - ' &8» &5 8x Enchanted Golden Apples'
-          - ' &8» &b32x Golden Apples'
-          - ''
-          - '&a✔ Rewards claimed!'
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$26,800 Cash'
+        - ' &8» &b24x Diamond Blocks'
+        - ' &8» &622x Gold Ingots'
+        - ' &8» &e6x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
     rewards:
       commands:
-        - eco give <player> 17100
+      - eco give <player> 26800
       items:
-        - material: GOLDEN_APPLE
-          amount: 8
-          data: 1
-        - material: GOLDEN_APPLE
-          amount: 32
+      - material: DIAMOND_BLOCK
+        amount: 24
+      - material: GOLD_INGOT
+        amount: 22
+      - material: GOLDEN_APPLE
+        amount: 6
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 3
   46:
     slot: 40
     page: 2
@@ -2685,58 +3365,87 @@ milestones:
       locked:
         name: '&c&l230 Kills'
         lore:
-          - '&7You need 230 kills to unlock this!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$17,400 Cash'
-          - ' &8» &6&lWarlord''s Plate'
-          - ''
-          - '&c✖ Not unlocked yet.'
+        - '&7You need 230 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$27,460 Cash'
+        - ' &8» &41x &4&lAbyssal Bow'
+        - ' &8» &210x Emerald Blocks'
+        - ' &8» &f22x Iron Ingots'
+        - ' &8» &e6x Golden Apples'
+        - ' &8» &d11x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
       available:
         name: '&a&l230 Kills'
         lore:
-          - '&7You have unlocked this milestone!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$17,400 Cash'
-          - ' &8» &6&lWarlord''s Plate'
-          - ''
-          - '&eClick to claim rewards!'
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$27,460 Cash'
+        - ' &8» &41x &4&lAbyssal Bow'
+        - ' &8» &210x Emerald Blocks'
+        - ' &8» &f22x Iron Ingots'
+        - ' &8» &e6x Golden Apples'
+        - ' &8» &d11x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
       pending:
         name: '&e&l230 Kills'
         lore:
-          - '&7You have reached this milestone!'
-          - '&cClaim the previous milestone first.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$17,400 Cash'
-          - ' &8» &6&lWarlord''s Plate'
-          - ''
-          - '&e⚠ Reward pending.'
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$27,460 Cash'
+        - ' &8» &41x &4&lAbyssal Bow'
+        - ' &8» &210x Emerald Blocks'
+        - ' &8» &f22x Iron Ingots'
+        - ' &8» &e6x Golden Apples'
+        - ' &8» &d11x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
       claimed:
         name: '&a&l230 Kills'
         lore:
-          - '&7You have completed this milestone.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$17,400 Cash'
-          - ' &8» &6&lWarlord''s Plate'
-          - ''
-          - '&a✔ Rewards claimed!'
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$27,460 Cash'
+        - ' &8» &41x &4&lAbyssal Bow'
+        - ' &8» &210x Emerald Blocks'
+        - ' &8» &f22x Iron Ingots'
+        - ' &8» &e6x Golden Apples'
+        - ' &8» &d11x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
     rewards:
       commands:
-        - eco give <player> 17400
+      - eco give <player> 27460
       items:
-        - material: DIAMOND_CHESTPLATE
-          amount: 1
-          name: '&c&lWarlord''s Plate'
-          lore:
-            - '&r'
-            - '&7The armor of a feared'
-            - '&7arena champion.'
-          enchantments:
-            PROTECTION_ENVIRONMENTAL: 7
-            DURABILITY: 8
+      - material: BOW
+        amount: 1
+        name: '&4&lAbyssal Bow'
+        lore:
+        - '&r'
+        - '&7A storm of arrows'
+        - '&7for the battlefield.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          ARROW_DAMAGE: 12
+          ARROW_KNOCKBACK: 3
+          ARROW_FIRE: 1
+          DURABILITY: 12
+          ARROW_INFINITE: 1
+      - material: EMERALD_BLOCK
+        amount: 10
+      - material: IRON_INGOT
+        amount: 22
+      - material: GOLDEN_APPLE
+        amount: 6
+      - material: EXP_BOTTLE
+        amount: 11
   47:
     slot: 41
     page: 2
@@ -2745,58 +3454,63 @@ milestones:
       locked:
         name: '&c&l235 Kills'
         lore:
-          - '&7You need 235 kills to unlock this!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$17,800 Cash'
-          - ' &8» &b4x Potion of Regeneration II'
-          - ' &8» &b4x Potion of Strength II'
-          - ''
-          - '&c✖ Not unlocked yet.'
+        - '&7You need 235 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$28,110 Cash'
+        - ' &8» &623x Gold Blocks'
+        - ' &8» &b7x Diamond Blocks'
+        - ' &8» &d1x Splash Potion of Swiftness II'
+        - ''
+        - '&c✖ Not unlocked yet.'
       available:
         name: '&a&l235 Kills'
         lore:
-          - '&7You have unlocked this milestone!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$17,800 Cash'
-          - ' &8» &b4x Potion of Regeneration II'
-          - ' &8» &b4x Potion of Strength II'
-          - ''
-          - '&eClick to claim rewards!'
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$28,110 Cash'
+        - ' &8» &623x Gold Blocks'
+        - ' &8» &b7x Diamond Blocks'
+        - ' &8» &d1x Splash Potion of Swiftness II'
+        - ''
+        - '&eClick to claim rewards!'
       pending:
         name: '&e&l235 Kills'
         lore:
-          - '&7You have reached this milestone!'
-          - '&cClaim the previous milestone first.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$17,800 Cash'
-          - ' &8» &b4x Potion of Regeneration II'
-          - ' &8» &b4x Potion of Strength II'
-          - ''
-          - '&e⚠ Reward pending.'
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$28,110 Cash'
+        - ' &8» &623x Gold Blocks'
+        - ' &8» &b7x Diamond Blocks'
+        - ' &8» &d1x Splash Potion of Swiftness II'
+        - ''
+        - '&e⚠ Reward pending.'
       claimed:
         name: '&a&l235 Kills'
         lore:
-          - '&7You have completed this milestone.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$17,800 Cash'
-          - ' &8» &b4x Potion of Regeneration II'
-          - ' &8» &b4x Potion of Strength II'
-          - ''
-          - '&a✔ Rewards claimed!'
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$28,110 Cash'
+        - ' &8» &623x Gold Blocks'
+        - ' &8» &b7x Diamond Blocks'
+        - ' &8» &d1x Splash Potion of Swiftness II'
+        - ''
+        - '&a✔ Rewards claimed!'
     rewards:
       commands:
-        - eco give <player> 17800
+      - eco give <player> 28110
       items:
-        - material: POTION
-          amount: 4
-          data: 8266
-        - material: POTION
-          amount: 4
-          data: 8261
+      - material: GOLD_BLOCK
+        amount: 23
+      - material: DIAMOND_BLOCK
+        amount: 7
+      - material: POTION
+        data: 16418
+        amount: 1
   48:
     slot: 42
     page: 2
@@ -2805,56 +3519,68 @@ milestones:
       locked:
         name: '&c&l240 Kills'
         lore:
-          - '&7You need 240 kills to unlock this!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$18,200 Cash'
-          - ' &8» &e48x Diamonds'
-          - ' &8» &e64x Gold Ingots'
-          - ''
-          - '&c✖ Not unlocked yet.'
+        - '&7You need 240 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$28,760 Cash'
+        - ' &8» &f19x Iron Blocks'
+        - ' &8» &223x Emeralds'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ''
+        - '&c✖ Not unlocked yet.'
       available:
         name: '&a&l240 Kills'
         lore:
-          - '&7You have unlocked this milestone!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$18,200 Cash'
-          - ' &8» &e48x Diamonds'
-          - ' &8» &e64x Gold Ingots'
-          - ''
-          - '&eClick to claim rewards!'
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$28,760 Cash'
+        - ' &8» &f19x Iron Blocks'
+        - ' &8» &223x Emeralds'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ''
+        - '&eClick to claim rewards!'
       pending:
         name: '&e&l240 Kills'
         lore:
-          - '&7You have reached this milestone!'
-          - '&cClaim the previous milestone first.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$18,200 Cash'
-          - ' &8» &e48x Diamonds'
-          - ' &8» &e64x Gold Ingots'
-          - ''
-          - '&e⚠ Reward pending.'
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$28,760 Cash'
+        - ' &8» &f19x Iron Blocks'
+        - ' &8» &223x Emeralds'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ''
+        - '&e⚠ Reward pending.'
       claimed:
         name: '&a&l240 Kills'
         lore:
-          - '&7You have completed this milestone.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$18,200 Cash'
-          - ' &8» &e48x Diamonds'
-          - ' &8» &e64x Gold Ingots'
-          - ''
-          - '&a✔ Rewards claimed!'
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$28,760 Cash'
+        - ' &8» &f19x Iron Blocks'
+        - ' &8» &223x Emeralds'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ''
+        - '&a✔ Rewards claimed!'
     rewards:
       commands:
-        - eco give <player> 18200
+      - eco give <player> 28760
       items:
-        - material: DIAMOND
-          amount: 48
-        - material: GOLD_INGOT
-          amount: 64
+      - material: IRON_BLOCK
+        amount: 19
+      - material: EMERALD
+        amount: 23
+      - material: GOLDEN_APPLE
+        amount: 10
+      - material: ENDER_PEARL
+        amount: 9
   49:
     slot: 33
     page: 2
@@ -2863,61 +3589,84 @@ milestones:
       locked:
         name: '&c&l245 Kills'
         lore:
-          - '&7You need 245 kills to unlock this!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$18,500 Cash'
-          - ' &8» &6&lDreadfang'
-          - ''
-          - '&c✖ Not unlocked yet.'
+        - '&7You need 245 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$29,420 Cash'
+        - ' &8» &41x &4&lAbyssal Chestplate'
+        - ' &8» &b12x Diamond Blocks'
+        - ' &8» &623x Gold Ingots'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &d12x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
       available:
         name: '&a&l245 Kills'
         lore:
-          - '&7You have unlocked this milestone!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$18,500 Cash'
-          - ' &8» &6&lDreadfang'
-          - ''
-          - '&eClick to claim rewards!'
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$29,420 Cash'
+        - ' &8» &41x &4&lAbyssal Chestplate'
+        - ' &8» &b12x Diamond Blocks'
+        - ' &8» &623x Gold Ingots'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &d12x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
       pending:
         name: '&e&l245 Kills'
         lore:
-          - '&7You have reached this milestone!'
-          - '&cClaim the previous milestone first.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$18,500 Cash'
-          - ' &8» &6&lDreadfang'
-          - ''
-          - '&e⚠ Reward pending.'
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$29,420 Cash'
+        - ' &8» &41x &4&lAbyssal Chestplate'
+        - ' &8» &b12x Diamond Blocks'
+        - ' &8» &623x Gold Ingots'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &d12x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
       claimed:
         name: '&a&l245 Kills'
         lore:
-          - '&7You have completed this milestone.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$18,500 Cash'
-          - ' &8» &6&lDreadfang'
-          - ''
-          - '&a✔ Rewards claimed!'
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$29,420 Cash'
+        - ' &8» &41x &4&lAbyssal Chestplate'
+        - ' &8» &b12x Diamond Blocks'
+        - ' &8» &623x Gold Ingots'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &d12x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
     rewards:
       commands:
-        - eco give <player> 18500
+      - eco give <player> 29420
       items:
-        - material: DIAMOND_SWORD
-          amount: 1
-          name: '&4&lDreadfang'
-          lore:
-            - '&r'
-            - '&7A fearsome weapon for'
-            - '&7the most dangerous duelists.'
-            - '&r'
-            - '&8Claimed by: &e<player>'
-          enchantments:
-            DAMAGE_ALL: 8
-            FIRE_ASPECT: 5
-            DURABILITY: 10
+      - material: DIAMOND_CHESTPLATE
+        amount: 1
+        name: '&4&lAbyssal Chestplate'
+        lore:
+        - '&r'
+        - '&7A formidable piece of'
+        - '&7diamond armor.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 12
+          DURABILITY: 12
+      - material: DIAMOND_BLOCK
+        amount: 12
+      - material: GOLD_INGOT
+        amount: 23
+      - material: GOLDEN_APPLE
+        amount: 7
+      - material: EXP_BOTTLE
+        amount: 12
   50:
     slot: 24
     page: 2
@@ -2926,57 +3675,63 @@ milestones:
       locked:
         name: '&c&l250 Kills'
         lore:
-          - '&7You need 250 kills to unlock this!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$20,400 Cash'
-          - ' &8» &5 10x Enchanted Golden Apples'
-          - ' &8» &b48x Ender Pearls'
-          - ''
-          - '&c✖ Not unlocked yet.'
+        - '&7You need 250 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$30,080 Cash'
+        - ' &8» &224x Emerald Blocks'
+        - ' &8» &f9x Iron Blocks'
+        - ' &8» &65x Notch Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
       available:
         name: '&a&l250 Kills'
         lore:
-          - '&7You have unlocked this milestone!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$20,400 Cash'
-          - ' &8» &5 10x Enchanted Golden Apples'
-          - ' &8» &b48x Ender Pearls'
-          - ''
-          - '&eClick to claim rewards!'
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$30,080 Cash'
+        - ' &8» &224x Emerald Blocks'
+        - ' &8» &f9x Iron Blocks'
+        - ' &8» &65x Notch Apples'
+        - ''
+        - '&eClick to claim rewards!'
       pending:
         name: '&e&l250 Kills'
         lore:
-          - '&7You have reached this milestone!'
-          - '&cClaim the previous milestone first.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$20,400 Cash'
-          - ' &8» &5 10x Enchanted Golden Apples'
-          - ' &8» &b48x Ender Pearls'
-          - ''
-          - '&e⚠ Reward pending.'
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$30,080 Cash'
+        - ' &8» &224x Emerald Blocks'
+        - ' &8» &f9x Iron Blocks'
+        - ' &8» &65x Notch Apples'
+        - ''
+        - '&e⚠ Reward pending.'
       claimed:
         name: '&a&l250 Kills'
         lore:
-          - '&7You have completed this milestone.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$20,400 Cash'
-          - ' &8» &5 10x Enchanted Golden Apples'
-          - ' &8» &b48x Ender Pearls'
-          - ''
-          - '&a✔ Rewards claimed!'
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$30,080 Cash'
+        - ' &8» &224x Emerald Blocks'
+        - ' &8» &f9x Iron Blocks'
+        - ' &8» &65x Notch Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
     rewards:
       commands:
-        - eco give <player> 20400
+      - eco give <player> 30080
       items:
-        - material: GOLDEN_APPLE
-          amount: 10
-          data: 1
-        - material: ENDER_PEARL
-          amount: 48
+      - material: EMERALD_BLOCK
+        amount: 24
+      - material: IRON_BLOCK
+        amount: 9
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 5
   51:
     slot: 15
     page: 2
@@ -2985,58 +3740,69 @@ milestones:
       locked:
         name: '&c&l255 Kills'
         lore:
-          - '&7You need 255 kills to unlock this!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$19,200 Cash'
-          - ' &8» &6&lOverlord''s Crown'
-          - ''
-          - '&c✖ Not unlocked yet.'
+        - '&7You need 255 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$30,740 Cash'
+        - ' &8» &628x Gold Blocks'
+        - ' &8» &b24x Diamonds'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
       available:
         name: '&a&l255 Kills'
         lore:
-          - '&7You have unlocked this milestone!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$19,200 Cash'
-          - ' &8» &6&lOverlord''s Crown'
-          - ''
-          - '&eClick to claim rewards!'
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$30,740 Cash'
+        - ' &8» &628x Gold Blocks'
+        - ' &8» &b24x Diamonds'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ''
+        - '&eClick to claim rewards!'
       pending:
         name: '&e&l255 Kills'
         lore:
-          - '&7You have reached this milestone!'
-          - '&cClaim the previous milestone first.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$19,200 Cash'
-          - ' &8» &6&lOverlord''s Crown'
-          - ''
-          - '&e⚠ Reward pending.'
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$30,740 Cash'
+        - ' &8» &628x Gold Blocks'
+        - ' &8» &b24x Diamonds'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ''
+        - '&e⚠ Reward pending.'
       claimed:
         name: '&a&l255 Kills'
         lore:
-          - '&7You have completed this milestone.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$19,200 Cash'
-          - ' &8» &6&lOverlord''s Crown'
-          - ''
-          - '&a✔ Rewards claimed!'
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$30,740 Cash'
+        - ' &8» &628x Gold Blocks'
+        - ' &8» &b24x Diamonds'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
     rewards:
       commands:
-        - eco give <player> 19200
+      - eco give <player> 30740
       items:
-        - material: DIAMOND_HELMET
-          amount: 1
-          name: '&c&lOverlord''s Crown'
-          lore:
-            - '&r'
-            - '&7A crown earned through'
-            - '&7countless victories.'
-          enchantments:
-            PROTECTION_ENVIRONMENTAL: 7
-            DURABILITY: 9
+      - material: GOLD_BLOCK
+        amount: 28
+      - material: DIAMOND
+        amount: 24
+      - material: GOLDEN_APPLE
+        amount: 7
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 3
   52:
     slot: 6
     page: 2
@@ -3045,65 +3811,91 @@ milestones:
       locked:
         name: '&c&l260 Kills'
         lore:
-          - '&7You need 260 kills to unlock this!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$19,600 Cash'
-          - ' &8» &b4x Potion of Swiftness II'
-          - ' &8» &b4x Potion of Fire Resistance (Extended)'
-          - ' &8» &b4x Potion of Strength II'
-          - ''
-          - '&c✖ Not unlocked yet.'
+        - '&7You need 260 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$31,400 Cash'
+        - ' &8» &41x &4&lAbyssal Sword'
+        - ' &8» &f12x Iron Blocks'
+        - ' &8» &224x Emeralds'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &98x Ender Pearls'
+        - ' &8» &d13x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
       available:
         name: '&a&l260 Kills'
         lore:
-          - '&7You have unlocked this milestone!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$19,600 Cash'
-          - ' &8» &b4x Potion of Swiftness II'
-          - ' &8» &b4x Potion of Fire Resistance (Extended)'
-          - ' &8» &b4x Potion of Strength II'
-          - ''
-          - '&eClick to claim rewards!'
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$31,400 Cash'
+        - ' &8» &41x &4&lAbyssal Sword'
+        - ' &8» &f12x Iron Blocks'
+        - ' &8» &224x Emeralds'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &98x Ender Pearls'
+        - ' &8» &d13x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
       pending:
         name: '&e&l260 Kills'
         lore:
-          - '&7You have reached this milestone!'
-          - '&cClaim the previous milestone first.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$19,600 Cash'
-          - ' &8» &b4x Potion of Swiftness II'
-          - ' &8» &b4x Potion of Fire Resistance (Extended)'
-          - ' &8» &b4x Potion of Strength II'
-          - ''
-          - '&e⚠ Reward pending.'
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$31,400 Cash'
+        - ' &8» &41x &4&lAbyssal Sword'
+        - ' &8» &f12x Iron Blocks'
+        - ' &8» &224x Emeralds'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &98x Ender Pearls'
+        - ' &8» &d13x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
       claimed:
         name: '&a&l260 Kills'
         lore:
-          - '&7You have completed this milestone.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$19,600 Cash'
-          - ' &8» &b4x Potion of Swiftness II'
-          - ' &8» &b4x Potion of Fire Resistance (Extended)'
-          - ' &8» &b4x Potion of Strength II'
-          - ''
-          - '&a✔ Rewards claimed!'
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$31,400 Cash'
+        - ' &8» &41x &4&lAbyssal Sword'
+        - ' &8» &f12x Iron Blocks'
+        - ' &8» &224x Emeralds'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &98x Ender Pearls'
+        - ' &8» &d13x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
     rewards:
       commands:
-        - eco give <player> 19600
+      - eco give <player> 31400
       items:
-        - material: POTION
-          amount: 4
-          data: 8257
-        - material: POTION
-          amount: 4
-          data: 8236
-        - material: POTION
-          amount: 4
-          data: 8261
+      - material: DIAMOND_SWORD
+        amount: 1
+        name: '&4&lAbyssal Sword'
+        lore:
+        - '&r'
+        - '&7A blade born in darkness,'
+        - '&7wielded by the relentless.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          DAMAGE_ALL: 12
+          FIRE_ASPECT: 2
+          DURABILITY: 12
+      - material: IRON_BLOCK
+        amount: 12
+      - material: EMERALD
+        amount: 24
+      - material: GOLDEN_APPLE
+        amount: 7
+      - material: ENDER_PEARL
+        amount: 8
+      - material: EXP_BOTTLE
+        amount: 13
   53:
     slot: 7
     page: 2
@@ -3112,56 +3904,63 @@ milestones:
       locked:
         name: '&c&l265 Kills'
         lore:
-          - '&7You need 265 kills to unlock this!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$20,000 Cash'
-          - ' &8» &e8x Diamond Blocks'
-          - ' &8» &e4x Emerald Blocks'
-          - ''
-          - '&c✖ Not unlocked yet.'
+        - '&7You need 265 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$32,060 Cash'
+        - ' &8» &b27x Diamond Blocks'
+        - ' &8» &69x Gold Blocks'
+        - ' &8» &d2x Splash Potion of Invisibility'
+        - ''
+        - '&c✖ Not unlocked yet.'
       available:
         name: '&a&l265 Kills'
         lore:
-          - '&7You have unlocked this milestone!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$20,000 Cash'
-          - ' &8» &e8x Diamond Blocks'
-          - ' &8» &e4x Emerald Blocks'
-          - ''
-          - '&eClick to claim rewards!'
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$32,060 Cash'
+        - ' &8» &b27x Diamond Blocks'
+        - ' &8» &69x Gold Blocks'
+        - ' &8» &d2x Splash Potion of Invisibility'
+        - ''
+        - '&eClick to claim rewards!'
       pending:
         name: '&e&l265 Kills'
         lore:
-          - '&7You have reached this milestone!'
-          - '&cClaim the previous milestone first.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$20,000 Cash'
-          - ' &8» &e8x Diamond Blocks'
-          - ' &8» &e4x Emerald Blocks'
-          - ''
-          - '&e⚠ Reward pending.'
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$32,060 Cash'
+        - ' &8» &b27x Diamond Blocks'
+        - ' &8» &69x Gold Blocks'
+        - ' &8» &d2x Splash Potion of Invisibility'
+        - ''
+        - '&e⚠ Reward pending.'
       claimed:
         name: '&a&l265 Kills'
         lore:
-          - '&7You have completed this milestone.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$20,000 Cash'
-          - ' &8» &e8x Diamond Blocks'
-          - ' &8» &e4x Emerald Blocks'
-          - ''
-          - '&a✔ Rewards claimed!'
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$32,060 Cash'
+        - ' &8» &b27x Diamond Blocks'
+        - ' &8» &69x Gold Blocks'
+        - ' &8» &d2x Splash Potion of Invisibility'
+        - ''
+        - '&a✔ Rewards claimed!'
     rewards:
       commands:
-        - eco give <player> 20000
+      - eco give <player> 32060
       items:
-        - material: DIAMOND_BLOCK
-          amount: 8
-        - material: EMERALD_BLOCK
-          amount: 4
+      - material: DIAMOND_BLOCK
+        amount: 27
+      - material: GOLD_BLOCK
+        amount: 9
+      - material: POTION
+        data: 24590
+        amount: 2
   54:
     slot: 8
     page: 2
@@ -3170,61 +3969,78 @@ milestones:
       locked:
         name: '&c&l270 Kills'
         lore:
-          - '&7You need 270 kills to unlock this!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$20,300 Cash'
-          - ' &8» &6&lAbyssal Reaver'
-          - ''
-          - '&c✖ Not unlocked yet.'
+        - '&7You need 270 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$32,720 Cash'
+        - ' &8» &41x &4&lAbyssal Helmet'
+        - ' &8» &221x Emerald Blocks'
+        - ' &8» &f25x Iron Ingots'
+        - ' &8» &e10x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
       available:
         name: '&a&l270 Kills'
         lore:
-          - '&7You have unlocked this milestone!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$20,300 Cash'
-          - ' &8» &6&lAbyssal Reaver'
-          - ''
-          - '&eClick to claim rewards!'
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$32,720 Cash'
+        - ' &8» &41x &4&lAbyssal Helmet'
+        - ' &8» &221x Emerald Blocks'
+        - ' &8» &f25x Iron Ingots'
+        - ' &8» &e10x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
       pending:
         name: '&e&l270 Kills'
         lore:
-          - '&7You have reached this milestone!'
-          - '&cClaim the previous milestone first.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$20,300 Cash'
-          - ' &8» &6&lAbyssal Reaver'
-          - ''
-          - '&e⚠ Reward pending.'
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$32,720 Cash'
+        - ' &8» &41x &4&lAbyssal Helmet'
+        - ' &8» &221x Emerald Blocks'
+        - ' &8» &f25x Iron Ingots'
+        - ' &8» &e10x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
       claimed:
         name: '&a&l270 Kills'
         lore:
-          - '&7You have completed this milestone.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$20,300 Cash'
-          - ' &8» &6&lAbyssal Reaver'
-          - ''
-          - '&a✔ Rewards claimed!'
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$32,720 Cash'
+        - ' &8» &41x &4&lAbyssal Helmet'
+        - ' &8» &221x Emerald Blocks'
+        - ' &8» &f25x Iron Ingots'
+        - ' &8» &e10x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
     rewards:
       commands:
-        - eco give <player> 20300
+      - eco give <player> 32720
       items:
-        - material: DIAMOND_SWORD
-          amount: 1
-          name: '&4&lAbyssal Reaver'
-          lore:
-            - '&r'
-            - '&7A devastating blade'
-            - '&7for a true PvP veteran.'
-            - '&r'
-            - '&8Claimed by: &e<player>'
-          enchantments:
-            DAMAGE_ALL: 9
-            FIRE_ASPECT: 6
-            DURABILITY: 12
+      - material: DIAMOND_HELMET
+        amount: 1
+        name: '&4&lAbyssal Helmet'
+        lore:
+        - '&r'
+        - '&7A dark helm forged for'
+        - '&7the final arena battles.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 12
+          DURABILITY: 12
+      - material: EMERALD_BLOCK
+        amount: 21
+      - material: IRON_INGOT
+        amount: 25
+      - material: GOLDEN_APPLE
+        amount: 10
   55:
     slot: 17
     page: 2
@@ -3233,57 +4049,75 @@ milestones:
       locked:
         name: '&c&l275 Kills'
         lore:
-          - '&7You need 275 kills to unlock this!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$20,700 Cash'
-          - ' &8» &5 16x Enchanted Golden Apples'
-          - ' &8» &b32x Golden Apples'
-          - ''
-          - '&c✖ Not unlocked yet.'
+        - '&7You need 275 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$33,390 Cash'
+        - ' &8» &613x Gold Blocks'
+        - ' &8» &b25x Diamonds'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &65x Notch Apples'
+        - ' &8» &d15x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
       available:
         name: '&a&l275 Kills'
         lore:
-          - '&7You have unlocked this milestone!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$20,700 Cash'
-          - ' &8» &5 16x Enchanted Golden Apples'
-          - ' &8» &b32x Golden Apples'
-          - ''
-          - '&eClick to claim rewards!'
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$33,390 Cash'
+        - ' &8» &613x Gold Blocks'
+        - ' &8» &b25x Diamonds'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &65x Notch Apples'
+        - ' &8» &d15x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
       pending:
         name: '&e&l275 Kills'
         lore:
-          - '&7You have reached this milestone!'
-          - '&cClaim the previous milestone first.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$20,700 Cash'
-          - ' &8» &5 16x Enchanted Golden Apples'
-          - ' &8» &b32x Golden Apples'
-          - ''
-          - '&e⚠ Reward pending.'
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$33,390 Cash'
+        - ' &8» &613x Gold Blocks'
+        - ' &8» &b25x Diamonds'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &65x Notch Apples'
+        - ' &8» &d15x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
       claimed:
         name: '&a&l275 Kills'
         lore:
-          - '&7You have completed this milestone.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$20,700 Cash'
-          - ' &8» &5 16x Enchanted Golden Apples'
-          - ' &8» &b32x Golden Apples'
-          - ''
-          - '&a✔ Rewards claimed!'
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$33,390 Cash'
+        - ' &8» &613x Gold Blocks'
+        - ' &8» &b25x Diamonds'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &65x Notch Apples'
+        - ' &8» &d15x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
     rewards:
       commands:
-        - eco give <player> 20700
+      - eco give <player> 33390
       items:
-        - material: GOLDEN_APPLE
-          amount: 16
-          data: 1
-        - material: GOLDEN_APPLE
-          amount: 32
+      - material: GOLD_BLOCK
+        amount: 13
+      - material: DIAMOND
+        amount: 25
+      - material: GOLDEN_APPLE
+        amount: 7
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 5
+      - material: EXP_BOTTLE
+        amount: 15
   56:
     slot: 26
     page: 2
@@ -3292,58 +4126,78 @@ milestones:
       locked:
         name: '&c&l280 Kills'
         lore:
-          - '&7You need 280 kills to unlock this!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$21,000 Cash'
-          - ' &8» &6&lAbyssal Armor'
-          - ''
-          - '&c✖ Not unlocked yet.'
+        - '&7You need 280 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$34,060 Cash'
+        - ' &8» &41x &4&lAbyssal Leggings'
+        - ' &8» &f27x Iron Blocks'
+        - ' &8» &29x Emerald Blocks'
+        - ' &8» &99x Ender Pearls'
+        - ''
+        - '&c✖ Not unlocked yet.'
       available:
         name: '&a&l280 Kills'
         lore:
-          - '&7You have unlocked this milestone!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$21,000 Cash'
-          - ' &8» &6&lAbyssal Armor'
-          - ''
-          - '&eClick to claim rewards!'
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$34,060 Cash'
+        - ' &8» &41x &4&lAbyssal Leggings'
+        - ' &8» &f27x Iron Blocks'
+        - ' &8» &29x Emerald Blocks'
+        - ' &8» &99x Ender Pearls'
+        - ''
+        - '&eClick to claim rewards!'
       pending:
         name: '&e&l280 Kills'
         lore:
-          - '&7You have reached this milestone!'
-          - '&cClaim the previous milestone first.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$21,000 Cash'
-          - ' &8» &6&lAbyssal Armor'
-          - ''
-          - '&e⚠ Reward pending.'
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$34,060 Cash'
+        - ' &8» &41x &4&lAbyssal Leggings'
+        - ' &8» &f27x Iron Blocks'
+        - ' &8» &29x Emerald Blocks'
+        - ' &8» &99x Ender Pearls'
+        - ''
+        - '&e⚠ Reward pending.'
       claimed:
         name: '&a&l280 Kills'
         lore:
-          - '&7You have completed this milestone.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$21,000 Cash'
-          - ' &8» &6&lAbyssal Armor'
-          - ''
-          - '&a✔ Rewards claimed!'
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$34,060 Cash'
+        - ' &8» &41x &4&lAbyssal Leggings'
+        - ' &8» &f27x Iron Blocks'
+        - ' &8» &29x Emerald Blocks'
+        - ' &8» &99x Ender Pearls'
+        - ''
+        - '&a✔ Rewards claimed!'
     rewards:
       commands:
-        - eco give <player> 21000
+      - eco give <player> 34060
       items:
-        - material: DIAMOND_CHESTPLATE
-          amount: 1
-          name: '&4&lAbyssal Armor'
-          lore:
-            - '&r'
-            - '&7A symbol of absolute'
-            - '&7combat dominance.'
-          enchantments:
-            PROTECTION_ENVIRONMENTAL: 8
-            DURABILITY: 10
+      - material: DIAMOND_LEGGINGS
+        amount: 1
+        name: '&4&lAbyssal Leggings'
+        lore:
+        - '&r'
+        - '&7A legendary defense'
+        - '&7for an unstoppable force.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 12
+          DURABILITY: 12
+      - material: IRON_BLOCK
+        amount: 27
+      - material: EMERALD_BLOCK
+        amount: 9
+      - material: ENDER_PEARL
+        amount: 9
   57:
     slot: 35
     page: 2
@@ -3352,65 +4206,69 @@ milestones:
       locked:
         name: '&c&l285 Kills'
         lore:
-          - '&7You need 285 kills to unlock this!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$21,400 Cash'
-          - ' &8» &b5x Potion of Regeneration II'
-          - ' &8» &b5x Potion of Strength II'
-          - ' &8» &b5x Potion of Swiftness II'
-          - ''
-          - '&c✖ Not unlocked yet.'
+        - '&7You need 285 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$34,730 Cash'
+        - ' &8» &b33x Diamond Blocks'
+        - ' &8» &626x Gold Ingots'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
       available:
         name: '&a&l285 Kills'
         lore:
-          - '&7You have unlocked this milestone!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$21,400 Cash'
-          - ' &8» &b5x Potion of Regeneration II'
-          - ' &8» &b5x Potion of Strength II'
-          - ' &8» &b5x Potion of Swiftness II'
-          - ''
-          - '&eClick to claim rewards!'
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$34,730 Cash'
+        - ' &8» &b33x Diamond Blocks'
+        - ' &8» &626x Gold Ingots'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ''
+        - '&eClick to claim rewards!'
       pending:
         name: '&e&l285 Kills'
         lore:
-          - '&7You have reached this milestone!'
-          - '&cClaim the previous milestone first.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$21,400 Cash'
-          - ' &8» &b5x Potion of Regeneration II'
-          - ' &8» &b5x Potion of Strength II'
-          - ' &8» &b5x Potion of Swiftness II'
-          - ''
-          - '&e⚠ Reward pending.'
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$34,730 Cash'
+        - ' &8» &b33x Diamond Blocks'
+        - ' &8» &626x Gold Ingots'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ''
+        - '&e⚠ Reward pending.'
       claimed:
         name: '&a&l285 Kills'
         lore:
-          - '&7You have completed this milestone.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$21,400 Cash'
-          - ' &8» &b5x Potion of Regeneration II'
-          - ' &8» &b5x Potion of Strength II'
-          - ' &8» &b5x Potion of Swiftness II'
-          - ''
-          - '&a✔ Rewards claimed!'
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$34,730 Cash'
+        - ' &8» &b33x Diamond Blocks'
+        - ' &8» &626x Gold Ingots'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
     rewards:
       commands:
-        - eco give <player> 21400
+      - eco give <player> 34730
       items:
-        - material: POTION
-          amount: 5
-          data: 8266
-        - material: POTION
-          amount: 5
-          data: 8261
-        - material: POTION
-          amount: 5
-          data: 8257
+      - material: DIAMOND_BLOCK
+        amount: 33
+      - material: GOLD_INGOT
+        amount: 26
+      - material: GOLDEN_APPLE
+        amount: 7
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 3
   58:
     slot: 44
     page: 2
@@ -3419,67 +4277,90 @@ milestones:
       locked:
         name: '&c&l290 Kills'
         lore:
-          - '&7You need 290 kills to unlock this!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$23,300 Cash'
-          - ' &8» &6&lLegendary Sword ✦'
-          - ' &8» &5 8x Enchanted Golden Apples'
-          - ''
-          - '&c✖ Not unlocked yet.'
+        - '&7You need 290 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$35,400 Cash'
+        - ' &8» &41x &4&lAbyssal Boots'
+        - ' &8» &213x Emerald Blocks'
+        - ' &8» &f26x Iron Ingots'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &d15x Experience Bottles'
+        - ' &8» &d2x Splash Potion of Healing II'
+        - ''
+        - '&c✖ Not unlocked yet.'
       available:
         name: '&a&l290 Kills'
         lore:
-          - '&7You have unlocked this milestone!'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$23,300 Cash'
-          - ' &8» &6&lLegendary Sword ✦'
-          - ' &8» &5 8x Enchanted Golden Apples'
-          - ''
-          - '&eClick to claim rewards!'
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$35,400 Cash'
+        - ' &8» &41x &4&lAbyssal Boots'
+        - ' &8» &213x Emerald Blocks'
+        - ' &8» &f26x Iron Ingots'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &d15x Experience Bottles'
+        - ' &8» &d2x Splash Potion of Healing II'
+        - ''
+        - '&eClick to claim rewards!'
       pending:
         name: '&e&l290 Kills'
         lore:
-          - '&7You have reached this milestone!'
-          - '&cClaim the previous milestone first.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$23,300 Cash'
-          - ' &8» &6&lLegendary Sword ✦'
-          - ' &8» &5 8x Enchanted Golden Apples'
-          - ''
-          - '&e⚠ Reward pending.'
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$35,400 Cash'
+        - ' &8» &41x &4&lAbyssal Boots'
+        - ' &8» &213x Emerald Blocks'
+        - ' &8» &f26x Iron Ingots'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &d15x Experience Bottles'
+        - ' &8» &d2x Splash Potion of Healing II'
+        - ''
+        - '&e⚠ Reward pending.'
       claimed:
         name: '&a&l290 Kills'
         lore:
-          - '&7You have completed this milestone.'
-          - ''
-          - '&7Rewards:'
-          - ' &8» &a$23,300 Cash'
-          - ' &8» &6&lLegendary Sword ✦'
-          - ' &8» &5 8x Enchanted Golden Apples'
-          - ''
-          - '&a✔ Rewards claimed!'
+        - '&7You have completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$35,400 Cash'
+        - ' &8» &41x &4&lAbyssal Boots'
+        - ' &8» &213x Emerald Blocks'
+        - ' &8» &f26x Iron Ingots'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &d15x Experience Bottles'
+        - ' &8» &d2x Splash Potion of Healing II'
+        - ''
+        - '&a✔ Rewards claimed!'
     rewards:
       commands:
-        - eco give <player> 23300
+      - eco give <player> 35400
       items:
-        - material: DIAMOND_SWORD
-          amount: 1
-          name: '&6&lLegendary Sword ✦'
-          lore:
-            - '&r'
-            - '&7The reward of a true'
-            - '&7PvP master.'
-            - ''
-            - '&e✦ 290 Kills'
-            - '&r'
-            - '&8Claimed by: &e<player>'
-          enchantments:
-            DAMAGE_ALL: 10
-            FIRE_ASPECT: 8
-            DURABILITY: 15
-        - material: GOLDEN_APPLE
-          amount: 8
-          data: 1
+      - material: DIAMOND_BOOTS
+        amount: 1
+        name: '&4&lAbyssal Boots'
+        lore:
+        - '&r'
+        - '&7Boots forged in the abyss,'
+        - '&7built for relentless'
+        - '&7combat.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 12
+          PROTECTION_FALL: 11
+          DURABILITY: 12
+      - material: EMERALD_BLOCK
+        amount: 13
+      - material: IRON_INGOT
+        amount: 26
+      - material: GOLDEN_APPLE
+        amount: 7
+      - material: EXP_BOTTLE
+        amount: 15
+      - material: POTION
+        data: 24609
+        amount: 2

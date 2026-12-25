@@ -19,6 +19,7 @@ import me.gdib.core.modules.clans.service.ClanService;
 import me.gdib.core.modules.clans.model.Clan;
 import me.gdib.core.utilities.service.PlaytimeService;
 import me.gdib.core.common.message.MessageManager;
+import me.gdib.core.common.combat.AntiFarmingService;
 
 /** Bridges authoritative progression data from existing gdibCore services into Milestones. */
 public final class MilestonesProgressListener implements Listener {
@@ -27,16 +28,18 @@ public final class MilestonesProgressListener implements Listener {
     private final PlaytimeService playtime;
     private final ClanService clans;
     private final MessageManager messages;
+    private final AntiFarmingService antiFarming;
     private final boolean clanKillstreak;
     private final boolean playerKills, playerLevels, playerKillstreak, playerPlaytime;
 
     public MilestonesProgressListener(MilestonesService milestones, StatsService statistics,
-            PlaytimeService playtime, ClanService clans, MessageManager messages, org.bukkit.configuration.file.FileConfiguration config) {
+            PlaytimeService playtime, ClanService clans, MessageManager messages, org.bukkit.configuration.file.FileConfiguration config, AntiFarmingService antiFarming) {
         this.milestones = milestones;
         this.statistics = statistics;
         this.playtime = playtime;
         this.clans = clans;
         this.messages = messages;
+        this.antiFarming = antiFarming;
         this.clanKillstreak = config.getBoolean("categories.clan.killstreak", false);
         playerKills = config.getBoolean("categories.player.kills", false);
         playerLevels = config.getBoolean("categories.player.levels", false);
@@ -46,6 +49,7 @@ public final class MilestonesProgressListener implements Listener {
 
     @EventHandler(priority = EventPriority.MONITOR)
     public void onDeath(PlayerDeathEvent event) {
+        if (!antiFarming.isAllowed(event)) return;
         Player victim = event.getEntity();
         Player killer = victim.getKiller();
         if (killer == null || killer.getUniqueId().equals(victim.getUniqueId())) return;
@@ -107,6 +111,12 @@ public final class MilestonesProgressListener implements Listener {
         java.util.Set<UUID> members = new java.util.LinkedHashSet<>(clan.getMembers().keySet());
         java.util.List<Integer> unlocked = milestones.maximizeProgress(MilestoneScope.CLAN, clan.getUniqueId(), "killstreak", stats.getKillstreak(), members);
         notifyClanUnlocks(clan, "killstreak", unlocked);
+    }
+
+    /** Reconciles playtime milestones after an administrative time adjustment. */
+    public void onPlaytimeChanged(UUID id) {
+        if (id == null || !ready()) return;
+        synchronizePlaytime(id);
     }
 
     private void synchronizePlaytime(UUID id) {

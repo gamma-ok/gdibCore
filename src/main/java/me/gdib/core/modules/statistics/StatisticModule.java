@@ -66,7 +66,7 @@ public final class StatisticModule extends AbstractModule {
 		context.registerCommand(new StatsAdminCommand(statsService, messages, context.getService(CoreConfig.class)));
 		context.registerCommand(new LeaderboardCommand(statsService, configuration, messages));
 
-		listener = new StatsListener(statsService);
+		listener = new StatsListener(statsService, context.getService(me.gdib.core.common.combat.AntiFarmingService.class));
 		PluginManager pluginManager = context.getPlugin().getServer().getPluginManager();
 		pluginManager.registerEvents(listener, context.getPlugin());
 

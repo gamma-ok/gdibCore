@@ -13,13 +13,16 @@ import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.projectiles.ProjectileSource;
 import me.gdib.core.modules.statistics.service.StatsService;
+import me.gdib.core.common.combat.AntiFarmingService;
 
 /** Captures confirmed PvP damage and player deaths for Stats. */
 public final class StatsListener implements Listener {
 	private final StatsService stats;
+	private final AntiFarmingService antiFarming;
 
-	public StatsListener(StatsService stats) {
+	public StatsListener(StatsService stats, AntiFarmingService antiFarming) {
 		this.stats = stats;
+		this.antiFarming = antiFarming;
 	}
 
 	@EventHandler(priority = EventPriority.MONITOR)
@@ -58,6 +61,8 @@ public final class StatsListener implements Listener {
 
 		if (attacker == null || attacker.getUniqueId().equals(victim.getUniqueId()))
 			return;
+		if (!antiFarming.isDamageProgressionAllowed(attacker, victim))
+			return;
 		stats.recordDamage(attacker, victim, damage);
 		if (arrow)
 			stats.recordArrowHit(attacker, victim, damage);
@@ -65,6 +70,7 @@ public final class StatsListener implements Listener {
 
 	@EventHandler(priority = EventPriority.MONITOR)
 	public void onDeath(PlayerDeathEvent event) {
+		if (!antiFarming.isAllowed(event)) return;
 		stats.recordDeath(event.getEntity(), event.getEntity().getKiller());
 	}
 }

@@ -1,6 +1,21 @@
 title: "&8Clan Kill Milestones"
 rows: 6
 
+pagination:
+  enabled: true
+  pages: 1
+  previous:
+    slot: 45
+    material: ARROW
+    name: "&e&lPrevious Page"
+    lore:
+      - "&7Go to the previous page."
+  next:
+    slot: 53
+    material: ARROW
+    name: "&e&lNext Page"
+    lore:
+      - "&7Go to the next page."
 navigation:
   back:
     slot: 45

@@ -81,7 +81,7 @@ public final class ClansModule extends AbstractModule {
 		context.getPlugin().getServer().getPluginManager().registerEvents(combatProtectionListener,
 				context.getPlugin());
 		progressionListener = new me.gdib.core.modules.clans.listener.ClanProgressionListener(clanService,
-				configuration, messages);
+				configuration, messages, context.getService(me.gdib.core.common.combat.AntiFarmingService.class));
 		context.getPlugin().getServer().getPluginManager().registerEvents(progressionListener, context.getPlugin());
 
 		ClanService service = clanService;

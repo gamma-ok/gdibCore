@@ -7,6 +7,7 @@ import java.util.UUID;
 
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
+import org.bukkit.potion.PotionEffectType;
 
 import me.gdib.core.modules.tab.layout.model.TabLayoutEntry;
 
@@ -110,14 +111,14 @@ public final class V1_8_R3TabLayoutTeamSynchronizer {
 			if (currentProfile == null) {
 
 				teamManager.register(viewer, position, desiredTeam.profileName, desiredTeam.properties.getPrefix(),
-						desiredTeam.properties.getSuffix());
+						desiredTeam.properties.getSuffix(), desiredTeam.properties.isNameTagVisible());
 
 				continue;
 			}
 
 			// Update existing team properties.
 			teamManager.updateProperties(viewer, position, desiredTeam.properties.getPrefix(),
-					desiredTeam.properties.getSuffix());
+					desiredTeam.properties.getSuffix(), desiredTeam.properties.isNameTagVisible());
 		}
 	}
 
@@ -139,7 +140,9 @@ public final class V1_8_R3TabLayoutTeamSynchronizer {
 
 		V1_8_R3TabTeamProperties properties = propertiesProvider.resolve(viewer, target);
 
-		return Objects.requireNonNull(properties, "PropertiesProvider cannot return null");
+		Objects.requireNonNull(properties, "PropertiesProvider cannot return null");
+		boolean nameTagVisible = !target.hasPotionEffect(PotionEffectType.INVISIBILITY);
+		return new V1_8_R3TabTeamProperties(properties.getPrefix(), properties.getSuffix(), nameTagVisible);
 	}
 
 	/**

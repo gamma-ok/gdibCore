@@ -1,33 +1,4331 @@
-title: "&8Playtime Milestones"
+title: '&8Playtime Milestones'
 rows: 6
-
+pagination:
+  enabled: true
+  pages: 2
+  previous:
+    slot: 45
+    material: ARROW
+    name: '&e&lPrevious Page'
+    lore:
+    - '&7Go to the previous page.'
+  next:
+    slot: 53
+    material: ARROW
+    name: '&e&lNext Page'
+    lore:
+    - '&7Go to the next page.'
 navigation:
   back:
     slot: 45
     material: ARROW
-    name: "&e&lBack"
+    name: '&e&lBack'
     lore:
-      - "&7Return to the category menu."
+    - '&7Return to the category menu.'
     action: back
-
   overview:
     slot: 49
-    material: WATCH
-    name: "&e&lMilestones Overview"
+    material: SKULL_ITEM
+    data: 3
+    name: '&e&lMilestones Overview'
     lore:
-      - "&7Your progress in this category."
-      - ""
-      - "&7Unlocked: &a<unlocked>&7/&a<total>"
-      - "&7Claimed: &a<claimed>&7/&a<total>"
-      - "&7Available: &a<claimable>"
-      - "&7Pending: &e<pending>"
-
+    - '&7Your progress in this category.'
+    - ''
+    - '&7Unlocked: &a<unlocked>&7/&a<total>'
+    - '&7Claimed: &a<claimed>&7/&a<total>'
+    - '&7Available: &a<claimable>'
+    - '&7Pending: &e<pending>'
   close:
     slot: 53
     material: BARRIER
-    name: "&c&lClose"
+    name: '&c&lClose'
     lore:
-      - "&7Click to close this menu."
+    - '&7Click to close this menu.'
     action: close
-
-milestones: {}
+milestones:
+  1:
+    slot: 0
+    page: 1
+    requirement: 300
+    display:
+      locked:
+        name: '&c&l5m'
+        lore:
+        - '&7You need 5m of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,524 Cash'
+        - ' &8» &f14x Iron Ingots'
+        - ' &8» &b7x Diamonds'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l5m'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,524 Cash'
+        - ' &8» &f14x Iron Ingots'
+        - ' &8» &b7x Diamonds'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l5m'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,524 Cash'
+        - ' &8» &f14x Iron Ingots'
+        - ' &8» &b7x Diamonds'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l5m'
+        lore:
+        - '&7You have completed this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,524 Cash'
+        - ' &8» &f14x Iron Ingots'
+        - ' &8» &b7x Diamonds'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 1524
+      items:
+      - material: IRON_INGOT
+        amount: 14
+      - material: DIAMOND
+        amount: 7
+  2:
+    slot: 9
+    page: 1
+    requirement: 600
+    display:
+      locked:
+        name: '&c&l10m'
+        lore:
+        - '&7You need 10m of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,057 Cash'
+        - ' &8» &94x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &612x Gold Ingots'
+        - ' &8» &28x Emeralds'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l10m'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,057 Cash'
+        - ' &8» &94x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &612x Gold Ingots'
+        - ' &8» &28x Emeralds'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l10m'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,057 Cash'
+        - ' &8» &94x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &612x Gold Ingots'
+        - ' &8» &28x Emeralds'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l10m'
+        lore:
+        - '&7You have completed this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,057 Cash'
+        - ' &8» &94x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &612x Gold Ingots'
+        - ' &8» &28x Emeralds'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 2057
+      items:
+      - material: ENDER_PEARL
+        amount: 4
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 3
+      - material: GOLD_INGOT
+        amount: 12
+      - material: EMERALD
+        amount: 8
+  3:
+    slot: 18
+    page: 1
+    requirement: 900
+    display:
+      locked:
+        name: '&c&l15m'
+        lore:
+        - '&7You need 15m of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,591 Cash'
+        - ' &8» &b14x Diamonds'
+        - ' &8» &f5x Iron Ingots'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l15m'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,591 Cash'
+        - ' &8» &b14x Diamonds'
+        - ' &8» &f5x Iron Ingots'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l15m'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,591 Cash'
+        - ' &8» &b14x Diamonds'
+        - ' &8» &f5x Iron Ingots'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l15m'
+        lore:
+        - '&7You have completed this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,591 Cash'
+        - ' &8» &b14x Diamonds'
+        - ' &8» &f5x Iron Ingots'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 2591
+      items:
+      - material: DIAMOND
+        amount: 14
+      - material: IRON_INGOT
+        amount: 5
+  4:
+    slot: 27
+    page: 1
+    requirement: 1200
+    display:
+      locked:
+        name: '&c&l20m'
+        lore:
+        - '&7You need 20m of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$3,124 Cash'
+        - ' &8» &93x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &d1x Potion of Fire Resistance'
+        - ' &8» &212x Emeralds'
+        - ' &8» &66x Gold Ingots'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l20m'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$3,124 Cash'
+        - ' &8» &93x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &d1x Potion of Fire Resistance'
+        - ' &8» &212x Emeralds'
+        - ' &8» &66x Gold Ingots'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l20m'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$3,124 Cash'
+        - ' &8» &93x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &d1x Potion of Fire Resistance'
+        - ' &8» &212x Emeralds'
+        - ' &8» &66x Gold Ingots'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l20m'
+        lore:
+        - '&7You have completed this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$3,124 Cash'
+        - ' &8» &93x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &d1x Potion of Fire Resistance'
+        - ' &8» &212x Emeralds'
+        - ' &8» &66x Gold Ingots'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 3124
+      items:
+      - material: ENDER_PEARL
+        amount: 3
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 3
+      - material: POTION
+        data: 8259
+        amount: 1
+      - material: EMERALD
+        amount: 12
+      - material: GOLD_INGOT
+        amount: 6
+  5:
+    slot: 36
+    page: 1
+    requirement: 1800
+    display:
+      locked:
+        name: '&c&l30m'
+        lore:
+        - '&7You need 30m of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$3,657 Cash'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &21x &2&lWayfarer Bow'
+        - ' &8» &f14x Iron Ingots'
+        - ' &8» &b7x Diamonds'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l30m'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$3,657 Cash'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &21x &2&lWayfarer Bow'
+        - ' &8» &f14x Iron Ingots'
+        - ' &8» &b7x Diamonds'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l30m'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$3,657 Cash'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &21x &2&lWayfarer Bow'
+        - ' &8» &f14x Iron Ingots'
+        - ' &8» &b7x Diamonds'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l30m'
+        lore:
+        - '&7You have completed this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$3,657 Cash'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &21x &2&lWayfarer Bow'
+        - ' &8» &f14x Iron Ingots'
+        - ' &8» &b7x Diamonds'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 3657
+      items:
+      - material: EXP_BOTTLE
+        amount: 5
+      - material: BOW
+        amount: 1
+        name: '&2&lWayfarer Bow'
+        lore:
+        - '&r'
+        - '&7A dependable bow for those'
+        - '&7who travel beyond the first horizon.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          ARROW_DAMAGE: 5
+          ARROW_KNOCKBACK: 1
+          ARROW_FIRE: 1
+          DURABILITY: 5
+      - material: IRON_INGOT
+        amount: 14
+      - material: DIAMOND
+        amount: 7
+  6:
+    slot: 37
+    page: 1
+    requirement: 2700
+    display:
+      locked:
+        name: '&c&l45m'
+        lore:
+        - '&7You need 45m of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$4,191 Cash'
+        - ' &8» &94x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &612x Gold Ingots'
+        - ' &8» &28x Emeralds'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l45m'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$4,191 Cash'
+        - ' &8» &94x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &612x Gold Ingots'
+        - ' &8» &28x Emeralds'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l45m'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$4,191 Cash'
+        - ' &8» &94x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &612x Gold Ingots'
+        - ' &8» &28x Emeralds'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l45m'
+        lore:
+        - '&7You have completed this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$4,191 Cash'
+        - ' &8» &94x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &612x Gold Ingots'
+        - ' &8» &28x Emeralds'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 4191
+      items:
+      - material: ENDER_PEARL
+        amount: 4
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 3
+      - material: GOLD_INGOT
+        amount: 12
+      - material: EMERALD
+        amount: 8
+  7:
+    slot: 38
+    page: 1
+    requirement: 3600
+    display:
+      locked:
+        name: '&c&l1h'
+        lore:
+        - '&7You need 1h of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$4,724 Cash'
+        - ' &8» &b14x Diamonds'
+        - ' &8» &f5x Iron Ingots'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l1h'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$4,724 Cash'
+        - ' &8» &b14x Diamonds'
+        - ' &8» &f5x Iron Ingots'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l1h'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$4,724 Cash'
+        - ' &8» &b14x Diamonds'
+        - ' &8» &f5x Iron Ingots'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l1h'
+        lore:
+        - '&7You have completed this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$4,724 Cash'
+        - ' &8» &b14x Diamonds'
+        - ' &8» &f5x Iron Ingots'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 4724
+      items:
+      - material: DIAMOND
+        amount: 14
+      - material: IRON_INGOT
+        amount: 5
+  8:
+    slot: 29
+    page: 1
+    requirement: 5400
+    display:
+      locked:
+        name: '&c&l90m'
+        lore:
+        - '&7You need 90m of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$5,257 Cash'
+        - ' &8» &93x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &21x &2&lWayfarer Sword'
+        - ' &8» &212x Emeralds'
+        - ' &8» &66x Gold Ingots'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l90m'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$5,257 Cash'
+        - ' &8» &93x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &21x &2&lWayfarer Sword'
+        - ' &8» &212x Emeralds'
+        - ' &8» &66x Gold Ingots'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l90m'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$5,257 Cash'
+        - ' &8» &93x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &21x &2&lWayfarer Sword'
+        - ' &8» &212x Emeralds'
+        - ' &8» &66x Gold Ingots'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l90m'
+        lore:
+        - '&7You have completed this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$5,257 Cash'
+        - ' &8» &93x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &21x &2&lWayfarer Sword'
+        - ' &8» &212x Emeralds'
+        - ' &8» &66x Gold Ingots'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 5257
+      items:
+      - material: ENDER_PEARL
+        amount: 3
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 3
+      - material: EXP_BOTTLE
+        amount: 5
+      - material: DIAMOND_SWORD
+        amount: 1
+        name: '&2&lWayfarer Sword'
+        lore:
+        - '&r'
+        - '&7A reliable blade for the'
+        - '&7long road ahead.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          DAMAGE_ALL: 5
+          DURABILITY: 5
+      - material: EMERALD
+        amount: 12
+      - material: GOLD_INGOT
+        amount: 6
+  9:
+    slot: 20
+    page: 1
+    requirement: 7200
+    display:
+      locked:
+        name: '&c&l2h'
+        lore:
+        - '&7You need 2h of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$5,791 Cash'
+        - ' &8» &f4x Iron Blocks'
+        - ' &8» &b7x Diamonds'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l2h'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$5,791 Cash'
+        - ' &8» &f4x Iron Blocks'
+        - ' &8» &b7x Diamonds'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l2h'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$5,791 Cash'
+        - ' &8» &f4x Iron Blocks'
+        - ' &8» &b7x Diamonds'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l2h'
+        lore:
+        - '&7You have completed this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$5,791 Cash'
+        - ' &8» &f4x Iron Blocks'
+        - ' &8» &b7x Diamonds'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 5791
+      items:
+      - material: IRON_BLOCK
+        amount: 4
+      - material: DIAMOND
+        amount: 7
+  10:
+    slot: 11
+    page: 1
+    requirement: 10800
+    display:
+      locked:
+        name: '&c&l3h'
+        lore:
+        - '&7You need 3h of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$6,324 Cash'
+        - ' &8» &93x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &626x Gold Ingots'
+        - ' &8» &28x Emeralds'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l3h'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$6,324 Cash'
+        - ' &8» &93x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &626x Gold Ingots'
+        - ' &8» &28x Emeralds'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l3h'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$6,324 Cash'
+        - ' &8» &93x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &626x Gold Ingots'
+        - ' &8» &28x Emeralds'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l3h'
+        lore:
+        - '&7You have completed this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$6,324 Cash'
+        - ' &8» &93x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &626x Gold Ingots'
+        - ' &8» &28x Emeralds'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 6324
+      items:
+      - material: ENDER_PEARL
+        amount: 3
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 3
+      - material: GOLD_INGOT
+        amount: 26
+      - material: EMERALD
+        amount: 8
+  11:
+    slot: 2
+    page: 1
+    requirement: 14400
+    display:
+      locked:
+        name: '&c&l4h'
+        lore:
+        - '&7You need 4h of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$6,857 Cash'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &21x &2&lWayfarer Helmet'
+        - ' &8» &b4x Diamond Blocks'
+        - ' &8» &f9x Iron Ingots'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l4h'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$6,857 Cash'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &21x &2&lWayfarer Helmet'
+        - ' &8» &b4x Diamond Blocks'
+        - ' &8» &f9x Iron Ingots'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l4h'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$6,857 Cash'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &21x &2&lWayfarer Helmet'
+        - ' &8» &b4x Diamond Blocks'
+        - ' &8» &f9x Iron Ingots'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l4h'
+        lore:
+        - '&7You have completed this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$6,857 Cash'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &21x &2&lWayfarer Helmet'
+        - ' &8» &b4x Diamond Blocks'
+        - ' &8» &f9x Iron Ingots'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 6857
+      items:
+      - material: EXP_BOTTLE
+        amount: 5
+      - material: DIAMOND_HELMET
+        amount: 1
+        name: '&2&lWayfarer Helmet'
+        lore:
+        - '&r'
+        - '&7A light but resilient helmet'
+        - '&7for seasoned travelers.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 5
+          DURABILITY: 5
+      - material: DIAMOND_BLOCK
+        amount: 4
+      - material: IRON_INGOT
+        amount: 9
+  12:
+    slot: 3
+    page: 1
+    requirement: 18000
+    display:
+      locked:
+        name: '&c&l5h'
+        lore:
+        - '&7You need 5h of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$7,391 Cash'
+        - ' &8» &94x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ' &8» &23x Emerald Blocks'
+        - ' &8» &610x Gold Ingots'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l5h'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$7,391 Cash'
+        - ' &8» &94x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ' &8» &23x Emerald Blocks'
+        - ' &8» &610x Gold Ingots'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l5h'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$7,391 Cash'
+        - ' &8» &94x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ' &8» &23x Emerald Blocks'
+        - ' &8» &610x Gold Ingots'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l5h'
+        lore:
+        - '&7You have completed this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$7,391 Cash'
+        - ' &8» &94x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ' &8» &23x Emerald Blocks'
+        - ' &8» &610x Gold Ingots'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 7391
+      items:
+      - material: ENDER_PEARL
+        amount: 4
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 3
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 2
+      - material: EMERALD_BLOCK
+        amount: 3
+      - material: GOLD_INGOT
+        amount: 10
+  13:
+    slot: 4
+    page: 1
+    requirement: 25200
+    display:
+      locked:
+        name: '&c&l7h'
+        lore:
+        - '&7You need 7h of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$7,924 Cash'
+        - ' &8» &f4x Iron Blocks'
+        - ' &8» &b11x Diamonds'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l7h'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$7,924 Cash'
+        - ' &8» &f4x Iron Blocks'
+        - ' &8» &b11x Diamonds'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l7h'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$7,924 Cash'
+        - ' &8» &f4x Iron Blocks'
+        - ' &8» &b11x Diamonds'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l7h'
+        lore:
+        - '&7You have completed this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$7,924 Cash'
+        - ' &8» &f4x Iron Blocks'
+        - ' &8» &b11x Diamonds'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 7924
+      items:
+      - material: IRON_BLOCK
+        amount: 4
+      - material: DIAMOND
+        amount: 11
+  14:
+    slot: 13
+    page: 1
+    requirement: 36000
+    display:
+      locked:
+        name: '&c&l10h'
+        lore:
+        - '&7You need 10h of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$8,457 Cash'
+        - ' &8» &93x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &21x &2&lWayfarer Chestplate'
+        - ' &8» &63x Gold Blocks'
+        - ' &8» &27x Emeralds'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l10h'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$8,457 Cash'
+        - ' &8» &93x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &21x &2&lWayfarer Chestplate'
+        - ' &8» &63x Gold Blocks'
+        - ' &8» &27x Emeralds'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l10h'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$8,457 Cash'
+        - ' &8» &93x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &21x &2&lWayfarer Chestplate'
+        - ' &8» &63x Gold Blocks'
+        - ' &8» &27x Emeralds'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l10h'
+        lore:
+        - '&7You have completed this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$8,457 Cash'
+        - ' &8» &93x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &21x &2&lWayfarer Chestplate'
+        - ' &8» &63x Gold Blocks'
+        - ' &8» &27x Emeralds'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 8457
+      items:
+      - material: ENDER_PEARL
+        amount: 3
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 3
+      - material: EXP_BOTTLE
+        amount: 5
+      - material: DIAMOND_CHESTPLATE
+        amount: 1
+        name: '&2&lWayfarer Chestplate'
+        lore:
+        - '&r'
+        - '&7A sturdy chestplate made'
+        - '&7for enduring long journeys.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 5
+          DURABILITY: 5
+      - material: GOLD_BLOCK
+        amount: 3
+      - material: EMERALD
+        amount: 7
+  15:
+    slot: 22
+    page: 1
+    requirement: 50400
+    display:
+      locked:
+        name: '&c&l14h'
+        lore:
+        - '&7You need 14h of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$8,991 Cash'
+        - ' &8» &d1x Potion of Strength II'
+        - ' &8» &b4x Diamond Blocks'
+        - ' &8» &f8x Iron Ingots'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l14h'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$8,991 Cash'
+        - ' &8» &d1x Potion of Strength II'
+        - ' &8» &b4x Diamond Blocks'
+        - ' &8» &f8x Iron Ingots'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l14h'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$8,991 Cash'
+        - ' &8» &d1x Potion of Strength II'
+        - ' &8» &b4x Diamond Blocks'
+        - ' &8» &f8x Iron Ingots'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l14h'
+        lore:
+        - '&7You have completed this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$8,991 Cash'
+        - ' &8» &d1x Potion of Strength II'
+        - ' &8» &b4x Diamond Blocks'
+        - ' &8» &f8x Iron Ingots'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 8991
+      items:
+      - material: POTION
+        data: 8233
+        amount: 1
+      - material: DIAMOND_BLOCK
+        amount: 4
+      - material: IRON_INGOT
+        amount: 8
+  16:
+    slot: 31
+    page: 1
+    requirement: 64800
+    display:
+      locked:
+        name: '&c&l18h'
+        lore:
+        - '&7You need 18h of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$9,524 Cash'
+        - ' &8» &94x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ' &8» &23x Emerald Blocks'
+        - ' &8» &69x Gold Ingots'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l18h'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$9,524 Cash'
+        - ' &8» &94x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ' &8» &23x Emerald Blocks'
+        - ' &8» &69x Gold Ingots'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l18h'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$9,524 Cash'
+        - ' &8» &94x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ' &8» &23x Emerald Blocks'
+        - ' &8» &69x Gold Ingots'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l18h'
+        lore:
+        - '&7You have completed this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$9,524 Cash'
+        - ' &8» &94x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ' &8» &23x Emerald Blocks'
+        - ' &8» &69x Gold Ingots'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 9524
+      items:
+      - material: ENDER_PEARL
+        amount: 4
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 3
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 2
+      - material: EMERALD_BLOCK
+        amount: 3
+      - material: GOLD_INGOT
+        amount: 9
+  17:
+    slot: 40
+    page: 1
+    requirement: 86400
+    display:
+      locked:
+        name: '&c&l24h'
+        lore:
+        - '&7You need 24h of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$10,057 Cash'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &21x &2&lWayfarer Leggings'
+        - ' &8» &f4x Iron Blocks'
+        - ' &8» &b10x Diamonds'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l24h'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$10,057 Cash'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &21x &2&lWayfarer Leggings'
+        - ' &8» &f4x Iron Blocks'
+        - ' &8» &b10x Diamonds'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l24h'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$10,057 Cash'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &21x &2&lWayfarer Leggings'
+        - ' &8» &f4x Iron Blocks'
+        - ' &8» &b10x Diamonds'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l24h'
+        lore:
+        - '&7You have completed this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$10,057 Cash'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &21x &2&lWayfarer Leggings'
+        - ' &8» &f4x Iron Blocks'
+        - ' &8» &b10x Diamonds'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 10057
+      items:
+      - material: EXP_BOTTLE
+        amount: 5
+      - material: DIAMOND_LEGGINGS
+        amount: 1
+        name: '&2&lWayfarer Leggings'
+        lore:
+        - '&r'
+        - '&7Comfortable protection for'
+        - '&7the miles still ahead.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 5
+          DURABILITY: 5
+      - material: IRON_BLOCK
+        amount: 4
+      - material: DIAMOND
+        amount: 10
+  18:
+    slot: 41
+    page: 1
+    requirement: 108000
+    display:
+      locked:
+        name: '&c&l30h'
+        lore:
+        - '&7You need 30h of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$10,591 Cash'
+        - ' &8» &93x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &63x Gold Blocks'
+        - ' &8» &211x Emeralds'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l30h'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$10,591 Cash'
+        - ' &8» &93x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &63x Gold Blocks'
+        - ' &8» &211x Emeralds'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l30h'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$10,591 Cash'
+        - ' &8» &93x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &63x Gold Blocks'
+        - ' &8» &211x Emeralds'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l30h'
+        lore:
+        - '&7You have completed this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$10,591 Cash'
+        - ' &8» &93x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &63x Gold Blocks'
+        - ' &8» &211x Emeralds'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 10591
+      items:
+      - material: ENDER_PEARL
+        amount: 3
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 3
+      - material: GOLD_BLOCK
+        amount: 3
+      - material: EMERALD
+        amount: 11
+  19:
+    slot: 42
+    page: 1
+    requirement: 144000
+    display:
+      locked:
+        name: '&c&l40h'
+        lore:
+        - '&7You need 40h of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$11,124 Cash'
+        - ' &8» &b5x Diamond Blocks'
+        - ' &8» &f4x Iron Blocks'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l40h'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$11,124 Cash'
+        - ' &8» &b5x Diamond Blocks'
+        - ' &8» &f4x Iron Blocks'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l40h'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$11,124 Cash'
+        - ' &8» &b5x Diamond Blocks'
+        - ' &8» &f4x Iron Blocks'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l40h'
+        lore:
+        - '&7You have completed this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$11,124 Cash'
+        - ' &8» &b5x Diamond Blocks'
+        - ' &8» &f4x Iron Blocks'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 11124
+      items:
+      - material: DIAMOND_BLOCK
+        amount: 5
+      - material: IRON_BLOCK
+        amount: 4
+  20:
+    slot: 33
+    page: 1
+    requirement: 180000
+    display:
+      locked:
+        name: '&c&l50h'
+        lore:
+        - '&7You need 50h of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$11,657 Cash'
+        - ' &8» &94x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &21x &2&lWayfarer Boots'
+        - ' &8» &25x Emerald Blocks'
+        - ' &8» &63x Gold Blocks'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l50h'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$11,657 Cash'
+        - ' &8» &94x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &21x &2&lWayfarer Boots'
+        - ' &8» &25x Emerald Blocks'
+        - ' &8» &63x Gold Blocks'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l50h'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$11,657 Cash'
+        - ' &8» &94x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &21x &2&lWayfarer Boots'
+        - ' &8» &25x Emerald Blocks'
+        - ' &8» &63x Gold Blocks'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l50h'
+        lore:
+        - '&7You have completed this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$11,657 Cash'
+        - ' &8» &94x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &21x &2&lWayfarer Boots'
+        - ' &8» &25x Emerald Blocks'
+        - ' &8» &63x Gold Blocks'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 11657
+      items:
+      - material: ENDER_PEARL
+        amount: 4
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 3
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 2
+      - material: EXP_BOTTLE
+        amount: 5
+      - material: DIAMOND_BOOTS
+        amount: 1
+        name: '&2&lWayfarer Boots'
+        lore:
+        - '&r'
+        - '&7Boots built to carry their'
+        - '&7wearer across distant lands.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 5
+          PROTECTION_FALL: 4
+          DURABILITY: 5
+      - material: EMERALD_BLOCK
+        amount: 5
+      - material: GOLD_BLOCK
+        amount: 3
+  21:
+    slot: 24
+    page: 1
+    requirement: 216000
+    display:
+      locked:
+        name: '&c&l60h'
+        lore:
+        - '&7You need 60h of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$12,191 Cash'
+        - ' &8» &f4x Iron Blocks'
+        - ' &8» &b4x Diamond Blocks'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l60h'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$12,191 Cash'
+        - ' &8» &f4x Iron Blocks'
+        - ' &8» &b4x Diamond Blocks'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l60h'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$12,191 Cash'
+        - ' &8» &f4x Iron Blocks'
+        - ' &8» &b4x Diamond Blocks'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l60h'
+        lore:
+        - '&7You have completed this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$12,191 Cash'
+        - ' &8» &f4x Iron Blocks'
+        - ' &8» &b4x Diamond Blocks'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 12191
+      items:
+      - material: IRON_BLOCK
+        amount: 4
+      - material: DIAMOND_BLOCK
+        amount: 4
+  22:
+    slot: 15
+    page: 1
+    requirement: 270000
+    display:
+      locked:
+        name: '&c&l75h'
+        lore:
+        - '&7You need 75h of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$12,724 Cash'
+        - ' &8» &93x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &65x Gold Blocks'
+        - ' &8» &23x Emerald Blocks'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l75h'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$12,724 Cash'
+        - ' &8» &93x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &65x Gold Blocks'
+        - ' &8» &23x Emerald Blocks'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l75h'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$12,724 Cash'
+        - ' &8» &93x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &65x Gold Blocks'
+        - ' &8» &23x Emerald Blocks'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l75h'
+        lore:
+        - '&7You have completed this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$12,724 Cash'
+        - ' &8» &93x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &65x Gold Blocks'
+        - ' &8» &23x Emerald Blocks'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 12724
+      items:
+      - material: ENDER_PEARL
+        amount: 3
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 3
+      - material: GOLD_BLOCK
+        amount: 5
+      - material: EMERALD_BLOCK
+        amount: 3
+  23:
+    slot: 6
+    page: 1
+    requirement: 324000
+    display:
+      locked:
+        name: '&c&l90h'
+        lore:
+        - '&7You need 90h of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$13,257 Cash'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &b4x Diamond Blocks'
+        - ' &8» &f4x Iron Blocks'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l90h'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$13,257 Cash'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &b4x Diamond Blocks'
+        - ' &8» &f4x Iron Blocks'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l90h'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$13,257 Cash'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &b4x Diamond Blocks'
+        - ' &8» &f4x Iron Blocks'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l90h'
+        lore:
+        - '&7You have completed this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$13,257 Cash'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &b4x Diamond Blocks'
+        - ' &8» &f4x Iron Blocks'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 13257
+      items:
+      - material: EXP_BOTTLE
+        amount: 5
+      - material: DIAMOND_BLOCK
+        amount: 4
+      - material: IRON_BLOCK
+        amount: 4
+  24:
+    slot: 7
+    page: 1
+    requirement: 396000
+    display:
+      locked:
+        name: '&c&l110h'
+        lore:
+        - '&7You need 110h of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$13,791 Cash'
+        - ' &8» &93x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ' &8» &d1x Potion of Invisibility'
+        - ' &8» &26x Emerald Blocks'
+        - ' &8» &63x Gold Blocks'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l110h'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$13,791 Cash'
+        - ' &8» &93x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ' &8» &d1x Potion of Invisibility'
+        - ' &8» &26x Emerald Blocks'
+        - ' &8» &63x Gold Blocks'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l110h'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$13,791 Cash'
+        - ' &8» &93x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ' &8» &d1x Potion of Invisibility'
+        - ' &8» &26x Emerald Blocks'
+        - ' &8» &63x Gold Blocks'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l110h'
+        lore:
+        - '&7You have completed this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$13,791 Cash'
+        - ' &8» &93x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ' &8» &d1x Potion of Invisibility'
+        - ' &8» &26x Emerald Blocks'
+        - ' &8» &63x Gold Blocks'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 13791
+      items:
+      - material: ENDER_PEARL
+        amount: 3
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 3
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 2
+      - material: POTION
+        data: 8238
+        amount: 1
+      - material: EMERALD_BLOCK
+        amount: 6
+      - material: GOLD_BLOCK
+        amount: 3
+  25:
+    slot: 8
+    page: 1
+    requirement: 468000
+    display:
+      locked:
+        name: '&c&l130h'
+        lore:
+        - '&7You need 130h of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$14,324 Cash'
+        - ' &8» &61x &6&lChronarch Helmet'
+        - ' &8» &f4x Iron Blocks'
+        - ' &8» &b4x Diamond Blocks'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l130h'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$14,324 Cash'
+        - ' &8» &61x &6&lChronarch Helmet'
+        - ' &8» &f4x Iron Blocks'
+        - ' &8» &b4x Diamond Blocks'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l130h'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$14,324 Cash'
+        - ' &8» &61x &6&lChronarch Helmet'
+        - ' &8» &f4x Iron Blocks'
+        - ' &8» &b4x Diamond Blocks'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l130h'
+        lore:
+        - '&7You have completed this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$14,324 Cash'
+        - ' &8» &61x &6&lChronarch Helmet'
+        - ' &8» &f4x Iron Blocks'
+        - ' &8» &b4x Diamond Blocks'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 14324
+      items:
+      - material: DIAMOND_HELMET
+        amount: 1
+        name: '&6&lChronarch Helmet'
+        lore:
+        - '&r'
+        - '&7A relic of time, forged to'
+        - '&7withstand relentless battles.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 7
+          DURABILITY: 7
+      - material: IRON_BLOCK
+        amount: 4
+      - material: DIAMOND_BLOCK
+        amount: 4
+  26:
+    slot: 17
+    page: 1
+    requirement: 540000
+    display:
+      locked:
+        name: '&c&l150h'
+        lore:
+        - '&7You need 150h of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$14,857 Cash'
+        - ' &8» &94x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &65x Gold Blocks'
+        - ' &8» &23x Emerald Blocks'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l150h'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$14,857 Cash'
+        - ' &8» &94x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &65x Gold Blocks'
+        - ' &8» &23x Emerald Blocks'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l150h'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$14,857 Cash'
+        - ' &8» &94x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &65x Gold Blocks'
+        - ' &8» &23x Emerald Blocks'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l150h'
+        lore:
+        - '&7You have completed this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$14,857 Cash'
+        - ' &8» &94x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &65x Gold Blocks'
+        - ' &8» &23x Emerald Blocks'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 14857
+      items:
+      - material: ENDER_PEARL
+        amount: 4
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 3
+      - material: EXP_BOTTLE
+        amount: 5
+      - material: GOLD_BLOCK
+        amount: 5
+      - material: EMERALD_BLOCK
+        amount: 3
+  27:
+    slot: 26
+    page: 1
+    requirement: 630000
+    display:
+      locked:
+        name: '&c&l175h'
+        lore:
+        - '&7You need 175h of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$15,391 Cash'
+        - ' &8» &b4x Diamond Blocks'
+        - ' &8» &f4x Iron Blocks'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l175h'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$15,391 Cash'
+        - ' &8» &b4x Diamond Blocks'
+        - ' &8» &f4x Iron Blocks'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l175h'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$15,391 Cash'
+        - ' &8» &b4x Diamond Blocks'
+        - ' &8» &f4x Iron Blocks'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l175h'
+        lore:
+        - '&7You have completed this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$15,391 Cash'
+        - ' &8» &b4x Diamond Blocks'
+        - ' &8» &f4x Iron Blocks'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 15391
+      items:
+      - material: DIAMOND_BLOCK
+        amount: 4
+      - material: IRON_BLOCK
+        amount: 4
+  28:
+    slot: 35
+    page: 1
+    requirement: 720000
+    display:
+      locked:
+        name: '&c&l200h'
+        lore:
+        - '&7You need 200h of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$15,924 Cash'
+        - ' &8» &93x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ' &8» &61x &6&lChronarch Chestplate'
+        - ' &8» &25x Emerald Blocks'
+        - ' &8» &63x Gold Blocks'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l200h'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$15,924 Cash'
+        - ' &8» &93x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ' &8» &61x &6&lChronarch Chestplate'
+        - ' &8» &25x Emerald Blocks'
+        - ' &8» &63x Gold Blocks'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l200h'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$15,924 Cash'
+        - ' &8» &93x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ' &8» &61x &6&lChronarch Chestplate'
+        - ' &8» &25x Emerald Blocks'
+        - ' &8» &63x Gold Blocks'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l200h'
+        lore:
+        - '&7You have completed this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$15,924 Cash'
+        - ' &8» &93x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ' &8» &61x &6&lChronarch Chestplate'
+        - ' &8» &25x Emerald Blocks'
+        - ' &8» &63x Gold Blocks'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 15924
+      items:
+      - material: ENDER_PEARL
+        amount: 3
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 3
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 2
+      - material: DIAMOND_CHESTPLATE
+        amount: 1
+        name: '&6&lChronarch Chestplate'
+        lore:
+        - '&r'
+        - '&7An ancient breastplate that'
+        - '&7guards its bearer through ages.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 7
+          DURABILITY: 7
+      - material: EMERALD_BLOCK
+        amount: 5
+      - material: GOLD_BLOCK
+        amount: 3
+  29:
+    slot: 44
+    page: 1
+    requirement: 810000
+    display:
+      locked:
+        name: '&c&l225h'
+        lore:
+        - '&7You need 225h of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$16,457 Cash'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &f5x Iron Blocks'
+        - ' &8» &b4x Diamond Blocks'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l225h'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$16,457 Cash'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &f5x Iron Blocks'
+        - ' &8» &b4x Diamond Blocks'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l225h'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$16,457 Cash'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &f5x Iron Blocks'
+        - ' &8» &b4x Diamond Blocks'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l225h'
+        lore:
+        - '&7You have completed this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$16,457 Cash'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &f5x Iron Blocks'
+        - ' &8» &b4x Diamond Blocks'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 16457
+      items:
+      - material: EXP_BOTTLE
+        amount: 5
+      - material: IRON_BLOCK
+        amount: 5
+      - material: DIAMOND_BLOCK
+        amount: 4
+  30:
+    slot: 0
+    page: 2
+    requirement: 900000
+    display:
+      locked:
+        name: '&c&l250h'
+        lore:
+        - '&7You need 250h of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$16,991 Cash'
+        - ' &8» &94x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &65x Gold Blocks'
+        - ' &8» &23x Emerald Blocks'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l250h'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$16,991 Cash'
+        - ' &8» &94x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &65x Gold Blocks'
+        - ' &8» &23x Emerald Blocks'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l250h'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$16,991 Cash'
+        - ' &8» &94x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &65x Gold Blocks'
+        - ' &8» &23x Emerald Blocks'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l250h'
+        lore:
+        - '&7You have completed this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$16,991 Cash'
+        - ' &8» &94x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &65x Gold Blocks'
+        - ' &8» &23x Emerald Blocks'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 16991
+      items:
+      - material: ENDER_PEARL
+        amount: 4
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 3
+      - material: GOLD_BLOCK
+        amount: 5
+      - material: EMERALD_BLOCK
+        amount: 3
+  31:
+    slot: 9
+    page: 2
+    requirement: 990000
+    display:
+      locked:
+        name: '&c&l275h'
+        lore:
+        - '&7You need 275h of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$17,524 Cash'
+        - ' &8» &61x &6&lChronarch Leggings'
+        - ' &8» &b10x Diamond Blocks'
+        - ' &8» &f4x Iron Blocks'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l275h'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$17,524 Cash'
+        - ' &8» &61x &6&lChronarch Leggings'
+        - ' &8» &b10x Diamond Blocks'
+        - ' &8» &f4x Iron Blocks'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l275h'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$17,524 Cash'
+        - ' &8» &61x &6&lChronarch Leggings'
+        - ' &8» &b10x Diamond Blocks'
+        - ' &8» &f4x Iron Blocks'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l275h'
+        lore:
+        - '&7You have completed this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$17,524 Cash'
+        - ' &8» &61x &6&lChronarch Leggings'
+        - ' &8» &b10x Diamond Blocks'
+        - ' &8» &f4x Iron Blocks'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 17524
+      items:
+      - material: DIAMOND_LEGGINGS
+        amount: 1
+        name: '&6&lChronarch Leggings'
+        lore:
+        - '&r'
+        - '&7Legguards preserved through'
+        - '&7countless battles.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 7
+          DURABILITY: 7
+      - material: DIAMOND_BLOCK
+        amount: 10
+      - material: IRON_BLOCK
+        amount: 4
+  32:
+    slot: 18
+    page: 2
+    requirement: 1080000
+    display:
+      locked:
+        name: '&c&l300h'
+        lore:
+        - '&7You need 300h of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$18,057 Cash'
+        - ' &8» &93x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &28x Emerald Blocks'
+        - ' &8» &65x Gold Blocks'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l300h'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$18,057 Cash'
+        - ' &8» &93x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &28x Emerald Blocks'
+        - ' &8» &65x Gold Blocks'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l300h'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$18,057 Cash'
+        - ' &8» &93x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &28x Emerald Blocks'
+        - ' &8» &65x Gold Blocks'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l300h'
+        lore:
+        - '&7You have completed this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$18,057 Cash'
+        - ' &8» &93x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &28x Emerald Blocks'
+        - ' &8» &65x Gold Blocks'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 18057
+      items:
+      - material: ENDER_PEARL
+        amount: 3
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 3
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 2
+      - material: EXP_BOTTLE
+        amount: 5
+      - material: EMERALD_BLOCK
+        amount: 8
+      - material: GOLD_BLOCK
+        amount: 5
+  33:
+    slot: 27
+    page: 2
+    requirement: 1260000
+    display:
+      locked:
+        name: '&c&l350h'
+        lore:
+        - '&7You need 350h of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$18,591 Cash'
+        - ' &8» &f10x Iron Blocks'
+        - ' &8» &b4x Diamond Blocks'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l350h'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$18,591 Cash'
+        - ' &8» &f10x Iron Blocks'
+        - ' &8» &b4x Diamond Blocks'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l350h'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$18,591 Cash'
+        - ' &8» &f10x Iron Blocks'
+        - ' &8» &b4x Diamond Blocks'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l350h'
+        lore:
+        - '&7You have completed this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$18,591 Cash'
+        - ' &8» &f10x Iron Blocks'
+        - ' &8» &b4x Diamond Blocks'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 18591
+      items:
+      - material: IRON_BLOCK
+        amount: 10
+      - material: DIAMOND_BLOCK
+        amount: 4
+  34:
+    slot: 36
+    page: 2
+    requirement: 1440000
+    display:
+      locked:
+        name: '&c&l400h'
+        lore:
+        - '&7You need 400h of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$19,124 Cash'
+        - ' &8» &94x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &d1x Splash Potion of Slowness'
+        - ' &8» &61x &6&lChronarch Boots'
+        - ' &8» &68x Gold Blocks'
+        - ' &8» &25x Emerald Blocks'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l400h'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$19,124 Cash'
+        - ' &8» &94x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &d1x Splash Potion of Slowness'
+        - ' &8» &61x &6&lChronarch Boots'
+        - ' &8» &68x Gold Blocks'
+        - ' &8» &25x Emerald Blocks'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l400h'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$19,124 Cash'
+        - ' &8» &94x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &d1x Splash Potion of Slowness'
+        - ' &8» &61x &6&lChronarch Boots'
+        - ' &8» &68x Gold Blocks'
+        - ' &8» &25x Emerald Blocks'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l400h'
+        lore:
+        - '&7You have completed this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$19,124 Cash'
+        - ' &8» &94x Ender Pearls'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &d1x Splash Potion of Slowness'
+        - ' &8» &61x &6&lChronarch Boots'
+        - ' &8» &68x Gold Blocks'
+        - ' &8» &25x Emerald Blocks'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 19124
+      items:
+      - material: ENDER_PEARL
+        amount: 4
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 3
+      - material: POTION
+        data: 16426
+        amount: 1
+      - material: DIAMOND_BOOTS
+        amount: 1
+        name: '&6&lChronarch Boots'
+        lore:
+        - '&r'
+        - '&7Boots that carry the strength'
+        - '&7of generations.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 7
+          PROTECTION_FALL: 5
+          DURABILITY: 7
+      - material: GOLD_BLOCK
+        amount: 8
+      - material: EMERALD_BLOCK
+        amount: 5
+  35:
+    slot: 37
+    page: 2
+    requirement: 1620000
+    display:
+      locked:
+        name: '&c&l450h'
+        lore:
+        - '&7You need 450h of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$19,657 Cash'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &b10x Diamond Blocks'
+        - ' &8» &f4x Iron Blocks'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l450h'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$19,657 Cash'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &b10x Diamond Blocks'
+        - ' &8» &f4x Iron Blocks'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l450h'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$19,657 Cash'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &b10x Diamond Blocks'
+        - ' &8» &f4x Iron Blocks'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l450h'
+        lore:
+        - '&7You have completed this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$19,657 Cash'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &b10x Diamond Blocks'
+        - ' &8» &f4x Iron Blocks'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 19657
+      items:
+      - material: EXP_BOTTLE
+        amount: 5
+      - material: DIAMOND_BLOCK
+        amount: 10
+      - material: IRON_BLOCK
+        amount: 4
+  36:
+    slot: 38
+    page: 2
+    requirement: 1800000
+    display:
+      locked:
+        name: '&c&l500h'
+        lore:
+        - '&7You need 500h of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$20,191 Cash'
+        - ' &8» &93x Ender Pearls'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ' &8» &28x Emerald Blocks'
+        - ' &8» &65x Gold Blocks'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l500h'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$20,191 Cash'
+        - ' &8» &93x Ender Pearls'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ' &8» &28x Emerald Blocks'
+        - ' &8» &65x Gold Blocks'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l500h'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$20,191 Cash'
+        - ' &8» &93x Ender Pearls'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ' &8» &28x Emerald Blocks'
+        - ' &8» &65x Gold Blocks'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l500h'
+        lore:
+        - '&7You have completed this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$20,191 Cash'
+        - ' &8» &93x Ender Pearls'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ' &8» &28x Emerald Blocks'
+        - ' &8» &65x Gold Blocks'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 20191
+      items:
+      - material: ENDER_PEARL
+        amount: 3
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 2
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 2
+      - material: EMERALD_BLOCK
+        amount: 8
+      - material: GOLD_BLOCK
+        amount: 5
+  37:
+    slot: 29
+    page: 2
+    requirement: 1980000
+    display:
+      locked:
+        name: '&c&l550h'
+        lore:
+        - '&7You need 550h of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$20,724 Cash'
+        - ' &8» &61x &6&lChronarch Sword'
+        - ' &8» &f10x Iron Blocks'
+        - ' &8» &b4x Diamond Blocks'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l550h'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$20,724 Cash'
+        - ' &8» &61x &6&lChronarch Sword'
+        - ' &8» &f10x Iron Blocks'
+        - ' &8» &b4x Diamond Blocks'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l550h'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$20,724 Cash'
+        - ' &8» &61x &6&lChronarch Sword'
+        - ' &8» &f10x Iron Blocks'
+        - ' &8» &b4x Diamond Blocks'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l550h'
+        lore:
+        - '&7You have completed this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$20,724 Cash'
+        - ' &8» &61x &6&lChronarch Sword'
+        - ' &8» &f10x Iron Blocks'
+        - ' &8» &b4x Diamond Blocks'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 20724
+      items:
+      - material: DIAMOND_SWORD
+        amount: 1
+        name: '&6&lChronarch Sword'
+        lore:
+        - '&r'
+        - '&7A timeless blade with a'
+        - '&7legacy of victories.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          DAMAGE_ALL: 8
+          FIRE_ASPECT: 2
+          DURABILITY: 7
+      - material: IRON_BLOCK
+        amount: 10
+      - material: DIAMOND_BLOCK
+        amount: 4
+  38:
+    slot: 20
+    page: 2
+    requirement: 2160000
+    display:
+      locked:
+        name: '&c&l600h'
+        lore:
+        - '&7You need 600h of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$21,257 Cash'
+        - ' &8» &93x Ender Pearls'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &68x Gold Blocks'
+        - ' &8» &25x Emerald Blocks'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l600h'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$21,257 Cash'
+        - ' &8» &93x Ender Pearls'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &68x Gold Blocks'
+        - ' &8» &25x Emerald Blocks'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l600h'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$21,257 Cash'
+        - ' &8» &93x Ender Pearls'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &68x Gold Blocks'
+        - ' &8» &25x Emerald Blocks'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l600h'
+        lore:
+        - '&7You have completed this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$21,257 Cash'
+        - ' &8» &93x Ender Pearls'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &68x Gold Blocks'
+        - ' &8» &25x Emerald Blocks'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 21257
+      items:
+      - material: ENDER_PEARL
+        amount: 3
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 2
+      - material: EXP_BOTTLE
+        amount: 5
+      - material: GOLD_BLOCK
+        amount: 8
+      - material: EMERALD_BLOCK
+        amount: 5
+  39:
+    slot: 11
+    page: 2
+    requirement: 2340000
+    display:
+      locked:
+        name: '&c&l650h'
+        lore:
+        - '&7You need 650h of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$21,791 Cash'
+        - ' &8» &d2x Potion of Healing II'
+        - ' &8» &b10x Diamond Blocks'
+        - ' &8» &f4x Iron Blocks'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l650h'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$21,791 Cash'
+        - ' &8» &d2x Potion of Healing II'
+        - ' &8» &b10x Diamond Blocks'
+        - ' &8» &f4x Iron Blocks'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l650h'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$21,791 Cash'
+        - ' &8» &d2x Potion of Healing II'
+        - ' &8» &b10x Diamond Blocks'
+        - ' &8» &f4x Iron Blocks'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l650h'
+        lore:
+        - '&7You have completed this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$21,791 Cash'
+        - ' &8» &d2x Potion of Healing II'
+        - ' &8» &b10x Diamond Blocks'
+        - ' &8» &f4x Iron Blocks'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 21791
+      items:
+      - material: POTION
+        data: 8229
+        amount: 2
+      - material: DIAMOND_BLOCK
+        amount: 10
+      - material: IRON_BLOCK
+        amount: 4
+  40:
+    slot: 2
+    page: 2
+    requirement: 2520000
+    display:
+      locked:
+        name: '&c&l700h'
+        lore:
+        - '&7You need 700h of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$22,324 Cash'
+        - ' &8» &94x Ender Pearls'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ' &8» &61x &6&lChronarch Rod'
+        - ' &8» &28x Emerald Blocks'
+        - ' &8» &65x Gold Blocks'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l700h'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$22,324 Cash'
+        - ' &8» &94x Ender Pearls'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ' &8» &61x &6&lChronarch Rod'
+        - ' &8» &28x Emerald Blocks'
+        - ' &8» &65x Gold Blocks'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l700h'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$22,324 Cash'
+        - ' &8» &94x Ender Pearls'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ' &8» &61x &6&lChronarch Rod'
+        - ' &8» &28x Emerald Blocks'
+        - ' &8» &65x Gold Blocks'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l700h'
+        lore:
+        - '&7You have completed this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$22,324 Cash'
+        - ' &8» &94x Ender Pearls'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ' &8» &61x &6&lChronarch Rod'
+        - ' &8» &28x Emerald Blocks'
+        - ' &8» &65x Gold Blocks'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 22324
+      items:
+      - material: ENDER_PEARL
+        amount: 4
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 2
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 2
+      - material: FISHING_ROD
+        amount: 1
+        name: '&6&lChronarch Rod'
+        lore:
+        - '&r'
+        - '&7A finely balanced rod for'
+        - '&7those who have mastered patience.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          DURABILITY: 7
+      - material: EMERALD_BLOCK
+        amount: 8
+      - material: GOLD_BLOCK
+        amount: 5
+  41:
+    slot: 3
+    page: 2
+    requirement: 2700000
+    display:
+      locked:
+        name: '&c&l750h'
+        lore:
+        - '&7You need 750h of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$22,857 Cash'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &f10x Iron Blocks'
+        - ' &8» &b4x Diamond Blocks'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l750h'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$22,857 Cash'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &f10x Iron Blocks'
+        - ' &8» &b4x Diamond Blocks'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l750h'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$22,857 Cash'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &f10x Iron Blocks'
+        - ' &8» &b4x Diamond Blocks'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l750h'
+        lore:
+        - '&7You have completed this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$22,857 Cash'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &f10x Iron Blocks'
+        - ' &8» &b4x Diamond Blocks'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 22857
+      items:
+      - material: EXP_BOTTLE
+        amount: 5
+      - material: IRON_BLOCK
+        amount: 10
+      - material: DIAMOND_BLOCK
+        amount: 4
+  42:
+    slot: 4
+    page: 2
+    requirement: 2880000
+    display:
+      locked:
+        name: '&c&l800h'
+        lore:
+        - '&7You need 800h of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$23,391 Cash'
+        - ' &8» &93x Ender Pearls'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &68x Gold Blocks'
+        - ' &8» &25x Emerald Blocks'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l800h'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$23,391 Cash'
+        - ' &8» &93x Ender Pearls'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &68x Gold Blocks'
+        - ' &8» &25x Emerald Blocks'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l800h'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$23,391 Cash'
+        - ' &8» &93x Ender Pearls'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &68x Gold Blocks'
+        - ' &8» &25x Emerald Blocks'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l800h'
+        lore:
+        - '&7You have completed this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$23,391 Cash'
+        - ' &8» &93x Ender Pearls'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &68x Gold Blocks'
+        - ' &8» &25x Emerald Blocks'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 23391
+      items:
+      - material: ENDER_PEARL
+        amount: 3
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 2
+      - material: GOLD_BLOCK
+        amount: 8
+      - material: EMERALD_BLOCK
+        amount: 5
+  43:
+    slot: 13
+    page: 2
+    requirement: 3060000
+    display:
+      locked:
+        name: '&c&l850h'
+        lore:
+        - '&7You need 850h of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$23,924 Cash'
+        - ' &8» &b10x Diamond Blocks'
+        - ' &8» &f4x Iron Blocks'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l850h'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$23,924 Cash'
+        - ' &8» &b10x Diamond Blocks'
+        - ' &8» &f4x Iron Blocks'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l850h'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$23,924 Cash'
+        - ' &8» &b10x Diamond Blocks'
+        - ' &8» &f4x Iron Blocks'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l850h'
+        lore:
+        - '&7You have completed this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$23,924 Cash'
+        - ' &8» &b10x Diamond Blocks'
+        - ' &8» &f4x Iron Blocks'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 23924
+      items:
+      - material: DIAMOND_BLOCK
+        amount: 10
+      - material: IRON_BLOCK
+        amount: 4
+  44:
+    slot: 22
+    page: 2
+    requirement: 3240000
+    display:
+      locked:
+        name: '&c&l900h'
+        lore:
+        - '&7You need 900h of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$24,457 Cash'
+        - ' &8» &94x Ender Pearls'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &28x Emerald Blocks'
+        - ' &8» &65x Gold Blocks'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l900h'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$24,457 Cash'
+        - ' &8» &94x Ender Pearls'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &28x Emerald Blocks'
+        - ' &8» &65x Gold Blocks'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l900h'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$24,457 Cash'
+        - ' &8» &94x Ender Pearls'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &28x Emerald Blocks'
+        - ' &8» &65x Gold Blocks'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l900h'
+        lore:
+        - '&7You have completed this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$24,457 Cash'
+        - ' &8» &94x Ender Pearls'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &28x Emerald Blocks'
+        - ' &8» &65x Gold Blocks'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 24457
+      items:
+      - material: ENDER_PEARL
+        amount: 4
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 2
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 2
+      - material: EXP_BOTTLE
+        amount: 5
+      - material: EMERALD_BLOCK
+        amount: 8
+      - material: GOLD_BLOCK
+        amount: 5
+  45:
+    slot: 31
+    page: 2
+    requirement: 3420000
+    display:
+      locked:
+        name: '&c&l950h'
+        lore:
+        - '&7You need 950h of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$24,991 Cash'
+        - ' &8» &f10x Iron Blocks'
+        - ' &8» &b4x Diamond Blocks'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l950h'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$24,991 Cash'
+        - ' &8» &f10x Iron Blocks'
+        - ' &8» &b4x Diamond Blocks'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l950h'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$24,991 Cash'
+        - ' &8» &f10x Iron Blocks'
+        - ' &8» &b4x Diamond Blocks'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l950h'
+        lore:
+        - '&7You have completed this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$24,991 Cash'
+        - ' &8» &f10x Iron Blocks'
+        - ' &8» &b4x Diamond Blocks'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 24991
+      items:
+      - material: IRON_BLOCK
+        amount: 10
+      - material: DIAMOND_BLOCK
+        amount: 4
+  46:
+    slot: 40
+    page: 2
+    requirement: 3600000
+    display:
+      locked:
+        name: '&c&l1000h'
+        lore:
+        - '&7You need 1000h of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$25,524 Cash'
+        - ' &8» &93x Ender Pearls'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &d1x &d&lEvernight Bow'
+        - ' &8» &68x Gold Blocks'
+        - ' &8» &25x Emerald Blocks'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l1000h'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$25,524 Cash'
+        - ' &8» &93x Ender Pearls'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &d1x &d&lEvernight Bow'
+        - ' &8» &68x Gold Blocks'
+        - ' &8» &25x Emerald Blocks'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l1000h'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$25,524 Cash'
+        - ' &8» &93x Ender Pearls'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &d1x &d&lEvernight Bow'
+        - ' &8» &68x Gold Blocks'
+        - ' &8» &25x Emerald Blocks'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l1000h'
+        lore:
+        - '&7You have completed this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$25,524 Cash'
+        - ' &8» &93x Ender Pearls'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &d1x &d&lEvernight Bow'
+        - ' &8» &68x Gold Blocks'
+        - ' &8» &25x Emerald Blocks'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 25524
+      items:
+      - material: ENDER_PEARL
+        amount: 3
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 2
+      - material: BOW
+        amount: 1
+        name: '&d&lEvernight Bow'
+        lore:
+        - '&r'
+        - '&7A shadow-bound bow that'
+        - '&7strikes with uncanny precision.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          ARROW_DAMAGE: 10
+          ARROW_KNOCKBACK: 2
+          ARROW_FIRE: 1
+          DURABILITY: 10
+          ARROW_INFINITE: 1
+      - material: GOLD_BLOCK
+        amount: 8
+      - material: EMERALD_BLOCK
+        amount: 5
+  47:
+    slot: 41
+    page: 2
+    requirement: 3780000
+    display:
+      locked:
+        name: '&c&l1050h'
+        lore:
+        - '&7You need 1050h of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$26,057 Cash'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &d1x Splash Potion of Poison II'
+        - ' &8» &b10x Diamond Blocks'
+        - ' &8» &f4x Iron Blocks'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l1050h'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$26,057 Cash'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &d1x Splash Potion of Poison II'
+        - ' &8» &b10x Diamond Blocks'
+        - ' &8» &f4x Iron Blocks'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l1050h'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$26,057 Cash'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &d1x Splash Potion of Poison II'
+        - ' &8» &b10x Diamond Blocks'
+        - ' &8» &f4x Iron Blocks'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l1050h'
+        lore:
+        - '&7You have completed this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$26,057 Cash'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &d1x Splash Potion of Poison II'
+        - ' &8» &b10x Diamond Blocks'
+        - ' &8» &f4x Iron Blocks'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 26057
+      items:
+      - material: EXP_BOTTLE
+        amount: 5
+      - material: POTION
+        data: 24612
+        amount: 1
+      - material: DIAMOND_BLOCK
+        amount: 10
+      - material: IRON_BLOCK
+        amount: 4
+  48:
+    slot: 42
+    page: 2
+    requirement: 3960000
+    display:
+      locked:
+        name: '&c&l1100h'
+        lore:
+        - '&7You need 1100h of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$26,591 Cash'
+        - ' &8» &94x Ender Pearls'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ' &8» &28x Emerald Blocks'
+        - ' &8» &65x Gold Blocks'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l1100h'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$26,591 Cash'
+        - ' &8» &94x Ender Pearls'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ' &8» &28x Emerald Blocks'
+        - ' &8» &65x Gold Blocks'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l1100h'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$26,591 Cash'
+        - ' &8» &94x Ender Pearls'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ' &8» &28x Emerald Blocks'
+        - ' &8» &65x Gold Blocks'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l1100h'
+        lore:
+        - '&7You have completed this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$26,591 Cash'
+        - ' &8» &94x Ender Pearls'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ' &8» &28x Emerald Blocks'
+        - ' &8» &65x Gold Blocks'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 26591
+      items:
+      - material: ENDER_PEARL
+        amount: 4
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 2
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 2
+      - material: EMERALD_BLOCK
+        amount: 8
+      - material: GOLD_BLOCK
+        amount: 5
+  49:
+    slot: 33
+    page: 2
+    requirement: 4140000
+    display:
+      locked:
+        name: '&c&l1150h'
+        lore:
+        - '&7You need 1150h of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$27,124 Cash'
+        - ' &8» &d1x &d&lEvernight Helmet'
+        - ' &8» &f10x Iron Blocks'
+        - ' &8» &b4x Diamond Blocks'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l1150h'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$27,124 Cash'
+        - ' &8» &d1x &d&lEvernight Helmet'
+        - ' &8» &f10x Iron Blocks'
+        - ' &8» &b4x Diamond Blocks'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l1150h'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$27,124 Cash'
+        - ' &8» &d1x &d&lEvernight Helmet'
+        - ' &8» &f10x Iron Blocks'
+        - ' &8» &b4x Diamond Blocks'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l1150h'
+        lore:
+        - '&7You have completed this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$27,124 Cash'
+        - ' &8» &d1x &d&lEvernight Helmet'
+        - ' &8» &f10x Iron Blocks'
+        - ' &8» &b4x Diamond Blocks'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 27124
+      items:
+      - material: DIAMOND_HELMET
+        amount: 1
+        name: '&d&lEvernight Helmet'
+        lore:
+        - '&r'
+        - '&7A dark helm that shields'
+        - '&7its wearer from danger.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 9
+          DURABILITY: 9
+      - material: IRON_BLOCK
+        amount: 10
+      - material: DIAMOND_BLOCK
+        amount: 4
+  50:
+    slot: 24
+    page: 2
+    requirement: 4320000
+    display:
+      locked:
+        name: '&c&l1200h'
+        lore:
+        - '&7You need 1200h of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$27,657 Cash'
+        - ' &8» &93x Ender Pearls'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &68x Gold Blocks'
+        - ' &8» &25x Emerald Blocks'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l1200h'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$27,657 Cash'
+        - ' &8» &93x Ender Pearls'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &68x Gold Blocks'
+        - ' &8» &25x Emerald Blocks'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l1200h'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$27,657 Cash'
+        - ' &8» &93x Ender Pearls'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &68x Gold Blocks'
+        - ' &8» &25x Emerald Blocks'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l1200h'
+        lore:
+        - '&7You have completed this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$27,657 Cash'
+        - ' &8» &93x Ender Pearls'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &68x Gold Blocks'
+        - ' &8» &25x Emerald Blocks'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 27657
+      items:
+      - material: ENDER_PEARL
+        amount: 3
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 2
+      - material: EXP_BOTTLE
+        amount: 5
+      - material: GOLD_BLOCK
+        amount: 8
+      - material: EMERALD_BLOCK
+        amount: 5
+  51:
+    slot: 15
+    page: 2
+    requirement: 4680000
+    display:
+      locked:
+        name: '&c&l1300h'
+        lore:
+        - '&7You need 1300h of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$28,191 Cash'
+        - ' &8» &b10x Diamond Blocks'
+        - ' &8» &f4x Iron Blocks'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l1300h'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$28,191 Cash'
+        - ' &8» &b10x Diamond Blocks'
+        - ' &8» &f4x Iron Blocks'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l1300h'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$28,191 Cash'
+        - ' &8» &b10x Diamond Blocks'
+        - ' &8» &f4x Iron Blocks'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l1300h'
+        lore:
+        - '&7You have completed this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$28,191 Cash'
+        - ' &8» &b10x Diamond Blocks'
+        - ' &8» &f4x Iron Blocks'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 28191
+      items:
+      - material: DIAMOND_BLOCK
+        amount: 10
+      - material: IRON_BLOCK
+        amount: 4
+  52:
+    slot: 6
+    page: 2
+    requirement: 5040000
+    display:
+      locked:
+        name: '&c&l1400h'
+        lore:
+        - '&7You need 1400h of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$28,724 Cash'
+        - ' &8» &93x Ender Pearls'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ' &8» &d1x &d&lEvernight Chestplate'
+        - ' &8» &28x Emerald Blocks'
+        - ' &8» &65x Gold Blocks'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l1400h'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$28,724 Cash'
+        - ' &8» &93x Ender Pearls'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ' &8» &d1x &d&lEvernight Chestplate'
+        - ' &8» &28x Emerald Blocks'
+        - ' &8» &65x Gold Blocks'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l1400h'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$28,724 Cash'
+        - ' &8» &93x Ender Pearls'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ' &8» &d1x &d&lEvernight Chestplate'
+        - ' &8» &28x Emerald Blocks'
+        - ' &8» &65x Gold Blocks'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l1400h'
+        lore:
+        - '&7You have completed this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$28,724 Cash'
+        - ' &8» &93x Ender Pearls'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ' &8» &d1x &d&lEvernight Chestplate'
+        - ' &8» &28x Emerald Blocks'
+        - ' &8» &65x Gold Blocks'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 28724
+      items:
+      - material: ENDER_PEARL
+        amount: 3
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 2
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 2
+      - material: DIAMOND_CHESTPLATE
+        amount: 1
+        name: '&d&lEvernight Chestplate'
+        lore:
+        - '&r'
+        - '&7A midnight-forged chestplate'
+        - '&7with formidable resilience.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 9
+          DURABILITY: 9
+      - material: EMERALD_BLOCK
+        amount: 8
+      - material: GOLD_BLOCK
+        amount: 5
+  53:
+    slot: 7
+    page: 2
+    requirement: 5400000
+    display:
+      locked:
+        name: '&c&l1500h'
+        lore:
+        - '&7You need 1500h of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$29,257 Cash'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &d1x Potion of Invisibility'
+        - ' &8» &f10x Iron Blocks'
+        - ' &8» &b4x Diamond Blocks'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l1500h'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$29,257 Cash'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &d1x Potion of Invisibility'
+        - ' &8» &f10x Iron Blocks'
+        - ' &8» &b4x Diamond Blocks'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l1500h'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$29,257 Cash'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &d1x Potion of Invisibility'
+        - ' &8» &f10x Iron Blocks'
+        - ' &8» &b4x Diamond Blocks'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l1500h'
+        lore:
+        - '&7You have completed this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$29,257 Cash'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &d1x Potion of Invisibility'
+        - ' &8» &f10x Iron Blocks'
+        - ' &8» &b4x Diamond Blocks'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 29257
+      items:
+      - material: EXP_BOTTLE
+        amount: 5
+      - material: POTION
+        data: 8238
+        amount: 1
+      - material: IRON_BLOCK
+        amount: 10
+      - material: DIAMOND_BLOCK
+        amount: 4
+  54:
+    slot: 8
+    page: 2
+    requirement: 5760000
+    display:
+      locked:
+        name: '&c&l1600h'
+        lore:
+        - '&7You need 1600h of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$29,791 Cash'
+        - ' &8» &94x Ender Pearls'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &d1x &d&lEvernight Leggings'
+        - ' &8» &68x Gold Blocks'
+        - ' &8» &25x Emerald Blocks'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l1600h'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$29,791 Cash'
+        - ' &8» &94x Ender Pearls'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &d1x &d&lEvernight Leggings'
+        - ' &8» &68x Gold Blocks'
+        - ' &8» &25x Emerald Blocks'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l1600h'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$29,791 Cash'
+        - ' &8» &94x Ender Pearls'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &d1x &d&lEvernight Leggings'
+        - ' &8» &68x Gold Blocks'
+        - ' &8» &25x Emerald Blocks'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l1600h'
+        lore:
+        - '&7You have completed this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$29,791 Cash'
+        - ' &8» &94x Ender Pearls'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &d1x &d&lEvernight Leggings'
+        - ' &8» &68x Gold Blocks'
+        - ' &8» &25x Emerald Blocks'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 29791
+      items:
+      - material: ENDER_PEARL
+        amount: 4
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 2
+      - material: DIAMOND_LEGGINGS
+        amount: 1
+        name: '&d&lEvernight Leggings'
+        lore:
+        - '&r'
+        - '&7Legguards woven with the'
+        - '&7strength of the night.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 9
+          DURABILITY: 9
+      - material: GOLD_BLOCK
+        amount: 8
+      - material: EMERALD_BLOCK
+        amount: 5
+  55:
+    slot: 17
+    page: 2
+    requirement: 6120000
+    display:
+      locked:
+        name: '&c&l1700h'
+        lore:
+        - '&7You need 1700h of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$30,324 Cash'
+        - ' &8» &b10x Diamond Blocks'
+        - ' &8» &f4x Iron Blocks'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l1700h'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$30,324 Cash'
+        - ' &8» &b10x Diamond Blocks'
+        - ' &8» &f4x Iron Blocks'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l1700h'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$30,324 Cash'
+        - ' &8» &b10x Diamond Blocks'
+        - ' &8» &f4x Iron Blocks'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l1700h'
+        lore:
+        - '&7You have completed this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$30,324 Cash'
+        - ' &8» &b10x Diamond Blocks'
+        - ' &8» &f4x Iron Blocks'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 30324
+      items:
+      - material: DIAMOND_BLOCK
+        amount: 10
+      - material: IRON_BLOCK
+        amount: 4
+  56:
+    slot: 26
+    page: 2
+    requirement: 6480000
+    display:
+      locked:
+        name: '&c&l1800h'
+        lore:
+        - '&7You need 1800h of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$30,857 Cash'
+        - ' &8» &93x Ender Pearls'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &d1x &d&lEvernight Boots'
+        - ' &8» &28x Emerald Blocks'
+        - ' &8» &65x Gold Blocks'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l1800h'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$30,857 Cash'
+        - ' &8» &93x Ender Pearls'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &d1x &d&lEvernight Boots'
+        - ' &8» &28x Emerald Blocks'
+        - ' &8» &65x Gold Blocks'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l1800h'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$30,857 Cash'
+        - ' &8» &93x Ender Pearls'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &d1x &d&lEvernight Boots'
+        - ' &8» &28x Emerald Blocks'
+        - ' &8» &65x Gold Blocks'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l1800h'
+        lore:
+        - '&7You have completed this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$30,857 Cash'
+        - ' &8» &93x Ender Pearls'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &62x Notch Apples'
+        - ' &8» &d5x Experience Bottles'
+        - ' &8» &d1x &d&lEvernight Boots'
+        - ' &8» &28x Emerald Blocks'
+        - ' &8» &65x Gold Blocks'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 30857
+      items:
+      - material: ENDER_PEARL
+        amount: 3
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 2
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 2
+      - material: EXP_BOTTLE
+        amount: 5
+      - material: DIAMOND_BOOTS
+        amount: 1
+        name: '&d&lEvernight Boots'
+        lore:
+        - '&r'
+        - '&7Silent boots made for'
+        - '&7swift and steady movement.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 9
+          PROTECTION_FALL: 7
+          DURABILITY: 9
+      - material: EMERALD_BLOCK
+        amount: 8
+      - material: GOLD_BLOCK
+        amount: 5
+  57:
+    slot: 35
+    page: 2
+    requirement: 6840000
+    display:
+      locked:
+        name: '&c&l1900h'
+        lore:
+        - '&7You need 1900h of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$31,391 Cash'
+        - ' &8» &f10x Iron Blocks'
+        - ' &8» &b4x Diamond Blocks'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l1900h'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$31,391 Cash'
+        - ' &8» &f10x Iron Blocks'
+        - ' &8» &b4x Diamond Blocks'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l1900h'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$31,391 Cash'
+        - ' &8» &f10x Iron Blocks'
+        - ' &8» &b4x Diamond Blocks'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l1900h'
+        lore:
+        - '&7You have completed this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$31,391 Cash'
+        - ' &8» &f10x Iron Blocks'
+        - ' &8» &b4x Diamond Blocks'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 31391
+      items:
+      - material: IRON_BLOCK
+        amount: 10
+      - material: DIAMOND_BLOCK
+        amount: 4
+  58:
+    slot: 44
+    page: 2
+    requirement: 7200000
+    display:
+      locked:
+        name: '&c&l2000h'
+        lore:
+        - '&7You need 2000h of playtime to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$31,932 Cash'
+        - ' &8» &94x Ender Pearls'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &d1x Potion of Strength II'
+        - ' &8» &d1x &d&lEvernight Sword'
+        - ' &8» &68x Gold Blocks'
+        - ' &8» &25x Emerald Blocks'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l2000h'
+        lore:
+        - '&7You have unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$31,932 Cash'
+        - ' &8» &94x Ender Pearls'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &d1x Potion of Strength II'
+        - ' &8» &d1x &d&lEvernight Sword'
+        - ' &8» &68x Gold Blocks'
+        - ' &8» &25x Emerald Blocks'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l2000h'
+        lore:
+        - '&7You have reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$31,932 Cash'
+        - ' &8» &94x Ender Pearls'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &d1x Potion of Strength II'
+        - ' &8» &d1x &d&lEvernight Sword'
+        - ' &8» &68x Gold Blocks'
+        - ' &8» &25x Emerald Blocks'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l2000h'
+        lore:
+        - '&7You have completed this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$31,932 Cash'
+        - ' &8» &94x Ender Pearls'
+        - ' &8» &e2x Golden Apples'
+        - ' &8» &d1x Potion of Strength II'
+        - ' &8» &d1x &d&lEvernight Sword'
+        - ' &8» &68x Gold Blocks'
+        - ' &8» &25x Emerald Blocks'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 31932
+      items:
+      - material: ENDER_PEARL
+        amount: 4
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 2
+      - material: POTION
+        data: 8233
+        amount: 1
+      - material: DIAMOND_SWORD
+        amount: 1
+        name: '&d&lEvernight Sword'
+        lore:
+        - '&r'
+        - '&7A feared blade that marks'
+        - '&7the end of a long journey.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          DAMAGE_ALL: 10
+          FIRE_ASPECT: 2
+          DURABILITY: 10
+      - material: GOLD_BLOCK
+        amount: 8
+      - material: EMERALD_BLOCK
+        amount: 5

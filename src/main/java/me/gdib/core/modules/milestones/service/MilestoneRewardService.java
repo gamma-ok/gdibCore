@@ -323,7 +323,7 @@ public final class MilestoneRewardService {
         return input.replace("<player>", playerName).replace("<clan>", clanName == null ? "" : clanName)
                 .replace("<milestone>", String.valueOf(milestoneId));
     }
-    private String replaceText(String input, String playerName) { return input.replace("%player_name%", playerName); }
+    private String replaceText(String input, String playerName) { return input.replace("%player_name%", playerName).replace("<player>", playerName); }
     private String color(String input) { return input.replace('&', '\u00a7'); }
     private int number(Object value, int fallback) { return value instanceof Number ? ((Number) value).intValue() : fallback; }
 

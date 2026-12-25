@@ -55,6 +55,8 @@ public final class MilestonesModule extends AbstractModule {
     private me.gdib.core.modules.milestones.listener.MilestoneKillRewardListener killRewardListener;
     private ClanService clanService;
     private StatsService statisticsService;
+    private PlaytimeService playtimeService;
+    private java.util.function.Consumer<java.util.UUID> playtimeChangeListener;
     private java.util.function.Consumer<java.util.UUID> statsChangeListener;
     private java.util.function.BiConsumer<java.util.UUID, java.util.UUID> memberRemovalListener;
     private java.util.function.Consumer<Clan> clanProgressionListener;
@@ -112,19 +114,26 @@ public final class MilestonesModule extends AbstractModule {
         StatsService statistics = context.getService(StatsService.class);
         statisticsService = statistics;
         PlaytimeService playtime = context.getOptionalService(PlaytimeService.class).orElse(null);
+        playtimeService = playtime;
         clanService = context.getService(ClanService.class);
         progressListener = new MilestonesProgressListener(milestonesService, statistics, playtime, clanService,
-                context.getService(me.gdib.core.common.message.MessageManager.class), configuration);
+                context.getService(me.gdib.core.common.message.MessageManager.class), configuration,
+                context.getService(me.gdib.core.common.combat.AntiFarmingService.class));
         killRewardListener = new me.gdib.core.modules.milestones.listener.MilestoneKillRewardListener(
                 context.getPlugin(), configManager.getConfig("modules/milestones/kill-rewards.yml"),
                 context.getOptionalService(EconomyService.class).orElse(null),
-                context.getService(StorageManager.class), context.getService(me.gdib.core.common.message.MessageManager.class));
+                context.getService(me.gdib.core.common.message.MessageManager.class),
+                context.getService(me.gdib.core.common.combat.AntiFarmingService.class));
         context.getPlugin().getServer().getPluginManager().registerEvents(killRewardListener, context.getPlugin());
         context.getPlugin().getServer().getPluginManager().registerEvents(progressListener, context.getPlugin());
         statsChangeListener = playerId -> {
             if (progressListener != null) progressListener.onStatisticsChanged(playerId);
         };
         statistics.addChangeListener(statsChangeListener);
+        playtimeChangeListener = playerId -> {
+            if (progressListener != null) progressListener.onPlaytimeChanged(playerId);
+        };
+        if (playtimeService != null) playtimeService.addChangeListener(playtimeChangeListener);
         memberRemovalListener = (clanId, memberId) -> {
             if (milestonesService != null) milestonesService.revokeClanMember(clanId, memberId);
         };
@@ -485,6 +494,10 @@ public final class MilestonesModule extends AbstractModule {
         }
         statsChangeListener = null;
         statisticsService = null;
+        if (playtimeService != null && playtimeChangeListener != null)
+            playtimeService.removeChangeListener(playtimeChangeListener);
+        playtimeChangeListener = null;
+        playtimeService = null;
         if (menuListener != null) {
             HandlerList.unregisterAll(menuListener);
             menuListener = null;

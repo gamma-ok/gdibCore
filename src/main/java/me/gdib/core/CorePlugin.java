@@ -24,6 +24,8 @@ import me.gdib.core.modules.chat.ChatModule;
 import me.gdib.core.modules.itemcleaner.ItemCleanerModule;
 import me.gdib.core.modules.milestones.MilestonesModule;
 import me.gdib.core.utilities.UtilitiesManager;
+import me.gdib.core.common.combat.AntiFarmingService;
+import org.bukkit.event.HandlerList;
 import me.gdib.core.common.command.CommandManager;
 import me.gdib.core.common.command.GdibInfoCommand;
 import me.gdib.core.common.config.CoreConfig;
@@ -39,6 +41,7 @@ public class CorePlugin extends JavaPlugin {
 	private ServerTpsMonitor serverTpsMonitor;
 	private UtilitiesManager utilitiesManager;
 	private EconomyManager economyManager;
+	private AntiFarmingService antiFarmingService;
 
 	@Override
 	public void onEnable() {
@@ -91,6 +94,13 @@ public class CorePlugin extends JavaPlugin {
 			// Utilities are built into gdibCore and are not toggleable modules.
 			utilitiesManager = new UtilitiesManager(context);
 			utilitiesManager.enable();
+
+			// Global PvP anti-farming is initialized before every progression module.
+			antiFarmingService = new AntiFarmingService(this,
+					context.getService(me.gdib.core.common.storage.StorageManager.class),
+					context.getService(MessageManager.class), coreConfig.getConfiguration());
+			context.registerService(AntiFarmingService.class, antiFarmingService);
+			getServer().getPluginManager().registerEvents(antiFarmingService, this);
 
 			// 2. Register available modules.
 			registerModules();
@@ -167,6 +177,12 @@ public class CorePlugin extends JavaPlugin {
 		}
 
 		if (context != null) {
+
+			if (antiFarmingService != null) {
+				HandlerList.unregisterAll(antiFarmingService);
+				context.getServiceRegistry().unregister(AntiFarmingService.class);
+				antiFarmingService = null;
+			}
 
 			try {
 				if (economyManager != null) {

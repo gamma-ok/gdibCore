@@ -153,6 +153,9 @@ public final class MilestonesService {
         requireReady(); requireMainThread();
         MilestoneRecord record = getRecord(scope, owner, category);
         record.resetAll();
+        // Re-evaluate against the already-known authoritative source value. A full
+        // reset clears milestone state, not the player's underlying statistics.
+        evaluateUnlocks(record, Collections.emptySet());
         return persist(record);
     }
 

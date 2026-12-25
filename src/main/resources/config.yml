@@ -24,6 +24,7 @@ economy:
 # ==========================================
 
 modules:
+  anti-farming: true
   tab: true
   scoreboard: true
   cooldowns: true
@@ -38,10 +39,6 @@ modules:
   item-cleaner: true
   milestones: true
 
-# ==========================================
-#              ITEM CLEANER
-# ==========================================
-
 item-cleaner:
   automatic:
     enabled: true
@@ -53,10 +50,6 @@ item-cleaner:
         - 30
         - 10
         - 5
-
-# ==========================================
-#        LIGHTWEIGHT MODULE SETTINGS
-# ==========================================
 
 spawns:
   clear-inventory: false
@@ -72,10 +65,6 @@ worlds:
   can-mob-grief: false
   fall-damage: true
 
-# ==========================================
-#                UTILITIES
-# ==========================================
-
 utilities:
   checkinv:
     title: "&8Inventory: &b%player%"
@@ -85,6 +74,9 @@ utilities:
     radius: 100
   teleport-requests:
     timeout-seconds: 120
+
+anti-farming:
+    cooldown-seconds: 300
 
 # ==========================================
 #                  STORAGE

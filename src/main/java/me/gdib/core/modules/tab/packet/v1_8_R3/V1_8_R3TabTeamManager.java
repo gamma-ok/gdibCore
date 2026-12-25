@@ -41,6 +41,11 @@ public final class V1_8_R3TabTeamManager {
 	 * Creates and registers a team with custom properties.
 	 */
 	public void register(Player viewer, int position, String profileName, String prefix, String suffix) {
+		register(viewer, position, profileName, prefix, suffix, true);
+	}
+
+	public void register(Player viewer, int position, String profileName, String prefix, String suffix,
+			boolean nameTagVisible) {
 		ensureMainThread();
 
 		Objects.requireNonNull(viewer, "Viewer cannot be null");
@@ -62,11 +67,11 @@ public final class V1_8_R3TabTeamManager {
 		}
 
 		PacketPlayOutScoreboardTeam packet = packetFactory.createTeamPacket(viewerId, position, profileName, prefix,
-				suffix);
+				suffix, nameTagVisible);
 
 		packetSender.send(viewer, packet);
 
-		viewerTeams.put(position, new TeamState(profileName, prefix, suffix));
+		viewerTeams.put(position, new TeamState(profileName, prefix, suffix, nameTagVisible));
 	}
 
 	/**
@@ -75,6 +80,10 @@ public final class V1_8_R3TabTeamManager {
 	 * Does nothing when the properties have not changed.
 	 */
 	public void updateProperties(Player viewer, int position, String prefix, String suffix) {
+		updateProperties(viewer, position, prefix, suffix, true);
+	}
+
+	public void updateProperties(Player viewer, int position, String prefix, String suffix, boolean nameTagVisible) {
 		ensureMainThread();
 
 		Objects.requireNonNull(viewer, "Viewer cannot be null");
@@ -100,16 +109,17 @@ public final class V1_8_R3TabTeamManager {
 			throw new IllegalStateException("No team is registered at position " + position + ".");
 		}
 
-		if (current.prefix.equals(prefix) && current.suffix.equals(suffix)) {
+		if (current.prefix.equals(prefix) && current.suffix.equals(suffix) && current.nameTagVisible == nameTagVisible) {
 			return;
 		}
 
-		PacketPlayOutScoreboardTeam packet = packetFactory.createUpdateTeamPacket(viewerId, position, prefix, suffix);
+		PacketPlayOutScoreboardTeam packet = packetFactory.createUpdateTeamPacket(viewerId, position, prefix, suffix, nameTagVisible);
 
 		packetSender.send(viewer, packet);
 
 		current.prefix = prefix;
 		current.suffix = suffix;
+		current.nameTagVisible = nameTagVisible;
 	}
 
 	/**
@@ -287,10 +297,13 @@ public final class V1_8_R3TabTeamManager {
 
 		private String suffix;
 
-		private TeamState(String profileName, String prefix, String suffix) {
+		private boolean nameTagVisible;
+
+		private TeamState(String profileName, String prefix, String suffix, boolean nameTagVisible) {
 			this.profileName = profileName;
 			this.prefix = prefix;
 			this.suffix = suffix;
+			this.nameTagVisible = nameTagVisible;
 		}
 	}
 }

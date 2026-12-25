@@ -50,6 +50,9 @@ commands:
   playtime:
     description: View accumulated playtime.
     usage: /playtime [player]
+  playtimeadmin:
+    description: Administrate a player's accumulated playtime.
+    usage: /playtimeadmin <player> <set|add|remove> <duration>
   nick:
     description: Set or remove a permanent display nickname.
     usage: /nick <nickname|off> [player]
@@ -317,6 +320,9 @@ permissions:
     default: op
   gdib.command.playtime.others:
     description: Allows viewing another player's accumulated playtime.
+    default: op
+  gdib.command.playtimeadmin:
+    description: Allows modifying another player's accumulated playtime.
     default: op
   gdib.command.nick:
     description: Allows setting or removing your own nickname.

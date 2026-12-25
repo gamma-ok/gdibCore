@@ -6,6 +6,7 @@ import java.util.UUID;
 import net.minecraft.server.v1_8_R3.PacketPlayOutScoreboardTeam;
 import net.minecraft.server.v1_8_R3.Scoreboard;
 import net.minecraft.server.v1_8_R3.ScoreboardTeam;
+import net.minecraft.server.v1_8_R3.ScoreboardTeamBase;
 
 public final class V1_8_R3TabTeamPacketFactory {
 
@@ -31,13 +32,16 @@ public final class V1_8_R3TabTeamPacketFactory {
 	 */
 	public PacketPlayOutScoreboardTeam createTeamPacket(UUID viewerId, int position, String profileName, String prefix,
 			String suffix) {
+		return createTeamPacket(viewerId, position, profileName, prefix, suffix, true);
+	}
+
+	public PacketPlayOutScoreboardTeam createTeamPacket(UUID viewerId, int position, String profileName, String prefix,
+			String suffix, boolean nameTagVisible) {
 		V1_8_R3TabTeamValidator.validateProfileName(profileName);
 		V1_8_R3TabTeamValidator.validateTeamProperties(prefix, suffix);
 
-		ScoreboardTeam team = createLayoutTeam(viewerId, position, prefix, suffix);
-
+		ScoreboardTeam team = createLayoutTeam(viewerId, position, prefix, suffix, nameTagVisible);
 		team.getPlayerNameSet().add(profileName);
-
 		return new PacketPlayOutScoreboardTeam(team, 0);
 	}
 
@@ -46,9 +50,13 @@ public final class V1_8_R3TabTeamPacketFactory {
 	 */
 	public PacketPlayOutScoreboardTeam createUpdateTeamPacket(UUID viewerId, int position, String prefix,
 			String suffix) {
-		V1_8_R3TabTeamValidator.validateTeamProperties(prefix, suffix);
+		return createUpdateTeamPacket(viewerId, position, prefix, suffix, true);
+	}
 
-		return new PacketPlayOutScoreboardTeam(createLayoutTeam(viewerId, position, prefix, suffix), 2);
+	public PacketPlayOutScoreboardTeam createUpdateTeamPacket(UUID viewerId, int position, String prefix,
+			String suffix, boolean nameTagVisible) {
+		V1_8_R3TabTeamValidator.validateTeamProperties(prefix, suffix);
+		return new PacketPlayOutScoreboardTeam(createLayoutTeam(viewerId, position, prefix, suffix, nameTagVisible), 2);
 	}
 
 	/**
@@ -66,14 +74,12 @@ public final class V1_8_R3TabTeamPacketFactory {
 	 * Mode 0: creates a presentation team containing one player.
 	 */
 	public PacketPlayOutScoreboardTeam createPresentationTeamPacket(UUID targetPlayerId, int luckPermsWeight,
-			String profileName, String prefix, String suffix) {
+			String profileName, String prefix, String suffix, boolean nameTagVisible) {
 		V1_8_R3TabTeamValidator.validateProfileName(profileName);
 		V1_8_R3TabTeamValidator.validateTeamProperties(prefix, suffix);
 
-		ScoreboardTeam team = createPresentationTeam(targetPlayerId, luckPermsWeight, prefix, suffix);
-
+		ScoreboardTeam team = createPresentationTeam(targetPlayerId, luckPermsWeight, prefix, suffix, nameTagVisible);
 		team.getPlayerNameSet().add(profileName);
-
 		return new PacketPlayOutScoreboardTeam(team, 0);
 	}
 
@@ -81,18 +87,16 @@ public final class V1_8_R3TabTeamPacketFactory {
 	 * Mode 2: updates an existing presentation team's properties.
 	 */
 	public PacketPlayOutScoreboardTeam createUpdatePresentationTeamPacket(UUID targetPlayerId, int luckPermsWeight,
-			String prefix, String suffix) {
+			String prefix, String suffix, boolean nameTagVisible) {
 		V1_8_R3TabTeamValidator.validateTeamProperties(prefix, suffix);
-
-		return new PacketPlayOutScoreboardTeam(createPresentationTeam(targetPlayerId, luckPermsWeight, prefix, suffix),
-				2);
+		return new PacketPlayOutScoreboardTeam(createPresentationTeam(targetPlayerId, luckPermsWeight, prefix, suffix, nameTagVisible), 2);
 	}
 
 	/**
 	 * Mode 1: removes an entire presentation team.
 	 */
 	public PacketPlayOutScoreboardTeam createRemovePresentationTeamPacket(UUID targetPlayerId, int luckPermsWeight) {
-		return new PacketPlayOutScoreboardTeam(createPresentationTeam(targetPlayerId, luckPermsWeight, "", ""), 1);
+		return new PacketPlayOutScoreboardTeam(createPresentationTeam(targetPlayerId, luckPermsWeight, "", "", true), 1);
 	}
 
 	// =====================================================
@@ -100,18 +104,26 @@ public final class V1_8_R3TabTeamPacketFactory {
 	// =====================================================
 
 	private ScoreboardTeam createLayoutTeam(UUID viewerId, int position, String prefix, String suffix) {
+		return createLayoutTeam(viewerId, position, prefix, suffix, true);
+	}
+
+	private ScoreboardTeam createLayoutTeam(UUID viewerId, int position, String prefix, String suffix,
+			boolean nameTagVisible) {
 		Objects.requireNonNull(viewerId, "Viewer UUID cannot be null");
-
 		String teamName = sortKeyFactory.createTeamName(viewerId, position);
-
-		return createTeam(teamName, prefix, suffix);
+		ScoreboardTeam team = createTeam(teamName, prefix, suffix);
+		team.setNameTagVisibility(nameTagVisible ? ScoreboardTeamBase.EnumNameTagVisibility.ALWAYS
+				: ScoreboardTeamBase.EnumNameTagVisibility.NEVER);
+		return team;
 	}
 
 	private ScoreboardTeam createPresentationTeam(UUID targetPlayerId, int luckPermsWeight, String prefix,
-			String suffix) {
+			String suffix, boolean nameTagVisible) {
 		String teamName = sortKeyFactory.createPresentationTeamName(targetPlayerId, luckPermsWeight);
-
-		return createTeam(teamName, prefix, suffix);
+		ScoreboardTeam team = createTeam(teamName, prefix, suffix);
+		team.setNameTagVisibility(nameTagVisible ? ScoreboardTeamBase.EnumNameTagVisibility.ALWAYS
+				: ScoreboardTeamBase.EnumNameTagVisibility.NEVER);
+		return team;
 	}
 
 	private ScoreboardTeam createTeam(String teamName, String prefix, String suffix) {

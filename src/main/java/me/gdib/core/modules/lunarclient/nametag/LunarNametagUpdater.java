@@ -8,6 +8,7 @@ import java.util.Map;
 import java.util.Set;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
+import org.bukkit.potion.PotionEffectType;
 import me.gdib.core.modules.lunarclient.integration.ApolloIntegration;
 import me.gdib.core.modules.tab.belowname.BelowNameObjectiveManager;
 
@@ -53,7 +54,8 @@ public final class LunarNametagUpdater implements Runnable {
 			for (Player target : targets) {
 				if (!target.isOnline())
 					continue;
-				List<String> rendered = formatter.format(target, viewer.player, lines);
+				List<String> rendered = target.hasPotionEffect(PotionEffectType.INVISIBILITY)
+						? java.util.Collections.emptyList() : formatter.format(target, viewer.player, lines);
 				boolean selfView = target.getUniqueId().equals(viewer.player.getUniqueId());
 				String cacheKey = viewer.player.getUniqueId().toString() + ":" + target.getUniqueId().toString();
 				activeKeys.add(cacheKey);

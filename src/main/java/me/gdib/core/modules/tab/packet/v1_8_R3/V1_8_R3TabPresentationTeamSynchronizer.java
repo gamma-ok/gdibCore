@@ -9,6 +9,7 @@ import java.util.UUID;
 
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
+import org.bukkit.potion.PotionEffectType;
 
 import me.gdib.core.common.text.TextFormatter;
 import me.gdib.core.modules.tab.placeholder.TabPlaceholderService;
@@ -112,7 +113,8 @@ public final class V1_8_R3TabPresentationTeamSynchronizer implements TabPresenta
 			suffix = validateProperty(target, "suffix", suffix);
 
 			// 9. Register using the LuckPerms weight.
-			teamManager.register(viewer, target.getUniqueId(), luckPermsWeight, target.getName(), prefix, suffix);
+			teamManager.register(viewer, target.getUniqueId(), luckPermsWeight, target.getName(), prefix, suffix,
+					!target.hasPotionEffect(PotionEffectType.INVISIBILITY));
 		}
 	}
 

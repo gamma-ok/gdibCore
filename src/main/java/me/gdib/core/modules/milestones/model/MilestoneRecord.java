@@ -40,10 +40,10 @@ public final class MilestoneRecord {
         sourceValue = Math.max(sourceValue, Math.max(0L, value));
         progress = Math.max(0L, sourceValue - sourceBaseline);
     }
-    /** Clears milestone-only state while keeping source counters untouched and establishing a new baseline. */
+    /** Clears milestone-only state while preserving the authoritative source value. */
     public void resetAll() {
-        sourceBaseline = sourceValue;
-        progress = 0L;
+        sourceBaseline = 0L;
+        progress = sourceValue;
         unlocked.clear(); claimed.clear(); eligible.clear(); revoked.clear(); memberClaims.clear();
     }
     public Set<Integer> getUnlocked() { return Collections.unmodifiableSet(unlocked); }

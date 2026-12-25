@@ -21,6 +21,3 @@ custom:
     commands: []
     items: []
 
-anti-farming:
-  enabled: true
-  cooldown: 300

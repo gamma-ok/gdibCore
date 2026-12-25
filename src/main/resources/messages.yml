@@ -49,6 +49,8 @@ combat:
   command-blocked: "&c✖ &cYou cannot use this command while in combat!"
   instant-death: "&c☠ &e<player> &cdisconnected in combat! &7Their items are at &b<x>, <y>, <z> &7(&b<world>&7)&7."
   zombie-killed: "&c☠ &7The combat zombie of &e<player> &7was killed!"
+  anti-farming-blocked: "&c✖ &cPvP progression blocked &8┃ &7You recently killed this player."
+  anti-farming-loading: "&c✖ &7The anti-farming system is still initializing. Try again shortly."
 
 
 death:
@@ -294,6 +296,14 @@ utilities:
     self: "&b▶ &7Your playtime&8: &b<playtime>"
     other: "&b▶ &e<player>'s &7playtime&8: &b<playtime>"
     loading: "&e⚠ &ePlaytime data is still loading. &7Please try again shortly."
+    admin:
+      updated: "&a✔ &7Playtime for &b<player> &7was updated. New total&8: &b<playtime>&7."
+      changed: "&b▶ &7Your accumulated playtime was adjusted by an administrator. New total&8: &b<playtime>&7."
+      invalid-duration: "&c✖ &cInvalid duration. &7Use values such as &f5m&7, &f2h&7, &f1d2h30m&7."
+    admin:
+      updated: "&a✔ &7Playtime for &b<player> &7was updated. New total&8: &b<playtime>&7."
+      changed: "&b▶ &7Your accumulated playtime was adjusted by an administrator. New total&8: &b<playtime>&7."
+      invalid-duration: "&c✖ &cInvalid duration. &7Use values such as &f5m&7, &f2h&7, &f1d2h30m&7."
   nick:
     color-no-permission: "&c✖ &cYou don't have permission to use colors in nicknames."
     changed: "&a✔ &7Your nickname is now <nickname>&7."
@@ -792,7 +802,6 @@ milestones:
 
   kill-rewards:
     money: "&a▲ &7You received &a<money> &7for eliminating &e<victim>&7."
-    anti-farming-blocked: "&c✖ &cReward blocked &8┃ &7You recently killed this player."
 
   gui:
     inventory-full: "&c✖ &cInventory full &8┃ &7Make room to claim."

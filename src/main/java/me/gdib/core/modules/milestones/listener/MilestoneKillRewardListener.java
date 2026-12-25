@@ -4,8 +4,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
-import java.util.concurrent.ConcurrentHashMap;
 
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
@@ -25,81 +23,31 @@ import me.gdib.core.common.inventory.CustomStackInventory;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import me.gdib.core.common.message.MessageManager;
-import me.gdib.core.common.storage.StorageManager;
+import me.gdib.core.common.combat.AntiFarmingService;
 import me.gdib.core.economy.EconomyResult;
 import me.gdib.core.economy.EconomyService;
 
 /** Configured PvP kill rewards with a persistent attacker/victim anti-farming cooldown. */
 public final class MilestoneKillRewardListener implements Listener {
-    private static final String COOLDOWN_PREFIX = "milestones:kill-cooldown:";
     private final JavaPlugin plugin;
     private final FileConfiguration config;
     private final EconomyService economy;
-    private final StorageManager storage;
+    private final AntiFarmingService antiFarming;
     private final MessageManager messages;
-    private final Set<String> processing = ConcurrentHashMap.newKeySet();
 
     public MilestoneKillRewardListener(JavaPlugin plugin, FileConfiguration config, EconomyService economy,
-            StorageManager storage, MessageManager messages) {
+            MessageManager messages, AntiFarmingService antiFarming) {
         this.plugin = plugin; this.config = config; this.economy = economy;
-        this.storage = storage; this.messages = messages;
+        this.antiFarming = antiFarming; this.messages = messages;
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onPlayerDeath(PlayerDeathEvent event) {
-        if (!config.getBoolean("enabled", true)) return;
+        if (!config.getBoolean("enabled", true) || !antiFarming.isAllowed(event)) return;
         Player victim = event.getEntity();
         Player killer = victim.getKiller();
         if (killer == null || killer.getUniqueId().equals(victim.getUniqueId())) return;
-
-        String pair = killer.getUniqueId() + ":" + victim.getUniqueId();
-        if (!processing.add(pair)) return;
-
-        long now = System.currentTimeMillis();
-        boolean antiFarming = config.getBoolean("anti-farming.enabled", true);
-        long cooldownMillis = Math.max(0L, config.getLong("anti-farming.cooldown", 300L)) * 1000L;
-        String key = COOLDOWN_PREFIX + pair;
-
-        storage.load(key).whenComplete((stored, loadError) -> Bukkit.getScheduler().runTask(plugin, () -> {
-            if (loadError != null) {
-                plugin.getLogger().warning("[Milestones] Could not read kill reward cooldown: " + loadError.getMessage());
-                processing.remove(pair);
-                return;
-            }
-
-            long previous = 0L;
-            if (stored != null && stored.isPresent()) {
-                try { previous = Long.parseLong(stored.get()); }
-                catch (NumberFormatException ignored) { }
-            }
-            if (antiFarming && cooldownMillis > 0L && previous > 0L && now - previous < cooldownMillis) {
-                if (killer.isOnline()) killer.sendMessage(messages.get("milestones.kill-rewards.anti-farming-blocked"));
-                processing.remove(pair);
-                return;
-            }
-
-            if (!antiFarming || cooldownMillis <= 0L) {
-                try { deliver(killer, victim); }
-                finally { processing.remove(pair); }
-                return;
-            }
-
-            // Persist the cooldown before granting anything. If persistence fails, fail closed
-            // rather than granting a reward that could be farmed again after a restart.
-            storage.save(key, String.valueOf(now)).whenComplete((ignored, saveError) ->
-                    Bukkit.getScheduler().runTask(plugin, () -> {
-                        try {
-                            if (saveError != null) {
-                                plugin.getLogger().warning("[Milestones] Could not persist kill reward cooldown; reward was withheld: "
-                                        + saveError.getMessage());
-                                return;
-                            }
-                            deliver(killer, victim);
-                        } finally {
-                            processing.remove(pair);
-                        }
-                    }));
-        }));
+        deliver(killer, victim);
     }
 
     private void deliver(Player killer, Player victim) {
@@ -161,10 +109,10 @@ public final class MilestoneKillRewardListener implements Listener {
         ItemStack item = new ItemStack(material, amount, (short) data);
         ItemMeta meta = item.getItemMeta();
         if (meta != null) {
-            if (raw.get("name") != null) meta.setDisplayName(color(String.valueOf(raw.get("name")).replace("%player_name%", player)));
+            if (raw.get("name") != null) meta.setDisplayName(color(replacePlayer(String.valueOf(raw.get("name")), player)));
             if (raw.get("lore") instanceof List<?>) {
                 List<String> lore = new ArrayList<>();
-                for (Object line : (List<?>) raw.get("lore")) lore.add(color(String.valueOf(line).replace("%player_name%", player)));
+                for (Object line : (List<?>) raw.get("lore")) lore.add(color(replacePlayer(String.valueOf(line), player)));
                 meta.setLore(lore);
             }
             item.setItemMeta(meta);
@@ -175,6 +123,8 @@ public final class MilestoneKillRewardListener implements Listener {
         }
         return item;
     }
+
+    private String replacePlayer(String text, String player) { return text.replace("%player_name%", player).replace("<player>", player); }
 
     private String replace(String text, String player, String victim) {
         return text.replace("<player>", player).replace("<victim>", victim).replace("<clan>", "").replace("<milestone>", "");

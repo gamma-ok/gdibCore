@@ -431,7 +431,8 @@ public final class TabModule extends AbstractModule {
 		prefix = validateLayoutTeamProperty(context, target, "prefix", prefix);
 		suffix = validateLayoutTeamProperty(context, target, "suffix", suffix);
 
-		return new V1_8_R3TabTeamProperties(prefix, suffix);
+		return new V1_8_R3TabTeamProperties(prefix, suffix,
+				!target.hasPotionEffect(org.bukkit.potion.PotionEffectType.INVISIBILITY));
 	}
 
 	/**

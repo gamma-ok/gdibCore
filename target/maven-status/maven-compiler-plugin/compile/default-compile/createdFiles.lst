@@ -27,6 +27,7 @@ me\gdib\core\modules\milestones\storage\MilestoneDeliveryJournal$StepState.class
 me\gdib\core\modules\clans\service\ClanService.class
 me\gdib\core\modules\scoreboard\config\ScoreboardConfig$Animation.class
 me\gdib\core\modules\staffmode\service\StaffFreezeService.class
+me\gdib\core\utilities\command\PlaytimeAdminCommand$PendingConfirmation.class
 me\gdib\core\modules\statistics\command\StatsAdminCommand$PendingConfirmation.class
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabLayoutPacketAdapter.class
 me\gdib\core\modules\scoreboard\ScoreboardModule.class
@@ -47,6 +48,7 @@ me\gdib\core\modules\lunarclient\nametag\LunarNametagUpdater.class
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabLayoutTeamSynchronizer$DesiredTeam.class
 me\gdib\core\modules\clans\command\ClanAdminCommand.class
 me\gdib\core\modules\tab\headerfooter\HeaderFooterManager.class
+me\gdib\core\common\inventory\CustomStackInventory.class
 me\gdib\core\modules\cooldowns\config\CooldownsConfig.class
 me\gdib\core\common\message\InteractiveMessageService$Button.class
 me\gdib\core\economy\command\BalanceCommand.class
@@ -348,6 +350,7 @@ me\gdib\core\common\storage\StorageManager.class
 me\gdib\core\modules\tab\TabModule.class
 me\gdib\core\economy\EconomyManager$Mode.class
 me\gdib\core\modules\tab\headerfooter\HeaderFooterService.class
+me\gdib\core\common\combat\AntiFarmingService.class
 me\gdib\core\modules\tab\packet\v1_8_R3\V1_8_R3TabPlayerInfoSynchronizer.class
 me\gdib\core\modules\tab\config\HeaderFooterConfig.class
 me\gdib\core\kernel\CoreContext.class
@@ -369,5 +372,6 @@ me\gdib\core\modules\staffmode\service\StaffVanishService.class
 me\gdib\core\modules\clans\model\ClanInvitation.class
 me\gdib\core\modules\cooldowns\model\CooldownResult$Status.class
 me\gdib\core\utilities\service\PlaytimeService$LeaderboardEntry.class
+me\gdib\core\utilities\command\PlaytimeAdminCommand.class
 me\gdib\core\modules\staffmode\command\FreezeCommand.class
 me\gdib\core\modules\tab\presentation\TabPresentationGroup.class

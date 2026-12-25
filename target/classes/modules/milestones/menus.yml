@@ -202,17 +202,3 @@ gui:
         material: STAINED_GLASS_PANE
         data: 5
 
-    pagination:
-      enabled: true
-      previous:
-        slot: 47
-        material: ARROW
-        name: "&e&lPrevious Page"
-        lore:
-          - "&7Go to the previous page."
-      next:
-        slot: 51
-        material: ARROW
-        name: "&e&lNext Page"
-        lore:
-          - "&7Go to the next page."

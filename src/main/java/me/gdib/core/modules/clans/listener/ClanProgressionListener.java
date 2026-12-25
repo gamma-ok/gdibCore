@@ -15,22 +15,26 @@ import me.gdib.core.modules.clans.config.ClansConfig;
 import me.gdib.core.modules.clans.service.ClanService;
 import me.gdib.core.common.message.MessageManager;
 import me.gdib.core.modules.clans.model.Clan;
+import me.gdib.core.common.combat.AntiFarmingService;
 
 /** Applies clan progression only after a confirmed player death. */
 public final class ClanProgressionListener implements Listener {
 	private final ClanService clans;
 	private final ClansConfig config;
 	private final MessageManager messages;
+	private final AntiFarmingService antiFarming;
 	private final Map<UUID, Long> killstreaks = new HashMap<>();
 
-	public ClanProgressionListener(ClanService clans, ClansConfig config, MessageManager messages) {
+	public ClanProgressionListener(ClanService clans, ClansConfig config, MessageManager messages, AntiFarmingService antiFarming) {
 		this.clans = clans;
 		this.config = config;
 		this.messages = messages;
+		this.antiFarming = antiFarming;
 	}
 
 	@EventHandler(priority = EventPriority.MONITOR)
 	public void onPlayerDeath(PlayerDeathEvent event) {
+		if (!antiFarming.isAllowed(event)) return;
 		Player victim = event.getEntity();
 		Player killer = victim.getKiller();
 		UUID victimId = victim.getUniqueId();
