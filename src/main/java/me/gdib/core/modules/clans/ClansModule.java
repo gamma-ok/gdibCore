@@ -223,6 +223,57 @@ public final class ClansModule extends AbstractModule {
 		registerPlaceholder("gdib_clans_name", player -> placeholderValue(player, "gdib_clan_name"));
 		registerPlaceholder("gdib_clans_tag", player -> placeholderValue(player, "gdib_clan_tag"));
 		registerPlaceholder("gdib_clans_display", player -> placeholderValue(player, "gdib_clan_display"));
+		registerPlaceholder("gdib_clans_tab", this::clansTabDisplay);
+	}
+
+	private String clansTabDisplay(Player player) {
+		if (configuration == null || !configuration.isTabDisplayEnabled())
+			return "";
+		Clan clan = clanFor(player);
+		if (clan == null)
+			return "";
+		String display = clan.getTag() == null || clan.getTag().trim().isEmpty() ? clan.getName() : clan.getTag();
+		if (display == null || display.isEmpty())
+			return "";
+		display = org.bukkit.ChatColor.translateAlternateColorCodes('&', display);
+		String content = configuration.getTabContentColor() + display;
+		if (!configuration.isTabBracketsEnabled())
+			return content + org.bukkit.ChatColor.RESET + configuration.getTabDisplaySeparator();
+		String openingColor = configuration.isTabBracketsInheritColor()
+				? firstEffectiveColor(content) : configuration.getTabBracketColor();
+		String closingColor = configuration.isTabBracketsInheritColor()
+				? lastEffectiveColor(content) : configuration.getTabBracketColor();
+		return openingColor + configuration.getTabBracketOpening() + content + closingColor
+				+ configuration.getTabBracketClosing() + org.bukkit.ChatColor.RESET
+				+ configuration.getTabDisplaySeparator();
+	}
+
+	private static String firstEffectiveColor(String text) {
+		String active = org.bukkit.ChatColor.RESET.toString();
+		for (int i = 0; i < text.length(); i++) {
+			char current = text.charAt(i);
+			if (current == org.bukkit.ChatColor.COLOR_CHAR && i + 1 < text.length()) {
+				char code = Character.toLowerCase(text.charAt(++i));
+				if (isColorCode(code) || code == 'r') active = "" + org.bukkit.ChatColor.COLOR_CHAR + code;
+				continue;
+			}
+			return active;
+		}
+		return active;
+	}
+
+	private static String lastEffectiveColor(String text) {
+		String active = org.bukkit.ChatColor.RESET.toString();
+		for (int i = 0; i < text.length(); i++) {
+			if (text.charAt(i) != org.bukkit.ChatColor.COLOR_CHAR || i + 1 >= text.length()) continue;
+			char code = Character.toLowerCase(text.charAt(++i));
+			if (isColorCode(code) || code == 'r') active = "" + org.bukkit.ChatColor.COLOR_CHAR + code;
+		}
+		return active;
+	}
+
+	private static boolean isColorCode(char code) {
+		return (code >= '0' && code <= '9') || (code >= 'a' && code <= 'f');
 	}
 
 	private interface ClanValue { String get(Clan clan); }

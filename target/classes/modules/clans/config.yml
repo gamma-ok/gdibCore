@@ -1,3 +1,16 @@
+display:
+  tab:
+    enabled: true
+    format:
+      brackets:
+        enabled: true
+        inherit-color: false
+        color: "&8"
+        opening: "["
+        closing: "]"
+      content-color: "&7"
+      separator: " "
+
 clans:
   name:
     min-length: 3

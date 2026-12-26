@@ -24,8 +24,14 @@ public final class LevelProgress {
 		List<LevelsConfig.Range> ranges = config.getRanges();
 		int rangeIndex = (int) (((long) level - 1L) / config.getRangeSize() % ranges.size());
 		LevelsConfig.Range range = ranges.get(rangeIndex);
-		String tagContent = level + range.getSymbol();
-		this.levelTag = range.getColor() + (config.isBracketsEnabled() ? "[" + tagContent + "]" : tagContent);
+		String tagContent = range.getColor() + level + range.getSymbol();
+		if (config.isBracketsEnabled()) {
+			String bracketColor = config.isBracketsInheritColor() ? range.getColor() : config.getBracketColor();
+			this.levelTag = bracketColor + config.getBracketOpening() + tagContent
+					+ bracketColor + config.getBracketClosing() + org.bukkit.ChatColor.RESET;
+		} else {
+			this.levelTag = tagContent + org.bukkit.ChatColor.RESET;
+		}
 	}
 
 	/** Cumulative XP threshold for the supplied level (level 1 starts at zero). */

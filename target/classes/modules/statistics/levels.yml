@@ -1,6 +1,11 @@
 display:
   range-size: 10
-  tag-brackets: true
+  tag-brackets:
+    enabled: true
+    inherit-color: true
+    color: "&8"
+    opening: "["
+    closing: "]"
 
   ranges:
     - color: "&7"

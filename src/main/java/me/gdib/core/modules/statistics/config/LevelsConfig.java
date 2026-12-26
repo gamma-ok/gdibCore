@@ -27,17 +27,23 @@ public final class LevelsConfig {
 
 	private final long baseXp, increasePerLevel;
 	private final int rangeSize, progressBlocks;
-	private final boolean bracketsEnabled;
+	private final boolean bracketsEnabled, bracketsInheritColor;
+	private final String bracketColor, bracketOpening, bracketClosing;
 	private final String identifier, completedColor, incompleteColor;
 	private final List<Range> ranges;
 
 	private LevelsConfig(long baseXp, long increasePerLevel, int rangeSize, int progressBlocks, boolean bracketsEnabled,
+			boolean bracketsInheritColor, String bracketColor, String bracketOpening, String bracketClosing,
 			String identifier, String completedColor, String incompleteColor, List<Range> ranges) {
 		this.baseXp = baseXp;
 		this.increasePerLevel = increasePerLevel;
 		this.rangeSize = rangeSize;
 		this.progressBlocks = progressBlocks;
 		this.bracketsEnabled = bracketsEnabled;
+		this.bracketsInheritColor = bracketsInheritColor;
+		this.bracketColor = bracketColor;
+		this.bracketOpening = bracketOpening;
+		this.bracketClosing = bracketClosing;
 		this.identifier = identifier;
 		this.completedColor = completedColor;
 		this.incompleteColor = incompleteColor;
@@ -57,7 +63,16 @@ public final class LevelsConfig {
 			increment = 0;
 		}
 		int rangeSize = Math.max(1, c.getInt("display.range-size", 10));
-		boolean bracketsEnabled = c.getBoolean("display.tag-brackets", true);
+		boolean legacyBrackets = c.getBoolean("display.tag-brackets", true);
+		boolean bracketsEnabled = c.getBoolean("display.tag-brackets.enabled", legacyBrackets);
+		boolean bracketsInheritColor = c.getBoolean("display.tag-brackets.inherit-color", false);
+		String bracketColor = color(c.getString("display.tag-brackets.color", "&8"));
+		String bracketOpening = c.getString("display.tag-brackets.opening", "[");
+		String bracketClosing = c.getString("display.tag-brackets.closing", "]");
+		if (bracketOpening == null) bracketOpening = "[";
+		if (bracketClosing == null) bracketClosing = "]";
+		bracketOpening = color(bracketOpening);
+		bracketClosing = color(bracketClosing);
 		int blocks = Math.max(1, Math.min(100, moduleConfig.getInt("progress-bar.total-blocks", 20)));
 		String identifier = moduleConfig.getString("progress-bar.identifier", "|");
 		if (identifier == null || identifier.isEmpty())
@@ -78,8 +93,7 @@ public final class LevelsConfig {
 			warning.accept("levels.yml display.ranges is empty; using a default range.");
 			ranges.add(new Range(ChatColor.GRAY.toString(), "✧"));
 		}
-		return new LevelsConfig(base, increment, rangeSize, blocks, bracketsEnabled, identifier, completed, incomplete,
-				ranges);
+		return new LevelsConfig(base, increment, rangeSize, blocks, bracketsEnabled, bracketsInheritColor, bracketColor, bracketOpening, bracketClosing, identifier, completed, incomplete, ranges);
 	}
 
 	private static String color(String value) {
@@ -98,9 +112,11 @@ public final class LevelsConfig {
 		return rangeSize;
 	}
 
-	public boolean isBracketsEnabled() {
-		return bracketsEnabled;
-	}
+	public boolean isBracketsEnabled() { return bracketsEnabled; }
+	public boolean isBracketsInheritColor() { return bracketsInheritColor; }
+	public String getBracketColor() { return bracketColor; }
+	public String getBracketOpening() { return bracketOpening; }
+	public String getBracketClosing() { return bracketClosing; }
 
 	public int getProgressBlocks() {
 		return progressBlocks;

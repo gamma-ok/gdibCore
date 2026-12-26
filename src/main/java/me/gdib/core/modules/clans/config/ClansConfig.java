@@ -47,6 +47,8 @@ public final class ClansConfig {
 	private final int progressBarTotalBlocks;
 	private final String progressBarCompletedColor;
 	private final String progressBarIncompleteColor;
+	private final boolean tabDisplayEnabled, tabBracketsEnabled, tabBracketsInheritColor;
+	private final String tabBracketColor, tabBracketOpening, tabBracketClosing, tabContentColor, tabDisplaySeparator;
 
 	private ClansConfig(FileConfiguration config) {
 		Objects.requireNonNull(config, "Clans configuration cannot be null");
@@ -98,6 +100,14 @@ public final class ClansConfig {
 		progressBarTotalBlocks = positiveInt(config, "progress-bar.total-blocks", 20);
 		progressBarCompletedColor = requiredString(config, "progress-bar.completed-color", "&a");
 		progressBarIncompleteColor = requiredString(config, "progress-bar.incomplete-color", "&7");
+		tabDisplayEnabled = config.getBoolean("display.tab.enabled", true);
+		tabBracketsEnabled = config.getBoolean("display.tab.format.brackets.enabled", true);
+		tabBracketsInheritColor = config.getBoolean("display.tab.format.brackets.inherit-color", false);
+		tabBracketColor = color(config.getString("display.tab.format.brackets.color", "&8"));
+		tabBracketOpening = color(optionalString(config, "display.tab.format.brackets.opening", "["));
+		tabBracketClosing = color(optionalString(config, "display.tab.format.brackets.closing", "]"));
+		tabContentColor = color(optionalString(config, "display.tab.format.content-color", "&7"));
+		tabDisplaySeparator = optionalString(config, "display.tab.format.separator", " ");
 	}
 
 	public static ClansConfig load(FileConfiguration config) {
@@ -137,6 +147,15 @@ public final class ClansConfig {
 		if (!Double.isFinite(value) || value < 0.0)
 			throw new IllegalArgumentException(path + " must be finite and non-negative");
 		return value;
+	}
+
+	private static String optionalString(FileConfiguration c, String path, String fallback) {
+		String value = c.getString(path, fallback);
+		return value == null ? fallback : value;
+	}
+
+	private static String color(String value) {
+		return org.bukkit.ChatColor.translateAlternateColorCodes('&', value == null ? "" : value);
 	}
 
 	private static String requiredString(FileConfiguration c, String path, String fallback) {
@@ -278,4 +297,13 @@ public final class ClansConfig {
 	public String getProgressBarIncompleteColor() {
 		return progressBarIncompleteColor;
 	}
+
+	public boolean isTabDisplayEnabled() { return tabDisplayEnabled; }
+	public boolean isTabBracketsEnabled() { return tabBracketsEnabled; }
+	public boolean isTabBracketsInheritColor() { return tabBracketsInheritColor; }
+	public String getTabBracketColor() { return tabBracketColor; }
+	public String getTabBracketOpening() { return tabBracketOpening; }
+	public String getTabBracketClosing() { return tabBracketClosing; }
+	public String getTabContentColor() { return tabContentColor; }
+	public String getTabDisplaySeparator() { return tabDisplaySeparator; }
 }

@@ -1,19 +1,19 @@
 _DEFAULT_:
-  tabprefix: "%luckperms_prefix%"
+  tabprefix: "%gdib_clans_tab%%luckperms_prefix%"
   tagprefix: "%luckperms_prefix%"
   customtabname: "%player_name%"
   tabsuffix: "%luckperms_suffix%"
   tagsuffix: "%luckperms_suffix%"
 
 vip:
-  tabprefix: "&8[&aVIP&8] &a"
+  tabprefix: "%gdib_clans_tab%&8[&aVIP&8] &a"
   tagprefix: "&a"
   customtabname: "%gdib_nickname%"
   tabsuffix: "&e ✮"
   tagsuffix: "&e ✰"
 
 owner:
-  tabprefix: "&8[&4Owner&8] &4"
+  tabprefix: "%gdib_clans_tab%&8[&4Owner&8] &4"
   tagprefix: "&4"
   customtabname: "%gdib_nickname%"
   tabsuffix: "&c Σ"
