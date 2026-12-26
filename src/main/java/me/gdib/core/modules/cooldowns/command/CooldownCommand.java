@@ -119,6 +119,35 @@ public final class CooldownCommand implements CoreCommand {
 		}
 	}
 
+	@Override
+	public java.util.List<String> tabComplete(me.gdib.core.common.command.CommandContext context) {
+		CommandSender sender = context.getSender();
+		int count = context.getArgumentCount();
+		if (count == 1) {
+			java.util.List<String> options = new java.util.ArrayList<>();
+			if (sender.hasPermission(RESET_SELF) || sender.hasPermission(RESET_OTHERS)) options.add("reset");
+			if (sender.hasPermission(CHECK_SELF) || sender.hasPermission(CHECK_OTHERS)) options.add("check");
+			return options;
+		}
+		String sub = context.getArgument(0) == null ? "" : context.getArgument(0).toLowerCase(Locale.ROOT);
+		if (count == 2 && "reset".equals(sub) && (sender.hasPermission(RESET_SELF) || sender.hasPermission(RESET_OTHERS))) {
+			java.util.List<String> options = new java.util.ArrayList<>(definitions.keySet());
+			options.add(ALL);
+			return options;
+		}
+		if (count == 2 && "check".equals(sub) && sender.hasPermission(CHECK_OTHERS))
+			return onlinePlayers();
+		if (count == 3 && "reset".equals(sub) && sender.hasPermission(RESET_OTHERS))
+			return onlinePlayers();
+		return java.util.Collections.emptyList();
+	}
+
+	private java.util.List<String> onlinePlayers() {
+		java.util.List<String> names = new java.util.ArrayList<>();
+		for (Player player : Bukkit.getOnlinePlayers()) names.add(player.getName());
+		return names;
+	}
+
 	private CommandResult executeReset(CommandContext context) {
 		CommandSender sender = context.getSender();
 		int count = context.getArgumentCount();

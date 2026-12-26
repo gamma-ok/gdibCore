@@ -46,14 +46,14 @@ public final class LevelsConfig {
 
 	public static LevelsConfig load(FileConfiguration c, FileConfiguration moduleConfig,
 			java.util.function.Consumer<String> warning) {
-		long base = c.getLong("experience.base-xp", 100);
-		long increment = c.getLong("experience.increase-per-level", 25);
+		long base = moduleConfig.getLong("experience.progression.base-xp", c.getLong("experience.base-xp", 100));
+		long increment = moduleConfig.getLong("experience.progression.increase-per-level", c.getLong("experience.increase-per-level", 25));
 		if (base <= 0) {
-			warning.accept("levels.yml experience.base-xp must be positive; using 100.");
+			warning.accept("statistics experience.progression.base-xp must be positive; using 100.");
 			base = 100;
 		}
 		if (increment < 0) {
-			warning.accept("levels.yml experience.increase-per-level cannot be negative; using 0.");
+			warning.accept("statistics experience.progression.increase-per-level cannot be negative; using 0.");
 			increment = 0;
 		}
 		int rangeSize = Math.max(1, c.getInt("display.range-size", 10));

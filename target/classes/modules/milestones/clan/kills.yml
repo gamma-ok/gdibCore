@@ -1,92 +1,4346 @@
-title: "&8Clan Kill Milestones"
+title: '&8Clan Kill Milestones'
 rows: 6
-
 pagination:
   enabled: true
-  pages: 1
+  pages: 2
   previous:
     slot: 45
     material: ARROW
-    name: "&e&lPrevious Page"
+    name: '&e&lPrevious Page'
     lore:
-      - "&7Go to the previous page."
+    - '&7Go to the previous page.'
   next:
     slot: 53
     material: ARROW
-    name: "&e&lNext Page"
+    name: '&e&lNext Page'
     lore:
-      - "&7Go to the next page."
+    - '&7Go to the next page.'
 navigation:
   back:
     slot: 45
     material: ARROW
-    name: "&e&lBack"
+    name: '&e&lBack'
     lore:
-      - "&7Return to the category menu."
+    - '&7Return to the category menu.'
     action: back
   overview:
     slot: 49
     material: BANNER
     data: 1
-    name: "&e&lClan Milestones Overview"
+    name: '&e&lClan Milestones Overview'
     lore:
-      - "&7Your clan's progress."
-      - ""
-      - "&7Unlocked: &a<unlocked>&7/&a<total>"
-      - "&7Claimed: &a<claimed>&7/&a<total>"
-      - "&7Available: &a<claimable>"
-      - "&7Pending: &e<pending>"
+    - '&7Your clan''s progress.'
+    - ''
+    - '&7Unlocked: &a<unlocked>&7/&a<total>'
+    - '&7Claimed: &a<claimed>&7/&a<total>'
+    - '&7Available: &a<claimable>'
+    - '&7Pending: &e<pending>'
   close:
     slot: 53
     material: BARRIER
-    name: "&c&lClose"
+    name: '&c&lClose'
     lore:
-      - "&7Click to close this menu."
+    - '&7Click to close this menu.'
     action: close
-
 milestones:
   1:
     slot: 0
+    page: 1
     requirement: 25
     display:
       locked:
-        name: "&c&l25 Clan Kills"
+        name: '&c&l25 Clan Kills'
         lore:
-          - "&7Your clan needs 25 kills."
-          - ""
-          - "&7Rewards:"
-          - " &8» &a$5000 Cash"
-          - ""
-          - "&c✖ Not unlocked yet."
+        - '&7Your clan needs 25 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,449 Cash'
+        - ' &8» &b9x Diamonds'
+        - ' &8» &610x Gold Ingots'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &d3x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
       available:
-        name: "&a&l25 Clan Kills"
+        name: '&a&l25 Clan Kills'
         lore:
-          - "&7Your clan has unlocked this milestone!"
-          - ""
-          - "&7Rewards:"
-          - " &8» &a$5000 Cash"
-          - ""
-          - "&eClick to claim rewards!"
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,449 Cash'
+        - ' &8» &b9x Diamonds'
+        - ' &8» &610x Gold Ingots'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &d3x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
       pending:
-        name: "&e&l25 Clan Kills"
+        name: '&e&l25 Clan Kills'
         lore:
-          - "&7Your clan has reached this milestone!"
-          - "&cYou must claim the previous milestone first!"
-          - ""
-          - "&7Rewards:"
-          - " &8» &a$5000 Cash"
-          - ""
-          - "&ePrevious milestone required."
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,449 Cash'
+        - ' &8» &b9x Diamonds'
+        - ' &8» &610x Gold Ingots'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &d3x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
       claimed:
-        name: "&a&l25 Clan Kills"
+        name: '&a&l25 Clan Kills'
         lore:
-          - "&7You have claimed this clan reward."
-          - ""
-          - "&7Rewards:"
-          - " &8» &a$5000 Cash"
-          - ""
-          - "&a✔ Rewards claimed!"
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,449 Cash'
+        - ' &8» &b9x Diamonds'
+        - ' &8» &610x Gold Ingots'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &d3x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
     rewards:
       commands:
-        - "eco give <player> 5000"
-      items: []
+      - eco give <player> 1449
+      items:
+      - material: DIAMOND
+        amount: 9
+      - material: GOLD_INGOT
+        amount: 10
+      - material: GOLDEN_APPLE
+        amount: 3
+      - material: EXP_BOTTLE
+        amount: 3
+  2:
+    slot: 9
+    page: 1
+    requirement: 50
+    display:
+      locked:
+        name: '&c&l50 Clan Kills'
+        lore:
+        - '&7Your clan needs 50 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,874 Cash'
+        - ' &8» &210x Emeralds'
+        - ' &8» &f10x Iron Ingots'
+        - ' &8» &d3x Potion of Swiftness II'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l50 Clan Kills'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,874 Cash'
+        - ' &8» &210x Emeralds'
+        - ' &8» &f10x Iron Ingots'
+        - ' &8» &d3x Potion of Swiftness II'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l50 Clan Kills'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,874 Cash'
+        - ' &8» &210x Emeralds'
+        - ' &8» &f10x Iron Ingots'
+        - ' &8» &d3x Potion of Swiftness II'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l50 Clan Kills'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,874 Cash'
+        - ' &8» &210x Emeralds'
+        - ' &8» &f10x Iron Ingots'
+        - ' &8» &d3x Potion of Swiftness II'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 1874
+      items:
+      - material: EMERALD
+        amount: 10
+      - material: IRON_INGOT
+        amount: 10
+      - material: POTION
+        data: 8226
+        amount: 3
+  3:
+    slot: 18
+    page: 1
+    requirement: 75
+    display:
+      locked:
+        name: '&c&l75 Clan Kills'
+        lore:
+        - '&7Your clan needs 75 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,369 Cash'
+        - ' &8» &610x Gold Ingots'
+        - ' &8» &b11x Diamonds'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l75 Clan Kills'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,369 Cash'
+        - ' &8» &610x Gold Ingots'
+        - ' &8» &b11x Diamonds'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l75 Clan Kills'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,369 Cash'
+        - ' &8» &610x Gold Ingots'
+        - ' &8» &b11x Diamonds'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l75 Clan Kills'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,369 Cash'
+        - ' &8» &610x Gold Ingots'
+        - ' &8» &b11x Diamonds'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 2369
+      items:
+      - material: GOLD_INGOT
+        amount: 10
+      - material: DIAMOND
+        amount: 11
+      - material: GOLDEN_APPLE
+        amount: 3
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 3
+  4:
+    slot: 27
+    page: 1
+    requirement: 100
+    display:
+      locked:
+        name: '&c&l100 Clan Kills'
+        lore:
+        - '&7Your clan needs 100 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,898 Cash'
+        - ' &8» &f11x Iron Ingots'
+        - ' &8» &211x Emeralds'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &911x Ender Pearls'
+        - ' &8» &d3x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l100 Clan Kills'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,898 Cash'
+        - ' &8» &f11x Iron Ingots'
+        - ' &8» &211x Emeralds'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &911x Ender Pearls'
+        - ' &8» &d3x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l100 Clan Kills'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,898 Cash'
+        - ' &8» &f11x Iron Ingots'
+        - ' &8» &211x Emeralds'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &911x Ender Pearls'
+        - ' &8» &d3x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l100 Clan Kills'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,898 Cash'
+        - ' &8» &f11x Iron Ingots'
+        - ' &8» &211x Emeralds'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &911x Ender Pearls'
+        - ' &8» &d3x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 2898
+      items:
+      - material: IRON_INGOT
+        amount: 11
+      - material: EMERALD
+        amount: 11
+      - material: GOLDEN_APPLE
+        amount: 3
+      - material: ENDER_PEARL
+        amount: 11
+      - material: EXP_BOTTLE
+        amount: 3
+  5:
+    slot: 36
+    page: 1
+    requirement: 125
+    display:
+      locked:
+        name: '&c&l125 Clan Kills'
+        lore:
+        - '&7Your clan needs 125 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$3,450 Cash'
+        - ' &8» &41x &4&lWarlord Bow'
+        - ' &8» &b12x Diamonds'
+        - ' &8» &612x Gold Ingots'
+        - ' &8» &63x Notch Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l125 Clan Kills'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$3,450 Cash'
+        - ' &8» &41x &4&lWarlord Bow'
+        - ' &8» &b12x Diamonds'
+        - ' &8» &612x Gold Ingots'
+        - ' &8» &63x Notch Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l125 Clan Kills'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$3,450 Cash'
+        - ' &8» &41x &4&lWarlord Bow'
+        - ' &8» &b12x Diamonds'
+        - ' &8» &612x Gold Ingots'
+        - ' &8» &63x Notch Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l125 Clan Kills'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$3,450 Cash'
+        - ' &8» &41x &4&lWarlord Bow'
+        - ' &8» &b12x Diamonds'
+        - ' &8» &612x Gold Ingots'
+        - ' &8» &63x Notch Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 3450
+      items:
+      - material: BOW
+        amount: 1
+        name: '&4&lWarlord Bow'
+        lore:
+        - '&r'
+        - '&7A battle-forged relic earned through the clan''s victories.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          ARROW_DAMAGE: 8
+          ARROW_KNOCKBACK: 2
+          DURABILITY: 8
+          ARROW_FIRE: 1
+      - material: DIAMOND
+        amount: 12
+      - material: GOLD_INGOT
+        amount: 12
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 3
+  6:
+    slot: 37
+    page: 1
+    requirement: 150
+    display:
+      locked:
+        name: '&c&l150 Clan Kills'
+        lore:
+        - '&7Your clan needs 150 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$4,025 Cash'
+        - ' &8» &213x Emeralds'
+        - ' &8» &f12x Iron Ingots'
+        - ' &8» &e4x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l150 Clan Kills'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$4,025 Cash'
+        - ' &8» &213x Emeralds'
+        - ' &8» &f12x Iron Ingots'
+        - ' &8» &e4x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l150 Clan Kills'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$4,025 Cash'
+        - ' &8» &213x Emeralds'
+        - ' &8» &f12x Iron Ingots'
+        - ' &8» &e4x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l150 Clan Kills'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$4,025 Cash'
+        - ' &8» &213x Emeralds'
+        - ' &8» &f12x Iron Ingots'
+        - ' &8» &e4x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 4025
+      items:
+      - material: EMERALD
+        amount: 13
+      - material: IRON_INGOT
+        amount: 12
+      - material: GOLDEN_APPLE
+        amount: 4
+  7:
+    slot: 38
+    page: 1
+    requirement: 175
+    display:
+      locked:
+        name: '&c&l175 Clan Kills'
+        lore:
+        - '&7Your clan needs 175 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$4,600 Cash'
+        - ' &8» &613x Gold Ingots'
+        - ' &8» &b13x Diamonds'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &d4x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l175 Clan Kills'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$4,600 Cash'
+        - ' &8» &613x Gold Ingots'
+        - ' &8» &b13x Diamonds'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &d4x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l175 Clan Kills'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$4,600 Cash'
+        - ' &8» &613x Gold Ingots'
+        - ' &8» &b13x Diamonds'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &d4x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l175 Clan Kills'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$4,600 Cash'
+        - ' &8» &613x Gold Ingots'
+        - ' &8» &b13x Diamonds'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &d4x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 4600
+      items:
+      - material: GOLD_INGOT
+        amount: 13
+      - material: DIAMOND
+        amount: 13
+      - material: GOLDEN_APPLE
+        amount: 3
+      - material: EXP_BOTTLE
+        amount: 4
+  8:
+    slot: 29
+    page: 1
+    requirement: 200
+    display:
+      locked:
+        name: '&c&l200 Clan Kills'
+        lore:
+        - '&7Your clan needs 200 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$5,198 Cash'
+        - ' &8» &41x &4&lWarlord Sword'
+        - ' &8» &f14x Iron Ingots'
+        - ' &8» &213x Emeralds'
+        - ' &8» &910x Ender Pearls'
+        - ' &8» &d3x Potion of Swiftness II'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l200 Clan Kills'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$5,198 Cash'
+        - ' &8» &41x &4&lWarlord Sword'
+        - ' &8» &f14x Iron Ingots'
+        - ' &8» &213x Emeralds'
+        - ' &8» &910x Ender Pearls'
+        - ' &8» &d3x Potion of Swiftness II'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l200 Clan Kills'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$5,198 Cash'
+        - ' &8» &41x &4&lWarlord Sword'
+        - ' &8» &f14x Iron Ingots'
+        - ' &8» &213x Emeralds'
+        - ' &8» &910x Ender Pearls'
+        - ' &8» &d3x Potion of Swiftness II'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l200 Clan Kills'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$5,198 Cash'
+        - ' &8» &41x &4&lWarlord Sword'
+        - ' &8» &f14x Iron Ingots'
+        - ' &8» &213x Emeralds'
+        - ' &8» &910x Ender Pearls'
+        - ' &8» &d3x Potion of Swiftness II'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 5198
+      items:
+      - material: DIAMOND_SWORD
+        amount: 1
+        name: '&4&lWarlord Sword'
+        lore:
+        - '&r'
+        - '&7A battle-forged relic earned through the clan''s victories.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          DAMAGE_ALL: 8
+          DURABILITY: 8
+      - material: IRON_INGOT
+        amount: 14
+      - material: EMERALD
+        amount: 13
+      - material: ENDER_PEARL
+        amount: 10
+      - material: POTION
+        data: 8226
+        amount: 3
+  9:
+    slot: 20
+    page: 1
+    requirement: 225
+    display:
+      locked:
+        name: '&c&l225 Clan Kills'
+        lore:
+        - '&7Your clan needs 225 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$5,808 Cash'
+        - ' &8» &b15x Diamonds'
+        - ' &8» &614x Gold Ingots'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l225 Clan Kills'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$5,808 Cash'
+        - ' &8» &b15x Diamonds'
+        - ' &8» &614x Gold Ingots'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l225 Clan Kills'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$5,808 Cash'
+        - ' &8» &b15x Diamonds'
+        - ' &8» &614x Gold Ingots'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l225 Clan Kills'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$5,808 Cash'
+        - ' &8» &b15x Diamonds'
+        - ' &8» &614x Gold Ingots'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 5808
+      items:
+      - material: DIAMOND
+        amount: 15
+      - material: GOLD_INGOT
+        amount: 14
+      - material: GOLDEN_APPLE
+        amount: 3
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 3
+  10:
+    slot: 11
+    page: 1
+    requirement: 250
+    display:
+      locked:
+        name: '&c&l250 Clan Kills'
+        lore:
+        - '&7Your clan needs 250 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$6,417 Cash'
+        - ' &8» &217x Emeralds'
+        - ' &8» &f14x Iron Ingots'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d4x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l250 Clan Kills'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$6,417 Cash'
+        - ' &8» &217x Emeralds'
+        - ' &8» &f14x Iron Ingots'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d4x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l250 Clan Kills'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$6,417 Cash'
+        - ' &8» &217x Emeralds'
+        - ' &8» &f14x Iron Ingots'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d4x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l250 Clan Kills'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$6,417 Cash'
+        - ' &8» &217x Emeralds'
+        - ' &8» &f14x Iron Ingots'
+        - ' &8» &e3x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d4x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 6417
+      items:
+      - material: EMERALD
+        amount: 17
+      - material: IRON_INGOT
+        amount: 14
+      - material: GOLDEN_APPLE
+        amount: 3
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 3
+      - material: EXP_BOTTLE
+        amount: 4
+  11:
+    slot: 2
+    page: 1
+    requirement: 275
+    display:
+      locked:
+        name: '&c&l275 Clan Kills'
+        lore:
+        - '&7Your clan needs 275 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$7,038 Cash'
+        - ' &8» &41x &4&lWarlord Helmet'
+        - ' &8» &618x Gold Ingots'
+        - ' &8» &b15x Diamonds'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l275 Clan Kills'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$7,038 Cash'
+        - ' &8» &41x &4&lWarlord Helmet'
+        - ' &8» &618x Gold Ingots'
+        - ' &8» &b15x Diamonds'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l275 Clan Kills'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$7,038 Cash'
+        - ' &8» &41x &4&lWarlord Helmet'
+        - ' &8» &618x Gold Ingots'
+        - ' &8» &b15x Diamonds'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l275 Clan Kills'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$7,038 Cash'
+        - ' &8» &41x &4&lWarlord Helmet'
+        - ' &8» &618x Gold Ingots'
+        - ' &8» &b15x Diamonds'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 7038
+      items:
+      - material: DIAMOND_HELMET
+        amount: 1
+        name: '&4&lWarlord Helmet'
+        lore:
+        - '&r'
+        - '&7A battle-forged relic earned through the clan''s victories.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 8
+          DURABILITY: 8
+      - material: GOLD_INGOT
+        amount: 18
+      - material: DIAMOND
+        amount: 15
+  12:
+    slot: 3
+    page: 1
+    requirement: 300
+    display:
+      locked:
+        name: '&c&l300 Clan Kills'
+        lore:
+        - '&7Your clan needs 300 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$7,670 Cash'
+        - ' &8» &f18x Iron Ingots'
+        - ' &8» &215x Emeralds'
+        - ' &8» &e6x Golden Apples'
+        - ' &8» &911x Ender Pearls'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l300 Clan Kills'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$7,670 Cash'
+        - ' &8» &f18x Iron Ingots'
+        - ' &8» &215x Emeralds'
+        - ' &8» &e6x Golden Apples'
+        - ' &8» &911x Ender Pearls'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l300 Clan Kills'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$7,670 Cash'
+        - ' &8» &f18x Iron Ingots'
+        - ' &8» &215x Emeralds'
+        - ' &8» &e6x Golden Apples'
+        - ' &8» &911x Ender Pearls'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l300 Clan Kills'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$7,670 Cash'
+        - ' &8» &f18x Iron Ingots'
+        - ' &8» &215x Emeralds'
+        - ' &8» &e6x Golden Apples'
+        - ' &8» &911x Ender Pearls'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 7670
+      items:
+      - material: IRON_INGOT
+        amount: 18
+      - material: EMERALD
+        amount: 15
+      - material: GOLDEN_APPLE
+        amount: 6
+      - material: ENDER_PEARL
+        amount: 11
+  13:
+    slot: 4
+    page: 1
+    requirement: 325
+    display:
+      locked:
+        name: '&c&l325 Clan Kills'
+        lore:
+        - '&7Your clan needs 325 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$8,303 Cash'
+        - ' &8» &b6x Diamond Blocks'
+        - ' &8» &613x Gold Ingots'
+        - ' &8» &e4x Golden Apples'
+        - ' &8» &d4x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l325 Clan Kills'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$8,303 Cash'
+        - ' &8» &b6x Diamond Blocks'
+        - ' &8» &613x Gold Ingots'
+        - ' &8» &e4x Golden Apples'
+        - ' &8» &d4x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l325 Clan Kills'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$8,303 Cash'
+        - ' &8» &b6x Diamond Blocks'
+        - ' &8» &613x Gold Ingots'
+        - ' &8» &e4x Golden Apples'
+        - ' &8» &d4x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l325 Clan Kills'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$8,303 Cash'
+        - ' &8» &b6x Diamond Blocks'
+        - ' &8» &613x Gold Ingots'
+        - ' &8» &e4x Golden Apples'
+        - ' &8» &d4x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 8303
+      items:
+      - material: DIAMOND_BLOCK
+        amount: 6
+      - material: GOLD_INGOT
+        amount: 13
+      - material: GOLDEN_APPLE
+        amount: 4
+      - material: EXP_BOTTLE
+        amount: 4
+  14:
+    slot: 13
+    page: 1
+    requirement: 350
+    display:
+      locked:
+        name: '&c&l350 Clan Kills'
+        lore:
+        - '&7Your clan needs 350 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$8,947 Cash'
+        - ' &8» &41x &4&lWarlord Boots'
+        - ' &8» &26x Emerald Blocks'
+        - ' &8» &f6x Iron Blocks'
+        - ' &8» &d2x Splash Potion of Strength'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l350 Clan Kills'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$8,947 Cash'
+        - ' &8» &41x &4&lWarlord Boots'
+        - ' &8» &26x Emerald Blocks'
+        - ' &8» &f6x Iron Blocks'
+        - ' &8» &d2x Splash Potion of Strength'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l350 Clan Kills'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$8,947 Cash'
+        - ' &8» &41x &4&lWarlord Boots'
+        - ' &8» &26x Emerald Blocks'
+        - ' &8» &f6x Iron Blocks'
+        - ' &8» &d2x Splash Potion of Strength'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l350 Clan Kills'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$8,947 Cash'
+        - ' &8» &41x &4&lWarlord Boots'
+        - ' &8» &26x Emerald Blocks'
+        - ' &8» &f6x Iron Blocks'
+        - ' &8» &d2x Splash Potion of Strength'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 8947
+      items:
+      - material: DIAMOND_BOOTS
+        amount: 1
+        name: '&4&lWarlord Boots'
+        lore:
+        - '&r'
+        - '&7A battle-forged relic earned through the clan''s victories.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 8
+          DURABILITY: 8
+          PROTECTION_FALL: 7
+      - material: EMERALD_BLOCK
+        amount: 6
+      - material: IRON_BLOCK
+        amount: 6
+      - material: POTION
+        data: 16425
+        amount: 2
+  15:
+    slot: 22
+    page: 1
+    requirement: 375
+    display:
+      locked:
+        name: '&c&l375 Clan Kills'
+        lore:
+        - '&7Your clan needs 375 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$9,591 Cash'
+        - ' &8» &69x Gold Blocks'
+        - ' &8» &b13x Diamonds'
+        - ' &8» &e4x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l375 Clan Kills'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$9,591 Cash'
+        - ' &8» &69x Gold Blocks'
+        - ' &8» &b13x Diamonds'
+        - ' &8» &e4x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l375 Clan Kills'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$9,591 Cash'
+        - ' &8» &69x Gold Blocks'
+        - ' &8» &b13x Diamonds'
+        - ' &8» &e4x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l375 Clan Kills'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$9,591 Cash'
+        - ' &8» &69x Gold Blocks'
+        - ' &8» &b13x Diamonds'
+        - ' &8» &e4x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 9591
+      items:
+      - material: GOLD_BLOCK
+        amount: 9
+      - material: DIAMOND
+        amount: 13
+      - material: GOLDEN_APPLE
+        amount: 4
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 3
+  16:
+    slot: 31
+    page: 1
+    requirement: 400
+    display:
+      locked:
+        name: '&c&l400 Clan Kills'
+        lore:
+        - '&7Your clan needs 400 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$10,246 Cash'
+        - ' &8» &f6x Iron Blocks'
+        - ' &8» &214x Emeralds'
+        - ' &8» &e4x Golden Apples'
+        - ' &8» &910x Ender Pearls'
+        - ' &8» &d5x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l400 Clan Kills'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$10,246 Cash'
+        - ' &8» &f6x Iron Blocks'
+        - ' &8» &214x Emeralds'
+        - ' &8» &e4x Golden Apples'
+        - ' &8» &910x Ender Pearls'
+        - ' &8» &d5x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l400 Clan Kills'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$10,246 Cash'
+        - ' &8» &f6x Iron Blocks'
+        - ' &8» &214x Emeralds'
+        - ' &8» &e4x Golden Apples'
+        - ' &8» &910x Ender Pearls'
+        - ' &8» &d5x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l400 Clan Kills'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$10,246 Cash'
+        - ' &8» &f6x Iron Blocks'
+        - ' &8» &214x Emeralds'
+        - ' &8» &e4x Golden Apples'
+        - ' &8» &910x Ender Pearls'
+        - ' &8» &d5x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 10246
+      items:
+      - material: IRON_BLOCK
+        amount: 6
+      - material: EMERALD
+        amount: 14
+      - material: GOLDEN_APPLE
+        amount: 4
+      - material: ENDER_PEARL
+        amount: 10
+      - material: EXP_BOTTLE
+        amount: 5
+  17:
+    slot: 40
+    page: 1
+    requirement: 425
+    display:
+      locked:
+        name: '&c&l425 Clan Kills'
+        lore:
+        - '&7Your clan needs 425 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$10,914 Cash'
+        - ' &8» &41x &4&lWarlord Chestplate'
+        - ' &8» &b6x Diamond Blocks'
+        - ' &8» &66x Gold Blocks'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l425 Clan Kills'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$10,914 Cash'
+        - ' &8» &41x &4&lWarlord Chestplate'
+        - ' &8» &b6x Diamond Blocks'
+        - ' &8» &66x Gold Blocks'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l425 Clan Kills'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$10,914 Cash'
+        - ' &8» &41x &4&lWarlord Chestplate'
+        - ' &8» &b6x Diamond Blocks'
+        - ' &8» &66x Gold Blocks'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l425 Clan Kills'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$10,914 Cash'
+        - ' &8» &41x &4&lWarlord Chestplate'
+        - ' &8» &b6x Diamond Blocks'
+        - ' &8» &66x Gold Blocks'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 10914
+      items:
+      - material: DIAMOND_CHESTPLATE
+        amount: 1
+        name: '&4&lWarlord Chestplate'
+        lore:
+        - '&r'
+        - '&7A battle-forged relic earned through the clan''s victories.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 8
+          DURABILITY: 8
+      - material: DIAMOND_BLOCK
+        amount: 6
+      - material: GOLD_BLOCK
+        amount: 6
+  18:
+    slot: 41
+    page: 1
+    requirement: 450
+    display:
+      locked:
+        name: '&c&l450 Clan Kills'
+        lore:
+        - '&7Your clan needs 450 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$11,569 Cash'
+        - ' &8» &27x Emerald Blocks'
+        - ' &8» &f14x Iron Ingots'
+        - ' &8» &e6x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l450 Clan Kills'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$11,569 Cash'
+        - ' &8» &27x Emerald Blocks'
+        - ' &8» &f14x Iron Ingots'
+        - ' &8» &e6x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l450 Clan Kills'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$11,569 Cash'
+        - ' &8» &27x Emerald Blocks'
+        - ' &8» &f14x Iron Ingots'
+        - ' &8» &e6x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l450 Clan Kills'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$11,569 Cash'
+        - ' &8» &27x Emerald Blocks'
+        - ' &8» &f14x Iron Ingots'
+        - ' &8» &e6x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 11569
+      items:
+      - material: EMERALD_BLOCK
+        amount: 7
+      - material: IRON_INGOT
+        amount: 14
+      - material: GOLDEN_APPLE
+        amount: 6
+  19:
+    slot: 42
+    page: 1
+    requirement: 475
+    display:
+      locked:
+        name: '&c&l475 Clan Kills'
+        lore:
+        - '&7Your clan needs 475 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$12,247 Cash'
+        - ' &8» &67x Gold Blocks'
+        - ' &8» &b15x Diamonds'
+        - ' &8» &e4x Golden Apples'
+        - ' &8» &d5x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l475 Clan Kills'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$12,247 Cash'
+        - ' &8» &67x Gold Blocks'
+        - ' &8» &b15x Diamonds'
+        - ' &8» &e4x Golden Apples'
+        - ' &8» &d5x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l475 Clan Kills'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$12,247 Cash'
+        - ' &8» &67x Gold Blocks'
+        - ' &8» &b15x Diamonds'
+        - ' &8» &e4x Golden Apples'
+        - ' &8» &d5x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l475 Clan Kills'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$12,247 Cash'
+        - ' &8» &67x Gold Blocks'
+        - ' &8» &b15x Diamonds'
+        - ' &8» &e4x Golden Apples'
+        - ' &8» &d5x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 12247
+      items:
+      - material: GOLD_BLOCK
+        amount: 7
+      - material: DIAMOND
+        amount: 15
+      - material: GOLDEN_APPLE
+        amount: 4
+      - material: EXP_BOTTLE
+        amount: 5
+  20:
+    slot: 33
+    page: 1
+    requirement: 500
+    display:
+      locked:
+        name: '&c&l500 Clan Kills'
+        lore:
+        - '&7Your clan needs 500 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$12,914 Cash'
+        - ' &8» &41x &4&lWarlord Leggings'
+        - ' &8» &f7x Iron Blocks'
+        - ' &8» &26x Emerald Blocks'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &911x Ender Pearls'
+        - ' &8» &d3x Splash Potion of Strength'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l500 Clan Kills'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$12,914 Cash'
+        - ' &8» &41x &4&lWarlord Leggings'
+        - ' &8» &f7x Iron Blocks'
+        - ' &8» &26x Emerald Blocks'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &911x Ender Pearls'
+        - ' &8» &d3x Splash Potion of Strength'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l500 Clan Kills'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$12,914 Cash'
+        - ' &8» &41x &4&lWarlord Leggings'
+        - ' &8» &f7x Iron Blocks'
+        - ' &8» &26x Emerald Blocks'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &911x Ender Pearls'
+        - ' &8» &d3x Splash Potion of Strength'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l500 Clan Kills'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$12,914 Cash'
+        - ' &8» &41x &4&lWarlord Leggings'
+        - ' &8» &f7x Iron Blocks'
+        - ' &8» &26x Emerald Blocks'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &911x Ender Pearls'
+        - ' &8» &d3x Splash Potion of Strength'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 12914
+      items:
+      - material: DIAMOND_LEGGINGS
+        amount: 1
+        name: '&4&lWarlord Leggings'
+        lore:
+        - '&r'
+        - '&7A battle-forged relic earned through the clan''s victories.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 8
+          DURABILITY: 8
+      - material: IRON_BLOCK
+        amount: 7
+      - material: EMERALD_BLOCK
+        amount: 6
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 3
+      - material: ENDER_PEARL
+        amount: 11
+      - material: POTION
+        data: 16425
+        amount: 3
+  21:
+    slot: 24
+    page: 1
+    requirement: 525
+    display:
+      locked:
+        name: '&c&l525 Clan Kills'
+        lore:
+        - '&7Your clan needs 525 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$13,593 Cash'
+        - ' &8» &b12x Diamond Blocks'
+        - ' &8» &615x Gold Ingots'
+        - ' &8» &e4x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l525 Clan Kills'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$13,593 Cash'
+        - ' &8» &b12x Diamond Blocks'
+        - ' &8» &615x Gold Ingots'
+        - ' &8» &e4x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l525 Clan Kills'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$13,593 Cash'
+        - ' &8» &b12x Diamond Blocks'
+        - ' &8» &615x Gold Ingots'
+        - ' &8» &e4x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l525 Clan Kills'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$13,593 Cash'
+        - ' &8» &b12x Diamond Blocks'
+        - ' &8» &615x Gold Ingots'
+        - ' &8» &e4x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 13593
+      items:
+      - material: DIAMOND_BLOCK
+        amount: 12
+      - material: GOLD_INGOT
+        amount: 15
+      - material: GOLDEN_APPLE
+        amount: 4
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 3
+  22:
+    slot: 15
+    page: 1
+    requirement: 550
+    display:
+      locked:
+        name: '&c&l550 Clan Kills'
+        lore:
+        - '&7Your clan needs 550 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$14,283 Cash'
+        - ' &8» &27x Emerald Blocks'
+        - ' &8» &f17x Iron Ingots'
+        - ' &8» &e4x Golden Apples'
+        - ' &8» &d6x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l550 Clan Kills'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$14,283 Cash'
+        - ' &8» &27x Emerald Blocks'
+        - ' &8» &f17x Iron Ingots'
+        - ' &8» &e4x Golden Apples'
+        - ' &8» &d6x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l550 Clan Kills'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$14,283 Cash'
+        - ' &8» &27x Emerald Blocks'
+        - ' &8» &f17x Iron Ingots'
+        - ' &8» &e4x Golden Apples'
+        - ' &8» &d6x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l550 Clan Kills'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$14,283 Cash'
+        - ' &8» &27x Emerald Blocks'
+        - ' &8» &f17x Iron Ingots'
+        - ' &8» &e4x Golden Apples'
+        - ' &8» &d6x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 14283
+      items:
+      - material: EMERALD_BLOCK
+        amount: 7
+      - material: IRON_INGOT
+        amount: 17
+      - material: GOLDEN_APPLE
+        amount: 4
+      - material: EXP_BOTTLE
+        amount: 6
+  23:
+    slot: 6
+    page: 1
+    requirement: 575
+    display:
+      locked:
+        name: '&c&l575 Clan Kills'
+        lore:
+        - '&7Your clan needs 575 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$14,961 Cash'
+        - ' &8» &69x Gold Blocks'
+        - ' &8» &b6x Diamond Blocks'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l575 Clan Kills'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$14,961 Cash'
+        - ' &8» &69x Gold Blocks'
+        - ' &8» &b6x Diamond Blocks'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l575 Clan Kills'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$14,961 Cash'
+        - ' &8» &69x Gold Blocks'
+        - ' &8» &b6x Diamond Blocks'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l575 Clan Kills'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$14,961 Cash'
+        - ' &8» &69x Gold Blocks'
+        - ' &8» &b6x Diamond Blocks'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 14961
+      items:
+      - material: GOLD_BLOCK
+        amount: 9
+      - material: DIAMOND_BLOCK
+        amount: 6
+  24:
+    slot: 7
+    page: 1
+    requirement: 600
+    display:
+      locked:
+        name: '&c&l600 Clan Kills'
+        lore:
+        - '&7Your clan needs 600 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$15,651 Cash'
+        - ' &8» &f9x Iron Blocks'
+        - ' &8» &217x Emeralds'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &910x Ender Pearls'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l600 Clan Kills'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$15,651 Cash'
+        - ' &8» &f9x Iron Blocks'
+        - ' &8» &217x Emeralds'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &910x Ender Pearls'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l600 Clan Kills'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$15,651 Cash'
+        - ' &8» &f9x Iron Blocks'
+        - ' &8» &217x Emeralds'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &910x Ender Pearls'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l600 Clan Kills'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$15,651 Cash'
+        - ' &8» &f9x Iron Blocks'
+        - ' &8» &217x Emeralds'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &910x Ender Pearls'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 15651
+      items:
+      - material: IRON_BLOCK
+        amount: 9
+      - material: EMERALD
+        amount: 17
+      - material: GOLDEN_APPLE
+        amount: 7
+      - material: ENDER_PEARL
+        amount: 10
+  25:
+    slot: 8
+    page: 1
+    requirement: 625
+    display:
+      locked:
+        name: '&c&l625 Clan Kills'
+        lore:
+        - '&7Your clan needs 625 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$16,353 Cash'
+        - ' &8» &c1x &c&lBloodfang Helmet'
+        - ' &8» &b7x Diamond Blocks'
+        - ' &8» &618x Gold Ingots'
+        - ' &8» &e6x Golden Apples'
+        - ' &8» &64x Notch Apples'
+        - ' &8» &d6x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l625 Clan Kills'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$16,353 Cash'
+        - ' &8» &c1x &c&lBloodfang Helmet'
+        - ' &8» &b7x Diamond Blocks'
+        - ' &8» &618x Gold Ingots'
+        - ' &8» &e6x Golden Apples'
+        - ' &8» &64x Notch Apples'
+        - ' &8» &d6x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l625 Clan Kills'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$16,353 Cash'
+        - ' &8» &c1x &c&lBloodfang Helmet'
+        - ' &8» &b7x Diamond Blocks'
+        - ' &8» &618x Gold Ingots'
+        - ' &8» &e6x Golden Apples'
+        - ' &8» &64x Notch Apples'
+        - ' &8» &d6x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l625 Clan Kills'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$16,353 Cash'
+        - ' &8» &c1x &c&lBloodfang Helmet'
+        - ' &8» &b7x Diamond Blocks'
+        - ' &8» &618x Gold Ingots'
+        - ' &8» &e6x Golden Apples'
+        - ' &8» &64x Notch Apples'
+        - ' &8» &d6x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 16353
+      items:
+      - material: DIAMOND_HELMET
+        amount: 1
+        name: '&c&lBloodfang Helmet'
+        lore:
+        - '&r'
+        - '&7A trophy of dominance forged by the clan''s finest fighters.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 10
+          DURABILITY: 10
+      - material: DIAMOND_BLOCK
+        amount: 7
+      - material: GOLD_INGOT
+        amount: 18
+      - material: GOLDEN_APPLE
+        amount: 6
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 4
+      - material: EXP_BOTTLE
+        amount: 6
+  26:
+    slot: 17
+    page: 1
+    requirement: 650
+    display:
+      locked:
+        name: '&c&l650 Clan Kills'
+        lore:
+        - '&7Your clan needs 650 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$17,043 Cash'
+        - ' &8» &211x Emerald Blocks'
+        - ' &8» &f7x Iron Blocks'
+        - ' &8» &d3x Potion of Swiftness II'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l650 Clan Kills'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$17,043 Cash'
+        - ' &8» &211x Emerald Blocks'
+        - ' &8» &f7x Iron Blocks'
+        - ' &8» &d3x Potion of Swiftness II'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l650 Clan Kills'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$17,043 Cash'
+        - ' &8» &211x Emerald Blocks'
+        - ' &8» &f7x Iron Blocks'
+        - ' &8» &d3x Potion of Swiftness II'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l650 Clan Kills'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$17,043 Cash'
+        - ' &8» &211x Emerald Blocks'
+        - ' &8» &f7x Iron Blocks'
+        - ' &8» &d3x Potion of Swiftness II'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 17043
+      items:
+      - material: EMERALD_BLOCK
+        amount: 11
+      - material: IRON_BLOCK
+        amount: 7
+      - material: POTION
+        data: 8226
+        amount: 3
+  27:
+    slot: 26
+    page: 1
+    requirement: 675
+    display:
+      locked:
+        name: '&c&l675 Clan Kills'
+        lore:
+        - '&7Your clan needs 675 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$17,744 Cash'
+        - ' &8» &615x Gold Blocks'
+        - ' &8» &b19x Diamonds'
+        - ' &8» &e6x Golden Apples'
+        - ' &8» &64x Notch Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l675 Clan Kills'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$17,744 Cash'
+        - ' &8» &615x Gold Blocks'
+        - ' &8» &b19x Diamonds'
+        - ' &8» &e6x Golden Apples'
+        - ' &8» &64x Notch Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l675 Clan Kills'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$17,744 Cash'
+        - ' &8» &615x Gold Blocks'
+        - ' &8» &b19x Diamonds'
+        - ' &8» &e6x Golden Apples'
+        - ' &8» &64x Notch Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l675 Clan Kills'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$17,744 Cash'
+        - ' &8» &615x Gold Blocks'
+        - ' &8» &b19x Diamonds'
+        - ' &8» &e6x Golden Apples'
+        - ' &8» &64x Notch Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 17744
+      items:
+      - material: GOLD_BLOCK
+        amount: 15
+      - material: DIAMOND
+        amount: 19
+      - material: GOLDEN_APPLE
+        amount: 6
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 4
+  28:
+    slot: 35
+    page: 1
+    requirement: 700
+    display:
+      locked:
+        name: '&c&l700 Clan Kills'
+        lore:
+        - '&7Your clan needs 700 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$18,446 Cash'
+        - ' &8» &c1x &c&lBloodfang Rod'
+        - ' &8» &f7x Iron Blocks'
+        - ' &8» &219x Emeralds'
+        - ' &8» &e6x Golden Apples'
+        - ' &8» &911x Ender Pearls'
+        - ' &8» &d7x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l700 Clan Kills'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$18,446 Cash'
+        - ' &8» &c1x &c&lBloodfang Rod'
+        - ' &8» &f7x Iron Blocks'
+        - ' &8» &219x Emeralds'
+        - ' &8» &e6x Golden Apples'
+        - ' &8» &911x Ender Pearls'
+        - ' &8» &d7x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l700 Clan Kills'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$18,446 Cash'
+        - ' &8» &c1x &c&lBloodfang Rod'
+        - ' &8» &f7x Iron Blocks'
+        - ' &8» &219x Emeralds'
+        - ' &8» &e6x Golden Apples'
+        - ' &8» &911x Ender Pearls'
+        - ' &8» &d7x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l700 Clan Kills'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$18,446 Cash'
+        - ' &8» &c1x &c&lBloodfang Rod'
+        - ' &8» &f7x Iron Blocks'
+        - ' &8» &219x Emeralds'
+        - ' &8» &e6x Golden Apples'
+        - ' &8» &911x Ender Pearls'
+        - ' &8» &d7x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 18446
+      items:
+      - material: FISHING_ROD
+        amount: 1
+        name: '&c&lBloodfang Rod'
+        lore:
+        - '&r'
+        - '&7A trophy of dominance forged by the clan''s finest fighters.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          DURABILITY: 10
+      - material: IRON_BLOCK
+        amount: 7
+      - material: EMERALD
+        amount: 19
+      - material: GOLDEN_APPLE
+        amount: 6
+      - material: ENDER_PEARL
+        amount: 11
+      - material: EXP_BOTTLE
+        amount: 7
+  29:
+    slot: 44
+    page: 1
+    requirement: 725
+    display:
+      locked:
+        name: '&c&l725 Clan Kills'
+        lore:
+        - '&7Your clan needs 725 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$19,159 Cash'
+        - ' &8» &b14x Diamond Blocks'
+        - ' &8» &67x Gold Blocks'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l725 Clan Kills'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$19,159 Cash'
+        - ' &8» &b14x Diamond Blocks'
+        - ' &8» &67x Gold Blocks'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l725 Clan Kills'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$19,159 Cash'
+        - ' &8» &b14x Diamond Blocks'
+        - ' &8» &67x Gold Blocks'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l725 Clan Kills'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$19,159 Cash'
+        - ' &8» &b14x Diamond Blocks'
+        - ' &8» &67x Gold Blocks'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 19159
+      items:
+      - material: DIAMOND_BLOCK
+        amount: 14
+      - material: GOLD_BLOCK
+        amount: 7
+  30:
+    slot: 0
+    page: 2
+    requirement: 750
+    display:
+      locked:
+        name: '&c&l750 Clan Kills'
+        lore:
+        - '&7Your clan needs 750 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$19,860 Cash'
+        - ' &8» &214x Emerald Blocks'
+        - ' &8» &f20x Iron Ingots'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &64x Notch Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l750 Clan Kills'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$19,860 Cash'
+        - ' &8» &214x Emerald Blocks'
+        - ' &8» &f20x Iron Ingots'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &64x Notch Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l750 Clan Kills'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$19,860 Cash'
+        - ' &8» &214x Emerald Blocks'
+        - ' &8» &f20x Iron Ingots'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &64x Notch Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l750 Clan Kills'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$19,860 Cash'
+        - ' &8» &214x Emerald Blocks'
+        - ' &8» &f20x Iron Ingots'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &64x Notch Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 19860
+      items:
+      - material: EMERALD_BLOCK
+        amount: 14
+      - material: IRON_INGOT
+        amount: 20
+      - material: GOLDEN_APPLE
+        amount: 7
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 4
+  31:
+    slot: 9
+    page: 2
+    requirement: 775
+    display:
+      locked:
+        name: '&c&l775 Clan Kills'
+        lore:
+        - '&7Your clan needs 775 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$20,574 Cash'
+        - ' &8» &c1x &c&lBloodfang Chestplate'
+        - ' &8» &69x Gold Blocks'
+        - ' &8» &b20x Diamonds'
+        - ' &8» &e6x Golden Apples'
+        - ' &8» &d7x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l775 Clan Kills'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$20,574 Cash'
+        - ' &8» &c1x &c&lBloodfang Chestplate'
+        - ' &8» &69x Gold Blocks'
+        - ' &8» &b20x Diamonds'
+        - ' &8» &e6x Golden Apples'
+        - ' &8» &d7x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l775 Clan Kills'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$20,574 Cash'
+        - ' &8» &c1x &c&lBloodfang Chestplate'
+        - ' &8» &69x Gold Blocks'
+        - ' &8» &b20x Diamonds'
+        - ' &8» &e6x Golden Apples'
+        - ' &8» &d7x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l775 Clan Kills'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$20,574 Cash'
+        - ' &8» &c1x &c&lBloodfang Chestplate'
+        - ' &8» &69x Gold Blocks'
+        - ' &8» &b20x Diamonds'
+        - ' &8» &e6x Golden Apples'
+        - ' &8» &d7x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 20574
+      items:
+      - material: DIAMOND_CHESTPLATE
+        amount: 1
+        name: '&c&lBloodfang Chestplate'
+        lore:
+        - '&r'
+        - '&7A trophy of dominance forged by the clan''s finest fighters.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 10
+          DURABILITY: 10
+      - material: GOLD_BLOCK
+        amount: 9
+      - material: DIAMOND
+        amount: 20
+      - material: GOLDEN_APPLE
+        amount: 6
+      - material: EXP_BOTTLE
+        amount: 7
+  32:
+    slot: 18
+    page: 2
+    requirement: 800
+    display:
+      locked:
+        name: '&c&l800 Clan Kills'
+        lore:
+        - '&7Your clan needs 800 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$21,298 Cash'
+        - ' &8» &f15x Iron Blocks'
+        - ' &8» &27x Emerald Blocks'
+        - ' &8» &911x Ender Pearls'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l800 Clan Kills'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$21,298 Cash'
+        - ' &8» &f15x Iron Blocks'
+        - ' &8» &27x Emerald Blocks'
+        - ' &8» &911x Ender Pearls'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l800 Clan Kills'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$21,298 Cash'
+        - ' &8» &f15x Iron Blocks'
+        - ' &8» &27x Emerald Blocks'
+        - ' &8» &911x Ender Pearls'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l800 Clan Kills'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$21,298 Cash'
+        - ' &8» &f15x Iron Blocks'
+        - ' &8» &27x Emerald Blocks'
+        - ' &8» &911x Ender Pearls'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 21298
+      items:
+      - material: IRON_BLOCK
+        amount: 15
+      - material: EMERALD_BLOCK
+        amount: 7
+      - material: ENDER_PEARL
+        amount: 11
+  33:
+    slot: 27
+    page: 2
+    requirement: 825
+    display:
+      locked:
+        name: '&c&l825 Clan Kills'
+        lore:
+        - '&7Your clan needs 825 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$22,011 Cash'
+        - ' &8» &b19x Diamond Blocks'
+        - ' &8» &621x Gold Ingots'
+        - ' &8» &e6x Golden Apples'
+        - ' &8» &64x Notch Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l825 Clan Kills'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$22,011 Cash'
+        - ' &8» &b19x Diamond Blocks'
+        - ' &8» &621x Gold Ingots'
+        - ' &8» &e6x Golden Apples'
+        - ' &8» &64x Notch Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l825 Clan Kills'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$22,011 Cash'
+        - ' &8» &b19x Diamond Blocks'
+        - ' &8» &621x Gold Ingots'
+        - ' &8» &e6x Golden Apples'
+        - ' &8» &64x Notch Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l825 Clan Kills'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$22,011 Cash'
+        - ' &8» &b19x Diamond Blocks'
+        - ' &8» &621x Gold Ingots'
+        - ' &8» &e6x Golden Apples'
+        - ' &8» &64x Notch Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 22011
+      items:
+      - material: DIAMOND_BLOCK
+        amount: 19
+      - material: GOLD_INGOT
+        amount: 21
+      - material: GOLDEN_APPLE
+        amount: 6
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 4
+  34:
+    slot: 36
+    page: 2
+    requirement: 850
+    display:
+      locked:
+        name: '&c&l850 Clan Kills'
+        lore:
+        - '&7Your clan needs 850 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$22,736 Cash'
+        - ' &8» &c1x &c&lBloodfang Leggings'
+        - ' &8» &29x Emerald Blocks'
+        - ' &8» &f21x Iron Ingots'
+        - ' &8» &e6x Golden Apples'
+        - ' &8» &d10x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l850 Clan Kills'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$22,736 Cash'
+        - ' &8» &c1x &c&lBloodfang Leggings'
+        - ' &8» &29x Emerald Blocks'
+        - ' &8» &f21x Iron Ingots'
+        - ' &8» &e6x Golden Apples'
+        - ' &8» &d10x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l850 Clan Kills'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$22,736 Cash'
+        - ' &8» &c1x &c&lBloodfang Leggings'
+        - ' &8» &29x Emerald Blocks'
+        - ' &8» &f21x Iron Ingots'
+        - ' &8» &e6x Golden Apples'
+        - ' &8» &d10x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l850 Clan Kills'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$22,736 Cash'
+        - ' &8» &c1x &c&lBloodfang Leggings'
+        - ' &8» &29x Emerald Blocks'
+        - ' &8» &f21x Iron Ingots'
+        - ' &8» &e6x Golden Apples'
+        - ' &8» &d10x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 22736
+      items:
+      - material: DIAMOND_LEGGINGS
+        amount: 1
+        name: '&c&lBloodfang Leggings'
+        lore:
+        - '&r'
+        - '&7A trophy of dominance forged by the clan''s finest fighters.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 10
+          DURABILITY: 10
+      - material: EMERALD_BLOCK
+        amount: 9
+      - material: IRON_INGOT
+        amount: 21
+      - material: GOLDEN_APPLE
+        amount: 6
+      - material: EXP_BOTTLE
+        amount: 10
+  35:
+    slot: 37
+    page: 2
+    requirement: 875
+    display:
+      locked:
+        name: '&c&l875 Clan Kills'
+        lore:
+        - '&7Your clan needs 875 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$23,460 Cash'
+        - ' &8» &617x Gold Blocks'
+        - ' &8» &b7x Diamond Blocks'
+        - ' &8» &64x Notch Apples'
+        - ' &8» &d3x Splash Potion of Healing II'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l875 Clan Kills'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$23,460 Cash'
+        - ' &8» &617x Gold Blocks'
+        - ' &8» &b7x Diamond Blocks'
+        - ' &8» &64x Notch Apples'
+        - ' &8» &d3x Splash Potion of Healing II'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l875 Clan Kills'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$23,460 Cash'
+        - ' &8» &617x Gold Blocks'
+        - ' &8» &b7x Diamond Blocks'
+        - ' &8» &64x Notch Apples'
+        - ' &8» &d3x Splash Potion of Healing II'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l875 Clan Kills'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$23,460 Cash'
+        - ' &8» &617x Gold Blocks'
+        - ' &8» &b7x Diamond Blocks'
+        - ' &8» &64x Notch Apples'
+        - ' &8» &d3x Splash Potion of Healing II'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 23460
+      items:
+      - material: GOLD_BLOCK
+        amount: 17
+      - material: DIAMOND_BLOCK
+        amount: 7
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 4
+      - material: POTION
+        data: 24609
+        amount: 3
+  36:
+    slot: 38
+    page: 2
+    requirement: 900
+    display:
+      locked:
+        name: '&c&l900 Clan Kills'
+        lore:
+        - '&7Your clan needs 900 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$24,184 Cash'
+        - ' &8» &f17x Iron Blocks'
+        - ' &8» &222x Emeralds'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &910x Ender Pearls'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l900 Clan Kills'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$24,184 Cash'
+        - ' &8» &f17x Iron Blocks'
+        - ' &8» &222x Emeralds'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &910x Ender Pearls'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l900 Clan Kills'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$24,184 Cash'
+        - ' &8» &f17x Iron Blocks'
+        - ' &8» &222x Emeralds'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &910x Ender Pearls'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l900 Clan Kills'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$24,184 Cash'
+        - ' &8» &f17x Iron Blocks'
+        - ' &8» &222x Emeralds'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &910x Ender Pearls'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 24184
+      items:
+      - material: IRON_BLOCK
+        amount: 17
+      - material: EMERALD
+        amount: 22
+      - material: GOLDEN_APPLE
+        amount: 9
+      - material: ENDER_PEARL
+        amount: 10
+  37:
+    slot: 29
+    page: 2
+    requirement: 925
+    display:
+      locked:
+        name: '&c&l925 Clan Kills'
+        lore:
+        - '&7Your clan needs 925 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$24,909 Cash'
+        - ' &8» &c1x &c&lBloodfang Sword'
+        - ' &8» &b11x Diamond Blocks'
+        - ' &8» &622x Gold Ingots'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &d10x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l925 Clan Kills'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$24,909 Cash'
+        - ' &8» &c1x &c&lBloodfang Sword'
+        - ' &8» &b11x Diamond Blocks'
+        - ' &8» &622x Gold Ingots'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &d10x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l925 Clan Kills'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$24,909 Cash'
+        - ' &8» &c1x &c&lBloodfang Sword'
+        - ' &8» &b11x Diamond Blocks'
+        - ' &8» &622x Gold Ingots'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &d10x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l925 Clan Kills'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$24,909 Cash'
+        - ' &8» &c1x &c&lBloodfang Sword'
+        - ' &8» &b11x Diamond Blocks'
+        - ' &8» &622x Gold Ingots'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &d10x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 24909
+      items:
+      - material: DIAMOND_SWORD
+        amount: 1
+        name: '&c&lBloodfang Sword'
+        lore:
+        - '&r'
+        - '&7A trophy of dominance forged by the clan''s finest fighters.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          DAMAGE_ALL: 10
+          FIRE_ASPECT: 2
+          DURABILITY: 10
+      - material: DIAMOND_BLOCK
+        amount: 11
+      - material: GOLD_INGOT
+        amount: 22
+      - material: GOLDEN_APPLE
+        amount: 7
+      - material: EXP_BOTTLE
+        amount: 10
+  38:
+    slot: 20
+    page: 2
+    requirement: 950
+    display:
+      locked:
+        name: '&c&l950 Clan Kills'
+        lore:
+        - '&7Your clan needs 950 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$25,645 Cash'
+        - ' &8» &220x Emerald Blocks'
+        - ' &8» &f9x Iron Blocks'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l950 Clan Kills'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$25,645 Cash'
+        - ' &8» &220x Emerald Blocks'
+        - ' &8» &f9x Iron Blocks'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l950 Clan Kills'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$25,645 Cash'
+        - ' &8» &220x Emerald Blocks'
+        - ' &8» &f9x Iron Blocks'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l950 Clan Kills'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$25,645 Cash'
+        - ' &8» &220x Emerald Blocks'
+        - ' &8» &f9x Iron Blocks'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 25645
+      items:
+      - material: EMERALD_BLOCK
+        amount: 20
+      - material: IRON_BLOCK
+        amount: 9
+  39:
+    slot: 11
+    page: 2
+    requirement: 975
+    display:
+      locked:
+        name: '&c&l975 Clan Kills'
+        lore:
+        - '&7Your clan needs 975 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$26,381 Cash'
+        - ' &8» &623x Gold Blocks'
+        - ' &8» &b23x Diamonds'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &64x Notch Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l975 Clan Kills'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$26,381 Cash'
+        - ' &8» &623x Gold Blocks'
+        - ' &8» &b23x Diamonds'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &64x Notch Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l975 Clan Kills'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$26,381 Cash'
+        - ' &8» &623x Gold Blocks'
+        - ' &8» &b23x Diamonds'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &64x Notch Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l975 Clan Kills'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$26,381 Cash'
+        - ' &8» &623x Gold Blocks'
+        - ' &8» &b23x Diamonds'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &64x Notch Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 26381
+      items:
+      - material: GOLD_BLOCK
+        amount: 23
+      - material: DIAMOND
+        amount: 23
+      - material: GOLDEN_APPLE
+        amount: 7
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 4
+  40:
+    slot: 2
+    page: 2
+    requirement: 1000
+    display:
+      locked:
+        name: '&c&l1000 Clan Kills'
+        lore:
+        - '&7Your clan needs 1000 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$27,117 Cash'
+        - ' &8» &c1x &c&lBloodfang Boots'
+        - ' &8» &f11x Iron Blocks'
+        - ' &8» &223x Emeralds'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &64x Notch Apples'
+        - ' &8» &911x Ender Pearls'
+        - ' &8» &d12x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l1000 Clan Kills'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$27,117 Cash'
+        - ' &8» &c1x &c&lBloodfang Boots'
+        - ' &8» &f11x Iron Blocks'
+        - ' &8» &223x Emeralds'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &64x Notch Apples'
+        - ' &8» &911x Ender Pearls'
+        - ' &8» &d12x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l1000 Clan Kills'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$27,117 Cash'
+        - ' &8» &c1x &c&lBloodfang Boots'
+        - ' &8» &f11x Iron Blocks'
+        - ' &8» &223x Emeralds'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &64x Notch Apples'
+        - ' &8» &911x Ender Pearls'
+        - ' &8» &d12x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l1000 Clan Kills'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$27,117 Cash'
+        - ' &8» &c1x &c&lBloodfang Boots'
+        - ' &8» &f11x Iron Blocks'
+        - ' &8» &223x Emeralds'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &64x Notch Apples'
+        - ' &8» &911x Ender Pearls'
+        - ' &8» &d12x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 27117
+      items:
+      - material: DIAMOND_BOOTS
+        amount: 1
+        name: '&c&lBloodfang Boots'
+        lore:
+        - '&r'
+        - '&7A trophy of dominance forged by the clan''s finest fighters.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 10
+          DURABILITY: 10
+          PROTECTION_FALL: 9
+      - material: IRON_BLOCK
+        amount: 11
+      - material: EMERALD
+        amount: 23
+      - material: GOLDEN_APPLE
+        amount: 7
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 4
+      - material: ENDER_PEARL
+        amount: 11
+      - material: EXP_BOTTLE
+        amount: 12
+  41:
+    slot: 3
+    page: 2
+    requirement: 1025
+    display:
+      locked:
+        name: '&c&l1025 Clan Kills'
+        lore:
+        - '&7Your clan needs 1025 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$27,853 Cash'
+        - ' &8» &b22x Diamond Blocks'
+        - ' &8» &69x Gold Blocks'
+        - ' &8» &d3x Potion of Strength'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l1025 Clan Kills'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$27,853 Cash'
+        - ' &8» &b22x Diamond Blocks'
+        - ' &8» &69x Gold Blocks'
+        - ' &8» &d3x Potion of Strength'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l1025 Clan Kills'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$27,853 Cash'
+        - ' &8» &b22x Diamond Blocks'
+        - ' &8» &69x Gold Blocks'
+        - ' &8» &d3x Potion of Strength'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l1025 Clan Kills'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$27,853 Cash'
+        - ' &8» &b22x Diamond Blocks'
+        - ' &8» &69x Gold Blocks'
+        - ' &8» &d3x Potion of Strength'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 27853
+      items:
+      - material: DIAMOND_BLOCK
+        amount: 22
+      - material: GOLD_BLOCK
+        amount: 9
+      - material: POTION
+        data: 8257
+        amount: 3
+  42:
+    slot: 4
+    page: 2
+    requirement: 1050
+    display:
+      locked:
+        name: '&c&l1050 Clan Kills'
+        lore:
+        - '&7Your clan needs 1050 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$28,589 Cash'
+        - ' &8» &219x Emerald Blocks'
+        - ' &8» &f25x Iron Ingots'
+        - ' &8» &e11x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l1050 Clan Kills'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$28,589 Cash'
+        - ' &8» &219x Emerald Blocks'
+        - ' &8» &f25x Iron Ingots'
+        - ' &8» &e11x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l1050 Clan Kills'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$28,589 Cash'
+        - ' &8» &219x Emerald Blocks'
+        - ' &8» &f25x Iron Ingots'
+        - ' &8» &e11x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l1050 Clan Kills'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$28,589 Cash'
+        - ' &8» &219x Emerald Blocks'
+        - ' &8» &f25x Iron Ingots'
+        - ' &8» &e11x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 28589
+      items:
+      - material: EMERALD_BLOCK
+        amount: 19
+      - material: IRON_INGOT
+        amount: 25
+      - material: GOLDEN_APPLE
+        amount: 11
+  43:
+    slot: 13
+    page: 2
+    requirement: 1075
+    display:
+      locked:
+        name: '&c&l1075 Clan Kills'
+        lore:
+        - '&7Your clan needs 1075 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$29,336 Cash'
+        - ' &8» &c1x &c&lBloodfang Bow'
+        - ' &8» &612x Gold Blocks'
+        - ' &8» &b25x Diamonds'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &d12x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l1075 Clan Kills'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$29,336 Cash'
+        - ' &8» &c1x &c&lBloodfang Bow'
+        - ' &8» &612x Gold Blocks'
+        - ' &8» &b25x Diamonds'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &d12x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l1075 Clan Kills'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$29,336 Cash'
+        - ' &8» &c1x &c&lBloodfang Bow'
+        - ' &8» &612x Gold Blocks'
+        - ' &8» &b25x Diamonds'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &d12x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l1075 Clan Kills'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$29,336 Cash'
+        - ' &8» &c1x &c&lBloodfang Bow'
+        - ' &8» &612x Gold Blocks'
+        - ' &8» &b25x Diamonds'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &d12x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 29336
+      items:
+      - material: BOW
+        amount: 1
+        name: '&c&lBloodfang Bow'
+        lore:
+        - '&r'
+        - '&7A trophy of dominance forged by the clan''s finest fighters.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          ARROW_DAMAGE: 12
+          ARROW_KNOCKBACK: 3
+          ARROW_FIRE: 1
+          DURABILITY: 12
+      - material: GOLD_BLOCK
+        amount: 12
+      - material: DIAMOND
+        amount: 25
+      - material: GOLDEN_APPLE
+        amount: 7
+      - material: EXP_BOTTLE
+        amount: 12
+  44:
+    slot: 22
+    page: 2
+    requirement: 1100
+    display:
+      locked:
+        name: '&c&l1100 Clan Kills'
+        lore:
+        - '&7Your clan needs 1100 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$30,084 Cash'
+        - ' &8» &f23x Iron Blocks'
+        - ' &8» &29x Emerald Blocks'
+        - ' &8» &910x Ender Pearls'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l1100 Clan Kills'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$30,084 Cash'
+        - ' &8» &f23x Iron Blocks'
+        - ' &8» &29x Emerald Blocks'
+        - ' &8» &910x Ender Pearls'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l1100 Clan Kills'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$30,084 Cash'
+        - ' &8» &f23x Iron Blocks'
+        - ' &8» &29x Emerald Blocks'
+        - ' &8» &910x Ender Pearls'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l1100 Clan Kills'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$30,084 Cash'
+        - ' &8» &f23x Iron Blocks'
+        - ' &8» &29x Emerald Blocks'
+        - ' &8» &910x Ender Pearls'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 30084
+      items:
+      - material: IRON_BLOCK
+        amount: 23
+      - material: EMERALD_BLOCK
+        amount: 9
+      - material: ENDER_PEARL
+        amount: 10
+  45:
+    slot: 31
+    page: 2
+    requirement: 1125
+    display:
+      locked:
+        name: '&c&l1125 Clan Kills'
+        lore:
+        - '&7Your clan needs 1125 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$30,820 Cash'
+        - ' &8» &b28x Diamond Blocks'
+        - ' &8» &626x Gold Ingots'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &64x Notch Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l1125 Clan Kills'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$30,820 Cash'
+        - ' &8» &b28x Diamond Blocks'
+        - ' &8» &626x Gold Ingots'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &64x Notch Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l1125 Clan Kills'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$30,820 Cash'
+        - ' &8» &b28x Diamond Blocks'
+        - ' &8» &626x Gold Ingots'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &64x Notch Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l1125 Clan Kills'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$30,820 Cash'
+        - ' &8» &b28x Diamond Blocks'
+        - ' &8» &626x Gold Ingots'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &64x Notch Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 30820
+      items:
+      - material: DIAMOND_BLOCK
+        amount: 28
+      - material: GOLD_INGOT
+        amount: 26
+      - material: GOLDEN_APPLE
+        amount: 7
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 4
+  46:
+    slot: 40
+    page: 2
+    requirement: 1150
+    display:
+      locked:
+        name: '&c&l1150 Clan Kills'
+        lore:
+        - '&7Your clan needs 1150 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$31,579 Cash'
+        - ' &8» &51x &5&lNightreaper Bow'
+        - ' &8» &212x Emerald Blocks'
+        - ' &8» &f26x Iron Ingots'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &d13x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l1150 Clan Kills'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$31,579 Cash'
+        - ' &8» &51x &5&lNightreaper Bow'
+        - ' &8» &212x Emerald Blocks'
+        - ' &8» &f26x Iron Ingots'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &d13x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l1150 Clan Kills'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$31,579 Cash'
+        - ' &8» &51x &5&lNightreaper Bow'
+        - ' &8» &212x Emerald Blocks'
+        - ' &8» &f26x Iron Ingots'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &d13x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l1150 Clan Kills'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$31,579 Cash'
+        - ' &8» &51x &5&lNightreaper Bow'
+        - ' &8» &212x Emerald Blocks'
+        - ' &8» &f26x Iron Ingots'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &d13x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 31579
+      items:
+      - material: BOW
+        amount: 1
+        name: '&5&lNightreaper Bow'
+        lore:
+        - '&r'
+        - '&7A feared relic reserved for the clan''s greatest campaigns.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          ARROW_DAMAGE: 12
+          ARROW_KNOCKBACK: 3
+          ARROW_FIRE: 1
+          DURABILITY: 12
+          ARROW_INFINITE: 1
+      - material: EMERALD_BLOCK
+        amount: 12
+      - material: IRON_INGOT
+        amount: 26
+      - material: GOLDEN_APPLE
+        amount: 7
+      - material: EXP_BOTTLE
+        amount: 13
+  47:
+    slot: 41
+    page: 2
+    requirement: 1175
+    display:
+      locked:
+        name: '&c&l1175 Clan Kills'
+        lore:
+        - '&7Your clan needs 1175 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$32,326 Cash'
+        - ' &8» &627x Gold Blocks'
+        - ' &8» &b9x Diamond Blocks'
+        - ' &8» &d2x Splash Potion of Swiftness II'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l1175 Clan Kills'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$32,326 Cash'
+        - ' &8» &627x Gold Blocks'
+        - ' &8» &b9x Diamond Blocks'
+        - ' &8» &d2x Splash Potion of Swiftness II'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l1175 Clan Kills'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$32,326 Cash'
+        - ' &8» &627x Gold Blocks'
+        - ' &8» &b9x Diamond Blocks'
+        - ' &8» &d2x Splash Potion of Swiftness II'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l1175 Clan Kills'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$32,326 Cash'
+        - ' &8» &627x Gold Blocks'
+        - ' &8» &b9x Diamond Blocks'
+        - ' &8» &d2x Splash Potion of Swiftness II'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 32326
+      items:
+      - material: GOLD_BLOCK
+        amount: 27
+      - material: DIAMOND_BLOCK
+        amount: 9
+      - material: POTION
+        data: 16418
+        amount: 2
+  48:
+    slot: 42
+    page: 2
+    requirement: 1200
+    display:
+      locked:
+        name: '&c&l1200 Clan Kills'
+        lore:
+        - '&7Your clan needs 1200 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$33,074 Cash'
+        - ' &8» &f22x Iron Blocks'
+        - ' &8» &227x Emeralds'
+        - ' &8» &e12x Golden Apples'
+        - ' &8» &911x Ender Pearls'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l1200 Clan Kills'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$33,074 Cash'
+        - ' &8» &f22x Iron Blocks'
+        - ' &8» &227x Emeralds'
+        - ' &8» &e12x Golden Apples'
+        - ' &8» &911x Ender Pearls'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l1200 Clan Kills'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$33,074 Cash'
+        - ' &8» &f22x Iron Blocks'
+        - ' &8» &227x Emeralds'
+        - ' &8» &e12x Golden Apples'
+        - ' &8» &911x Ender Pearls'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l1200 Clan Kills'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$33,074 Cash'
+        - ' &8» &f22x Iron Blocks'
+        - ' &8» &227x Emeralds'
+        - ' &8» &e12x Golden Apples'
+        - ' &8» &911x Ender Pearls'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 33074
+      items:
+      - material: IRON_BLOCK
+        amount: 22
+      - material: EMERALD
+        amount: 27
+      - material: GOLDEN_APPLE
+        amount: 12
+      - material: ENDER_PEARL
+        amount: 11
+  49:
+    slot: 33
+    page: 2
+    requirement: 1225
+    display:
+      locked:
+        name: '&c&l1225 Clan Kills'
+        lore:
+        - '&7Your clan needs 1225 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$33,833 Cash'
+        - ' &8» &51x &5&lNightreaper Chestplate'
+        - ' &8» &b14x Diamond Blocks'
+        - ' &8» &627x Gold Ingots'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &d14x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l1225 Clan Kills'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$33,833 Cash'
+        - ' &8» &51x &5&lNightreaper Chestplate'
+        - ' &8» &b14x Diamond Blocks'
+        - ' &8» &627x Gold Ingots'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &d14x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l1225 Clan Kills'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$33,833 Cash'
+        - ' &8» &51x &5&lNightreaper Chestplate'
+        - ' &8» &b14x Diamond Blocks'
+        - ' &8» &627x Gold Ingots'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &d14x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l1225 Clan Kills'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$33,833 Cash'
+        - ' &8» &51x &5&lNightreaper Chestplate'
+        - ' &8» &b14x Diamond Blocks'
+        - ' &8» &627x Gold Ingots'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &d14x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 33833
+      items:
+      - material: DIAMOND_CHESTPLATE
+        amount: 1
+        name: '&5&lNightreaper Chestplate'
+        lore:
+        - '&r'
+        - '&7A feared relic reserved for the clan''s greatest campaigns.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 12
+          DURABILITY: 12
+      - material: DIAMOND_BLOCK
+        amount: 14
+      - material: GOLD_INGOT
+        amount: 27
+      - material: GOLDEN_APPLE
+        amount: 9
+      - material: EXP_BOTTLE
+        amount: 14
+  50:
+    slot: 24
+    page: 2
+    requirement: 1250
+    display:
+      locked:
+        name: '&c&l1250 Clan Kills'
+        lore:
+        - '&7Your clan needs 1250 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$34,592 Cash'
+        - ' &8» &228x Emerald Blocks'
+        - ' &8» &f11x Iron Blocks'
+        - ' &8» &66x Notch Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l1250 Clan Kills'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$34,592 Cash'
+        - ' &8» &228x Emerald Blocks'
+        - ' &8» &f11x Iron Blocks'
+        - ' &8» &66x Notch Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l1250 Clan Kills'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$34,592 Cash'
+        - ' &8» &228x Emerald Blocks'
+        - ' &8» &f11x Iron Blocks'
+        - ' &8» &66x Notch Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l1250 Clan Kills'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$34,592 Cash'
+        - ' &8» &228x Emerald Blocks'
+        - ' &8» &f11x Iron Blocks'
+        - ' &8» &66x Notch Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 34592
+      items:
+      - material: EMERALD_BLOCK
+        amount: 28
+      - material: IRON_BLOCK
+        amount: 11
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 6
+  51:
+    slot: 15
+    page: 2
+    requirement: 1275
+    display:
+      locked:
+        name: '&c&l1275 Clan Kills'
+        lore:
+        - '&7Your clan needs 1275 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$35,351 Cash'
+        - ' &8» &633x Gold Blocks'
+        - ' &8» &b28x Diamonds'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &64x Notch Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l1275 Clan Kills'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$35,351 Cash'
+        - ' &8» &633x Gold Blocks'
+        - ' &8» &b28x Diamonds'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &64x Notch Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l1275 Clan Kills'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$35,351 Cash'
+        - ' &8» &633x Gold Blocks'
+        - ' &8» &b28x Diamonds'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &64x Notch Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l1275 Clan Kills'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$35,351 Cash'
+        - ' &8» &633x Gold Blocks'
+        - ' &8» &b28x Diamonds'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &64x Notch Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 35351
+      items:
+      - material: GOLD_BLOCK
+        amount: 33
+      - material: DIAMOND
+        amount: 28
+      - material: GOLDEN_APPLE
+        amount: 9
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 4
+  52:
+    slot: 6
+    page: 2
+    requirement: 1300
+    display:
+      locked:
+        name: '&c&l1300 Clan Kills'
+        lore:
+        - '&7Your clan needs 1300 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$36,110 Cash'
+        - ' &8» &51x &5&lNightreaper Sword'
+        - ' &8» &f14x Iron Blocks'
+        - ' &8» &228x Emeralds'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &910x Ender Pearls'
+        - ' &8» &d15x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l1300 Clan Kills'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$36,110 Cash'
+        - ' &8» &51x &5&lNightreaper Sword'
+        - ' &8» &f14x Iron Blocks'
+        - ' &8» &228x Emeralds'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &910x Ender Pearls'
+        - ' &8» &d15x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l1300 Clan Kills'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$36,110 Cash'
+        - ' &8» &51x &5&lNightreaper Sword'
+        - ' &8» &f14x Iron Blocks'
+        - ' &8» &228x Emeralds'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &910x Ender Pearls'
+        - ' &8» &d15x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l1300 Clan Kills'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$36,110 Cash'
+        - ' &8» &51x &5&lNightreaper Sword'
+        - ' &8» &f14x Iron Blocks'
+        - ' &8» &228x Emeralds'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &910x Ender Pearls'
+        - ' &8» &d15x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 36110
+      items:
+      - material: DIAMOND_SWORD
+        amount: 1
+        name: '&5&lNightreaper Sword'
+        lore:
+        - '&r'
+        - '&7A feared relic reserved for the clan''s greatest campaigns.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          DAMAGE_ALL: 12
+          FIRE_ASPECT: 2
+          DURABILITY: 12
+      - material: IRON_BLOCK
+        amount: 14
+      - material: EMERALD
+        amount: 28
+      - material: GOLDEN_APPLE
+        amount: 9
+      - material: ENDER_PEARL
+        amount: 10
+      - material: EXP_BOTTLE
+        amount: 15
+  53:
+    slot: 7
+    page: 2
+    requirement: 1325
+    display:
+      locked:
+        name: '&c&l1325 Clan Kills'
+        lore:
+        - '&7Your clan needs 1325 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$36,869 Cash'
+        - ' &8» &b32x Diamond Blocks'
+        - ' &8» &611x Gold Blocks'
+        - ' &8» &d3x Splash Potion of Invisibility'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l1325 Clan Kills'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$36,869 Cash'
+        - ' &8» &b32x Diamond Blocks'
+        - ' &8» &611x Gold Blocks'
+        - ' &8» &d3x Splash Potion of Invisibility'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l1325 Clan Kills'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$36,869 Cash'
+        - ' &8» &b32x Diamond Blocks'
+        - ' &8» &611x Gold Blocks'
+        - ' &8» &d3x Splash Potion of Invisibility'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l1325 Clan Kills'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$36,869 Cash'
+        - ' &8» &b32x Diamond Blocks'
+        - ' &8» &611x Gold Blocks'
+        - ' &8» &d3x Splash Potion of Invisibility'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 36869
+      items:
+      - material: DIAMOND_BLOCK
+        amount: 32
+      - material: GOLD_BLOCK
+        amount: 11
+      - material: POTION
+        data: 24590
+        amount: 3
+  54:
+    slot: 8
+    page: 2
+    requirement: 1350
+    display:
+      locked:
+        name: '&c&l1350 Clan Kills'
+        lore:
+        - '&7Your clan needs 1350 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$37,628 Cash'
+        - ' &8» &51x &5&lNightreaper Helmet'
+        - ' &8» &225x Emerald Blocks'
+        - ' &8» &f29x Iron Ingots'
+        - ' &8» &e12x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l1350 Clan Kills'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$37,628 Cash'
+        - ' &8» &51x &5&lNightreaper Helmet'
+        - ' &8» &225x Emerald Blocks'
+        - ' &8» &f29x Iron Ingots'
+        - ' &8» &e12x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l1350 Clan Kills'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$37,628 Cash'
+        - ' &8» &51x &5&lNightreaper Helmet'
+        - ' &8» &225x Emerald Blocks'
+        - ' &8» &f29x Iron Ingots'
+        - ' &8» &e12x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l1350 Clan Kills'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$37,628 Cash'
+        - ' &8» &51x &5&lNightreaper Helmet'
+        - ' &8» &225x Emerald Blocks'
+        - ' &8» &f29x Iron Ingots'
+        - ' &8» &e12x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 37628
+      items:
+      - material: DIAMOND_HELMET
+        amount: 1
+        name: '&5&lNightreaper Helmet'
+        lore:
+        - '&r'
+        - '&7A feared relic reserved for the clan''s greatest campaigns.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 12
+          DURABILITY: 12
+      - material: EMERALD_BLOCK
+        amount: 25
+      - material: IRON_INGOT
+        amount: 29
+      - material: GOLDEN_APPLE
+        amount: 12
+  55:
+    slot: 17
+    page: 2
+    requirement: 1375
+    display:
+      locked:
+        name: '&c&l1375 Clan Kills'
+        lore:
+        - '&7Your clan needs 1375 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$38,398 Cash'
+        - ' &8» &615x Gold Blocks'
+        - ' &8» &b29x Diamonds'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &66x Notch Apples'
+        - ' &8» &d18x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l1375 Clan Kills'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$38,398 Cash'
+        - ' &8» &615x Gold Blocks'
+        - ' &8» &b29x Diamonds'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &66x Notch Apples'
+        - ' &8» &d18x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l1375 Clan Kills'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$38,398 Cash'
+        - ' &8» &615x Gold Blocks'
+        - ' &8» &b29x Diamonds'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &66x Notch Apples'
+        - ' &8» &d18x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l1375 Clan Kills'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$38,398 Cash'
+        - ' &8» &615x Gold Blocks'
+        - ' &8» &b29x Diamonds'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &66x Notch Apples'
+        - ' &8» &d18x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 38398
+      items:
+      - material: GOLD_BLOCK
+        amount: 15
+      - material: DIAMOND
+        amount: 29
+      - material: GOLDEN_APPLE
+        amount: 9
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 6
+      - material: EXP_BOTTLE
+        amount: 18
+  56:
+    slot: 26
+    page: 2
+    requirement: 1400
+    display:
+      locked:
+        name: '&c&l1400 Clan Kills'
+        lore:
+        - '&7Your clan needs 1400 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$39,169 Cash'
+        - ' &8» &51x &5&lNightreaper Leggings'
+        - ' &8» &f32x Iron Blocks'
+        - ' &8» &211x Emerald Blocks'
+        - ' &8» &911x Ender Pearls'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l1400 Clan Kills'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$39,169 Cash'
+        - ' &8» &51x &5&lNightreaper Leggings'
+        - ' &8» &f32x Iron Blocks'
+        - ' &8» &211x Emerald Blocks'
+        - ' &8» &911x Ender Pearls'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l1400 Clan Kills'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$39,169 Cash'
+        - ' &8» &51x &5&lNightreaper Leggings'
+        - ' &8» &f32x Iron Blocks'
+        - ' &8» &211x Emerald Blocks'
+        - ' &8» &911x Ender Pearls'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l1400 Clan Kills'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$39,169 Cash'
+        - ' &8» &51x &5&lNightreaper Leggings'
+        - ' &8» &f32x Iron Blocks'
+        - ' &8» &211x Emerald Blocks'
+        - ' &8» &911x Ender Pearls'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 39169
+      items:
+      - material: DIAMOND_LEGGINGS
+        amount: 1
+        name: '&5&lNightreaper Leggings'
+        lore:
+        - '&r'
+        - '&7A feared relic reserved for the clan''s greatest campaigns.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 12
+          DURABILITY: 12
+      - material: IRON_BLOCK
+        amount: 32
+      - material: EMERALD_BLOCK
+        amount: 11
+      - material: ENDER_PEARL
+        amount: 11
+  57:
+    slot: 35
+    page: 2
+    requirement: 1425
+    display:
+      locked:
+        name: '&c&l1425 Clan Kills'
+        lore:
+        - '&7Your clan needs 1425 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$39,940 Cash'
+        - ' &8» &b38x Diamond Blocks'
+        - ' &8» &630x Gold Ingots'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &64x Notch Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l1425 Clan Kills'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$39,940 Cash'
+        - ' &8» &b38x Diamond Blocks'
+        - ' &8» &630x Gold Ingots'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &64x Notch Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l1425 Clan Kills'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$39,940 Cash'
+        - ' &8» &b38x Diamond Blocks'
+        - ' &8» &630x Gold Ingots'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &64x Notch Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l1425 Clan Kills'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$39,940 Cash'
+        - ' &8» &b38x Diamond Blocks'
+        - ' &8» &630x Gold Ingots'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &64x Notch Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 39940
+      items:
+      - material: DIAMOND_BLOCK
+        amount: 38
+      - material: GOLD_INGOT
+        amount: 30
+      - material: GOLDEN_APPLE
+        amount: 9
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 4
+  58:
+    slot: 44
+    page: 2
+    requirement: 1450
+    display:
+      locked:
+        name: '&c&l1450 Clan Kills'
+        lore:
+        - '&7Your clan needs 1450 kills to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$40,710 Cash'
+        - ' &8» &51x &5&lNightreaper Boots'
+        - ' &8» &215x Emerald Blocks'
+        - ' &8» &f30x Iron Ingots'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &d18x Experience Bottles'
+        - ' &8» &d3x Splash Potion of Healing II'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l1450 Clan Kills'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$40,710 Cash'
+        - ' &8» &51x &5&lNightreaper Boots'
+        - ' &8» &215x Emerald Blocks'
+        - ' &8» &f30x Iron Ingots'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &d18x Experience Bottles'
+        - ' &8» &d3x Splash Potion of Healing II'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l1450 Clan Kills'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$40,710 Cash'
+        - ' &8» &51x &5&lNightreaper Boots'
+        - ' &8» &215x Emerald Blocks'
+        - ' &8» &f30x Iron Ingots'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &d18x Experience Bottles'
+        - ' &8» &d3x Splash Potion of Healing II'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l1450 Clan Kills'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$40,710 Cash'
+        - ' &8» &51x &5&lNightreaper Boots'
+        - ' &8» &215x Emerald Blocks'
+        - ' &8» &f30x Iron Ingots'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &d18x Experience Bottles'
+        - ' &8» &d3x Splash Potion of Healing II'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 40710
+      items:
+      - material: DIAMOND_BOOTS
+        amount: 1
+        name: '&5&lNightreaper Boots'
+        lore:
+        - '&r'
+        - '&7A feared relic reserved for the clan''s greatest campaigns.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 12
+          PROTECTION_FALL: 11
+          DURABILITY: 12
+      - material: EMERALD_BLOCK
+        amount: 15
+      - material: IRON_INGOT
+        amount: 30
+      - material: GOLDEN_APPLE
+        amount: 9
+      - material: EXP_BOTTLE
+        amount: 18
+      - material: POTION
+        data: 24609
+        amount: 3

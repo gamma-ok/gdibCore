@@ -41,6 +41,19 @@ public final class MilestonesCommand implements CoreCommand {
 	}
 
 	@Override
+	public java.util.List<String> tabComplete(CommandContext context) {
+		CommandSender sender = context.getSender();
+		int count = context.getArgumentCount();
+		if (count == 1) {
+			java.util.List<String> options = new java.util.ArrayList<>();
+			if (sender.hasPermission("gdib.command.milestonesadmin")) options.addAll(java.util.Arrays.asList("help", "check", "reset"));
+			return options;
+		}
+		if (!sender.hasPermission("gdib.command.milestonesadmin")) return java.util.Collections.emptyList();
+		return admin.tabComplete(context);
+	}
+
+	@Override
 	public CommandResult execute(CommandContext context) {
 		CommandSender sender = context.getSender();
 		if (context.getArgumentCount() > 0)

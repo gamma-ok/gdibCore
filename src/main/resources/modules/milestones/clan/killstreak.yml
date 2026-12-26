@@ -1,49 +1,4566 @@
-title: "&8Clan Killstreak Milestones"
+title: '&8Clan Killstreak Milestones'
 rows: 6
-
 pagination:
   enabled: true
-  pages: 1
+  pages: 2
   previous:
     slot: 45
     material: ARROW
-    name: "&e&lPrevious Page"
+    name: '&e&lPrevious Page'
     lore:
-      - "&7Go to the previous page."
+    - '&7Go to the previous page.'
   next:
     slot: 53
     material: ARROW
-    name: "&e&lNext Page"
+    name: '&e&lNext Page'
     lore:
-      - "&7Go to the next page."
+    - '&7Go to the next page.'
 navigation:
   back:
     slot: 45
     material: ARROW
-    name: "&e&lBack"
+    name: '&e&lBack'
     lore:
-      - "&7Return to the category menu."
+    - '&7Return to the category menu.'
     action: back
-
   overview:
     slot: 49
     material: BANNER
     data: 1
-    name: "&e&lClan Milestones Overview"
+    name: '&e&lClan Milestones Overview'
     lore:
-      - "&7Your clan's progress."
-      - ""
-      - "&7Unlocked: &a<unlocked>&7/&a<total>"
-      - "&7Claimed: &a<claimed>&7/&a<total>"
-      - "&7Available: &a<claimable>"
-      - "&7Pending: &e<pending>"
-
+    - '&7Your clan''s progress.'
+    - ''
+    - '&7Unlocked: &a<unlocked>&7/&a<total>'
+    - '&7Claimed: &a<claimed>&7/&a<total>'
+    - '&7Available: &a<claimable>'
+    - '&7Pending: &e<pending>'
   close:
     slot: 53
     material: BARRIER
-    name: "&c&lClose"
+    name: '&c&lClose'
     lore:
-      - "&7Click to close this menu."
+    - '&7Click to close this menu.'
     action: close
-
-milestones: {}
+milestones:
+  1:
+    slot: 0
+    page: 1
+    requirement: 3
+    display:
+      locked:
+        name: '&c&l3 Clan Killstreak'
+        lore:
+        - '&7Your clan needs 3 killstreak to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,371 Cash'
+        - ' &8» &b15x Diamonds'
+        - ' &8» &613x Gold Ingots'
+        - ' &8» &e8x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l3 Clan Killstreak'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,371 Cash'
+        - ' &8» &b15x Diamonds'
+        - ' &8» &613x Gold Ingots'
+        - ' &8» &e8x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l3 Clan Killstreak'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,371 Cash'
+        - ' &8» &b15x Diamonds'
+        - ' &8» &613x Gold Ingots'
+        - ' &8» &e8x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l3 Clan Killstreak'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,371 Cash'
+        - ' &8» &b15x Diamonds'
+        - ' &8» &613x Gold Ingots'
+        - ' &8» &e8x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 1371
+      items:
+      - material: DIAMOND
+        amount: 15
+      - material: GOLD_INGOT
+        amount: 13
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 8
+  2:
+    slot: 9
+    page: 1
+    requirement: 5
+    display:
+      locked:
+        name: '&c&l5 Clan Killstreak'
+        lore:
+        - '&7Your clan needs 5 killstreak to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,640 Cash'
+        - ' &8» &216x Emeralds'
+        - ' &8» &f14x Iron Ingots'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &d9x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l5 Clan Killstreak'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,640 Cash'
+        - ' &8» &216x Emeralds'
+        - ' &8» &f14x Iron Ingots'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &d9x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l5 Clan Killstreak'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,640 Cash'
+        - ' &8» &216x Emeralds'
+        - ' &8» &f14x Iron Ingots'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &d9x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l5 Clan Killstreak'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,640 Cash'
+        - ' &8» &216x Emeralds'
+        - ' &8» &f14x Iron Ingots'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &d9x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 1640
+      items:
+      - material: EMERALD
+        amount: 16
+      - material: IRON_INGOT
+        amount: 14
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 9
+      - material: EXP_BOTTLE
+        amount: 9
+  3:
+    slot: 18
+    page: 1
+    requirement: 7
+    display:
+      locked:
+        name: '&c&l7 Clan Killstreak'
+        lore:
+        - '&7Your clan needs 7 killstreak to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,975 Cash'
+        - ' &8» &616x Gold Ingots'
+        - ' &8» &b14x Diamonds'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l7 Clan Killstreak'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,975 Cash'
+        - ' &8» &616x Gold Ingots'
+        - ' &8» &b14x Diamonds'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l7 Clan Killstreak'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,975 Cash'
+        - ' &8» &616x Gold Ingots'
+        - ' &8» &b14x Diamonds'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l7 Clan Killstreak'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,975 Cash'
+        - ' &8» &616x Gold Ingots'
+        - ' &8» &b14x Diamonds'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 1975
+      items:
+      - material: GOLD_INGOT
+        amount: 16
+      - material: DIAMOND
+        amount: 14
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 10
+      - material: ENDER_PEARL
+        amount: 9
+  4:
+    slot: 27
+    page: 1
+    requirement: 10
+    display:
+      locked:
+        name: '&c&l10 Clan Killstreak'
+        lore:
+        - '&7Your clan needs 10 killstreak to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,361 Cash'
+        - ' &8» &f17x Iron Ingots'
+        - ' &8» &215x Emeralds'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d11x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l10 Clan Killstreak'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,361 Cash'
+        - ' &8» &f17x Iron Ingots'
+        - ' &8» &215x Emeralds'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d11x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l10 Clan Killstreak'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,361 Cash'
+        - ' &8» &f17x Iron Ingots'
+        - ' &8» &215x Emeralds'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d11x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l10 Clan Killstreak'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,361 Cash'
+        - ' &8» &f17x Iron Ingots'
+        - ' &8» &215x Emeralds'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d11x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 2361
+      items:
+      - material: IRON_INGOT
+        amount: 17
+      - material: EMERALD
+        amount: 15
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 3
+      - material: EXP_BOTTLE
+        amount: 11
+  5:
+    slot: 36
+    page: 1
+    requirement: 13
+    display:
+      locked:
+        name: '&c&l13 Clan Killstreak'
+        lore:
+        - '&7Your clan needs 13 killstreak to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,789 Cash'
+        - ' &8» &31x &3&lStormguard Bow'
+        - ' &8» &b17x Diamonds'
+        - ' &8» &615x Gold Ingots'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &98x Ender Pearls'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l13 Clan Killstreak'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,789 Cash'
+        - ' &8» &31x &3&lStormguard Bow'
+        - ' &8» &b17x Diamonds'
+        - ' &8» &615x Gold Ingots'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &98x Ender Pearls'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l13 Clan Killstreak'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,789 Cash'
+        - ' &8» &31x &3&lStormguard Bow'
+        - ' &8» &b17x Diamonds'
+        - ' &8» &615x Gold Ingots'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &98x Ender Pearls'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l13 Clan Killstreak'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,789 Cash'
+        - ' &8» &31x &3&lStormguard Bow'
+        - ' &8» &b17x Diamonds'
+        - ' &8» &615x Gold Ingots'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &98x Ender Pearls'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 2789
+      items:
+      - material: BOW
+        amount: 1
+        name: '&3&lStormguard Bow'
+        lore:
+        - '&r'
+        - '&7A relentless relic forged through uninterrupted victories.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          ARROW_DAMAGE: 8
+          ARROW_KNOCKBACK: 2
+          DURABILITY: 8
+          ARROW_FIRE: 1
+      - material: DIAMOND
+        amount: 17
+      - material: GOLD_INGOT
+        amount: 15
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 7
+      - material: ENDER_PEARL
+        amount: 8
+  6:
+    slot: 37
+    page: 1
+    requirement: 16
+    display:
+      locked:
+        name: '&c&l16 Clan Killstreak'
+        lore:
+        - '&7Your clan needs 16 killstreak to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$3,256 Cash'
+        - ' &8» &219x Emeralds'
+        - ' &8» &f16x Iron Ingots'
+        - ' &8» &e8x Golden Apples'
+        - ' &8» &d8x Experience Bottles'
+        - ' &8» &d4x Potion of Fire Resistance'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l16 Clan Killstreak'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$3,256 Cash'
+        - ' &8» &219x Emeralds'
+        - ' &8» &f16x Iron Ingots'
+        - ' &8» &e8x Golden Apples'
+        - ' &8» &d8x Experience Bottles'
+        - ' &8» &d4x Potion of Fire Resistance'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l16 Clan Killstreak'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$3,256 Cash'
+        - ' &8» &219x Emeralds'
+        - ' &8» &f16x Iron Ingots'
+        - ' &8» &e8x Golden Apples'
+        - ' &8» &d8x Experience Bottles'
+        - ' &8» &d4x Potion of Fire Resistance'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l16 Clan Killstreak'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$3,256 Cash'
+        - ' &8» &219x Emeralds'
+        - ' &8» &f16x Iron Ingots'
+        - ' &8» &e8x Golden Apples'
+        - ' &8» &d8x Experience Bottles'
+        - ' &8» &d4x Potion of Fire Resistance'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 3256
+      items:
+      - material: EMERALD
+        amount: 19
+      - material: IRON_INGOT
+        amount: 16
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 8
+      - material: EXP_BOTTLE
+        amount: 8
+      - material: POTION
+        data: 8259
+        amount: 4
+  7:
+    slot: 38
+    page: 1
+    requirement: 20
+    display:
+      locked:
+        name: '&c&l20 Clan Killstreak'
+        lore:
+        - '&7Your clan needs 20 killstreak to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$3,756 Cash'
+        - ' &8» &619x Gold Ingots'
+        - ' &8» &b16x Diamonds'
+        - ' &8» &e9x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l20 Clan Killstreak'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$3,756 Cash'
+        - ' &8» &619x Gold Ingots'
+        - ' &8» &b16x Diamonds'
+        - ' &8» &e9x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l20 Clan Killstreak'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$3,756 Cash'
+        - ' &8» &619x Gold Ingots'
+        - ' &8» &b16x Diamonds'
+        - ' &8» &e9x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l20 Clan Killstreak'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$3,756 Cash'
+        - ' &8» &619x Gold Ingots'
+        - ' &8» &b16x Diamonds'
+        - ' &8» &e9x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 3756
+      items:
+      - material: GOLD_INGOT
+        amount: 19
+      - material: DIAMOND
+        amount: 16
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 9
+  8:
+    slot: 29
+    page: 1
+    requirement: 24
+    display:
+      locked:
+        name: '&c&l24 Clan Killstreak'
+        lore:
+        - '&7Your clan needs 24 killstreak to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$4,288 Cash'
+        - ' &8» &31x &3&lStormguard Sword'
+        - ' &8» &f20x Iron Ingots'
+        - ' &8» &217x Emeralds'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d10x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l24 Clan Killstreak'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$4,288 Cash'
+        - ' &8» &31x &3&lStormguard Sword'
+        - ' &8» &f20x Iron Ingots'
+        - ' &8» &217x Emeralds'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d10x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l24 Clan Killstreak'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$4,288 Cash'
+        - ' &8» &31x &3&lStormguard Sword'
+        - ' &8» &f20x Iron Ingots'
+        - ' &8» &217x Emeralds'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d10x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l24 Clan Killstreak'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$4,288 Cash'
+        - ' &8» &31x &3&lStormguard Sword'
+        - ' &8» &f20x Iron Ingots'
+        - ' &8» &217x Emeralds'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d10x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 4288
+      items:
+      - material: DIAMOND_SWORD
+        amount: 1
+        name: '&3&lStormguard Sword'
+        lore:
+        - '&r'
+        - '&7A relentless relic forged through uninterrupted victories.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          DAMAGE_ALL: 8
+          DURABILITY: 8
+      - material: IRON_INGOT
+        amount: 20
+      - material: EMERALD
+        amount: 17
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 3
+      - material: ENDER_PEARL
+        amount: 9
+      - material: EXP_BOTTLE
+        amount: 10
+  9:
+    slot: 20
+    page: 1
+    requirement: 28
+    display:
+      locked:
+        name: '&c&l28 Clan Killstreak'
+        lore:
+        - '&7Your clan needs 28 killstreak to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$4,848 Cash'
+        - ' &8» &b20x Diamonds'
+        - ' &8» &617x Gold Ingots'
+        - ' &8» &e11x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l28 Clan Killstreak'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$4,848 Cash'
+        - ' &8» &b20x Diamonds'
+        - ' &8» &617x Gold Ingots'
+        - ' &8» &e11x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l28 Clan Killstreak'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$4,848 Cash'
+        - ' &8» &b20x Diamonds'
+        - ' &8» &617x Gold Ingots'
+        - ' &8» &e11x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l28 Clan Killstreak'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$4,848 Cash'
+        - ' &8» &b20x Diamonds'
+        - ' &8» &617x Gold Ingots'
+        - ' &8» &e11x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 4848
+      items:
+      - material: DIAMOND
+        amount: 20
+      - material: GOLD_INGOT
+        amount: 17
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 11
+  10:
+    slot: 11
+    page: 1
+    requirement: 32
+    display:
+      locked:
+        name: '&c&l32 Clan Killstreak'
+        lore:
+        - '&7Your clan needs 32 killstreak to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$5,435 Cash'
+        - ' &8» &221x Emeralds'
+        - ' &8» &f19x Iron Ingots'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d7x Experience Bottles'
+        - ' &8» &d3x Potion of Swiftness II'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l32 Clan Killstreak'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$5,435 Cash'
+        - ' &8» &221x Emeralds'
+        - ' &8» &f19x Iron Ingots'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d7x Experience Bottles'
+        - ' &8» &d3x Potion of Swiftness II'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l32 Clan Killstreak'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$5,435 Cash'
+        - ' &8» &221x Emeralds'
+        - ' &8» &f19x Iron Ingots'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d7x Experience Bottles'
+        - ' &8» &d3x Potion of Swiftness II'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l32 Clan Killstreak'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$5,435 Cash'
+        - ' &8» &221x Emeralds'
+        - ' &8» &f19x Iron Ingots'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d7x Experience Bottles'
+        - ' &8» &d3x Potion of Swiftness II'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 5435
+      items:
+      - material: EMERALD
+        amount: 21
+      - material: IRON_INGOT
+        amount: 19
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 7
+      - material: ENDER_PEARL
+        amount: 9
+      - material: EXP_BOTTLE
+        amount: 7
+      - material: POTION
+        data: 8226
+        amount: 3
+  11:
+    slot: 2
+    page: 1
+    requirement: 37
+    display:
+      locked:
+        name: '&c&l37 Clan Killstreak'
+        lore:
+        - '&7Your clan needs 37 killstreak to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$6,048 Cash'
+        - ' &8» &31x &3&lStormguard Helmet'
+        - ' &8» &621x Gold Ingots'
+        - ' &8» &b19x Diamonds'
+        - ' &8» &e8x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l37 Clan Killstreak'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$6,048 Cash'
+        - ' &8» &31x &3&lStormguard Helmet'
+        - ' &8» &621x Gold Ingots'
+        - ' &8» &b19x Diamonds'
+        - ' &8» &e8x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l37 Clan Killstreak'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$6,048 Cash'
+        - ' &8» &31x &3&lStormguard Helmet'
+        - ' &8» &621x Gold Ingots'
+        - ' &8» &b19x Diamonds'
+        - ' &8» &e8x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l37 Clan Killstreak'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$6,048 Cash'
+        - ' &8» &31x &3&lStormguard Helmet'
+        - ' &8» &621x Gold Ingots'
+        - ' &8» &b19x Diamonds'
+        - ' &8» &e8x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 6048
+      items:
+      - material: DIAMOND_HELMET
+        amount: 1
+        name: '&3&lStormguard Helmet'
+        lore:
+        - '&r'
+        - '&7A relentless relic forged through uninterrupted victories.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 8
+          DURABILITY: 8
+      - material: GOLD_INGOT
+        amount: 21
+      - material: DIAMOND
+        amount: 19
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 8
+  12:
+    slot: 3
+    page: 1
+    requirement: 42
+    display:
+      locked:
+        name: '&c&l42 Clan Killstreak'
+        lore:
+        - '&7Your clan needs 42 killstreak to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$6,684 Cash'
+        - ' &8» &f22x Iron Ingots'
+        - ' &8» &220x Emeralds'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d9x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l42 Clan Killstreak'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$6,684 Cash'
+        - ' &8» &f22x Iron Ingots'
+        - ' &8» &220x Emeralds'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d9x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l42 Clan Killstreak'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$6,684 Cash'
+        - ' &8» &f22x Iron Ingots'
+        - ' &8» &220x Emeralds'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d9x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l42 Clan Killstreak'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$6,684 Cash'
+        - ' &8» &f22x Iron Ingots'
+        - ' &8» &220x Emeralds'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d9x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 6684
+      items:
+      - material: IRON_INGOT
+        amount: 22
+      - material: EMERALD
+        amount: 20
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 3
+      - material: EXP_BOTTLE
+        amount: 9
+  13:
+    slot: 4
+    page: 1
+    requirement: 48
+    display:
+      locked:
+        name: '&c&l48 Clan Killstreak'
+        lore:
+        - '&7Your clan needs 48 killstreak to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$7,343 Cash'
+        - ' &8» &b22x Diamonds'
+        - ' &8» &620x Gold Ingots'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &98x Ender Pearls'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l48 Clan Killstreak'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$7,343 Cash'
+        - ' &8» &b22x Diamonds'
+        - ' &8» &620x Gold Ingots'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &98x Ender Pearls'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l48 Clan Killstreak'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$7,343 Cash'
+        - ' &8» &b22x Diamonds'
+        - ' &8» &620x Gold Ingots'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &98x Ender Pearls'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l48 Clan Killstreak'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$7,343 Cash'
+        - ' &8» &b22x Diamonds'
+        - ' &8» &620x Gold Ingots'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &98x Ender Pearls'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 7343
+      items:
+      - material: DIAMOND
+        amount: 22
+      - material: GOLD_INGOT
+        amount: 20
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 10
+      - material: ENDER_PEARL
+        amount: 8
+  14:
+    slot: 13
+    page: 1
+    requirement: 54
+    display:
+      locked:
+        name: '&c&l54 Clan Killstreak'
+        lore:
+        - '&7Your clan needs 54 killstreak to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$8,024 Cash'
+        - ' &8» &31x &3&lStormguard Chestplate'
+        - ' &8» &223x Emeralds'
+        - ' &8» &f21x Iron Ingots'
+        - ' &8» &e11x Golden Apples'
+        - ' &8» &d11x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l54 Clan Killstreak'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$8,024 Cash'
+        - ' &8» &31x &3&lStormguard Chestplate'
+        - ' &8» &223x Emeralds'
+        - ' &8» &f21x Iron Ingots'
+        - ' &8» &e11x Golden Apples'
+        - ' &8» &d11x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l54 Clan Killstreak'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$8,024 Cash'
+        - ' &8» &31x &3&lStormguard Chestplate'
+        - ' &8» &223x Emeralds'
+        - ' &8» &f21x Iron Ingots'
+        - ' &8» &e11x Golden Apples'
+        - ' &8» &d11x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l54 Clan Killstreak'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$8,024 Cash'
+        - ' &8» &31x &3&lStormguard Chestplate'
+        - ' &8» &223x Emeralds'
+        - ' &8» &f21x Iron Ingots'
+        - ' &8» &e11x Golden Apples'
+        - ' &8» &d11x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 8024
+      items:
+      - material: DIAMOND_CHESTPLATE
+        amount: 1
+        name: '&3&lStormguard Chestplate'
+        lore:
+        - '&r'
+        - '&7A relentless relic forged through uninterrupted victories.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 8
+          DURABILITY: 8
+      - material: EMERALD
+        amount: 23
+      - material: IRON_INGOT
+        amount: 21
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 11
+      - material: EXP_BOTTLE
+        amount: 11
+  15:
+    slot: 22
+    page: 1
+    requirement: 60
+    display:
+      locked:
+        name: '&c&l60 Clan Killstreak'
+        lore:
+        - '&7Your clan needs 60 killstreak to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$8,725 Cash'
+        - ' &8» &623x Gold Ingots'
+        - ' &8» &b21x Diamonds'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l60 Clan Killstreak'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$8,725 Cash'
+        - ' &8» &623x Gold Ingots'
+        - ' &8» &b21x Diamonds'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l60 Clan Killstreak'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$8,725 Cash'
+        - ' &8» &623x Gold Ingots'
+        - ' &8» &b21x Diamonds'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l60 Clan Killstreak'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$8,725 Cash'
+        - ' &8» &623x Gold Ingots'
+        - ' &8» &b21x Diamonds'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 8725
+      items:
+      - material: GOLD_INGOT
+        amount: 23
+      - material: DIAMOND
+        amount: 21
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 7
+      - material: ENDER_PEARL
+        amount: 9
+  16:
+    slot: 31
+    page: 1
+    requirement: 67
+    display:
+      locked:
+        name: '&c&l67 Clan Killstreak'
+        lore:
+        - '&7Your clan needs 67 killstreak to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$9,446 Cash'
+        - ' &8» &f25x Iron Ingots'
+        - ' &8» &222x Emeralds'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d8x Experience Bottles'
+        - ' &8» &d3x Potion of Strength'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l67 Clan Killstreak'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$9,446 Cash'
+        - ' &8» &f25x Iron Ingots'
+        - ' &8» &222x Emeralds'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d8x Experience Bottles'
+        - ' &8» &d3x Potion of Strength'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l67 Clan Killstreak'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$9,446 Cash'
+        - ' &8» &f25x Iron Ingots'
+        - ' &8» &222x Emeralds'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d8x Experience Bottles'
+        - ' &8» &d3x Potion of Strength'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l67 Clan Killstreak'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$9,446 Cash'
+        - ' &8» &f25x Iron Ingots'
+        - ' &8» &222x Emeralds'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d8x Experience Bottles'
+        - ' &8» &d3x Potion of Strength'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 9446
+      items:
+      - material: IRON_INGOT
+        amount: 25
+      - material: EMERALD
+        amount: 22
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 3
+      - material: EXP_BOTTLE
+        amount: 8
+      - material: POTION
+        data: 8257
+        amount: 3
+  17:
+    slot: 40
+    page: 1
+    requirement: 74
+    display:
+      locked:
+        name: '&c&l74 Clan Killstreak'
+        lore:
+        - '&7Your clan needs 74 killstreak to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$10,187 Cash'
+        - ' &8» &31x &3&lStormguard Leggings'
+        - ' &8» &b25x Diamonds'
+        - ' &8» &622x Gold Ingots'
+        - ' &8» &e9x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l74 Clan Killstreak'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$10,187 Cash'
+        - ' &8» &31x &3&lStormguard Leggings'
+        - ' &8» &b25x Diamonds'
+        - ' &8» &622x Gold Ingots'
+        - ' &8» &e9x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l74 Clan Killstreak'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$10,187 Cash'
+        - ' &8» &31x &3&lStormguard Leggings'
+        - ' &8» &b25x Diamonds'
+        - ' &8» &622x Gold Ingots'
+        - ' &8» &e9x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l74 Clan Killstreak'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$10,187 Cash'
+        - ' &8» &31x &3&lStormguard Leggings'
+        - ' &8» &b25x Diamonds'
+        - ' &8» &622x Gold Ingots'
+        - ' &8» &e9x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 10187
+      items:
+      - material: DIAMOND_LEGGINGS
+        amount: 1
+        name: '&3&lStormguard Leggings'
+        lore:
+        - '&r'
+        - '&7A relentless relic forged through uninterrupted victories.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 8
+          DURABILITY: 8
+      - material: DIAMOND
+        amount: 25
+      - material: GOLD_INGOT
+        amount: 22
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 9
+  18:
+    slot: 41
+    page: 1
+    requirement: 82
+    display:
+      locked:
+        name: '&c&l82 Clan Killstreak'
+        lore:
+        - '&7Your clan needs 82 killstreak to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$10,946 Cash'
+        - ' &8» &226x Emerald Blocks'
+        - ' &8» &f23x Iron Ingots'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d10x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l82 Clan Killstreak'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$10,946 Cash'
+        - ' &8» &226x Emerald Blocks'
+        - ' &8» &f23x Iron Ingots'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d10x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l82 Clan Killstreak'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$10,946 Cash'
+        - ' &8» &226x Emerald Blocks'
+        - ' &8» &f23x Iron Ingots'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d10x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l82 Clan Killstreak'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$10,946 Cash'
+        - ' &8» &226x Emerald Blocks'
+        - ' &8» &f23x Iron Ingots'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d10x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 10946
+      items:
+      - material: EMERALD_BLOCK
+        amount: 26
+      - material: IRON_INGOT
+        amount: 23
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 10
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 3
+      - material: ENDER_PEARL
+        amount: 9
+      - material: EXP_BOTTLE
+        amount: 10
+  19:
+    slot: 42
+    page: 1
+    requirement: 90
+    display:
+      locked:
+        name: '&c&l90 Clan Killstreak'
+        lore:
+        - '&7Your clan needs 90 killstreak to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$11,722 Cash'
+        - ' &8» &626x Gold Ingots'
+        - ' &8» &b23x Diamonds'
+        - ' &8» &e11x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l90 Clan Killstreak'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$11,722 Cash'
+        - ' &8» &626x Gold Ingots'
+        - ' &8» &b23x Diamonds'
+        - ' &8» &e11x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l90 Clan Killstreak'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$11,722 Cash'
+        - ' &8» &626x Gold Ingots'
+        - ' &8» &b23x Diamonds'
+        - ' &8» &e11x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l90 Clan Killstreak'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$11,722 Cash'
+        - ' &8» &626x Gold Ingots'
+        - ' &8» &b23x Diamonds'
+        - ' &8» &e11x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 11722
+      items:
+      - material: GOLD_INGOT
+        amount: 26
+      - material: DIAMOND
+        amount: 23
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 11
+  20:
+    slot: 33
+    page: 1
+    requirement: 99
+    display:
+      locked:
+        name: '&c&l99 Clan Killstreak'
+        lore:
+        - '&7Your clan needs 99 killstreak to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$12,517 Cash'
+        - ' &8» &31x &3&lStormguard Boots'
+        - ' &8» &f27x Iron Blocks'
+        - ' &8» &225x Emeralds'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &98x Ender Pearls'
+        - ' &8» &d7x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l99 Clan Killstreak'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$12,517 Cash'
+        - ' &8» &31x &3&lStormguard Boots'
+        - ' &8» &f27x Iron Blocks'
+        - ' &8» &225x Emeralds'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &98x Ender Pearls'
+        - ' &8» &d7x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l99 Clan Killstreak'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$12,517 Cash'
+        - ' &8» &31x &3&lStormguard Boots'
+        - ' &8» &f27x Iron Blocks'
+        - ' &8» &225x Emeralds'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &98x Ender Pearls'
+        - ' &8» &d7x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l99 Clan Killstreak'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$12,517 Cash'
+        - ' &8» &31x &3&lStormguard Boots'
+        - ' &8» &f27x Iron Blocks'
+        - ' &8» &225x Emeralds'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &98x Ender Pearls'
+        - ' &8» &d7x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 12517
+      items:
+      - material: DIAMOND_BOOTS
+        amount: 1
+        name: '&3&lStormguard Boots'
+        lore:
+        - '&r'
+        - '&7A relentless relic forged through uninterrupted victories.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 8
+          PROTECTION_FALL: 7
+          DURABILITY: 8
+      - material: IRON_BLOCK
+        amount: 27
+      - material: EMERALD
+        amount: 25
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 3
+      - material: ENDER_PEARL
+        amount: 8
+      - material: EXP_BOTTLE
+        amount: 7
+  21:
+    slot: 24
+    page: 1
+    requirement: 108
+    display:
+      locked:
+        name: '&c&l108 Clan Killstreak'
+        lore:
+        - '&7Your clan needs 108 killstreak to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$13,328 Cash'
+        - ' &8» &b27x Diamonds'
+        - ' &8» &625x Gold Ingots'
+        - ' &8» &e8x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l108 Clan Killstreak'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$13,328 Cash'
+        - ' &8» &b27x Diamonds'
+        - ' &8» &625x Gold Ingots'
+        - ' &8» &e8x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l108 Clan Killstreak'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$13,328 Cash'
+        - ' &8» &b27x Diamonds'
+        - ' &8» &625x Gold Ingots'
+        - ' &8» &e8x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l108 Clan Killstreak'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$13,328 Cash'
+        - ' &8» &b27x Diamonds'
+        - ' &8» &625x Gold Ingots'
+        - ' &8» &e8x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 13328
+      items:
+      - material: DIAMOND
+        amount: 27
+      - material: GOLD_INGOT
+        amount: 25
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 8
+  22:
+    slot: 15
+    page: 1
+    requirement: 118
+    display:
+      locked:
+        name: '&c&l118 Clan Killstreak'
+        lore:
+        - '&7Your clan needs 118 killstreak to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$14,156 Cash'
+        - ' &8» &228x Emerald Blocks'
+        - ' &8» &f26x Iron Ingots'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &d9x Experience Bottles'
+        - ' &8» &d3x Splash Potion of Healing II'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l118 Clan Killstreak'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$14,156 Cash'
+        - ' &8» &228x Emerald Blocks'
+        - ' &8» &f26x Iron Ingots'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &d9x Experience Bottles'
+        - ' &8» &d3x Splash Potion of Healing II'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l118 Clan Killstreak'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$14,156 Cash'
+        - ' &8» &228x Emerald Blocks'
+        - ' &8» &f26x Iron Ingots'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &d9x Experience Bottles'
+        - ' &8» &d3x Splash Potion of Healing II'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l118 Clan Killstreak'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$14,156 Cash'
+        - ' &8» &228x Emerald Blocks'
+        - ' &8» &f26x Iron Ingots'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &d9x Experience Bottles'
+        - ' &8» &d3x Splash Potion of Healing II'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 14156
+      items:
+      - material: EMERALD_BLOCK
+        amount: 28
+      - material: IRON_INGOT
+        amount: 26
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 9
+      - material: EXP_BOTTLE
+        amount: 9
+      - material: POTION
+        data: 24609
+        amount: 3
+  23:
+    slot: 6
+    page: 1
+    requirement: 128
+    display:
+      locked:
+        name: '&c&l128 Clan Killstreak'
+        lore:
+        - '&7Your clan needs 128 killstreak to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$14,999 Cash'
+        - ' &8» &628x Gold Ingots'
+        - ' &8» &b26x Diamonds'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l128 Clan Killstreak'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$14,999 Cash'
+        - ' &8» &628x Gold Ingots'
+        - ' &8» &b26x Diamonds'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l128 Clan Killstreak'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$14,999 Cash'
+        - ' &8» &628x Gold Ingots'
+        - ' &8» &b26x Diamonds'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l128 Clan Killstreak'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$14,999 Cash'
+        - ' &8» &628x Gold Ingots'
+        - ' &8» &b26x Diamonds'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 14999
+      items:
+      - material: GOLD_INGOT
+        amount: 28
+      - material: DIAMOND
+        amount: 26
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 10
+      - material: ENDER_PEARL
+        amount: 9
+  24:
+    slot: 7
+    page: 1
+    requirement: 139
+    display:
+      locked:
+        name: '&c&l139 Clan Killstreak'
+        lore:
+        - '&7Your clan needs 139 killstreak to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$15,858 Cash'
+        - ' &8» &f30x Iron Blocks'
+        - ' &8» &227x Emeralds'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d11x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l139 Clan Killstreak'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$15,858 Cash'
+        - ' &8» &f30x Iron Blocks'
+        - ' &8» &227x Emeralds'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d11x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l139 Clan Killstreak'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$15,858 Cash'
+        - ' &8» &f30x Iron Blocks'
+        - ' &8» &227x Emeralds'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d11x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l139 Clan Killstreak'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$15,858 Cash'
+        - ' &8» &f30x Iron Blocks'
+        - ' &8» &227x Emeralds'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d11x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 15858
+      items:
+      - material: IRON_BLOCK
+        amount: 30
+      - material: EMERALD
+        amount: 27
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 3
+      - material: EXP_BOTTLE
+        amount: 11
+  25:
+    slot: 8
+    page: 1
+    requirement: 150
+    display:
+      locked:
+        name: '&c&l150 Clan Killstreak'
+        lore:
+        - '&7Your clan needs 150 killstreak to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$16,732 Cash'
+        - ' &8» &71x &7&lIronclad Helmet'
+        - ' &8» &b30x Diamonds'
+        - ' &8» &627x Gold Blocks'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l150 Clan Killstreak'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$16,732 Cash'
+        - ' &8» &71x &7&lIronclad Helmet'
+        - ' &8» &b30x Diamonds'
+        - ' &8» &627x Gold Blocks'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l150 Clan Killstreak'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$16,732 Cash'
+        - ' &8» &71x &7&lIronclad Helmet'
+        - ' &8» &b30x Diamonds'
+        - ' &8» &627x Gold Blocks'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l150 Clan Killstreak'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$16,732 Cash'
+        - ' &8» &71x &7&lIronclad Helmet'
+        - ' &8» &b30x Diamonds'
+        - ' &8» &627x Gold Blocks'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 16732
+      items:
+      - material: DIAMOND_HELMET
+        amount: 1
+        name: '&7&lIronclad Helmet'
+        lore:
+        - '&r'
+        - '&7A steadfast relic earned by the clan''s strongest defenders.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 10
+          DURABILITY: 10
+      - material: DIAMOND
+        amount: 30
+      - material: GOLD_BLOCK
+        amount: 27
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 7
+      - material: ENDER_PEARL
+        amount: 9
+  26:
+    slot: 17
+    page: 1
+    requirement: 162
+    display:
+      locked:
+        name: '&c&l162 Clan Killstreak'
+        lore:
+        - '&7Your clan needs 162 killstreak to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$17,621 Cash'
+        - ' &8» &231x Emerald Blocks'
+        - ' &8» &f28x Iron Blocks'
+        - ' &8» &e8x Golden Apples'
+        - ' &8» &d8x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l162 Clan Killstreak'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$17,621 Cash'
+        - ' &8» &231x Emerald Blocks'
+        - ' &8» &f28x Iron Blocks'
+        - ' &8» &e8x Golden Apples'
+        - ' &8» &d8x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l162 Clan Killstreak'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$17,621 Cash'
+        - ' &8» &231x Emerald Blocks'
+        - ' &8» &f28x Iron Blocks'
+        - ' &8» &e8x Golden Apples'
+        - ' &8» &d8x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l162 Clan Killstreak'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$17,621 Cash'
+        - ' &8» &231x Emerald Blocks'
+        - ' &8» &f28x Iron Blocks'
+        - ' &8» &e8x Golden Apples'
+        - ' &8» &d8x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 17621
+      items:
+      - material: EMERALD_BLOCK
+        amount: 31
+      - material: IRON_BLOCK
+        amount: 28
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 8
+      - material: EXP_BOTTLE
+        amount: 8
+  27:
+    slot: 26
+    page: 1
+    requirement: 175
+    display:
+      locked:
+        name: '&c&l175 Clan Killstreak'
+        lore:
+        - '&7Your clan needs 175 killstreak to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$18,525 Cash'
+        - ' &8» &631x Gold Ingots'
+        - ' &8» &b28x Diamonds'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &d3x Splash Potion of Strength'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l175 Clan Killstreak'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$18,525 Cash'
+        - ' &8» &631x Gold Ingots'
+        - ' &8» &b28x Diamonds'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &d3x Splash Potion of Strength'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l175 Clan Killstreak'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$18,525 Cash'
+        - ' &8» &631x Gold Ingots'
+        - ' &8» &b28x Diamonds'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &d3x Splash Potion of Strength'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l175 Clan Killstreak'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$18,525 Cash'
+        - ' &8» &631x Gold Ingots'
+        - ' &8» &b28x Diamonds'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &d3x Splash Potion of Strength'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 18525
+      items:
+      - material: GOLD_INGOT
+        amount: 31
+      - material: DIAMOND
+        amount: 28
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 9
+      - material: POTION
+        data: 16425
+        amount: 3
+  28:
+    slot: 35
+    page: 1
+    requirement: 188
+    display:
+      locked:
+        name: '&c&l188 Clan Killstreak'
+        lore:
+        - '&7Your clan needs 188 killstreak to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$19,442 Cash'
+        - ' &8» &71x &7&lIronclad Chestplate'
+        - ' &8» &f32x Iron Blocks'
+        - ' &8» &230x Emerald Blocks'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &98x Ender Pearls'
+        - ' &8» &d10x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l188 Clan Killstreak'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$19,442 Cash'
+        - ' &8» &71x &7&lIronclad Chestplate'
+        - ' &8» &f32x Iron Blocks'
+        - ' &8» &230x Emerald Blocks'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &98x Ender Pearls'
+        - ' &8» &d10x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l188 Clan Killstreak'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$19,442 Cash'
+        - ' &8» &71x &7&lIronclad Chestplate'
+        - ' &8» &f32x Iron Blocks'
+        - ' &8» &230x Emerald Blocks'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &98x Ender Pearls'
+        - ' &8» &d10x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l188 Clan Killstreak'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$19,442 Cash'
+        - ' &8» &71x &7&lIronclad Chestplate'
+        - ' &8» &f32x Iron Blocks'
+        - ' &8» &230x Emerald Blocks'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &98x Ender Pearls'
+        - ' &8» &d10x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 19442
+      items:
+      - material: DIAMOND_CHESTPLATE
+        amount: 1
+        name: '&7&lIronclad Chestplate'
+        lore:
+        - '&r'
+        - '&7A steadfast relic earned by the clan''s strongest defenders.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 10
+          DURABILITY: 10
+      - material: IRON_BLOCK
+        amount: 32
+      - material: EMERALD_BLOCK
+        amount: 30
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 3
+      - material: ENDER_PEARL
+        amount: 8
+      - material: EXP_BOTTLE
+        amount: 10
+  29:
+    slot: 44
+    page: 1
+    requirement: 202
+    display:
+      locked:
+        name: '&c&l202 Clan Killstreak'
+        lore:
+        - '&7Your clan needs 202 killstreak to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$20,374 Cash'
+        - ' &8» &b32x Diamonds'
+        - ' &8» &630x Gold Blocks'
+        - ' &8» &e11x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l202 Clan Killstreak'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$20,374 Cash'
+        - ' &8» &b32x Diamonds'
+        - ' &8» &630x Gold Blocks'
+        - ' &8» &e11x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l202 Clan Killstreak'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$20,374 Cash'
+        - ' &8» &b32x Diamonds'
+        - ' &8» &630x Gold Blocks'
+        - ' &8» &e11x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l202 Clan Killstreak'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$20,374 Cash'
+        - ' &8» &b32x Diamonds'
+        - ' &8» &630x Gold Blocks'
+        - ' &8» &e11x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 20374
+      items:
+      - material: DIAMOND
+        amount: 32
+      - material: GOLD_BLOCK
+        amount: 30
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 11
+  30:
+    slot: 0
+    page: 2
+    requirement: 217
+    display:
+      locked:
+        name: '&c&l217 Clan Killstreak'
+        lore:
+        - '&7Your clan needs 217 killstreak to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$21,319 Cash'
+        - ' &8» &233x Emerald Blocks'
+        - ' &8» &f31x Iron Ingots'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d7x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l217 Clan Killstreak'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$21,319 Cash'
+        - ' &8» &233x Emerald Blocks'
+        - ' &8» &f31x Iron Ingots'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d7x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l217 Clan Killstreak'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$21,319 Cash'
+        - ' &8» &233x Emerald Blocks'
+        - ' &8» &f31x Iron Ingots'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d7x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l217 Clan Killstreak'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$21,319 Cash'
+        - ' &8» &233x Emerald Blocks'
+        - ' &8» &f31x Iron Ingots'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d7x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 21319
+      items:
+      - material: EMERALD_BLOCK
+        amount: 33
+      - material: IRON_INGOT
+        amount: 31
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 7
+      - material: ENDER_PEARL
+        amount: 9
+      - material: EXP_BOTTLE
+        amount: 7
+  31:
+    slot: 9
+    page: 2
+    requirement: 232
+    display:
+      locked:
+        name: '&c&l232 Clan Killstreak'
+        lore:
+        - '&7Your clan needs 232 killstreak to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$22,277 Cash'
+        - ' &8» &71x &7&lIronclad Sword'
+        - ' &8» &633x Gold Blocks'
+        - ' &8» &b31x Diamond Blocks'
+        - ' &8» &e8x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l232 Clan Killstreak'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$22,277 Cash'
+        - ' &8» &71x &7&lIronclad Sword'
+        - ' &8» &633x Gold Blocks'
+        - ' &8» &b31x Diamond Blocks'
+        - ' &8» &e8x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l232 Clan Killstreak'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$22,277 Cash'
+        - ' &8» &71x &7&lIronclad Sword'
+        - ' &8» &633x Gold Blocks'
+        - ' &8» &b31x Diamond Blocks'
+        - ' &8» &e8x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l232 Clan Killstreak'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$22,277 Cash'
+        - ' &8» &71x &7&lIronclad Sword'
+        - ' &8» &633x Gold Blocks'
+        - ' &8» &b31x Diamond Blocks'
+        - ' &8» &e8x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 22277
+      items:
+      - material: DIAMOND_SWORD
+        amount: 1
+        name: '&7&lIronclad Sword'
+        lore:
+        - '&r'
+        - '&7A steadfast relic earned by the clan''s strongest defenders.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          DAMAGE_ALL: 10
+          FIRE_ASPECT: 2
+          DURABILITY: 10
+      - material: GOLD_BLOCK
+        amount: 33
+      - material: DIAMOND_BLOCK
+        amount: 31
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 8
+  32:
+    slot: 18
+    page: 2
+    requirement: 248
+    display:
+      locked:
+        name: '&c&l248 Clan Killstreak'
+        lore:
+        - '&7Your clan needs 248 killstreak to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$23,249 Cash'
+        - ' &8» &f34x Iron Blocks'
+        - ' &8» &232x Emerald Blocks'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d9x Experience Bottles'
+        - ' &8» &d4x Splash Potion of Poison'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l248 Clan Killstreak'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$23,249 Cash'
+        - ' &8» &f34x Iron Blocks'
+        - ' &8» &232x Emerald Blocks'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d9x Experience Bottles'
+        - ' &8» &d4x Splash Potion of Poison'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l248 Clan Killstreak'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$23,249 Cash'
+        - ' &8» &f34x Iron Blocks'
+        - ' &8» &232x Emerald Blocks'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d9x Experience Bottles'
+        - ' &8» &d4x Splash Potion of Poison'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l248 Clan Killstreak'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$23,249 Cash'
+        - ' &8» &f34x Iron Blocks'
+        - ' &8» &232x Emerald Blocks'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d9x Experience Bottles'
+        - ' &8» &d4x Splash Potion of Poison'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 23249
+      items:
+      - material: IRON_BLOCK
+        amount: 34
+      - material: EMERALD_BLOCK
+        amount: 32
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 3
+      - material: EXP_BOTTLE
+        amount: 9
+      - material: POTION
+        data: 24580
+        amount: 4
+  33:
+    slot: 27
+    page: 2
+    requirement: 265
+    display:
+      locked:
+        name: '&c&l265 Clan Killstreak'
+        lore:
+        - '&7Your clan needs 265 killstreak to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$24,234 Cash'
+        - ' &8» &b34x Diamond Blocks'
+        - ' &8» &632x Gold Ingots'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l265 Clan Killstreak'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$24,234 Cash'
+        - ' &8» &b34x Diamond Blocks'
+        - ' &8» &632x Gold Ingots'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l265 Clan Killstreak'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$24,234 Cash'
+        - ' &8» &b34x Diamond Blocks'
+        - ' &8» &632x Gold Ingots'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l265 Clan Killstreak'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$24,234 Cash'
+        - ' &8» &b34x Diamond Blocks'
+        - ' &8» &632x Gold Ingots'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 24234
+      items:
+      - material: DIAMOND_BLOCK
+        amount: 34
+      - material: GOLD_INGOT
+        amount: 32
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 10
+      - material: ENDER_PEARL
+        amount: 9
+  34:
+    slot: 36
+    page: 2
+    requirement: 283
+    display:
+      locked:
+        name: '&c&l283 Clan Killstreak'
+        lore:
+        - '&7Your clan needs 283 killstreak to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$25,231 Cash'
+        - ' &8» &71x &7&lIronclad Bow'
+        - ' &8» &236x Emerald Blocks'
+        - ' &8» &f33x Iron Blocks'
+        - ' &8» &e11x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d11x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l283 Clan Killstreak'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$25,231 Cash'
+        - ' &8» &71x &7&lIronclad Bow'
+        - ' &8» &236x Emerald Blocks'
+        - ' &8» &f33x Iron Blocks'
+        - ' &8» &e11x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d11x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l283 Clan Killstreak'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$25,231 Cash'
+        - ' &8» &71x &7&lIronclad Bow'
+        - ' &8» &236x Emerald Blocks'
+        - ' &8» &f33x Iron Blocks'
+        - ' &8» &e11x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d11x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l283 Clan Killstreak'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$25,231 Cash'
+        - ' &8» &71x &7&lIronclad Bow'
+        - ' &8» &236x Emerald Blocks'
+        - ' &8» &f33x Iron Blocks'
+        - ' &8» &e11x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d11x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 25231
+      items:
+      - material: BOW
+        amount: 1
+        name: '&7&lIronclad Bow'
+        lore:
+        - '&r'
+        - '&7A steadfast relic earned by the clan''s strongest defenders.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          ARROW_DAMAGE: 10
+          ARROW_KNOCKBACK: 2
+          ARROW_FIRE: 1
+          DURABILITY: 10
+          ARROW_INFINITE: 1
+      - material: EMERALD_BLOCK
+        amount: 36
+      - material: IRON_BLOCK
+        amount: 33
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 11
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 3
+      - material: EXP_BOTTLE
+        amount: 11
+  35:
+    slot: 37
+    page: 2
+    requirement: 302
+    display:
+      locked:
+        name: '&c&l302 Clan Killstreak'
+        lore:
+        - '&7Your clan needs 302 killstreak to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$26,240 Cash'
+        - ' &8» &636x Gold Blocks'
+        - ' &8» &b33x Diamond Blocks'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &98x Ender Pearls'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l302 Clan Killstreak'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$26,240 Cash'
+        - ' &8» &636x Gold Blocks'
+        - ' &8» &b33x Diamond Blocks'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &98x Ender Pearls'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l302 Clan Killstreak'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$26,240 Cash'
+        - ' &8» &636x Gold Blocks'
+        - ' &8» &b33x Diamond Blocks'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &98x Ender Pearls'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l302 Clan Killstreak'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$26,240 Cash'
+        - ' &8» &636x Gold Blocks'
+        - ' &8» &b33x Diamond Blocks'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &98x Ender Pearls'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 26240
+      items:
+      - material: GOLD_BLOCK
+        amount: 36
+      - material: DIAMOND_BLOCK
+        amount: 33
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 7
+      - material: ENDER_PEARL
+        amount: 8
+  36:
+    slot: 38
+    page: 2
+    requirement: 322
+    display:
+      locked:
+        name: '&c&l322 Clan Killstreak'
+        lore:
+        - '&7Your clan needs 322 killstreak to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$27,261 Cash'
+        - ' &8» &f37x Iron Blocks'
+        - ' &8» &234x Emeralds'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d8x Experience Bottles'
+        - ' &8» &d3x Potion of Regeneration II'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l322 Clan Killstreak'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$27,261 Cash'
+        - ' &8» &f37x Iron Blocks'
+        - ' &8» &234x Emeralds'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d8x Experience Bottles'
+        - ' &8» &d3x Potion of Regeneration II'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l322 Clan Killstreak'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$27,261 Cash'
+        - ' &8» &f37x Iron Blocks'
+        - ' &8» &234x Emeralds'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d8x Experience Bottles'
+        - ' &8» &d3x Potion of Regeneration II'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l322 Clan Killstreak'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$27,261 Cash'
+        - ' &8» &f37x Iron Blocks'
+        - ' &8» &234x Emeralds'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d8x Experience Bottles'
+        - ' &8» &d3x Potion of Regeneration II'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 27261
+      items:
+      - material: IRON_BLOCK
+        amount: 37
+      - material: EMERALD
+        amount: 34
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 3
+      - material: EXP_BOTTLE
+        amount: 8
+      - material: POTION
+        data: 8225
+        amount: 3
+  37:
+    slot: 29
+    page: 2
+    requirement: 343
+    display:
+      locked:
+        name: '&c&l343 Clan Killstreak'
+        lore:
+        - '&7Your clan needs 343 killstreak to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$28,295 Cash'
+        - ' &8» &71x &7&lIronclad Leggings'
+        - ' &8» &b37x Diamond Blocks'
+        - ' &8» &634x Gold Blocks'
+        - ' &8» &e9x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l343 Clan Killstreak'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$28,295 Cash'
+        - ' &8» &71x &7&lIronclad Leggings'
+        - ' &8» &b37x Diamond Blocks'
+        - ' &8» &634x Gold Blocks'
+        - ' &8» &e9x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l343 Clan Killstreak'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$28,295 Cash'
+        - ' &8» &71x &7&lIronclad Leggings'
+        - ' &8» &b37x Diamond Blocks'
+        - ' &8» &634x Gold Blocks'
+        - ' &8» &e9x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l343 Clan Killstreak'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$28,295 Cash'
+        - ' &8» &71x &7&lIronclad Leggings'
+        - ' &8» &b37x Diamond Blocks'
+        - ' &8» &634x Gold Blocks'
+        - ' &8» &e9x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 28295
+      items:
+      - material: DIAMOND_LEGGINGS
+        amount: 1
+        name: '&7&lIronclad Leggings'
+        lore:
+        - '&r'
+        - '&7A steadfast relic earned by the clan''s strongest defenders.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 10
+          DURABILITY: 10
+      - material: DIAMOND_BLOCK
+        amount: 37
+      - material: GOLD_BLOCK
+        amount: 34
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 9
+  38:
+    slot: 20
+    page: 2
+    requirement: 365
+    display:
+      locked:
+        name: '&c&l365 Clan Killstreak'
+        lore:
+        - '&7Your clan needs 365 killstreak to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$29,340 Cash'
+        - ' &8» &238x Emerald Blocks'
+        - ' &8» &f36x Iron Blocks'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d10x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l365 Clan Killstreak'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$29,340 Cash'
+        - ' &8» &238x Emerald Blocks'
+        - ' &8» &f36x Iron Blocks'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d10x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l365 Clan Killstreak'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$29,340 Cash'
+        - ' &8» &238x Emerald Blocks'
+        - ' &8» &f36x Iron Blocks'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d10x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l365 Clan Killstreak'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$29,340 Cash'
+        - ' &8» &238x Emerald Blocks'
+        - ' &8» &f36x Iron Blocks'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d10x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 29340
+      items:
+      - material: EMERALD_BLOCK
+        amount: 38
+      - material: IRON_BLOCK
+        amount: 36
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 10
+      - material: ENDER_PEARL
+        amount: 9
+      - material: EXP_BOTTLE
+        amount: 10
+  39:
+    slot: 11
+    page: 2
+    requirement: 388
+    display:
+      locked:
+        name: '&c&l388 Clan Killstreak'
+        lore:
+        - '&7Your clan needs 388 killstreak to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$30,398 Cash'
+        - ' &8» &638x Gold Blocks'
+        - ' &8» &b36x Diamonds'
+        - ' &8» &e11x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l388 Clan Killstreak'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$30,398 Cash'
+        - ' &8» &638x Gold Blocks'
+        - ' &8» &b36x Diamonds'
+        - ' &8» &e11x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l388 Clan Killstreak'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$30,398 Cash'
+        - ' &8» &638x Gold Blocks'
+        - ' &8» &b36x Diamonds'
+        - ' &8» &e11x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l388 Clan Killstreak'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$30,398 Cash'
+        - ' &8» &638x Gold Blocks'
+        - ' &8» &b36x Diamonds'
+        - ' &8» &e11x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 30398
+      items:
+      - material: GOLD_BLOCK
+        amount: 38
+      - material: DIAMOND
+        amount: 36
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 11
+  40:
+    slot: 2
+    page: 2
+    requirement: 412
+    display:
+      locked:
+        name: '&c&l412 Clan Killstreak'
+        lore:
+        - '&7Your clan needs 412 killstreak to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$31,466 Cash'
+        - ' &8» &71x &7&lIronclad Boots'
+        - ' &8» &f39x Iron Blocks'
+        - ' &8» &237x Emerald Blocks'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d7x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l412 Clan Killstreak'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$31,466 Cash'
+        - ' &8» &71x &7&lIronclad Boots'
+        - ' &8» &f39x Iron Blocks'
+        - ' &8» &237x Emerald Blocks'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d7x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l412 Clan Killstreak'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$31,466 Cash'
+        - ' &8» &71x &7&lIronclad Boots'
+        - ' &8» &f39x Iron Blocks'
+        - ' &8» &237x Emerald Blocks'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d7x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l412 Clan Killstreak'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$31,466 Cash'
+        - ' &8» &71x &7&lIronclad Boots'
+        - ' &8» &f39x Iron Blocks'
+        - ' &8» &237x Emerald Blocks'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d7x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 31466
+      items:
+      - material: DIAMOND_BOOTS
+        amount: 1
+        name: '&7&lIronclad Boots'
+        lore:
+        - '&r'
+        - '&7A steadfast relic earned by the clan''s strongest defenders.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 10
+          PROTECTION_FALL: 9
+          DURABILITY: 10
+      - material: IRON_BLOCK
+        amount: 39
+      - material: EMERALD_BLOCK
+        amount: 37
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 3
+      - material: ENDER_PEARL
+        amount: 9
+      - material: EXP_BOTTLE
+        amount: 7
+  41:
+    slot: 3
+    page: 2
+    requirement: 437
+    display:
+      locked:
+        name: '&c&l437 Clan Killstreak'
+        lore:
+        - '&7Your clan needs 437 killstreak to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$32,545 Cash'
+        - ' &8» &b39x Diamond Blocks'
+        - ' &8» &637x Gold Blocks'
+        - ' &8» &e8x Golden Apples'
+        - ' &8» &d3x Splash Potion of Slowness'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l437 Clan Killstreak'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$32,545 Cash'
+        - ' &8» &b39x Diamond Blocks'
+        - ' &8» &637x Gold Blocks'
+        - ' &8» &e8x Golden Apples'
+        - ' &8» &d3x Splash Potion of Slowness'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l437 Clan Killstreak'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$32,545 Cash'
+        - ' &8» &b39x Diamond Blocks'
+        - ' &8» &637x Gold Blocks'
+        - ' &8» &e8x Golden Apples'
+        - ' &8» &d3x Splash Potion of Slowness'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l437 Clan Killstreak'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$32,545 Cash'
+        - ' &8» &b39x Diamond Blocks'
+        - ' &8» &637x Gold Blocks'
+        - ' &8» &e8x Golden Apples'
+        - ' &8» &d3x Splash Potion of Slowness'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 32545
+      items:
+      - material: DIAMOND_BLOCK
+        amount: 39
+      - material: GOLD_BLOCK
+        amount: 37
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 8
+      - material: POTION
+        data: 24586
+        amount: 3
+  42:
+    slot: 4
+    page: 2
+    requirement: 463
+    display:
+      locked:
+        name: '&c&l463 Clan Killstreak'
+        lore:
+        - '&7Your clan needs 463 killstreak to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$33,636 Cash'
+        - ' &8» &240x Emerald Blocks'
+        - ' &8» &f38x Iron Blocks'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &d9x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l463 Clan Killstreak'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$33,636 Cash'
+        - ' &8» &240x Emerald Blocks'
+        - ' &8» &f38x Iron Blocks'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &d9x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l463 Clan Killstreak'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$33,636 Cash'
+        - ' &8» &240x Emerald Blocks'
+        - ' &8» &f38x Iron Blocks'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &d9x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l463 Clan Killstreak'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$33,636 Cash'
+        - ' &8» &240x Emerald Blocks'
+        - ' &8» &f38x Iron Blocks'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &d9x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 33636
+      items:
+      - material: EMERALD_BLOCK
+        amount: 40
+      - material: IRON_BLOCK
+        amount: 38
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 9
+      - material: EXP_BOTTLE
+        amount: 9
+  43:
+    slot: 13
+    page: 2
+    requirement: 490
+    display:
+      locked:
+        name: '&c&l490 Clan Killstreak'
+        lore:
+        - '&7Your clan needs 490 killstreak to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$34,738 Cash'
+        - ' &8» &640x Gold Blocks'
+        - ' &8» &b38x Diamond Blocks'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &98x Ender Pearls'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l490 Clan Killstreak'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$34,738 Cash'
+        - ' &8» &640x Gold Blocks'
+        - ' &8» &b38x Diamond Blocks'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &98x Ender Pearls'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l490 Clan Killstreak'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$34,738 Cash'
+        - ' &8» &640x Gold Blocks'
+        - ' &8» &b38x Diamond Blocks'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &98x Ender Pearls'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l490 Clan Killstreak'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$34,738 Cash'
+        - ' &8» &640x Gold Blocks'
+        - ' &8» &b38x Diamond Blocks'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &98x Ender Pearls'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 34738
+      items:
+      - material: GOLD_BLOCK
+        amount: 40
+      - material: DIAMOND_BLOCK
+        amount: 38
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 10
+      - material: ENDER_PEARL
+        amount: 8
+  44:
+    slot: 22
+    page: 2
+    requirement: 518
+    display:
+      locked:
+        name: '&c&l518 Clan Killstreak'
+        lore:
+        - '&7Your clan needs 518 killstreak to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$35,851 Cash'
+        - ' &8» &f42x Iron Blocks'
+        - ' &8» &239x Emerald Blocks'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d11x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l518 Clan Killstreak'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$35,851 Cash'
+        - ' &8» &f42x Iron Blocks'
+        - ' &8» &239x Emerald Blocks'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d11x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l518 Clan Killstreak'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$35,851 Cash'
+        - ' &8» &f42x Iron Blocks'
+        - ' &8» &239x Emerald Blocks'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d11x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l518 Clan Killstreak'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$35,851 Cash'
+        - ' &8» &f42x Iron Blocks'
+        - ' &8» &239x Emerald Blocks'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d11x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 35851
+      items:
+      - material: IRON_BLOCK
+        amount: 42
+      - material: EMERALD_BLOCK
+        amount: 39
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 3
+      - material: EXP_BOTTLE
+        amount: 11
+  45:
+    slot: 31
+    page: 2
+    requirement: 547
+    display:
+      locked:
+        name: '&c&l547 Clan Killstreak'
+        lore:
+        - '&7Your clan needs 547 killstreak to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$36,974 Cash'
+        - ' &8» &b42x Diamond Blocks'
+        - ' &8» &639x Gold Blocks'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d3x Splash Potion of Weakness'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l547 Clan Killstreak'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$36,974 Cash'
+        - ' &8» &b42x Diamond Blocks'
+        - ' &8» &639x Gold Blocks'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d3x Splash Potion of Weakness'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l547 Clan Killstreak'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$36,974 Cash'
+        - ' &8» &b42x Diamond Blocks'
+        - ' &8» &639x Gold Blocks'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d3x Splash Potion of Weakness'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l547 Clan Killstreak'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$36,974 Cash'
+        - ' &8» &b42x Diamond Blocks'
+        - ' &8» &639x Gold Blocks'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d3x Splash Potion of Weakness'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 36974
+      items:
+      - material: DIAMOND_BLOCK
+        amount: 42
+      - material: GOLD_BLOCK
+        amount: 39
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 7
+      - material: ENDER_PEARL
+        amount: 9
+      - material: POTION
+        data: 24584
+        amount: 3
+  46:
+    slot: 40
+    page: 2
+    requirement: 577
+    display:
+      locked:
+        name: '&c&l577 Clan Killstreak'
+        lore:
+        - '&7Your clan needs 577 killstreak to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$38,108 Cash'
+        - ' &8» &c1x &c&lRavager Helmet'
+        - ' &8» &243x Emerald Blocks'
+        - ' &8» &f40x Iron Blocks'
+        - ' &8» &e8x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d8x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l577 Clan Killstreak'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$38,108 Cash'
+        - ' &8» &c1x &c&lRavager Helmet'
+        - ' &8» &243x Emerald Blocks'
+        - ' &8» &f40x Iron Blocks'
+        - ' &8» &e8x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d8x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l577 Clan Killstreak'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$38,108 Cash'
+        - ' &8» &c1x &c&lRavager Helmet'
+        - ' &8» &243x Emerald Blocks'
+        - ' &8» &f40x Iron Blocks'
+        - ' &8» &e8x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d8x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l577 Clan Killstreak'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$38,108 Cash'
+        - ' &8» &c1x &c&lRavager Helmet'
+        - ' &8» &243x Emerald Blocks'
+        - ' &8» &f40x Iron Blocks'
+        - ' &8» &e8x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d8x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 38108
+      items:
+      - material: DIAMOND_HELMET
+        amount: 1
+        name: '&c&lRavager Helmet'
+        lore:
+        - '&r'
+        - '&7A ruthless relic reserved for legendary killstreaks.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 12
+          DURABILITY: 12
+      - material: EMERALD_BLOCK
+        amount: 43
+      - material: IRON_BLOCK
+        amount: 40
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 8
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 3
+      - material: EXP_BOTTLE
+        amount: 8
+  47:
+    slot: 41
+    page: 2
+    requirement: 608
+    display:
+      locked:
+        name: '&c&l608 Clan Killstreak'
+        lore:
+        - '&7Your clan needs 608 killstreak to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$39,251 Cash'
+        - ' &8» &643x Gold Blocks'
+        - ' &8» &b40x Diamond Blocks'
+        - ' &8» &e9x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l608 Clan Killstreak'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$39,251 Cash'
+        - ' &8» &643x Gold Blocks'
+        - ' &8» &b40x Diamond Blocks'
+        - ' &8» &e9x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l608 Clan Killstreak'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$39,251 Cash'
+        - ' &8» &643x Gold Blocks'
+        - ' &8» &b40x Diamond Blocks'
+        - ' &8» &e9x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l608 Clan Killstreak'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$39,251 Cash'
+        - ' &8» &643x Gold Blocks'
+        - ' &8» &b40x Diamond Blocks'
+        - ' &8» &e9x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 39251
+      items:
+      - material: GOLD_BLOCK
+        amount: 43
+      - material: DIAMOND_BLOCK
+        amount: 40
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 9
+  48:
+    slot: 42
+    page: 2
+    requirement: 640
+    display:
+      locked:
+        name: '&c&l640 Clan Killstreak'
+        lore:
+        - '&7Your clan needs 640 killstreak to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$40,407 Cash'
+        - ' &8» &f44x Iron Blocks'
+        - ' &8» &242x Emerald Blocks'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d10x Experience Bottles'
+        - ' &8» &d3x Splash Potion of Fire Resistance'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l640 Clan Killstreak'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$40,407 Cash'
+        - ' &8» &f44x Iron Blocks'
+        - ' &8» &242x Emerald Blocks'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d10x Experience Bottles'
+        - ' &8» &d3x Splash Potion of Fire Resistance'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l640 Clan Killstreak'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$40,407 Cash'
+        - ' &8» &f44x Iron Blocks'
+        - ' &8» &242x Emerald Blocks'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d10x Experience Bottles'
+        - ' &8» &d3x Splash Potion of Fire Resistance'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l640 Clan Killstreak'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$40,407 Cash'
+        - ' &8» &f44x Iron Blocks'
+        - ' &8» &242x Emerald Blocks'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d10x Experience Bottles'
+        - ' &8» &d3x Splash Potion of Fire Resistance'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 40407
+      items:
+      - material: IRON_BLOCK
+        amount: 44
+      - material: EMERALD_BLOCK
+        amount: 42
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 3
+      - material: ENDER_PEARL
+        amount: 9
+      - material: EXP_BOTTLE
+        amount: 10
+      - material: POTION
+        data: 24579
+        amount: 3
+  49:
+    slot: 33
+    page: 2
+    requirement: 673
+    display:
+      locked:
+        name: '&c&l673 Clan Killstreak'
+        lore:
+        - '&7Your clan needs 673 killstreak to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$41,571 Cash'
+        - ' &8» &c1x &c&lRavager Chestplate'
+        - ' &8» &b44x Diamond Blocks'
+        - ' &8» &642x Gold Blocks'
+        - ' &8» &e11x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l673 Clan Killstreak'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$41,571 Cash'
+        - ' &8» &c1x &c&lRavager Chestplate'
+        - ' &8» &b44x Diamond Blocks'
+        - ' &8» &642x Gold Blocks'
+        - ' &8» &e11x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l673 Clan Killstreak'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$41,571 Cash'
+        - ' &8» &c1x &c&lRavager Chestplate'
+        - ' &8» &b44x Diamond Blocks'
+        - ' &8» &642x Gold Blocks'
+        - ' &8» &e11x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l673 Clan Killstreak'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$41,571 Cash'
+        - ' &8» &c1x &c&lRavager Chestplate'
+        - ' &8» &b44x Diamond Blocks'
+        - ' &8» &642x Gold Blocks'
+        - ' &8» &e11x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 41571
+      items:
+      - material: DIAMOND_CHESTPLATE
+        amount: 1
+        name: '&c&lRavager Chestplate'
+        lore:
+        - '&r'
+        - '&7A ruthless relic reserved for legendary killstreaks.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 12
+          DURABILITY: 12
+      - material: DIAMOND_BLOCK
+        amount: 44
+      - material: GOLD_BLOCK
+        amount: 42
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 11
+  50:
+    slot: 24
+    page: 2
+    requirement: 707
+    display:
+      locked:
+        name: '&c&l707 Clan Killstreak'
+        lore:
+        - '&7Your clan needs 707 killstreak to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$42,746 Cash'
+        - ' &8» &245x Emerald Blocks'
+        - ' &8» &f43x Iron Blocks'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &98x Ender Pearls'
+        - ' &8» &d7x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l707 Clan Killstreak'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$42,746 Cash'
+        - ' &8» &245x Emerald Blocks'
+        - ' &8» &f43x Iron Blocks'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &98x Ender Pearls'
+        - ' &8» &d7x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l707 Clan Killstreak'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$42,746 Cash'
+        - ' &8» &245x Emerald Blocks'
+        - ' &8» &f43x Iron Blocks'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &98x Ender Pearls'
+        - ' &8» &d7x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l707 Clan Killstreak'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$42,746 Cash'
+        - ' &8» &245x Emerald Blocks'
+        - ' &8» &f43x Iron Blocks'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &98x Ender Pearls'
+        - ' &8» &d7x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 42746
+      items:
+      - material: EMERALD_BLOCK
+        amount: 45
+      - material: IRON_BLOCK
+        amount: 43
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 7
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 3
+      - material: ENDER_PEARL
+        amount: 8
+      - material: EXP_BOTTLE
+        amount: 7
+  51:
+    slot: 15
+    page: 2
+    requirement: 742
+    display:
+      locked:
+        name: '&c&l742 Clan Killstreak'
+        lore:
+        - '&7Your clan needs 742 killstreak to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$43,930 Cash'
+        - ' &8» &645x Gold Blocks'
+        - ' &8» &b43x Diamond Blocks'
+        - ' &8» &e8x Golden Apples'
+        - ' &8» &d4x Splash Potion of Swiftness II'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l742 Clan Killstreak'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$43,930 Cash'
+        - ' &8» &645x Gold Blocks'
+        - ' &8» &b43x Diamond Blocks'
+        - ' &8» &e8x Golden Apples'
+        - ' &8» &d4x Splash Potion of Swiftness II'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l742 Clan Killstreak'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$43,930 Cash'
+        - ' &8» &645x Gold Blocks'
+        - ' &8» &b43x Diamond Blocks'
+        - ' &8» &e8x Golden Apples'
+        - ' &8» &d4x Splash Potion of Swiftness II'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l742 Clan Killstreak'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$43,930 Cash'
+        - ' &8» &645x Gold Blocks'
+        - ' &8» &b43x Diamond Blocks'
+        - ' &8» &e8x Golden Apples'
+        - ' &8» &d4x Splash Potion of Swiftness II'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 43930
+      items:
+      - material: GOLD_BLOCK
+        amount: 45
+      - material: DIAMOND_BLOCK
+        amount: 43
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 8
+      - material: POTION
+        data: 16418
+        amount: 4
+  52:
+    slot: 6
+    page: 2
+    requirement: 778
+    display:
+      locked:
+        name: '&c&l778 Clan Killstreak'
+        lore:
+        - '&7Your clan needs 778 killstreak to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$45,125 Cash'
+        - ' &8» &c1x &c&lRavager Leggings'
+        - ' &8» &f46x Iron Blocks'
+        - ' &8» &244x Emerald Blocks'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d9x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l778 Clan Killstreak'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$45,125 Cash'
+        - ' &8» &c1x &c&lRavager Leggings'
+        - ' &8» &f46x Iron Blocks'
+        - ' &8» &244x Emerald Blocks'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d9x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l778 Clan Killstreak'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$45,125 Cash'
+        - ' &8» &c1x &c&lRavager Leggings'
+        - ' &8» &f46x Iron Blocks'
+        - ' &8» &244x Emerald Blocks'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d9x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l778 Clan Killstreak'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$45,125 Cash'
+        - ' &8» &c1x &c&lRavager Leggings'
+        - ' &8» &f46x Iron Blocks'
+        - ' &8» &244x Emerald Blocks'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d9x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 45125
+      items:
+      - material: DIAMOND_LEGGINGS
+        amount: 1
+        name: '&c&lRavager Leggings'
+        lore:
+        - '&r'
+        - '&7A ruthless relic reserved for legendary killstreaks.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 12
+          DURABILITY: 12
+      - material: IRON_BLOCK
+        amount: 46
+      - material: EMERALD_BLOCK
+        amount: 44
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 3
+      - material: EXP_BOTTLE
+        amount: 9
+  53:
+    slot: 7
+    page: 2
+    requirement: 815
+    display:
+      locked:
+        name: '&c&l815 Clan Killstreak'
+        lore:
+        - '&7Your clan needs 815 killstreak to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$46,328 Cash'
+        - ' &8» &b46x Diamond Blocks'
+        - ' &8» &644x Gold Blocks'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d3x Splash Potion of Regeneration II'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l815 Clan Killstreak'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$46,328 Cash'
+        - ' &8» &b46x Diamond Blocks'
+        - ' &8» &644x Gold Blocks'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d3x Splash Potion of Regeneration II'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l815 Clan Killstreak'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$46,328 Cash'
+        - ' &8» &b46x Diamond Blocks'
+        - ' &8» &644x Gold Blocks'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d3x Splash Potion of Regeneration II'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l815 Clan Killstreak'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$46,328 Cash'
+        - ' &8» &b46x Diamond Blocks'
+        - ' &8» &644x Gold Blocks'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d3x Splash Potion of Regeneration II'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 46328
+      items:
+      - material: DIAMOND_BLOCK
+        amount: 46
+      - material: GOLD_BLOCK
+        amount: 44
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 10
+      - material: ENDER_PEARL
+        amount: 9
+      - material: POTION
+        data: 24610
+        amount: 3
+  54:
+    slot: 8
+    page: 2
+    requirement: 853
+    display:
+      locked:
+        name: '&c&l853 Clan Killstreak'
+        lore:
+        - '&7Your clan needs 853 killstreak to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$47,542 Cash'
+        - ' &8» &c1x &c&lRavager Rod'
+        - ' &8» &248x Emerald Blocks'
+        - ' &8» &f45x Iron Blocks'
+        - ' &8» &e11x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d11x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l853 Clan Killstreak'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$47,542 Cash'
+        - ' &8» &c1x &c&lRavager Rod'
+        - ' &8» &248x Emerald Blocks'
+        - ' &8» &f45x Iron Blocks'
+        - ' &8» &e11x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d11x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l853 Clan Killstreak'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$47,542 Cash'
+        - ' &8» &c1x &c&lRavager Rod'
+        - ' &8» &248x Emerald Blocks'
+        - ' &8» &f45x Iron Blocks'
+        - ' &8» &e11x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d11x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l853 Clan Killstreak'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$47,542 Cash'
+        - ' &8» &c1x &c&lRavager Rod'
+        - ' &8» &248x Emerald Blocks'
+        - ' &8» &f45x Iron Blocks'
+        - ' &8» &e11x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d11x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 47542
+      items:
+      - material: FISHING_ROD
+        amount: 1
+        name: '&c&lRavager Rod'
+        lore:
+        - '&r'
+        - '&7A ruthless relic reserved for legendary killstreaks.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          DURABILITY: 12
+      - material: EMERALD_BLOCK
+        amount: 48
+      - material: IRON_BLOCK
+        amount: 45
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 11
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 3
+      - material: EXP_BOTTLE
+        amount: 11
+  55:
+    slot: 17
+    page: 2
+    requirement: 892
+    display:
+      locked:
+        name: '&c&l892 Clan Killstreak'
+        lore:
+        - '&7Your clan needs 892 killstreak to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$48,765 Cash'
+        - ' &8» &648x Gold Blocks'
+        - ' &8» &b45x Diamond Blocks'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d3x Splash Potion of Invisibility'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l892 Clan Killstreak'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$48,765 Cash'
+        - ' &8» &648x Gold Blocks'
+        - ' &8» &b45x Diamond Blocks'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d3x Splash Potion of Invisibility'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l892 Clan Killstreak'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$48,765 Cash'
+        - ' &8» &648x Gold Blocks'
+        - ' &8» &b45x Diamond Blocks'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d3x Splash Potion of Invisibility'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l892 Clan Killstreak'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$48,765 Cash'
+        - ' &8» &648x Gold Blocks'
+        - ' &8» &b45x Diamond Blocks'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d3x Splash Potion of Invisibility'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 48765
+      items:
+      - material: GOLD_BLOCK
+        amount: 48
+      - material: DIAMOND_BLOCK
+        amount: 45
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 7
+      - material: ENDER_PEARL
+        amount: 9
+      - material: POTION
+        data: 24590
+        amount: 3
+  56:
+    slot: 26
+    page: 2
+    requirement: 932
+    display:
+      locked:
+        name: '&c&l932 Clan Killstreak'
+        lore:
+        - '&7Your clan needs 932 killstreak to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$49,997 Cash'
+        - ' &8» &c1x &c&lRavager Boots'
+        - ' &8» &f49x Iron Blocks'
+        - ' &8» &246x Emerald Blocks'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d8x Experience Bottles'
+        - ' &8» &d3x Splash Potion of Strength II'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l932 Clan Killstreak'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$49,997 Cash'
+        - ' &8» &c1x &c&lRavager Boots'
+        - ' &8» &f49x Iron Blocks'
+        - ' &8» &246x Emerald Blocks'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d8x Experience Bottles'
+        - ' &8» &d3x Splash Potion of Strength II'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l932 Clan Killstreak'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$49,997 Cash'
+        - ' &8» &c1x &c&lRavager Boots'
+        - ' &8» &f49x Iron Blocks'
+        - ' &8» &246x Emerald Blocks'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d8x Experience Bottles'
+        - ' &8» &d3x Splash Potion of Strength II'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l932 Clan Killstreak'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$49,997 Cash'
+        - ' &8» &c1x &c&lRavager Boots'
+        - ' &8» &f49x Iron Blocks'
+        - ' &8» &246x Emerald Blocks'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d8x Experience Bottles'
+        - ' &8» &d3x Splash Potion of Strength II'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 49997
+      items:
+      - material: DIAMOND_BOOTS
+        amount: 1
+        name: '&c&lRavager Boots'
+        lore:
+        - '&r'
+        - '&7A ruthless relic reserved for legendary killstreaks.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 12
+          PROTECTION_FALL: 11
+          DURABILITY: 12
+      - material: IRON_BLOCK
+        amount: 49
+      - material: EMERALD_BLOCK
+        amount: 46
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 3
+      - material: EXP_BOTTLE
+        amount: 8
+      - material: POTION
+        data: 24617
+        amount: 3
+  57:
+    slot: 35
+    page: 2
+    requirement: 973
+    display:
+      locked:
+        name: '&c&l973 Clan Killstreak'
+        lore:
+        - '&7Your clan needs 973 killstreak to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$51,239 Cash'
+        - ' &8» &b49x Diamond Blocks'
+        - ' &8» &646x Gold Blocks'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &98x Ender Pearls'
+        - ' &8» &d3x Splash Potion of Healing II'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l973 Clan Killstreak'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$51,239 Cash'
+        - ' &8» &b49x Diamond Blocks'
+        - ' &8» &646x Gold Blocks'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &98x Ender Pearls'
+        - ' &8» &d3x Splash Potion of Healing II'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l973 Clan Killstreak'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$51,239 Cash'
+        - ' &8» &b49x Diamond Blocks'
+        - ' &8» &646x Gold Blocks'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &98x Ender Pearls'
+        - ' &8» &d3x Splash Potion of Healing II'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l973 Clan Killstreak'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$51,239 Cash'
+        - ' &8» &b49x Diamond Blocks'
+        - ' &8» &646x Gold Blocks'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &98x Ender Pearls'
+        - ' &8» &d3x Splash Potion of Healing II'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 51239
+      items:
+      - material: DIAMOND_BLOCK
+        amount: 49
+      - material: GOLD_BLOCK
+        amount: 46
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 9
+      - material: ENDER_PEARL
+        amount: 8
+      - material: POTION
+        data: 24609
+        amount: 3
+  58:
+    slot: 44
+    page: 2
+    requirement: 1015
+    display:
+      locked:
+        name: '&c&l1015 Clan Killstreak'
+        lore:
+        - '&7Your clan needs 1015 killstreak to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$52,490 Cash'
+        - ' &8» &c1x &c&lRavager Sword'
+        - ' &8» &250x Emerald Blocks'
+        - ' &8» &f48x Iron Blocks'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d10x Experience Bottles'
+        - ' &8» &d4x Splash Potion of Poison'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l1015 Clan Killstreak'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$52,490 Cash'
+        - ' &8» &c1x &c&lRavager Sword'
+        - ' &8» &250x Emerald Blocks'
+        - ' &8» &f48x Iron Blocks'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d10x Experience Bottles'
+        - ' &8» &d4x Splash Potion of Poison'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l1015 Clan Killstreak'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$52,490 Cash'
+        - ' &8» &c1x &c&lRavager Sword'
+        - ' &8» &250x Emerald Blocks'
+        - ' &8» &f48x Iron Blocks'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d10x Experience Bottles'
+        - ' &8» &d4x Splash Potion of Poison'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l1015 Clan Killstreak'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$52,490 Cash'
+        - ' &8» &c1x &c&lRavager Sword'
+        - ' &8» &250x Emerald Blocks'
+        - ' &8» &f48x Iron Blocks'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d10x Experience Bottles'
+        - ' &8» &d4x Splash Potion of Poison'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 52490
+      items:
+      - material: DIAMOND_SWORD
+        amount: 1
+        name: '&c&lRavager Sword'
+        lore:
+        - '&r'
+        - '&7A ruthless relic reserved for legendary killstreaks.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          DAMAGE_ALL: 12
+          FIRE_ASPECT: 2
+          DURABILITY: 12
+      - material: EMERALD_BLOCK
+        amount: 50
+      - material: IRON_BLOCK
+        amount: 48
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 10
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 3
+      - material: ENDER_PEARL
+        amount: 9
+      - material: EXP_BOTTLE
+        amount: 10
+      - material: POTION
+        data: 24580
+        amount: 4

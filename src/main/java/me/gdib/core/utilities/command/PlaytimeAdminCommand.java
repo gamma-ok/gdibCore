@@ -111,6 +111,21 @@ public final class PlaytimeAdminCommand implements CoreCommand {
     }
 
 
+
+    @Override
+    public java.util.List<String> tabComplete(CommandContext context) {
+        if (!context.getSender().hasPermission("gdib.command.playtimeadmin"))
+            return Collections.emptyList();
+        if (context.getArgumentCount() == 1) {
+            java.util.List<String> names = new java.util.ArrayList<>();
+            for (Player player : Bukkit.getOnlinePlayers()) names.add(player.getName());
+            return names;
+        }
+        if (context.getArgumentCount() == 2) return java.util.Arrays.asList("set", "add", "remove");
+        if (context.getArgumentCount() == 3) return java.util.Arrays.asList("30s", "5m", "1h", "1d", "7d");
+        return Collections.emptyList();
+    }
+
     private boolean confirm(CommandSender sender, String fingerprint, String action) {
         // Console-issued administrative commands are trusted automation.
         if (!(sender instanceof Player)) return true;

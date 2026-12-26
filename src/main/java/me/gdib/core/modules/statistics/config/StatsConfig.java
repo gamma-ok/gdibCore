@@ -7,8 +7,10 @@ public final class StatsConfig {
 	private final boolean kills, deaths, assists, killstreak, bestKillstreak;
 	private final boolean leaderboard, killstreakBroadcast, lostBroadcast;
 	private final int minimumStreak, broadcastInterval, assistWindowSeconds;
-	private final boolean killXp, killLevelModifier, assistXp, arrowXp, arrowCooldownEnabled;
-	private final long baseKillXp, perLevelDifference, maxBonus, assistAmount, arrowAmount;
+	private final boolean deathPenaltyEnabled;
+	private final long deathPenaltyXp;
+	private final boolean killXp, assistXp, arrowXp, arrowCooldownEnabled;
+	private final long baseKillXp, assistAmount, arrowAmount;
 	private final int arrowCooldownSeconds;
 
 	private StatsConfig(FileConfiguration c, java.util.function.Consumer<String> warning) {
@@ -25,21 +27,19 @@ public final class StatsConfig {
 		broadcastInterval = Math.max(1, c.getInt("killstreak.broadcast.interval", 5));
 
 		killXp = c.getBoolean("experience.rewards.kill.enabled", true);
-		baseKillXp = nonNegative(c.getLong("experience.rewards.kill.base-xp", 25), "kill.base-xp", warning);
-		killLevelModifier = c.getBoolean("experience.rewards.kill.level-modifier.enabled", true);
-		perLevelDifference = nonNegative(c.getLong("experience.rewards.kill.level-modifier.per-level-difference", 2),
-				"kill.level-modifier.per-level-difference", warning);
-		maxBonus = nonNegative(c.getLong("experience.rewards.kill.level-modifier.max-bonus", 20),
-				"kill.level-modifier.max-bonus", warning);
+		baseKillXp = nonNegative(c.getLong("experience.rewards.kill.xp", 25), "kill.xp", warning);
+
 
 		assistXp = c.getBoolean("experience.rewards.assist.enabled", true);
 		assistAmount = nonNegative(c.getLong("experience.rewards.assist.xp", 10), "assist.xp", warning);
-		assistWindowSeconds = Math.max(1, c.getInt("experience.rewards.assist.damage-window", 10));
+		assistWindowSeconds = Math.max(1, c.getInt("experience.rewards.assist.assist-time", 10));
 
 		arrowXp = c.getBoolean("experience.rewards.arrow-hit.enabled", true);
 		arrowAmount = nonNegative(c.getLong("experience.rewards.arrow-hit.xp", 2), "arrow-hit.xp", warning);
 		arrowCooldownEnabled = c.getBoolean("experience.rewards.arrow-hit.cooldown.enabled", true);
 		arrowCooldownSeconds = Math.max(0, c.getInt("experience.rewards.arrow-hit.cooldown.duration", 3));
+		deathPenaltyEnabled = c.getBoolean("experience.penalties.death.enabled", true);
+		deathPenaltyXp = nonNegative(c.getLong("experience.penalties.death.xp", 5), "death.xp", warning);
 	}
 
 	public static StatsConfig load(FileConfiguration c, java.util.function.Consumer<String> warning) {
@@ -52,6 +52,9 @@ public final class StatsConfig {
 		warning.accept("Negative value at '" + path + "'; using 0.");
 		return 0;
 	}
+
+	public boolean isDeathPenaltyEnabled() { return deathPenaltyEnabled; }
+	public long getDeathPenaltyXp() { return deathPenaltyEnabled ? deathPenaltyXp : 0L; }
 
 	public boolean isKillsEnabled() {
 		return kills;
@@ -101,20 +104,8 @@ public final class StatsConfig {
 		return killXp;
 	}
 
-	public boolean isKillLevelModifierEnabled() {
-		return killLevelModifier;
-	}
-
 	public long getBaseKillXp() {
 		return baseKillXp;
-	}
-
-	public long getPerLevelDifference() {
-		return perLevelDifference;
-	}
-
-	public long getMaxBonus() {
-		return maxBonus;
 	}
 
 	public boolean isAssistXpEnabled() {

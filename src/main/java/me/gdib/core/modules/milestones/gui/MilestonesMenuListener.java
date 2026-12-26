@@ -451,7 +451,16 @@ public final class MilestonesMenuListener implements Listener {
 						player.sendMessage(messages.get("milestones.rewards.pending"));
 					else if ("claimed".equals(state))
 						player.sendMessage(messages.get("milestones.rewards.already-claimed"));
-					else
+					else if (page.scope == MilestoneScope.CLAN) {
+						MilestoneRecord currentRecord = milestones.getRecord(page.scope, page.owner, page.category);
+						if (currentRecord != null && currentRecord.isUnlocked(id)) {
+							boolean revoked = currentRecord.getRevoked(id).contains(player.getUniqueId());
+							player.sendMessage(messages.get(revoked ? "milestones.rewards.clan-eligibility-revoked"
+									: "milestones.rewards.clan-not-eligible"));
+						} else {
+							player.sendMessage(messages.get("milestones.rewards.locked"));
+						}
+					} else
 						player.sendMessage(messages.get("milestones.rewards.locked"));
 					return;
 				}

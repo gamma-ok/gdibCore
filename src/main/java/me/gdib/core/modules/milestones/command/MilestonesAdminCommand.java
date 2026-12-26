@@ -1,11 +1,16 @@
 package me.gdib.core.modules.milestones.command;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
+import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
-import java.util.concurrent.TimeUnit;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.TimeUnit;
 
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
@@ -29,6 +34,9 @@ import me.gdib.core.modules.statistics.service.StatsService;
 public final class MilestonesAdminCommand implements CoreCommand {
 	private static final String PERMISSION = "gdib.command.milestonesadmin";
 	private static final Map<String, String> CATEGORIES = new HashMap<>();
+	private static final String[] PLAYER_CATEGORIES = { "kills", "levels", "killstreak", "playtime" };
+	private static final String[] CLAN_CATEGORIES = { "kills", "levels", "killstreak", "koth-captures" };
+
 	static {
 		CATEGORIES.put("player-kills", "player:kills");
 		CATEGORIES.put("player-levels", "player:levels");
@@ -79,9 +87,9 @@ public final class MilestonesAdminCommand implements CoreCommand {
 			return getUsage();
 		String sub = context.getArgument(0).toLowerCase(Locale.ROOT);
 		if ("check".equals(sub))
-			return "/milestones check <player> <category> <milestone>";
+			return "/milestones check <player|clan> <category> <milestone>";
 		if ("reset".equals(sub))
-			return "/milestones reset <player|clan> <category> [milestone|all]";
+			return "/milestones reset <player|clan> <category> [milestone] | /milestones reset <player> <player|clan|all>";
 		return getUsage();
 	}
 
@@ -107,46 +115,101 @@ public final class MilestonesAdminCommand implements CoreCommand {
 		return CommandResult.USAGE_ERROR;
 	}
 
+	@Override
+	public List<String> tabComplete(CommandContext context) {
+		if (!context.getSender().hasPermission(PERMISSION)) return java.util.Collections.emptyList();
+		int count = context.getArgumentCount();
+		String sub = count > 0 ? context.getArgument(0).toLowerCase(Locale.ROOT) : "";
+		if (count == 1) return java.util.Arrays.asList("help", "check", "reset");
+		if ("check".equals(sub)) {
+			if (count == 2) return targetNames(true);
+			if (count == 3) return categoryNames();
+			if (count == 4) return milestoneIds(context.getArgument(2));
+		}
+		if ("reset".equals(sub)) {
+			if (count == 2) return targetNames(true);
+			if (count == 3) {
+				List<String> values = new ArrayList<>(categoryNames());
+				values.addAll(java.util.Arrays.asList("player", "clan", "all"));
+				return values;
+			}
+			if (count == 4) {
+				Category category = parseCategory(context.getArgument(2));
+				List<String> values = new ArrayList<>();
+				if (category != null) values.addAll(milestoneIds(context.getArgument(2)));
+				values.add("all");
+				return values;
+			}
+		}
+		return java.util.Collections.emptyList();
+	}
+
+	private List<String> categoryNames() {
+		return java.util.Arrays.asList("player-kills", "player-levels", "player-killstreak", "player-playtime",
+				"clan-kills", "clan-levels", "clan-killstreak", "clan-koth-captures");
+	}
+
+	private List<String> milestoneIds(String categoryName) {
+		Category category = parseCategory(categoryName);
+		if (category == null) return java.util.Collections.emptyList();
+		List<String> ids = new ArrayList<>();
+		for (Integer id : milestones.getRequirements(category.key).keySet()) ids.add(String.valueOf(id));
+		return ids;
+	}
+
+	private List<String> targetNames(boolean includeClanNames) {
+		java.util.LinkedHashSet<String> names = new java.util.LinkedHashSet<>();
+		for (Player player : Bukkit.getOnlinePlayers()) names.add(player.getName());
+		for (PlayerStats record : statistics.getAll()) names.add(record.getName());
+		if (includeClanNames) for (Clan clan : clans.getAllClans()) names.add(clan.getName());
+		return new ArrayList<>(names);
+	}
+
 	private CommandResult check(CommandContext context) {
 		if (context.getArgumentCount() != 4)
 			return CommandResult.USAGE_ERROR;
-		Target target = resolve(context.getArgument(1));
-		if (target == null) {
-			send(context.getSender(), "milestones.admin.errors.invalid-target", "player", context.getArgument(1));
-			return CommandResult.SUCCESS;
-		}
+		CommandSender sender = context.getSender();
 		Category category = parseCategory(context.getArgument(2));
 		if (category == null) {
-			send(context.getSender(), "milestones.errors.invalid-category", "category", context.getArgument(2));
+			send(sender, "milestones.errors.invalid-category", "category", context.getArgument(2));
 			return CommandResult.SUCCESS;
 		}
+
+		Target target = resolveCategoryTarget(context.getArgument(1), category);
+		if (target == null) {
+			send(sender, "milestones.admin.errors.invalid-target", "target", context.getArgument(1));
+			return CommandResult.SUCCESS;
+		}
+
 		Integer milestoneId = parseId(context.getArgument(3));
 		if (milestoneId == null || !milestones.getRequirements(category.key).containsKey(milestoneId)) {
-			send(context.getSender(), "milestones.admin.check.not-found", "milestone", context.getArgument(3));
+			send(sender, "milestones.admin.check.not-found", "milestone", context.getArgument(3));
 			return CommandResult.SUCCESS;
 		}
-		if (category.scope == MilestoneScope.CLAN && target.clanId == null) {
-			send(context.getSender(), "milestones.admin.errors.target-no-clan", "player", target.name);
-			return CommandResult.SUCCESS;
-		}
+
 		MilestoneRecord record = milestones.getRecord(category.scope, target.ownerId(category.scope), category.name);
 		long progress = record == null ? 0L : record.getProgress();
 		long requirement = milestones.getRequirements(category.key).get(milestoneId);
 		String state = "locked";
 		if (record != null && record.isUnlocked(milestoneId)) {
-			if (category.scope == MilestoneScope.PLAYER)
+			if (category.scope == MilestoneScope.PLAYER) {
 				state = record.isClaimed(milestoneId) ? "claimed" : "unlocked";
-			else if (record.hasMemberClaimed(milestoneId, target.playerId))
+			} else if (target.playerId == null) {
+				// A direct clan lookup has no individual claimant context. Report the
+				// shared clan milestone state, not an arbitrary member's claim state.
+				state = "unlocked";
+			} else if (record.hasMemberClaimed(milestoneId, target.playerId)) {
 				state = "claimed";
-			else if (record.isEligible(milestoneId, target.playerId))
+			} else if (record.isEligible(milestoneId, target.playerId)) {
 				state = "eligible";
-			else if (record.getRevoked(milestoneId).contains(target.playerId))
+			} else if (record.getRevoked(milestoneId).contains(target.playerId)) {
 				state = "revoked";
-			else
+			} else {
 				state = "not-eligible";
+			}
 		}
-		send(context.getSender(), "milestones.admin.check.header", "player", target.name);
-		send(context.getSender(), "milestones.admin.check.entry", "milestone", milestoneId, "progress", progress,
+		send(sender, "milestones.admin.check.header", "target", target.name);
+		send(sender, "milestones.admin.check.entry", "milestone", milestoneId, "progress", progress,
 				"requirement", requirement, "state", state);
 		return CommandResult.SUCCESS;
 	}
@@ -154,96 +217,100 @@ public final class MilestonesAdminCommand implements CoreCommand {
 	private CommandResult reset(CommandContext context) {
 		if (context.getArgumentCount() < 3 || context.getArgumentCount() > 4)
 			return CommandResult.USAGE_ERROR;
+
 		CommandSender sender = context.getSender();
 		String selector = context.getArgument(2).toLowerCase(Locale.ROOT);
-		Target target = null;
-		// A full clan reset may be addressed directly by clan name; other reset
-		// selectors continue to require a player target.
-		if ("clan".equals(selector)) {
-			Clan namedClan = clans.getClanByName(context.getArgument(1)).orElse(null);
-			if (namedClan != null)
-				target = Target.forClan(namedClan);
-		}
-		if (target == null)
-			target = resolve(context.getArgument(1));
-		if (target == null) {
-			send(sender, "milestones.admin.errors.invalid-target", "player", context.getArgument(1));
-			return CommandResult.SUCCESS;
-		}
-		boolean full = context.getArgumentCount() == 3 || "all".equalsIgnoreCase(context.getArgument(3));
-		java.util.List<ResetTask> tasks = new java.util.ArrayList<>();
-		if ("player".equals(selector) || "all".equals(selector)) {
-			for (String category : new String[] { "kills", "levels", "killstreak", "playtime" })
-				tasks.add(new ResetTask(MilestoneScope.PLAYER, target.playerId, category, null));
-		}
-		if ("clan".equals(selector) || "all".equals(selector)) {
-			if (target.clanId == null) {
-				send(sender, "milestones.admin.errors.target-no-clan", "player", target.name);
+		List<ResetTask> tasks = new ArrayList<>();
+		Target target;
+		String categoryLabel = selector;
+		String milestoneLabel = "all";
+
+		// Group resets deliberately use a player as the lookup target. The clan
+		// group is resolved from that player's current clan membership.
+		if ("player".equals(selector) || "clan".equals(selector) || "all".equals(selector)) {
+			if (context.getArgumentCount() != 3)
+				return CommandResult.USAGE_ERROR;
+			target = resolvePlayer(context.getArgument(1));
+			if (target == null) {
+				send(sender, "milestones.admin.errors.invalid-target", "target", context.getArgument(1));
 				return CommandResult.SUCCESS;
 			}
-			for (String category : new String[] { "kills", "levels", "killstreak", "koth-captures" })
-				tasks.add(new ResetTask(MilestoneScope.CLAN, target.clanId, category, null));
-		}
-		if (tasks.isEmpty()) {
+			if ("player".equals(selector) || "all".equals(selector)) {
+				for (String category : PLAYER_CATEGORIES)
+					tasks.add(new ResetTask(MilestoneScope.PLAYER, target.playerId, category, null));
+			}
+			if ("clan".equals(selector) || "all".equals(selector)) {
+				if (target.clanId == null) {
+					send(sender, "milestones.admin.errors.target-no-clan", "player", target.name);
+					return CommandResult.SUCCESS;
+				}
+				for (String category : CLAN_CATEGORIES)
+					tasks.add(new ResetTask(MilestoneScope.CLAN, target.clanId, category, null));
+			}
+		} else {
+			// Category resets resolve their target according to the category prefix:
+			// player-* takes a player name; clan-* takes a clan name directly.
 			Category category = parseCategory(selector);
 			if (category == null) {
 				send(sender, "milestones.errors.invalid-category", "category", selector);
 				return CommandResult.SUCCESS;
 			}
-			if (category.scope == MilestoneScope.CLAN && target.clanId == null) {
-				send(sender, "milestones.admin.errors.target-no-clan", "player", target.name);
+			target = resolveCategoryTarget(context.getArgument(1), category);
+			if (target == null) {
+				send(sender, "milestones.admin.errors.invalid-target", "target", context.getArgument(1));
 				return CommandResult.SUCCESS;
 			}
-			Integer milestoneId = null;
-			if (!full) {
-				milestoneId = parseId(context.getArgument(3));
-				if (milestoneId == null || !milestones.getRequirements(category.key).containsKey(milestoneId)) {
+
+			Integer fromMilestone = null;
+			if (context.getArgumentCount() == 4 && !"all".equalsIgnoreCase(context.getArgument(3))) {
+				fromMilestone = parseId(context.getArgument(3));
+				if (fromMilestone == null || !milestones.getRequirements(category.key).containsKey(fromMilestone)) {
 					send(sender, "milestones.admin.check.not-found", "milestone", context.getArgument(3));
 					return CommandResult.SUCCESS;
 				}
 			}
-			tasks.add(new ResetTask(category.scope, target.ownerId(category.scope), category.name, milestoneId));
-		} else if (!full)
-			return CommandResult.USAGE_ERROR;
+			tasks.add(new ResetTask(category.scope, target.ownerId(category.scope), category.name, fromMilestone));
+			milestoneLabel = fromMilestone == null ? "all" : String.valueOf(fromMilestone);
+		}
 
-		// Capture the resolved target for asynchronous callbacks; the local variable
-		// above
-		// is assigned during resolution and therefore is not effectively final.
 		final Target resetTarget = target;
-		StringBuilder fingerprint = new StringBuilder("reset:").append(resetTarget.playerId);
+		StringBuilder fingerprint = new StringBuilder("reset:").append(resetTarget.playerId == null
+				? resetTarget.clanId : resetTarget.playerId);
 		for (ResetTask task : tasks)
 			fingerprint.append('|').append(task.scope).append(':').append(task.owner).append(':').append(task.category)
 					.append(':').append(task.fromMilestone);
+
 		String canonical = "/milestones reset " + resetTarget.name + " " + selector
 				+ (context.getArgumentCount() == 4 ? " " + context.getArgument(3) : "");
 		if (!confirm(sender, fingerprint.toString(), canonical))
 			return CommandResult.SUCCESS;
 
-		// Inspect the durable journal before touching milestone records. Uncertain
-		// deliveries
-		// are deliberately retained and block the reset to prevent duplicate rewards.
+		final String resultCategory = categoryLabel;
+		final String resultMilestone = milestoneLabel;
 		journal.loadUnfinished().thenCompose(unfinished -> onMainThread(() -> {
-			for (ResetTask task : tasks)
+			for (ResetTask task : tasks) {
 				for (MilestoneDeliveryJournal.Entry entry : unfinished) {
 					if (entry.getScope() == task.scope && task.owner.equals(entry.getOwnerId())
 							&& task.category.equals(entry.getCategory())
 							&& (task.fromMilestone == null || entry.getMilestoneId() >= task.fromMilestone))
 						throw new IllegalStateException("An unfinished reward delivery is present.");
 				}
-			java.util.List<CompletableFuture<Void>> deletes = new java.util.ArrayList<>();
+			}
+
+			List<CompletableFuture<Void>> deletes = new ArrayList<>();
 			for (ResetTask task : tasks) {
 				MilestoneRecord record = milestones.getRecord(task.scope, task.owner, task.category);
 				if (record == null)
 					continue;
-				for (Integer id : milestones
-						.getRequirements(task.scope.name().toLowerCase(Locale.ROOT) + "-" + task.category).keySet()) {
+				String requirementKey = task.scope.name().toLowerCase(Locale.ROOT) + "-" + task.category;
+				for (Integer id : milestones.getRequirements(requirementKey).keySet()) {
 					if (task.fromMilestone != null && id < task.fromMilestone)
 						continue;
 					if (task.scope == MilestoneScope.PLAYER) {
 						deletes.add(journal.deleteCompleted(task.scope, task.owner, task.category, id,
 								resetTarget.playerId));
 					} else {
-						java.util.Set<UUID> claimants = new java.util.HashSet<>(record.getEligible(id));
+						Set<UUID> claimants = new HashSet<>(record.getEligible(id));
 						claimants.addAll(record.getMemberClaims(id));
 						for (UUID claimant : claimants)
 							deletes.add(journal.deleteCompleted(task.scope, task.owner, task.category, id, claimant));
@@ -252,10 +319,19 @@ public final class MilestonesAdminCommand implements CoreCommand {
 			}
 			return CompletableFuture.allOf(deletes.toArray(new CompletableFuture<?>[0]));
 		})).thenCompose(ignored -> onMainThread(() -> {
-			java.util.List<CompletableFuture<Void>> resets = new java.util.ArrayList<>();
-			for (ResetTask task : tasks)
-				resets.add(task.fromMilestone == null ? milestones.resetCategory(task.scope, task.owner, task.category)
-						: milestones.resetClaimsFrom(task.scope, task.owner, task.category, task.fromMilestone));
+			List<CompletableFuture<Void>> resets = new ArrayList<>();
+			for (ResetTask task : tasks) {
+				if (task.fromMilestone != null) {
+					resets.add(milestones.resetClaimsFrom(task.scope, task.owner, task.category, task.fromMilestone));
+				} else if (task.scope == MilestoneScope.CLAN) {
+					Set<UUID> members = clans.getClan(task.owner)
+							.map(clan -> new LinkedHashSet<>(clan.getMembers().keySet()))
+							.orElseGet(LinkedHashSet::new);
+					resets.add(milestones.resetCategory(task.scope, task.owner, task.category, members));
+				} else {
+					resets.add(milestones.resetCategory(task.scope, task.owner, task.category));
+				}
+			}
 			return CompletableFuture.allOf(resets.toArray(new CompletableFuture<?>[0]));
 		}).thenCompose(future -> future)).whenComplete((ignored, error) -> Bukkit.getScheduler()
 				.runTask(Bukkit.getPluginManager().getPlugin("gdibCore"), () -> {
@@ -268,11 +344,12 @@ public final class MilestonesAdminCommand implements CoreCommand {
 						org.bukkit.plugin.Plugin plugin = Bukkit.getPluginManager().getPlugin("gdibCore");
 						if (plugin != null)
 							plugin.getLogger().log(java.util.logging.Level.SEVERE,
-									"Milestones reset failed for " + resetTarget.name + " (" + selector + ").", cause);
+									"Milestones reset failed for " + resetTarget.name + " (" + resultCategory + ").", cause);
 						send(sender, "milestones.admin.errors.reset-failed");
-					} else
-						send(sender, "milestones.admin.reset.success", "player", resetTarget.name, "category", selector,
-								"milestone", context.getArgumentCount() == 4 ? context.getArgument(3) : "all");
+					} else {
+						send(sender, "milestones.admin.reset.success", "target", resetTarget.name,
+								"category", resultCategory, "milestone", resultMilestone);
+					}
 				}));
 		return CommandResult.SUCCESS;
 	}
@@ -300,7 +377,11 @@ public final class MilestonesAdminCommand implements CoreCommand {
 		return false;
 	}
 
-	private Target resolve(String name) {
+	private Target resolveCategoryTarget(String name, Category category) {
+		return category.scope == MilestoneScope.PLAYER ? resolvePlayer(name) : resolveClan(name);
+	}
+
+	private Target resolvePlayer(String name) {
 		PlayerStats stats = statistics.findByName(name);
 		Player online = Bukkit.getPlayerExact(name);
 		if (stats == null && online == null)
@@ -308,7 +389,12 @@ public final class MilestonesAdminCommand implements CoreCommand {
 		UUID id = stats != null ? stats.getUniqueId() : online.getUniqueId();
 		String display = stats != null ? stats.getName() : online.getName();
 		Clan clan = clans.getClanByMember(id).orElse(null);
-		return new Target(id, display, clan == null ? null : clan.getUniqueId());
+		return Target.forPlayer(id, display, clan == null ? null : clan.getUniqueId());
+	}
+
+	private Target resolveClan(String name) {
+		Clan clan = clans.getClanByName(name).orElse(null);
+		return clan == null ? null : Target.forClan(clan);
 	}
 
 	private Category parseCategory(String input) {
@@ -344,11 +430,8 @@ public final class MilestonesAdminCommand implements CoreCommand {
 
 	private void send(CommandSender sender, String path, Object... pairs) {
 		Map<String, String> placeholders = new HashMap<>();
-
-		for (int i = 0; i + 1 < pairs.length; i += 2) {
+		for (int i = 0; i + 1 < pairs.length; i += 2)
 			placeholders.put(String.valueOf(pairs[i]), String.valueOf(pairs[i + 1]));
-		}
-
 		sender.sendMessage(messages.get(path, placeholders));
 	}
 
@@ -381,10 +464,14 @@ public final class MilestonesAdminCommand implements CoreCommand {
 		final String name;
 		final UUID clanId;
 
-		Target(UUID playerId, String name, UUID clanId) {
+		private Target(UUID playerId, String name, UUID clanId) {
 			this.playerId = playerId;
 			this.name = name;
 			this.clanId = clanId;
+		}
+
+		static Target forPlayer(UUID playerId, String name, UUID clanId) {
+			return new Target(playerId, name, clanId);
 		}
 
 		static Target forClan(Clan clan) {
@@ -392,17 +479,21 @@ public final class MilestonesAdminCommand implements CoreCommand {
 		}
 
 		UUID ownerId(MilestoneScope scope) {
-			if (scope == MilestoneScope.PLAYER)
+			if (scope == MilestoneScope.PLAYER) {
+				if (playerId == null)
+					throw new IllegalStateException("Player target is required for player milestones");
 				return playerId;
+			}
 			if (clanId == null)
-				throw new IllegalStateException("Target player is not in a clan");
+				throw new IllegalStateException("Clan target is required for clan milestones");
 			return clanId;
 		}
 	}
 
 	private static final class Category {
 		final MilestoneScope scope;
-		final String name, key;
+		final String name;
+		final String key;
 
 		Category(MilestoneScope scope, String name, String key) {
 			this.scope = scope;

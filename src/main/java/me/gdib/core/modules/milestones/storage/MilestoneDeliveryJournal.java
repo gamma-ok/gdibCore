@@ -72,10 +72,6 @@ public final class MilestoneDeliveryJournal {
 			return stepStates.getOrDefault(step, StepState.PENDING);
 		}
 
-		public String getDetail() {
-			return detail;
-		}
-
 		public boolean isNewlyCreated() {
 			return newlyCreated;
 		}
@@ -94,14 +90,6 @@ public final class MilestoneDeliveryJournal {
 
 		public int getMilestoneId() {
 			return milestoneId;
-		}
-
-		public UUID getClaimantId() {
-			return claimantId;
-		}
-
-		public Map<String, StepState> getStepStates() {
-			return new LinkedHashMap<>(stepStates);
 		}
 	}
 

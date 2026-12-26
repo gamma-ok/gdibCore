@@ -28,7 +28,7 @@ public final class StatisticModule extends AbstractModule {
 			"gdib_level_tag" };
 
 	private static final String[] LEADERBOARD_TYPES = { "kills", "deaths", "assists", "kdr", "killstreak",
-			"best-killstreak", "level", "xp" };
+			"best-killstreak", "level" };
 
 	private StatsConfig configuration;
 	private LevelsConfig levelsConfiguration;
@@ -56,7 +56,7 @@ public final class StatisticModule extends AbstractModule {
 		MessageManager messages = context.getService(MessageManager.class);
 		placeholders = context.getService(PlaceholderManager.class);
 		statsService = new StatsService(
-				new StatsRepository(context.getService(StorageManager.class), context.getPlugin().getLogger()),
+				new StatsRepository(context.getService(StorageManager.class), context.getPlugin().getLogger(), levelsConfiguration),
 				configuration, levelsConfiguration, messages);
 		context.registerService(StatsService.class, statsService);
 
@@ -127,6 +127,40 @@ public final class StatisticModule extends AbstractModule {
 					.loadConfiguration(levelsFile);
 			org.bukkit.configuration.file.FileConfiguration moduleConfig = org.bukkit.configuration.file.YamlConfiguration
 					.loadConfiguration(moduleConfigFile);
+			boolean progressionChanged = moduleConfig.contains("experience.rewards.kill.base-xp")
+					|| moduleConfig.contains("experience.rewards.kill.level-modifier")
+					|| moduleConfig.contains("experience.rewards.assist.damage-window") || levels.contains("experience");
+			if (!moduleConfig.contains("experience.progression.base-xp")) {
+				moduleConfig.set("experience.progression.base-xp", levels.getLong("experience.base-xp", 100L));
+				progressionChanged = true;
+			}
+			if (!moduleConfig.contains("experience.progression.increase-per-level")) {
+				moduleConfig.set("experience.progression.increase-per-level", levels.getLong("experience.increase-per-level", 25L));
+				progressionChanged = true;
+			}
+			if (!moduleConfig.contains("experience.rewards.kill.xp")) {
+				moduleConfig.set("experience.rewards.kill.xp", moduleConfig.getLong("experience.rewards.kill.base-xp", 25L));
+				progressionChanged = true;
+			}
+			if (!moduleConfig.contains("experience.rewards.assist.assist-time") && moduleConfig.contains("experience.rewards.assist.damage-window")) {
+				moduleConfig.set("experience.rewards.assist.assist-time", moduleConfig.getInt("experience.rewards.assist.damage-window", 10));
+				progressionChanged = true;
+			}
+			moduleConfig.set("experience.rewards.kill.base-xp", null);
+			moduleConfig.set("experience.rewards.kill.level-modifier", null);
+			moduleConfig.set("experience.rewards.assist.damage-window", null);
+			if (levels.contains("experience")) levels.set("experience", null);
+			if (progressionChanged) {
+				try {
+					moduleConfig.save(moduleConfigFile);
+					context.getPlugin().getLogger().info("[Statistics] Migrated progression settings to config.yml.");
+				} catch (java.io.IOException exception) {
+					context.getPlugin().getLogger().warning("[Statistics] Could not migrate progression settings: " + exception.getMessage());
+				}
+			}
+			try { levels.save(levelsFile); } catch (java.io.IOException exception) {
+				context.getPlugin().getLogger().warning("[Statistics] Could not clean legacy progression settings: " + exception.getMessage());
+			}
 			if (!moduleConfig.contains("progress-bar") && levels.contains("progress-bar")) {
 				moduleConfig.set("progress-bar", levels.getConfigurationSection("progress-bar").getValues(false));
 				try {

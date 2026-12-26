@@ -1,7 +1,3 @@
-experience:
-  base-xp: 100
-  increase-per-level: 25
-
 display:
   range-size: 10
   tag-brackets: true

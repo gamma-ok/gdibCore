@@ -27,23 +27,30 @@ public final class ClanRepository {
 	}
 
 	public CompletableFuture<Map<UUID, Clan>> loadAll() {
-		return storage.loadAll(PREFIX).thenApply(rows -> {
+		return storage.loadAll(PREFIX).thenCompose(rows -> {
 			Map<UUID, Clan> loaded = new LinkedHashMap<>();
+			java.util.List<CompletableFuture<Void>> migrations = new java.util.ArrayList<>();
 			for (Map.Entry<String, String> row : rows.entrySet()) {
 				try {
 					String rawId = row.getKey().substring(PREFIX.length());
 					UUID id = UUID.fromString(rawId);
+					YamlConfiguration source = new YamlConfiguration();
+					source.loadFromString(row.getValue());
+					boolean legacyProgression = source.getInt("schema-version", 1) < 2 || source.contains("progression.total-xp");
 					Clan clan = deserialize(id, row.getValue());
 					if (!id.equals(clan.getUniqueId()))
 						throw new IllegalArgumentException("Stored clan UUID does not match its storage key");
 					clan.validateAggregate();
 					loaded.put(id, clan);
+					if (legacyProgression) migrations.add(save(clan).exceptionally(error -> {
+						logger.warning("[Clans] Could not migrate progression record " + clan.getName() + ": " + error.getMessage());
+						return null;
+					}));
 				} catch (Exception exception) {
-					logger.warning(
-							"[Clans] Skipping malformed clan record '" + row.getKey() + "': " + exception.getMessage());
+					logger.warning("[Clans] Skipping malformed clan record '" + row.getKey() + "': " + exception.getMessage());
 				}
 			}
-			return loaded;
+			return CompletableFuture.allOf(migrations.toArray(new CompletableFuture<?>[0])).thenApply(ignored -> loaded);
 		});
 	}
 
@@ -64,13 +71,12 @@ public final class ClanRepository {
 
 	private String serialize(Clan clan) {
 		YamlConfiguration yaml = new YamlConfiguration();
-		yaml.set("schema-version", 1);
+		yaml.set("schema-version", 2);
 		yaml.set("name", clan.getName());
 		yaml.set("tag", clan.getTag());
 		yaml.set("leader", clan.getLeaderId().toString());
 		yaml.set("created-at", clan.getCreatedAt());
 		yaml.set("points", clan.getPoints());
-		yaml.set("progression.total-xp", clan.getTotalXp());
 		yaml.set("progression.level-xp", clan.getLevelXp());
 		yaml.set("progression.level", clan.getLevel());
 		yaml.set("statistics.kills", clan.getKills());
@@ -117,11 +123,11 @@ public final class ClanRepository {
 		YamlConfiguration yaml = new YamlConfiguration();
 		yaml.loadFromString(serialized);
 		int schemaVersion = yaml.getInt("schema-version", 1);
-		if (schemaVersion != 1)
+		if (schemaVersion < 1 || schemaVersion > 2)
 			throw new IllegalArgumentException("Unsupported clan record schema version: " + schemaVersion);
 		UUID leaderId = UUID.fromString(required(yaml.getString("leader"), "leader"));
 		Clan clan = new Clan(id, required(yaml.getString("name"), "name"), yaml.getString("tag"), leaderId,
-				yaml.getLong("created-at"), yaml.getDouble("points"), yaml.getLong("progression.total-xp"),
+				yaml.getLong("created-at"), yaml.getDouble("points"),
 				yaml.getLong("progression.level-xp"), yaml.getInt("progression.level", 1),
 				yaml.getLong("statistics.kills"), yaml.getLong("statistics.deaths"),
 				yaml.getLong("statistics.koth-captures"), yaml.getBoolean("settings.pvp-enabled", false));

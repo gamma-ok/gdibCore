@@ -172,12 +172,9 @@ public final class UtilityCommand implements CoreCommand {
 		case "speed":
 			if (index == 0)
 				return Arrays.asList("1", "2", "3", "5", "10");
-			if (index == 1) {
-				List<String> options = new ArrayList<>(Arrays.asList("walk", "fly"));
-				options.addAll(online);
-				return options;
-			}
-			return online;
+			if (index == 1)
+				return Arrays.asList("walk", "fly");
+			return index == 2 ? online : Collections.emptyList();
 		case "near":
 			return index == 0 ? Arrays.asList("25", "50", "100", "150", "200") : Collections.emptyList();
 		case "killall":

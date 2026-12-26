@@ -95,4 +95,12 @@ public final class ClanMember {
 			throw new IllegalArgumentException("Killstreak cannot be negative");
 		bestKillstreak = Math.max(bestKillstreak, value);
 	}
+
+	/** Sets the historical best killstreak to an exact administrative value. */
+	public void setBestKillstreak(long value) {
+		if (value < 0L)
+			throw new IllegalArgumentException("Killstreak cannot be negative");
+		bestKillstreak = value;
+	}
+
 }

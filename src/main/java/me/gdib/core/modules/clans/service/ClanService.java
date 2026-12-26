@@ -167,7 +167,7 @@ public final class ClanService {
 			throw new IllegalStateException("name-taken");
 		if (clansByMember.containsKey(playerId) || pendingPlayers.contains(playerId))
 			throw new IllegalStateException("already-in-clan");
-		Clan clan = new Clan(UUID.randomUUID(), name, null, playerId, System.currentTimeMillis(), 0.0, 0L, 0L, 1, 0L,
+		Clan clan = new Clan(UUID.randomUUID(), name, null, playerId, System.currentTimeMillis(), 0.0, 0L, 1, 0L,
 				0L, 0L, false);
 		clan.addMember(new ClanMember(playerId, playerName, ranks.getLeaderRank().getId(), System.currentTimeMillis(),
 				0.0, 0L, 0L));
@@ -535,7 +535,10 @@ public final class ClanService {
 		if (points > 0.0)
 			candidate.applyPoints(playerId, points);
 		int levels = candidate.addExperience(xp, baseXp, increasePerLevel);
-		return persistReplacement(current, candidate, null, null).thenApply(ignored -> levels);
+		return persistReplacement(current, candidate, null, null).thenApply(ignored -> {
+			notifyProgression(candidate);
+			return levels;
+		});
 	}
 
 	/**
@@ -894,7 +897,7 @@ public final class ClanService {
 		requireNoPending(current.getUniqueId());
 		Clan candidate = current.copy();
 		candidate.updateStatistic(statistic, action, amount);
-		return persistReplacement(current, candidate, null, null);
+		return persistReplacement(current, candidate, null, null).thenRun(() -> notifyProgression(candidate));
 	}
 
 	public CompletableFuture<Void> adminResetStatistics(String clanName, String statistic) {
@@ -907,7 +910,7 @@ public final class ClanService {
 			candidate.resetStatistics();
 		else
 			candidate.resetStatistic(statistic);
-		return persistReplacement(current, candidate, null, null);
+		return persistReplacement(current, candidate, null, null).thenRun(() -> notifyProgression(candidate));
 	}
 
 	private CompletableFuture<Void> persistPair(Clan first, Clan firstCopy, Clan second, Clan secondCopy) {

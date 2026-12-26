@@ -154,9 +154,18 @@ public final class MilestonesService {
 			for (Integer previous : getRequirements(scope.name().toLowerCase() + "-" + category).keySet()) {
 				if (previous >= milestoneId)
 					break;
-				if (scope == MilestoneScope.PLAYER ? !record.isClaimed(previous)
-						: !record.hasMemberClaimed(previous, claimant))
-					return ClaimStatus.PREVIOUS_REQUIRED;
+				if (scope == MilestoneScope.PLAYER) {
+					if (!record.isClaimed(previous))
+						return ClaimStatus.PREVIOUS_REQUIRED;
+				} else {
+					// Clan milestones are sequential per member, not globally. A member
+					// must claim every earlier milestone for which they were eligible,
+					// but milestones unlocked before they joined (or revoked after leaving)
+					// must not block their future progression.
+					if (record.isEligible(previous, claimant)
+							&& !record.hasMemberClaimed(previous, claimant))
+						return ClaimStatus.PREVIOUS_REQUIRED;
+				}
 			}
 		}
 		return ClaimStatus.CLAIMABLE;
@@ -212,13 +221,25 @@ public final class MilestonesService {
 	 * preserved.
 	 */
 	public CompletableFuture<Void> resetCategory(MilestoneScope scope, UUID owner, String category) {
+		return resetCategory(scope, owner, category, Collections.emptySet());
+	}
+
+	/**
+	 * Full category reset. Clan milestones unlocked by the preserved source value
+	 * become eligible to the clan members who belong to it at reset time.
+	 */
+	public CompletableFuture<Void> resetCategory(MilestoneScope scope, UUID owner, String category,
+			Set<UUID> clanMembersAtReset) {
 		requireReady();
 		requireMainThread();
 		MilestoneRecord record = getRecord(scope, owner, category);
 		record.resetAll();
-		// Re-evaluate against the already-known authoritative source value. A full
-		// reset clears milestone state, not the player's underlying statistics.
-		evaluateUnlocks(record, Collections.emptySet());
+		// Re-evaluate using the authoritative source value. For clan scope, snapshot
+		// the current membership so the reset does not create unlocked but unclaimable
+		// milestones for everyone.
+		Set<UUID> eligibleMembers = scope == MilestoneScope.CLAN && clanMembersAtReset != null
+				? clanMembersAtReset : Collections.emptySet();
+		evaluateUnlocks(record, eligibleMembers);
 		return persist(record);
 	}
 

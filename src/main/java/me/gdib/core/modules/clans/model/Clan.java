@@ -9,6 +9,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
+import me.gdib.core.common.progression.LevelProgression;
 
 /**
  * Mutable clan aggregate. All mutations are intended to run on the Bukkit
@@ -26,7 +27,6 @@ public final class Clan {
 	private final Map<UUID, Long> outgoingAllianceRequestCreatedAt;
 	private final List<ClanInvitation> invitations;
 	private double points;
-	private long totalXp;
 	private long levelXp;
 	private int level;
 	private long kills;
@@ -36,20 +36,18 @@ public final class Clan {
 	/** Zero means that the module default is used. */
 	private int maxMembers;
 
-	public Clan(UUID uniqueId, String name, String tag, UUID leaderId, long createdAt, double points, long totalXp,
-			long levelXp, int level, long kills, long deaths, long kothCaptures, boolean pvpEnabled) {
+	public Clan(UUID uniqueId, String name, String tag, UUID leaderId, long createdAt, double points, long levelXp, int level, long kills, long deaths, long kothCaptures, boolean pvpEnabled) {
 		this.uniqueId = Objects.requireNonNull(uniqueId, "Clan UUID cannot be null");
 		setName(name);
 		setTag(tag);
 		this.leaderId = Objects.requireNonNull(leaderId, "Clan leader UUID cannot be null");
-		if (createdAt < 0L || totalXp < 0L || levelXp < 0L || level < 1 || kills < 0L || deaths < 0L
+		if (createdAt < 0L || levelXp < 0L || level < 1 || kills < 0L || deaths < 0L
 				|| kothCaptures < 0L)
 			throw new IllegalArgumentException("Clan timestamps, progression and statistics are invalid");
 		if (!Double.isFinite(points))
 			throw new IllegalArgumentException("Clan points must be finite");
 		this.createdAt = createdAt;
 		this.points = points;
-		this.totalXp = totalXp;
 		this.levelXp = levelXp;
 		this.level = level;
 		this.kills = kills;
@@ -85,10 +83,6 @@ public final class Clan {
 
 	public double getPoints() {
 		return points;
-	}
-
-	public long getTotalXp() {
-		return totalXp;
 	}
 
 	public long getLevelXp() {
@@ -264,10 +258,9 @@ public final class Clan {
 		kothCaptures = value;
 	}
 
-	public void setExperience(long total, long progress, int newLevel) {
-		if (total < 0L || progress < 0L || newLevel < 1)
+	public void setProgression(int newLevel, long progress) {
+		if (progress < 0L || newLevel < 1)
 			throw new IllegalArgumentException("Invalid clan progression values");
-		totalXp = total;
 		levelXp = progress;
 		level = newLevel;
 	}
@@ -279,9 +272,10 @@ public final class Clan {
 		deaths = 0L;
 		kothCaptures = 0L;
 		points = 0.0;
-		totalXp = 0L;
 		levelXp = 0L;
 		level = 1;
+		for (ClanMember member : members.values())
+			member.setBestKillstreak(0L);
 	}
 
 	public void resetStatistic(String statistic) {
@@ -292,22 +286,20 @@ public final class Clan {
 		case "deaths":
 			setDeaths(0L);
 			break;
-		case "koths":
-		case "koth":
 		case "koth-captures":
 			setKothCaptures(0L);
+			break;
+		case "best-killstreak":
+			for (ClanMember member : members.values())
+				member.setBestKillstreak(0L);
 			break;
 		case "points":
 			setPoints(0.0);
 			for (ClanMember member : members.values())
 				member.resetContributedPoints();
 			break;
-		case "xp":
-		case "total-xp":
-			setExperience(0L, 0L, 1);
-			break;
 		case "level":
-			setExperience(totalXp, 0L, 1);
+			setProgression(1, 0L);
 			break;
 		default:
 			throw new IllegalArgumentException("invalid-stat");
@@ -320,6 +312,29 @@ public final class Clan {
 		if (!Double.isFinite(amount) || amount < 0.0)
 			throw new IllegalArgumentException("invalid-number");
 		switch (stat) {
+		case "best-killstreak": {
+			long current = 0L;
+			for (ClanMember member : members.values())
+				current = Math.max(current, member.getBestKillstreak());
+			if (amount != Math.rint(amount) || amount > Long.MAX_VALUE)
+				throw new IllegalArgumentException("invalid-number");
+			long value = (long) amount;
+			long result = "set".equals(operation) ? value
+					: ("add".equals(operation) ? Math.addExact(current, value) : current - value);
+			if (result < 0L)
+				throw new IllegalArgumentException("invalid-number");
+			// Clan best-killstreak is the highest historical streak among its current members.
+			// Clamp every member above the requested aggregate so ties/lower records cannot mask it.
+			for (ClanMember member : members.values())
+				if (member.getBestKillstreak() > result)
+					member.setBestKillstreak(result);
+			if (("add".equals(operation) || "set".equals(operation)) && result > current) {
+				for (ClanMember member : members.values())
+					if (member.getBestKillstreak() == current)
+						member.setBestKillstreak(result);
+			}
+			break;
+		}
 		case "points": {
 			double value = "set".equals(operation) ? amount
 					: ("add".equals(operation) ? points + amount : points - amount);
@@ -328,11 +343,7 @@ public final class Clan {
 		}
 		case "kills":
 		case "deaths":
-		case "koths":
-		case "koth":
 		case "koth-captures":
-		case "xp":
-		case "total-xp":
 		case "level": {
 			if (amount != Math.rint(amount) || amount > Long.MAX_VALUE)
 				throw new IllegalArgumentException("invalid-number");
@@ -342,12 +353,10 @@ public final class Clan {
 				current = kills;
 			else if ("deaths".equals(stat))
 				current = deaths;
-			else if ("koths".equals(stat) || "koth".equals(stat) || "koth-captures".equals(stat))
+			else if ("koth-captures".equals(stat))
 				current = kothCaptures;
-			else if ("level".equals(stat))
-				current = level;
 			else
-				current = totalXp;
+				current = level;
 			long result = "set".equals(operation) ? value
 					: ("add".equals(operation) ? Math.addExact(current, value) : current - value);
 			if (result < 0L)
@@ -356,12 +365,10 @@ public final class Clan {
 				setKills(result);
 			else if ("deaths".equals(stat))
 				setDeaths(result);
-			else if ("koths".equals(stat) || "koth".equals(stat) || "koth-captures".equals(stat))
+			else if ("koth-captures".equals(stat))
 				setKothCaptures(result);
-			else if ("level".equals(stat))
-				setExperience(totalXp, 0L, Math.toIntExact(Math.max(1L, result)));
 			else
-				setExperience(result, 0L, level);
+				setProgression(Math.toIntExact(Math.max(1L, result)), 0L);
 			break;
 		}
 		default:
@@ -407,41 +414,31 @@ public final class Clan {
 	}
 
 	/**
-	 * Adds lifetime XP and current-level progress, returning the number of levels
-	 * gained.
+	 * Adds current-level XP and returns the number of levels gained.
 	 */
 	public int addExperience(long amount, long baseXp, long increasePerLevel) {
 		if (amount <= 0L)
 			return 0;
 		if (baseXp <= 0L || increasePerLevel < 0L)
 			throw new IllegalArgumentException("Invalid clan level progression settings");
-		totalXp = Math.addExact(totalXp, amount);
-		levelXp = Math.addExact(levelXp, amount);
-		int gained = 0;
-		while (levelXp >= xpRequiredForNextLevel(level, baseXp, increasePerLevel)) {
-			levelXp -= xpRequiredForNextLevel(level, baseXp, increasePerLevel);
-			level = Math.addExact(level, 1);
-			gained++;
-		}
+		long[] progression = { level, levelXp };
+		int gained = LevelProgression.addXp(progression, amount, baseXp, increasePerLevel);
+		level = (int) progression[0];
+		levelXp = progression[1];
 		return gained;
 	}
 
-	/**
-	 * Death penalties reduce only current-level progress; they never reduce level
-	 * or lifetime XP.
-	 */
+	/** Death penalties reduce current-level progress only and never reduce level. */
 	public long removeLevelProgress(long amount) {
-		if (amount <= 0L)
-			return 0L;
-		long removed = Math.min(levelXp, amount);
-		levelXp -= removed;
-		return removed;
+		long before = levelXp;
+		levelXp = LevelProgression.penalize(levelXp, amount);
+		return before - levelXp;
 	}
 
 	public static long xpRequiredForNextLevel(int currentLevel, long baseXp, long increasePerLevel) {
 		if (currentLevel < 1 || baseXp <= 0L || increasePerLevel < 0L)
 			throw new IllegalArgumentException("Invalid clan level progression values");
-		return Math.addExact(baseXp, Math.multiplyExact((long) currentLevel - 1L, increasePerLevel));
+		return LevelProgression.requiredForNextLevel(currentLevel, baseXp, increasePerLevel);
 	}
 
 	public void validateAggregate() {
@@ -455,7 +452,7 @@ public final class Clan {
 	}
 
 	public Clan copy() {
-		Clan copy = new Clan(uniqueId, name, tag, leaderId, createdAt, points, totalXp, levelXp, level, kills, deaths,
+		Clan copy = new Clan(uniqueId, name, tag, leaderId, createdAt, points, levelXp, level, kills, deaths,
 				kothCaptures, pvpEnabled);
 		copy.maxMembers = maxMembers;
 		for (ClanMember member : members.values()) {

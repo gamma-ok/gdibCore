@@ -143,7 +143,6 @@ statistic:
     - " &b▶ &fLevel&7: &b<level> &8[<level_progress_bar>&8]"
     - " &b▶ &fNext Level&7: &b<next_level> &8(&b<level_progress>%&8)"
     - " &b▶ &fXP&7: &b<level_xp>&7/&b<level_xp_required> &8(&b<xp_to_next> &7to next&8)"
-    - " &b▶ &fTotal XP&7: &b<xp>"
     - "&8&m------------------------------"
 
   leaderboard:
@@ -166,8 +165,8 @@ statistic:
     - " "
     - " &7▶ &b/leaderboard <type> &7- &fView the top 10 players."
     - " "
-    - "&7Available types: &bkills&7, &bdeaths&7, &bassists&7, &bkdr&7,"
-    - "&bkillstreak&7, &bbest-killstreak&7, &blevel&7, &bxp"
+    - "&7Available types&8: &bkills&7, &bdeaths&7, &bassists&7, &bkdr&7,"
+    - "&bkillstreak&7, &bbest-killstreak&7, &blevel"
     - "&8&m------------------------------"
 
   admin-help:
@@ -180,6 +179,9 @@ statistic:
     - " &7▶ &b/statsadmin <player> <stat> add <amount> &7- &fAdd to a stat."
     - " &7▶ &b/statsadmin <player> <stat> remove <amount> &7- &fSubtract from a stat."
     - " &7▶ &b/statsadmin reset <player> [stat] &7- &fReset stats."
+    - " "
+    - "&7Available types&8: &bkills&7, &bdeaths&7, &bassists&7,"
+    - "&bkillstreak&7, &bbest-killstreak&7, &blevel"
     - "&8&m------------------------------"
 
   admin:
@@ -300,10 +302,6 @@ utilities:
       updated: "&a✔ &7Playtime for &b<player> &7was updated. New total&8: &b<playtime>&7."
       changed: "&b▶ &7Your accumulated playtime was adjusted by an administrator. New total&8: &b<playtime>&7."
       invalid-duration: "&c✖ &cInvalid duration. &7Use values such as &f5m&7, &f2h&7, &f1d2h30m&7."
-    admin:
-      updated: "&a✔ &7Playtime for &b<player> &7was updated. New total&8: &b<playtime>&7."
-      changed: "&b▶ &7Your accumulated playtime was adjusted by an administrator. New total&8: &b<playtime>&7."
-      invalid-duration: "&c✖ &cInvalid duration. &7Use values such as &f5m&7, &f2h&7, &f1d2h30m&7."
   nick:
     color-no-permission: "&c✖ &cYou don't have permission to use colors in nicknames."
     changed: "&a✔ &7Your nickname is now <nickname>&7."
@@ -419,8 +417,6 @@ utilities:
     success: "&a✔ &7Applied &b<effect> &7to &b<player>&7."
   weather:
     success: "&a✔ &7Weather changed to &b<weather>&7."
-  exp:
-    success: "&a✔ &7Experience updated for &b<player>&7."
   sudo:
     success: "&a✔ &7Executed the command as &b<player>&7."
   enchant:
@@ -478,8 +474,7 @@ clans:
       - " &7▶ &b/clanadmin delete <clan> &7- &fDelete a clan."
       - " &7▶ &b/clanadmin rename <clan> <name> &7- &fRename a clan."
       - " &7▶ &b/clanadmin tag <clan> <tag|clear> &7- &fChange a clan tag."
-      - " &7▶ &b/clanadmin add <clan> <player> &7- &fAdd a member."
-      - " &7▶ &b/clanadmin kick <clan> <player> &7- &fRemove a member."
+      - " &7▶ &b/clanadmin pvp <clan> &7- &fToggle clan PvP."
       - " "
       - "&7To view other pages, use &b/clanadmin help <page>"
       - "&8&m------------------------------"
@@ -489,10 +484,10 @@ clans:
       - " "
       - " &f<> &7= &fRequired &7┃ &f[] &7= &fOptional"
       - " "
+      - " &7▶ &b/clanadmin add <clan> <player> &7- &fAdd a member."
+      - " &7▶ &b/clanadmin kick <clan> <player> &7- &fRemove a member."
       - " &7▶ &b/clanadmin setrank <clan> <player> <rank> &7- &fSet rank."
       - " &7▶ &b/clanadmin ally <clan> <target> &7- &fForce alliance."
-      - " &7▶ &b/clanadmin break ally <clan> <target> &7- &fEnd alliance."
-      - " &7▶ &b/clanadmin pvp <clan> &7- &fToggle clan PvP."
       - " "
       - "&7To view other pages, use &b/clanadmin help <page>"
       - "&8&m------------------------------"
@@ -502,9 +497,8 @@ clans:
       - " "
       - " &f<> &7= &fRequired &7┃ &f[] &7= &fOptional"
       - " "
-      - " &7▶ &b/clanadmin stats <clan> <stat> set <amount> &7- &fSet stat."
-      - " &7▶ &b/clanadmin stats <clan> <stat> add <amount> &7- &fAdd stat."
-      - " &7▶ &b/clanadmin stats <clan> <stat> remove <amount> &7- &fRemove stat."
+      - " &7▶ &b/clanadmin break ally <clan> <target> &7- &fEnd alliance."
+      - " &7▶ &b/clanadmin stats <clan> <stat> <set|add|remove> <amount> &7- &fModify clan stats."
       - " &7▶ &b/clanadmin reset <clan> [stat] &7- &fReset stats."
       - " &7▶ &b/clanadmin slots <clan> <add|remove|set> <amount> &7- &fManage member slots."
       - " "
@@ -612,13 +606,13 @@ clans:
       - " "
       - "    &a▲    &a+<points> points &8┃ &a+<xp> XP    &a▲"
       - "&e<player> &7eliminated an enemy."
-      - "&7Clan totals&8: &b<total_points> points &8┃ &b<total_xp> XP"
+      - "&7Clan totals&8: &b<total_points> points"
       - " "
     death:
       - " "
       - "    &c▼    &c-<points> points &8┃ &c-<xp> XP    &c▼"
       - "&e<player> &7was killed by an enemy."
-      - "&7Clan totals&8: &b<total_points> points &8┃ &b<total_xp> XP"
+      - "&7Clan totals&8: &b<total_points> points"
       - " "
     level-up:
       - " "
@@ -654,13 +648,12 @@ clans:
       - " "
       - " &b▶ &fKills&7: &a<kills> &8┃ &fDeaths&7: &c<deaths> &8┃ &fKDR&7: &b<kdr>"
       - " &b▶ &fBest Killstreak&7: &b<killstreak_value> &8(&7<killstreak_player>&8)"
-      - " &b▶ &fKoTH Captures&7: &b<koths>"
+      - " &b▶ &fKoTH Captures&7: &b<koth-captures>"
       - " &b▶ &fPoints&7: &b<points>"
       - " "
       - " &b▶ &fLevel&7: &b<level> &8[<level_progress_bar>&8]"
       - " &b▶ &fNext Level&7: &b<next_level> &8(&b<level_progress>%&8)"
       - " &b▶ &fXP&7: &b<level_xp>&7/&b<level_xp_required> &8(&b<xp_to_next> &7to next&8)"
-      - " &b▶ &fTotal XP&7: &b<xp>"
       - "&8&m------------------------------"
 
   leaderboard:
@@ -697,6 +690,7 @@ clans:
     - " &7▶ &b/clan tag <tag|clear> &7- &fSet or remove your clan tag."
     - " &7▶ &b/clan disband &7- &fDisband your clan."
     - " &7▶ &b/clan leave &7- &fLeave your current clan."
+    - " &7▶ &b/clan invite <player> &7- &fInvite an online player."
     - " "
     - "&7To view other pages, use &b/clan help <page>"
     - "&8&m------------------------------"
@@ -707,14 +701,12 @@ clans:
     - " "
     - " &f<> &7= &fRequired &7┃ &f[] &7= &fOptional"
     - " "
-    - " &7▶ &b/clan invite <player> &7- &fInvite an online player."
     - " &7▶ &b/clan uninvite <player> &7- &fCancel an invitation."
     - " &7▶ &b/clan accept <clan|player> &7- &fAccept an invitation."
     - " &7▶ &b/clan deny &7- &fDecline the latest request."
     - " &7▶ &b/clan kick <player> &7- &fRemove a clan member."
     - " &7▶ &b/clan promote <player> &7- &fPromote a member."
     - " &7▶ &b/clan demote <player> &7- &fDemote a member."
-    - " &7▶ &b/clan setleader <player> &7- &fTransfer clan leadership."
     - " "
     - "&7To view other pages, use &b/clan help <page>"
     - "&8&m------------------------------"
@@ -725,13 +717,12 @@ clans:
     - " "
     - " &f<> &7= &fRequired &7┃ &f[] &7= &fOptional"
     - " "
+    - " &7▶ &b/clan setleader <player> &7- &fTransfer clan leadership."
     - " &7▶ &b/clan ally <clan|player> &7- &fRequest or accept an alliance."
     - " &7▶ &b/clan unally <clan|player> &7- &fCancel an alliance request."
     - " &7▶ &b/clan break ally <clan|player> &7- &fBreak an alliance."
     - " &7▶ &b/clan chat &7- &fToggle clan chat."
     - " &7▶ &b/clan chat ally &7- &fToggle ally chat."
-    - " &7▶ &b/clan pvp &7- &fToggle clan friendly fire."
-    - " &7▶ &b/clan rally &7- &fSet or update your clan rally point."
     - " "
     - "&7To view other pages, use &b/clan help <page>"
     - "&8&m------------------------------"
@@ -742,6 +733,8 @@ clans:
     - " "
     - " &f<> &7= &fRequired &7┃ &f[] &7= &fOptional"
     - " "
+    - " &7▶ &b/clan pvp &7- &fToggle clan friendly fire."
+    - " &7▶ &b/clan rally &7- &fSet or update your clan rally point."
     - " &7▶ &b/clan info [clan|player] &7- &fView clan information."
     - " &7▶ &b/clan stats [clan|player] &7- &fView clan statistics."
     - " &7▶ &b/clan top [type] &7- &fView clan rankings."
@@ -799,6 +792,8 @@ milestones:
     pending: "&e⚠ &eReward pending &8┃ &7Claim the previous milestone first."
     locked: "&c✖ &cMilestone locked &8┃ &7Requirement not reached."
     already-claimed: "&c✖ &cAlready claimed &8┃ &7You have already collected this reward."
+    clan-not-eligible: "&c✖ &cClan milestone unavailable &8┃ &7Your clan unlocked this milestone before you joined."
+    clan-eligibility-revoked: "&c✖ &cClan milestone unavailable &8┃ &7You left the clan after this milestone was unlocked."
 
   kill-rewards:
     money: "&a▲ &7You received &a<money> &7for eliminating &e<victim>&7."
@@ -820,21 +815,24 @@ milestones:
       - " "
       - " &f<> &7= &fRequired &7┃ &f[] &7= &fOptional"
       - " "
-      - " &7▶ &b/milestones check <player> <category> <milestone> &7- &fCheck progress."
-      - " &7▶ &b/milestones reset <player> <category> [milestone] &7- &fReset a category."
-      - " &7▶ &b/milestones reset <player|clan> <player|clan|all> &7- &fReset by scope."
+      - " &7▶ &b/milestones check <player|clan> <category> <milestone> &7- &fCheck progress."
+      - " &7▶ &b/milestones reset <player|clan> <category> [milestone] &7- &fReset a category."
+      - " &7▶ &b/milestones reset <player> <player|clan|all> &7- &fReset by scope."
+      - " "
+      - " &7Player categories&8: &bkills&7, &blevels&7, &bkillstreak&7, &bplaytime"
+      - " &7Clan categories&8: &bkills&7, &blevels&7, &bkillstreak&7, &bkoth-captures"
       - "&8&m------------------------------"
 
     check:
-      header: "&b▶ &fMilestone progress for &b<player>&8:"
+      header: "&b▶ &fMilestone progress for &b<target>&8:"
       entry: " &8▪ &f<milestone> &8» &e<progress>&7/&e<requirement> &8┃ &f<state>"
       not-found: "&c✖ &cThe specified milestone does not exist."
 
     reset:
-      success: "&a✔ &7Reset &e<category> &7milestones of &e<player>&7."
+      success: "&a✔ &7Reset &e<category> &7milestones for &e<target>&7."
 
     errors:
-      invalid-target: "&c✖ &cPlayer data could not be found."
+      invalid-target: "&c✖ &cPlayer or clan could not be found."
       target-no-clan: "&c✖ &e<player> &cdoes not belong to a clan."
       invalid-amount: "&c✖ &cInvalid milestone number. &7Enter a valid number."
       invalid-action: "&c✖ &cInvalid milestone action. &7Use &fcheck &7or &freset&7."

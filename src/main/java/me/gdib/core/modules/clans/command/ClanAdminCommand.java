@@ -33,7 +33,7 @@ import me.gdib.core.modules.clans.service.ClanService;
 public final class ClanAdminCommand implements CoreCommand {
 	private static final String PERMISSION = "gdib.command.clanadmin";
 	private static final List<String> EDITABLE_STATS = Collections
-			.unmodifiableList(Arrays.asList("kills", "deaths", "koths", "points", "xp", "level"));
+			.unmodifiableList(Arrays.asList("kills", "deaths", "koth-captures", "points", "level", "best-killstreak"));
 
 	private final ClanService clans;
 	private final ClanRanksConfig ranks;
@@ -335,6 +335,7 @@ public final class ClanAdminCommand implements CoreCommand {
 						map("clan", clan.getName())));
 	}
 
+
 	private CommandResult stats(CommandContext c) {
 		if (c.getArgumentCount() != 5)
 			return CommandResult.USAGE_ERROR;
@@ -537,10 +538,8 @@ public final class ClanAdminCommand implements CoreCommand {
 
 	private String normalizeStat(String stat) {
 		String value = lower(stat).replace('_', '-');
-		if ("koth".equals(value) || "koth-captures".equals(value))
-			return "koths";
-		if ("total-xp".equals(value))
-			return "xp";
+		if ("koth".equals(value))
+			return "koth-captures";
 		return value;
 	}
 
@@ -668,8 +667,6 @@ public final class ClanAdminCommand implements CoreCommand {
 			return clanNames();
 		if (count == 3 && "break".equals(sub) && "ally".equalsIgnoreCase(context.getArgument(1)))
 			return clanNames();
-		if (count == 3 && ("kick".equals(sub) || "setrank".equals(sub)))
-			return memberNames(context.getArgument(1));
 		if (count == 2 && "slots".equals(sub))
 			return clanNames();
 		if (count == 3 && "tag".equals(sub))

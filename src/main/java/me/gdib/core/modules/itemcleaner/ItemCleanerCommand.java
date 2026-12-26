@@ -183,12 +183,18 @@ public final class ItemCleanerCommand implements CoreCommand {
 
 	@Override
 	public List<String> tabComplete(CommandContext context) {
+		CommandSender sender = context.getSender();
 		List<String> result = new ArrayList<>();
+		if (!sender.hasPermission(USE)) return result;
 		if (context.getArgumentCount() == 1) {
-			result.add("clear");
+			if (sender.hasPermission(CLEAR) || sender.hasPermission(CLEAR_WORLD)
+					|| sender.hasPermission(CLEAR_ALL) || sender.hasPermission(CLEAR_RADIUS)) result.add("clear");
 			result.add("help");
 		} else if (context.getArgumentCount() == 2 && "clear".equalsIgnoreCase(context.getArgument(0))) {
-			result.addAll(Arrays.asList("world", "nether", "end", "all", "radius"));
+			if (sender.hasPermission(CLEAR_WORLD))
+				for (World world : Bukkit.getWorlds()) result.add(world.getName());
+			if (sender.hasPermission(CLEAR_ALL)) result.add("all");
+			if (sender.hasPermission(CLEAR_RADIUS)) result.add("radius");
 		}
 		return result;
 	}

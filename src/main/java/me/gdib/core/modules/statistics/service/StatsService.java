@@ -16,6 +16,7 @@ import java.util.concurrent.CompletableFuture;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import me.gdib.core.common.message.MessageManager;
+import me.gdib.core.common.progression.LevelProgression;
 import me.gdib.core.modules.statistics.config.LevelsConfig;
 import me.gdib.core.modules.statistics.config.StatsConfig;
 import me.gdib.core.modules.statistics.model.LevelProgress;
@@ -143,6 +144,14 @@ public final class StatsService {
 		awardXp(attacker, config.getArrowAmount());
 	}
 
+	public void applyDeathPenalty(Player victim) {
+		if (!isReady() || victim == null || !config.isDeathPenaltyEnabled()) return;
+		PlayerStats stats = getOrCreate(victim.getUniqueId(), victim.getName());
+		stats.penalizeLevelXp(config.getDeathPenaltyXp());
+		persist(stats);
+		notifyStatsChanged(stats);
+	}
+
 	public void recordDeath(Player victim, Player killer) {
 		if (!isReady() || victim == null)
 			return;
@@ -174,7 +183,7 @@ public final class StatsService {
 				broadcast("statistic.killstreak", values("player", killer.getName(), "streak", String.valueOf(streak)));
 			}
 			if (config.isKillXpEnabled())
-				awardXp(killer, calculateKillXp(killerStats, victimStats));
+				awardXp(killer, config.getBaseKillXp());
 			persist(killerStats);
 
 			awardAssists(victim, killer);
@@ -207,21 +216,6 @@ public final class StatsService {
 		}
 	}
 
-	private long calculateKillXp(PlayerStats killer, PlayerStats victim) {
-		long bonus = 0;
-		if (config.isKillLevelModifierEnabled()) {
-			int killerLevel = getLevel(killer).getLevel();
-			int victimLevel = getLevel(victim).getLevel();
-			long difference = Math.max(0, victimLevel - killerLevel);
-			try {
-				bonus = Math.min(config.getMaxBonus(), Math.multiplyExact(difference, config.getPerLevelDifference()));
-			} catch (ArithmeticException ignored) {
-				bonus = config.getMaxBonus();
-			}
-		}
-		return safeAdd(config.getBaseKillXp(), bonus);
-	}
-
 	public void awardXp(Player player, long amount) {
 		if (player == null)
 			return;
@@ -232,10 +226,13 @@ public final class StatsService {
 		if (amount <= 0 || !isReady())
 			return;
 		PlayerStats stats = getOrCreate(id, id.toString());
-		int oldLevel = getLevel(stats).getLevel();
-		stats.addXp(amount);
-		int newLevel = getLevel(stats).getLevel();
+		int oldLevel = stats.getLevel();
+		long[] progression = { stats.getLevel(), stats.getLevelXp() };
+		LevelProgression.addXp(progression, amount, levels.getBaseXp(), levels.getIncreasePerLevel());
+		stats.setProgression((int) progression[0], progression[1]);
+		int newLevel = stats.getLevel();
 		persist(stats);
+		notifyStatsChanged(stats);
 		if (newLevel > oldLevel) {
 			Player online = Bukkit.getPlayer(id);
 			if (online != null && online.isOnline()) {
@@ -273,7 +270,7 @@ public final class StatsService {
 	}
 
 	public LevelProgress getLevel(PlayerStats stats) {
-		return new LevelProgress(stats.getXp(), levels);
+		return new LevelProgress(stats.getLevel(), stats.getLevelXp(), levels);
 	}
 
 	public String getPlaceholder(Player player, String key) {
@@ -309,7 +306,7 @@ public final class StatsService {
 		case "level_progress_bar":
 			return progress.getProgressBar();
 		case "xp":
-			return String.valueOf(stats.getXp());
+			return String.valueOf(stats.getLevelXp());
 		case "level_xp":
 			return String.valueOf(progress.getXpIntoLevel());
 		case "level_xp_required":
@@ -350,8 +347,7 @@ public final class StatsService {
 
 	private void rebuildLeaderboardCache() {
 		leaderboardCache.clear();
-		for (String type : new String[] { "kills", "deaths", "assists", "kdr", "killstreak", "best-killstreak", "level",
-				"xp" }) {
+		for (String type : new String[] { "kills", "deaths", "assists", "kdr", "killstreak", "best-killstreak", "level" }) {
 			List<PlayerStats> result = new ArrayList<>();
 			for (PlayerStats stats : records.values()) {
 				if (leaderboardScore(stats, type) > 0.0D)
@@ -361,16 +357,13 @@ public final class StatsService {
 			Comparator<PlayerStats> comparator;
 			switch (type) {
 			case "kills":
-				comparator = Comparator.comparingLong(PlayerStats::getKills).reversed()
-						.thenComparing(Comparator.comparingLong(PlayerStats::getXp).reversed());
+				comparator = Comparator.comparingLong(PlayerStats::getKills).reversed();
 				break;
 			case "deaths":
-				comparator = Comparator.comparingLong(PlayerStats::getDeaths).reversed()
-						.thenComparing(Comparator.comparingLong(PlayerStats::getXp).reversed());
+				comparator = Comparator.comparingLong(PlayerStats::getDeaths).reversed();
 				break;
 			case "assists":
-				comparator = Comparator.comparingLong(PlayerStats::getAssists).reversed()
-						.thenComparing(Comparator.comparingLong(PlayerStats::getXp).reversed());
+				comparator = Comparator.comparingLong(PlayerStats::getAssists).reversed();
 				break;
 			case "kdr":
 				comparator = Comparator.comparingDouble(this::kdrValue).reversed()
@@ -385,8 +378,7 @@ public final class StatsService {
 						.thenComparing(Comparator.comparingLong(PlayerStats::getKills).reversed());
 				break;
 			case "level":
-			case "xp":
-				comparator = Comparator.comparingLong(PlayerStats::getXp).reversed();
+				comparator = Comparator.comparingInt(PlayerStats::getLevel).reversed();
 				break;
 			default:
 				continue;
@@ -416,8 +408,7 @@ public final class StatsService {
 		case "best-killstreak":
 			return config.isBestKillstreakEnabled() ? stats.getBestKillstreak() : 0;
 		case "level":
-		case "xp":
-			return stats.getXp();
+			return stats.getLevel();
 		default:
 			return 0;
 		}
@@ -438,7 +429,6 @@ public final class StatsService {
 		case "best-killstreak":
 			return config.isBestKillstreakEnabled();
 		case "level":
-		case "xp":
 			return true;
 		default:
 			return false;
@@ -481,8 +471,6 @@ public final class StatsService {
 			return String.valueOf(stats.getBestKillstreak());
 		case "level":
 			return String.valueOf(getLevel(stats).getLevel());
-		case "xp":
-			return String.valueOf(stats.getXp());
 		default:
 			return "0";
 		}
@@ -530,7 +518,7 @@ public final class StatsService {
 
 	public void setLevel(PlayerStats stats, long level) {
 		long boundedLevel = Math.max(1L, Math.min((long) Integer.MAX_VALUE, level));
-		stats.setStat("xp", LevelProgress.requiredForLevel(boundedLevel, levels));
+		stats.setProgression((int) boundedLevel, 0L);
 		persist(stats);
 		notifyStatsChanged(stats);
 	}
@@ -612,9 +600,6 @@ public final class StatsService {
 		return result;
 	}
 
-	private static long safeAdd(long a, long b) {
-		return Long.MAX_VALUE - a < b ? Long.MAX_VALUE : a + b;
-	}
 
 	private static final class DamageContribution {
 		private double damage;

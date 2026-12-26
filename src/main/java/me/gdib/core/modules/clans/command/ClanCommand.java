@@ -958,10 +958,10 @@ public final class ClanCommand implements CoreCommand {
 			return help(player, c);
 		String type = c.getArgumentCount() == 2 ? c.getArgument(1).toLowerCase(Locale.ROOT) : "points";
 		final String sort = type;
-		if (!Arrays.asList("points", "kills", "deaths", "kdr", "koths", "level", "xp", "best-killstreak")
+		if (!Arrays.asList("points", "kills", "deaths", "kdr", "koth-captures", "level", "best-killstreak")
 				.contains(sort)) {
 			send(player, "general.invalid-leaderboard-type",
-					map("type", sort, "available", "points, kills, deaths, kdr, koths, level, xp, best-killstreak"));
+					map("type", sort, "available", "points, kills, deaths, kdr, koth-captures, level, best-killstreak"));
 			return CommandResult.SUCCESS;
 		}
 		List<Clan> ordered = new ArrayList<>(clans.getAllClans());
@@ -1097,8 +1097,8 @@ public final class ClanCommand implements CoreCommand {
 				"leader", memberDisplay(clan, clan.getLeaderId()), "points",
 				String.format(Locale.US, "%.2f", clan.getPoints()), "position", clanPosition(clan), "pvp",
 				messages.get(clan.isPvpEnabled() ? "status.enabled" : "status.disabled"), "kills", clan.getKills(),
-				"deaths", clan.getDeaths(), "kdr", ratio(clan.getKills(), clan.getDeaths()), "koths",
-				clan.getKothCaptures(), "level", clan.getLevel(), "xp", clan.getTotalXp(), "level_xp",
+				"deaths", clan.getDeaths(), "kdr", ratio(clan.getKills(), clan.getDeaths()), "koth-captures",
+				clan.getKothCaptures(), "level", clan.getLevel(), "xp", clan.getLevelXp(), "level_xp",
 				clan.getLevelXp(), "level_xp_required", clanXpRequired(clan), "next_level", clan.getLevel() + 1,
 				"level_progress", clanProgressPercent(clan), "level_progress_bar", clanProgressBar(clan), "xp_to_next",
 				Math.max(0L, clanXpRequired(clan) - clan.getLevelXp()), "tag",
@@ -1161,12 +1161,10 @@ public final class ClanCommand implements CoreCommand {
 			return c.getDeaths();
 		case "kdr":
 			return c.getDeaths() == 0 ? c.getKills() : (double) c.getKills() / c.getDeaths();
-		case "koths":
+		case "koth-captures":
 			return c.getKothCaptures();
 		case "level":
 			return c.getLevel();
-		case "xp":
-			return c.getTotalXp();
 		case "best-killstreak":
 			return bestStreak(c);
 		default:
@@ -1206,10 +1204,8 @@ public final class ClanCommand implements CoreCommand {
 		switch (type.toLowerCase(Locale.ROOT)) {
 		case "kdr":
 			return "KDR";
-		case "xp":
-			return "XP";
-		case "koths":
-			return "KoTHs";
+		case "koth-captures":
+			return "KoTH Captures";
 		case "best-killstreak":
 			return "Best Killstreak";
 		default:
@@ -1524,7 +1520,7 @@ public final class ClanCommand implements CoreCommand {
 				return names;
 			}
 			if (Arrays.asList("top", "leaderboard", "lb").contains(sub))
-				return Arrays.asList("points", "kills", "deaths", "kdr", "koths", "level", "xp", "best-killstreak");
+				return Arrays.asList("points", "kills", "deaths", "kdr", "koth-captures", "level", "best-killstreak");
 			if ("help".equals(sub) || "list".equals(sub))
 				return Arrays.asList("1", "2", "3", "4");
 		}

@@ -84,6 +84,7 @@ me\gdib\core\modules\scoreboard\rotation\ScoreboardRotationManager.class
 me\gdib\core\utilities\command\NickCommand.class
 me\gdib\core\modules\lunarclient\condition\ConditionRegistry.class
 me\gdib\core\modules\tab\belowname\BelowNameObjectiveUpdater.class
+me\gdib\core\common\progression\LevelProgression.class
 me\gdib\core\economy\command\EconomyAdminCommand.class
 me\gdib\core\utilities\listener\InventoryAccessListener$InspectHolder.class
 me\gdib\core\common\message\MessageManager.class
@@ -284,6 +285,7 @@ me\gdib\core\utilities\command\PlaytimeCommand.class
 me\gdib\core\modules\combat\listener\CombatFlightListener$FlightState.class
 me\gdib\core\utilities\listener\DeathMessageRuleListener.class
 me\gdib\core\modules\milestones\command\MilestonesAdminCommand$Category.class
+me\gdib\core\modules\clans\ClansModule$ClanValue.class
 me\gdib\core\common\player\PlayerManager.class
 me\gdib\core\modules\scoreboard\context\ScoreboardContextService.class
 me\gdib\core\modules\staffmode\listener\StaffModeInventoryListener.class

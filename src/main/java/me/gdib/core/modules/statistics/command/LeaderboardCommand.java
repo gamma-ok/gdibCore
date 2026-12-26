@@ -36,7 +36,7 @@ public final class LeaderboardCommand implements CoreCommand {
 
 	@Override
 	public String getUsage() {
-		return "§cUsage: /leaderboard <kills|deaths|assists|kdr|killstreak|best-killstreak|level|xp>";
+		return "§cUsage: /leaderboard <kills|deaths|assists|kdr|killstreak|best-killstreak|level>";
 	}
 
 	@Override
@@ -115,7 +115,6 @@ public final class LeaderboardCommand implements CoreCommand {
 		case "kdr":
 			return config.isKillsEnabled() && config.isDeathsEnabled();
 		case "level":
-		case "xp":
 			return true;
 		default:
 			return false;
@@ -137,7 +136,6 @@ public final class LeaderboardCommand implements CoreCommand {
 		if (config.isBestKillstreakEnabled())
 			types.add("best-killstreak");
 		types.add("level");
-		types.add("xp");
 		return String.join(", ", types);
 	}
 
@@ -152,8 +150,6 @@ public final class LeaderboardCommand implements CoreCommand {
 			return "KDR";
 		case "best-killstreak":
 			return "Best Killstreak";
-		case "xp":
-			return "XP";
 		default:
 			return type.substring(0, 1).toUpperCase(Locale.ROOT) + type.substring(1);
 		}

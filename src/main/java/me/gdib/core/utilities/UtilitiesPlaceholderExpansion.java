@@ -22,13 +22,13 @@ import me.gdib.core.utilities.service.PlaytimeService;
  */
 public final class UtilitiesPlaceholderExpansion extends PlaceholderExpansion {
 	private static final Pattern STATISTICS_LEADERBOARD_PATTERN = Pattern.compile(
-			"top_statistics_(kills|deaths|assists|kdr|killstreak|best-killstreak|level|xp)_([1-9]|10)_(name|value)");
+			"top_statistics_(kills|deaths|assists|kdr|killstreak|best-killstreak|level)_([1-9]|10)_(name|value)");
 	/**
 	 * Legacy aliases retained so existing scoreboards do not break after the naming
 	 * standardization.
 	 */
 	private static final Pattern LEGACY_STATISTICS_LEADERBOARD_PATTERN = Pattern
-			.compile("top_(kills|deaths|assists|kdr|killstreak|best-killstreak|level|xp)_([1-9]|10)_(name|value)");
+			.compile("top_(kills|deaths|assists|kdr|killstreak|best-killstreak|level)_([1-9]|10)_(name|value)");
 	private static final Pattern PLAYTIME_LEADERBOARD_PATTERN = Pattern
 			.compile("top_playtime_([1-9]|10)_(name|value)");
 	private static final Pattern ECONOMY_LEADERBOARD_PATTERN = Pattern
@@ -36,7 +36,7 @@ public final class UtilitiesPlaceholderExpansion extends PlaceholderExpansion {
 	private static final Pattern ECONOMY_SHORT_LEADERBOARD_PATTERN = Pattern
 			.compile("top_economy_balance_short_([1-9]|10)_(name|value)");
 	private static final Pattern CLAN_LEADERBOARD_PATTERN = Pattern.compile(
-			"top_clans_(points|kills|deaths|kdr|koths|level|xp|best-killstreak|online)_([1-9]|10)_(name|value|total|members)");
+			"top_clans_(points|kills|deaths|kdr|koth-captures|koths|level|best-killstreak|online)_([1-9]|10)_(name|value|total|members)");
 
 	private final JavaPlugin plugin;
 	private final CoreContext core;
@@ -240,12 +240,11 @@ public final class UtilitiesPlaceholderExpansion extends PlaceholderExpansion {
 			return clan.getDeaths();
 		case "kdr":
 			return clan.getDeaths() == 0 ? clan.getKills() : (double) clan.getKills() / clan.getDeaths();
-		case "koths":
+		case "koth-captures":
+		case "koths": // Legacy PlaceholderAPI compatibility.
 			return clan.getKothCaptures();
 		case "level":
 			return clan.getLevel();
-		case "xp":
-			return clan.getTotalXp();
 		case "best-killstreak":
 			long best = 0L;
 			for (me.gdib.core.modules.clans.model.ClanMember member : clan.getMembers().values())

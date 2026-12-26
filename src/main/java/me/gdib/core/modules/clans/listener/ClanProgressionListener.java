@@ -34,15 +34,15 @@ public final class ClanProgressionListener implements Listener {
 
 	@EventHandler(priority = EventPriority.MONITOR)
 	public void onPlayerDeath(PlayerDeathEvent event) {
-		if (!antiFarming.isAllowed(event)) return;
+		boolean progressionAllowed = antiFarming.isAllowed(event);
 		Player victim = event.getEntity();
-		Player killer = victim.getKiller();
+		Player killer = progressionAllowed ? victim.getKiller() : null;
 		UUID victimId = victim.getUniqueId();
 		if (killer != null) {
 			Clan killerClan = clans.getClanByMember(killer.getUniqueId()).orElse(null);
 			Clan victimClan = clans.getClanByMember(victimId).orElse(null);
 			if (killerClan != null && victimClan != null && killerClan.getUniqueId().equals(victimClan.getUniqueId()))
-				return;
+				killer = null; // Same-clan kills grant no reward, but the member death penalty still applies.
 		}
 		long streak = 0L;
 		if (killer != null && !killer.getUniqueId().equals(victimId)) {
@@ -67,7 +67,8 @@ public final class ClanProgressionListener implements Listener {
 			return;
 		}
 		final long currentStreak = streak;
-		clans.recordPvPKill(killer.getUniqueId(), victimId, config.getKillPoints(), config.getDeathPoints(),
+		final UUID killerId = killer.getUniqueId();
+		clans.recordPvPKill(killerId, victimId, config.getKillPoints(), config.getDeathPoints(),
 				config.getKillXp(), config.getDeathXp(), config.getBaseXp(), config.getIncreasePerLevel(),
 				currentStreak)
 				.whenComplete((levels, error) -> Bukkit.getScheduler()
@@ -77,12 +78,12 @@ public final class ClanProgressionListener implements Listener {
 										"[Clans] Could not record clan PvP progression: " + rootMessage(error));
 								return;
 							}
-							broadcastProgress(killer.getUniqueId(), "clans.progression.kill", config.getKillPoints(),
+							broadcastProgress(killerId, "clans.progression.kill", config.getKillPoints(),
 									config.getKillXp());
 							broadcastProgress(victimId, "clans.progression.death", config.getDeathPoints(),
 									config.getDeathXp());
 							if (levels != null && levels > 0) {
-								Clan clan = clans.getClanByMember(killer.getUniqueId()).orElse(null);
+								Clan clan = clans.getClanByMember(killerId).orElse(null);
 								if (clan != null)
 									broadcastLevelUp(clan, levels);
 							}
@@ -102,7 +103,6 @@ public final class ClanProgressionListener implements Listener {
 				: source.getName();
 		values.put("player", playerName);
 		values.put("total_points", String.format(java.util.Locale.US, "%.2f", clan.getPoints()));
-		values.put("total_xp", String.valueOf(clan.getTotalXp()));
 		for (String line : messages.getList(path)) {
 			String formatted = line;
 			for (Map.Entry<String, String> entry : values.entrySet())

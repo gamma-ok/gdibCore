@@ -169,6 +169,37 @@ public final class StatsAdminCommand implements CoreCommand {
 		return CommandResult.SUCCESS;
 	}
 
+	@Override
+	public java.util.List<String> tabComplete(CommandContext context) {
+		if (!context.getSender().hasPermission("gdib.command.statsadmin"))
+			return java.util.Collections.emptyList();
+		int count = context.getArgumentCount();
+		if (count == 1) {
+			java.util.List<String> names = knownPlayers();
+			names.add("reset");
+			return names;
+		}
+		if (count == 2) {
+			if ("reset".equalsIgnoreCase(context.getArgument(0))) return knownPlayers();
+			return java.util.Arrays.asList("kills", "deaths", "assists", "killstreak", "best-killstreak", "level");
+		}
+		if (count == 3) {
+			if ("reset".equalsIgnoreCase(context.getArgument(0)))
+				return java.util.Arrays.asList("kills", "deaths", "assists", "killstreak", "best-killstreak", "level");
+			return java.util.Arrays.asList("set", "add", "remove");
+		}
+		if (count == 4 && !"reset".equalsIgnoreCase(context.getArgument(0)))
+			return java.util.Arrays.asList("set", "add", "remove");
+		return java.util.Collections.emptyList();
+	}
+
+	private java.util.List<String> knownPlayers() {
+		java.util.LinkedHashSet<String> names = new java.util.LinkedHashSet<>();
+		for (Player player : Bukkit.getOnlinePlayers()) names.add(player.getName());
+		for (PlayerStats record : stats.getAll()) names.add(record.getName());
+		return new java.util.ArrayList<>(names);
+	}
+
 	private boolean confirm(CommandSender sender, String fingerprint, String action) {
         // Console-issued administrative commands are trusted automation (e.g. reward commands).
         if (!(sender instanceof Player)) return true;

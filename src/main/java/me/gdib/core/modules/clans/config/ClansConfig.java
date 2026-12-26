@@ -22,6 +22,7 @@ public final class ClansConfig {
 	private final double killPoints;
 	private final double deathPoints;
 	private final double kothPoints;
+	private final boolean killXpEnabled, kothXpEnabled, deathXpEnabled;
 	private final long killXp;
 	private final long kothXp;
 	private final long deathXp;
@@ -70,11 +71,14 @@ public final class ClansConfig {
 		killPoints = nonNegativeFinite(config, "points.kill-points", 2.0);
 		deathPoints = nonNegativeFinite(config, "points.death-points", 0.5);
 		kothPoints = nonNegativeFinite(config, "points.capture-koth", 25.0);
-		killXp = nonNegativeLong(config, "progression.kill-xp", 25L);
-		kothXp = nonNegativeLong(config, "progression.koth-xp", 200L);
-		deathXp = nonNegativeLong(config, "progression.death-xp", 5L);
-		baseXp = positiveLong(config, "progression.base-xp", 100L);
-		increasePerLevel = nonNegativeLong(config, "progression.increase-per-level", 25L);
+		killXpEnabled = config.getBoolean("experience.rewards.kill.enabled", true);
+		kothXpEnabled = config.getBoolean("experience.rewards.koth-capture.enabled", true);
+		deathXpEnabled = config.getBoolean("experience.penalties.death.enabled", true);
+		killXp = killXpEnabled ? nonNegativeLong(config, "experience.rewards.kill.xp", 25L) : 0L;
+		kothXp = kothXpEnabled ? nonNegativeLong(config, "experience.rewards.koth-capture.xp", 200L) : 0L;
+		deathXp = deathXpEnabled ? nonNegativeLong(config, "experience.penalties.death.xp", 5L) : 0L;
+		baseXp = positiveLong(config, "experience.progression.base-xp", 100L);
+		increasePerLevel = nonNegativeLong(config, "experience.progression.increase-per-level", 25L);
 		clanChatFormat = requiredString(config, "chat.clan-format", "&3(Clan) {player}: &e{message}");
 		allyChatFormat = requiredString(config, "chat.ally-format", "&9(Ally) &7({clan}) &9{player}: &e{message}");
 		invitationTimeoutSeconds = positiveInt(config, "invitations.timeout-seconds", 60);

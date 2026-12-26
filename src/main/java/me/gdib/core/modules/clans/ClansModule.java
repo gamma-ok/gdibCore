@@ -52,6 +52,7 @@ public final class ClansModule extends AbstractModule {
 	@Override
 	public void onEnable(ModuleContext context) {
 		configManager = context.getService(ConfigManager.class);
+		migrateLegacyProgressionConfig(context);
 		configuration = ClansConfig.load(context.getModuleConfig().getConfig());
 		context.registerService(ClansConfig.class, configuration);
 		placeholders = context.getService(PlaceholderManager.class);
@@ -108,6 +109,37 @@ public final class ClansModule extends AbstractModule {
 			}
 		});
 	}
+
+	private void migrateLegacyProgressionConfig(ModuleContext context) {
+		org.bukkit.configuration.file.FileConfiguration config = context.getModuleConfig().getConfig();
+		boolean changed = config.contains("progression");
+		if (!config.contains("experience.progression.base-xp")) {
+			config.set("experience.progression.base-xp", config.getLong("progression.base-xp", 100L));
+			changed = true;
+		}
+		if (!config.contains("experience.progression.increase-per-level")) {
+			config.set("experience.progression.increase-per-level", config.getLong("progression.increase-per-level", 25L));
+			changed = true;
+		}
+		if (!config.contains("experience.rewards.kill.xp")) {
+			config.set("experience.rewards.kill.xp", config.getLong("progression.kill-xp", 25L));
+			changed = true;
+		}
+		if (!config.contains("experience.rewards.koth-capture.xp")) {
+			config.set("experience.rewards.koth-capture.xp", config.getLong("progression.koth-xp", 200L));
+			changed = true;
+		}
+		if (!config.contains("experience.penalties.death.xp")) {
+			config.set("experience.penalties.death.xp", config.getLong("progression.death-xp", 5L));
+			changed = true;
+		}
+		config.set("progression", null);
+		if (changed) {
+			context.getModuleConfig().save();
+			context.getPlugin().getLogger().info("[Clans] Migrated progression settings to the experience section.");
+		}
+	}
+
 
 	@Override
 	public void onDisable(ModuleContext context) {
@@ -178,11 +210,46 @@ public final class ClansModule extends AbstractModule {
 				return "&cNone";
 			return clan.getTag() == null || clan.getTag().trim().isEmpty() ? clan.getName() : clan.getTag();
 		});
+		registerPlaceholder("gdib_clan_level", player -> clanValue(player, clan -> String.valueOf(clan.getLevel())));
+		registerPlaceholder("gdib_clan_xp", player -> clanValue(player, clan -> String.valueOf(clan.getLevelXp())));
+		registerPlaceholder("gdib_clan_level_xp", player -> clanValue(player, clan -> String.valueOf(clan.getLevelXp())));
+		registerPlaceholder("gdib_clan_next_level", player -> clanValue(player, clan -> String.valueOf(clan.getLevel() + 1)));
+		registerPlaceholder("gdib_clan_level_xp_required", player -> clanValue(player, clan -> String.valueOf(clanXpRequired(clan))));
+		registerPlaceholder("gdib_clan_xp_to_next", player -> clanValue(player, clan -> String.valueOf(Math.max(0L, clanXpRequired(clan) - clan.getLevelXp()))));
+		registerPlaceholder("gdib_clan_level_progress", player -> clanValue(player, clan -> clanProgressPercent(clan)));
+		registerPlaceholder("gdib_clan_level_progress_bar", player -> clanValue(player, clan -> clanProgressBar(clan)));
 
 		// Backwards-compatible aliases for layouts that used the previous plural keys.
 		registerPlaceholder("gdib_clans_name", player -> placeholderValue(player, "gdib_clan_name"));
 		registerPlaceholder("gdib_clans_tag", player -> placeholderValue(player, "gdib_clan_tag"));
 		registerPlaceholder("gdib_clans_display", player -> placeholderValue(player, "gdib_clan_display"));
+	}
+
+	private interface ClanValue { String get(Clan clan); }
+
+	private String clanValue(Player player, ClanValue value) {
+		Clan clan = clanFor(player);
+		return clan == null ? "0" : value.get(clan);
+	}
+
+	private long clanXpRequired(Clan clan) {
+		return me.gdib.core.common.progression.LevelProgression.requiredForNextLevel(
+				clan.getLevel(), configuration.getBaseXp(), configuration.getIncreasePerLevel());
+	}
+
+	private String clanProgressPercent(Clan clan) {
+		long required = clanXpRequired(clan);
+		return String.valueOf(Math.min(100L, Math.round((double) clan.getLevelXp() * 100.0D / required)));
+	}
+
+	private String clanProgressBar(Clan clan) {
+		int blocks = configuration.getProgressBarTotalBlocks();
+		int filled = (int) Math.round(Double.parseDouble(clanProgressPercent(clan)) / 100.0D * blocks);
+		StringBuilder bar = new StringBuilder();
+		for (int i = 0; i < blocks; i++)
+			bar.append(i < filled ? configuration.getProgressBarCompletedColor() : configuration.getProgressBarIncompleteColor())
+					.append(configuration.getProgressBarIdentifier());
+		return bar.toString();
 	}
 
 	private String placeholderValue(Player player, String key) {

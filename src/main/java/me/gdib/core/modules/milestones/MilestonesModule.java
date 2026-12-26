@@ -152,6 +152,12 @@ public final class MilestonesModule extends AbstractModule {
 				progressListener.notifyClanUnlocks(clan, "levels",
 						milestonesService.synchronizeProgress(me.gdib.core.modules.milestones.model.MilestoneScope.CLAN,
 								clan.getUniqueId(), "levels", clan.getLevel(), members));
+			if (configuration.getBoolean("categories.clan.koth-captures", false))
+				progressListener.notifyClanUnlocks(clan, "koth-captures",
+						milestonesService.synchronizeProgress(me.gdib.core.modules.milestones.model.MilestoneScope.CLAN,
+								clan.getUniqueId(), "koth-captures", clan.getKothCaptures(), members));
+			if (configuration.getBoolean("categories.clan.killstreak", false))
+				progressListener.synchronizeClanKillstreak(clan);
 		};
 		clanService.addProgressionListener(clanProgressionListener);
 		context.runTimer(() -> {
@@ -179,18 +185,13 @@ public final class MilestonesModule extends AbstractModule {
 							milestonesService.synchronizeProgress(
 									me.gdib.core.modules.milestones.model.MilestoneScope.CLAN, clan.getUniqueId(),
 									"levels", clan.getLevel(), members));
-				if (configuration.getBoolean("categories.clan.killstreak", false)) {
-					long highestMemberStreak = 0L;
-					for (java.util.UUID memberId : members) {
-						me.gdib.core.modules.statistics.model.PlayerStats memberStats = statistics.get(memberId);
-						if (memberStats != null)
-							highestMemberStreak = Math.max(highestMemberStreak, memberStats.getKillstreak());
-					}
-					progressListener.notifyClanUnlocks(clan, "killstreak",
-							milestonesService.maximizeProgress(
-									me.gdib.core.modules.milestones.model.MilestoneScope.CLAN, clan.getUniqueId(),
-									"killstreak", highestMemberStreak, members));
-				}
+				if (configuration.getBoolean("categories.clan.koth-captures", false))
+					progressListener.notifyClanUnlocks(clan, "koth-captures",
+							milestonesService.synchronizeProgress(
+								me.gdib.core.modules.milestones.model.MilestoneScope.CLAN, clan.getUniqueId(),
+								"koth-captures", clan.getKothCaptures(), members));
+				if (configuration.getBoolean("categories.clan.killstreak", false))
+					progressListener.synchronizeClanKillstreak(clan);
 			}
 			context.cancelTask(bootstrapTask[0]);
 		}, 20L, 20L);

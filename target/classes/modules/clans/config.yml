@@ -21,12 +21,21 @@ points:
   death-points: 0.5
   capture-koth: 25.0
 
-progression:
-  kill-xp: 25
-  koth-xp: 200
-  death-xp: 5
-  base-xp: 100
-  increase-per-level: 25
+experience:
+  progression:
+    base-xp: 100
+    increase-per-level: 25
+  rewards:
+    kill:
+      enabled: true
+      xp: 25
+    koth-capture:
+      enabled: true
+      xp: 200
+  penalties:
+    death:
+      enabled: true
+      xp: 5
 
 chat:
   clan-format: "&3(Clan) {player}: &e{message}"

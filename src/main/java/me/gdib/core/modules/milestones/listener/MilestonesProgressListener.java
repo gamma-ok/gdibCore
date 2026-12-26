@@ -122,17 +122,25 @@ public final class MilestonesProgressListener implements Listener {
 	 * Clan killstreak is the highest current streak reached by any single member.
 	 */
 	public void synchronizeClanKillstreak(UUID memberId) {
-		if (!ready() || !clanKillstreak || clans == null || !clans.isReady())
-			return;
-		PlayerStats stats = statistics.get(memberId);
-		if (stats == null)
+		if (!ready() || !clanKillstreak || clans == null || !clans.isReady() || memberId == null)
 			return;
 		Clan clan = clans.getClanByMember(memberId).orElse(null);
-		if (clan == null)
+		synchronizeClanKillstreak(clan);
+	}
+
+	/**
+	 * Clan killstreak milestones use the best streak permanently recorded for any
+	 * current clan member, rather than a member's temporary active streak.
+	 */
+	public void synchronizeClanKillstreak(Clan clan) {
+		if (!ready() || !clanKillstreak || clans == null || !clans.isReady() || clan == null)
 			return;
 		java.util.Set<UUID> members = new java.util.LinkedHashSet<>(clan.getMembers().keySet());
+		long highestBestStreak = 0L;
+		for (me.gdib.core.modules.clans.model.ClanMember member : clan.getMembers().values())
+			highestBestStreak = Math.max(highestBestStreak, member.getBestKillstreak());
 		java.util.List<Integer> unlocked = milestones.maximizeProgress(MilestoneScope.CLAN, clan.getUniqueId(),
-				"killstreak", stats.getKillstreak(), members);
+				"killstreak", highestBestStreak, members);
 		notifyClanUnlocks(clan, "killstreak", unlocked);
 	}
 

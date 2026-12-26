@@ -1,49 +1,4566 @@
-title: "&8KoTH Capture Milestones"
+title: '&8Clan KoTH Capture Milestones'
 rows: 6
-
 pagination:
   enabled: true
-  pages: 1
+  pages: 2
   previous:
     slot: 45
     material: ARROW
-    name: "&e&lPrevious Page"
+    name: '&e&lPrevious Page'
     lore:
-      - "&7Go to the previous page."
+    - '&7Go to the previous page.'
   next:
     slot: 53
     material: ARROW
-    name: "&e&lNext Page"
+    name: '&e&lNext Page'
     lore:
-      - "&7Go to the next page."
+    - '&7Go to the next page.'
 navigation:
   back:
     slot: 45
     material: ARROW
-    name: "&e&lBack"
+    name: '&e&lBack'
     lore:
-      - "&7Return to the category menu."
+    - '&7Return to the category menu.'
     action: back
-
   overview:
     slot: 49
     material: BANNER
     data: 1
-    name: "&e&lClan Milestones Overview"
+    name: '&e&lClan Milestones Overview'
     lore:
-      - "&7Your clan's progress."
-      - ""
-      - "&7Unlocked: &a<unlocked>&7/&a<total>"
-      - "&7Claimed: &a<claimed>&7/&a<total>"
-      - "&7Available: &a<claimable>"
-      - "&7Pending: &e<pending>"
-
+    - '&7Your clan''s progress.'
+    - ''
+    - '&7Unlocked: &a<unlocked>&7/&a<total>'
+    - '&7Claimed: &a<claimed>&7/&a<total>'
+    - '&7Available: &a<claimable>'
+    - '&7Pending: &e<pending>'
   close:
     slot: 53
     material: BARRIER
-    name: "&c&lClose"
+    name: '&c&lClose'
     lore:
-      - "&7Click to close this menu."
+    - '&7Click to close this menu.'
     action: close
-
-milestones: {}
+milestones:
+  1:
+    slot: 0
+    page: 1
+    requirement: 1
+    display:
+      locked:
+        name: '&c&l1 KoTH Captures'
+        lore:
+        - '&7Your clan needs 1 KOTH captures to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,405 Cash'
+        - ' &8» &b15x Diamonds'
+        - ' &8» &613x Gold Ingots'
+        - ' &8» &e8x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l1 KoTH Captures'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,405 Cash'
+        - ' &8» &b15x Diamonds'
+        - ' &8» &613x Gold Ingots'
+        - ' &8» &e8x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l1 KoTH Captures'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,405 Cash'
+        - ' &8» &b15x Diamonds'
+        - ' &8» &613x Gold Ingots'
+        - ' &8» &e8x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l1 KoTH Captures'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,405 Cash'
+        - ' &8» &b15x Diamonds'
+        - ' &8» &613x Gold Ingots'
+        - ' &8» &e8x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 1405
+      items:
+      - material: DIAMOND
+        amount: 15
+      - material: GOLD_INGOT
+        amount: 13
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 8
+  2:
+    slot: 9
+    page: 1
+    requirement: 2
+    display:
+      locked:
+        name: '&c&l2 KoTH Captures'
+        lore:
+        - '&7Your clan needs 2 KOTH captures to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,680 Cash'
+        - ' &8» &217x Emeralds'
+        - ' &8» &f14x Iron Ingots'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &d9x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l2 KoTH Captures'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,680 Cash'
+        - ' &8» &217x Emeralds'
+        - ' &8» &f14x Iron Ingots'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &d9x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l2 KoTH Captures'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,680 Cash'
+        - ' &8» &217x Emeralds'
+        - ' &8» &f14x Iron Ingots'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &d9x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l2 KoTH Captures'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$1,680 Cash'
+        - ' &8» &217x Emeralds'
+        - ' &8» &f14x Iron Ingots'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &d9x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 1680
+      items:
+      - material: EMERALD
+        amount: 17
+      - material: IRON_INGOT
+        amount: 14
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 9
+      - material: EXP_BOTTLE
+        amount: 9
+  3:
+    slot: 18
+    page: 1
+    requirement: 3
+    display:
+      locked:
+        name: '&c&l3 KoTH Captures'
+        lore:
+        - '&7Your clan needs 3 KOTH captures to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,024 Cash'
+        - ' &8» &617x Gold Ingots'
+        - ' &8» &b14x Diamonds'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l3 KoTH Captures'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,024 Cash'
+        - ' &8» &617x Gold Ingots'
+        - ' &8» &b14x Diamonds'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l3 KoTH Captures'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,024 Cash'
+        - ' &8» &617x Gold Ingots'
+        - ' &8» &b14x Diamonds'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l3 KoTH Captures'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,024 Cash'
+        - ' &8» &617x Gold Ingots'
+        - ' &8» &b14x Diamonds'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 2024
+      items:
+      - material: GOLD_INGOT
+        amount: 17
+      - material: DIAMOND
+        amount: 14
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 10
+      - material: ENDER_PEARL
+        amount: 9
+  4:
+    slot: 27
+    page: 1
+    requirement: 4
+    display:
+      locked:
+        name: '&c&l4 KoTH Captures'
+        lore:
+        - '&7Your clan needs 4 KOTH captures to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,419 Cash'
+        - ' &8» &f18x Iron Ingots'
+        - ' &8» &215x Emeralds'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d12x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l4 KoTH Captures'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,419 Cash'
+        - ' &8» &f18x Iron Ingots'
+        - ' &8» &215x Emeralds'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d12x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l4 KoTH Captures'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,419 Cash'
+        - ' &8» &f18x Iron Ingots'
+        - ' &8» &215x Emeralds'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d12x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l4 KoTH Captures'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,419 Cash'
+        - ' &8» &f18x Iron Ingots'
+        - ' &8» &215x Emeralds'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d12x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 2419
+      items:
+      - material: IRON_INGOT
+        amount: 18
+      - material: EMERALD
+        amount: 15
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 3
+      - material: EXP_BOTTLE
+        amount: 12
+  5:
+    slot: 36
+    page: 1
+    requirement: 5
+    display:
+      locked:
+        name: '&c&l5 KoTH Captures'
+        lore:
+        - '&7Your clan needs 5 KOTH captures to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,858 Cash'
+        - ' &8» &61x &6&lSovereign Bow'
+        - ' &8» &b18x Diamonds'
+        - ' &8» &615x Gold Ingots'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &98x Ender Pearls'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l5 KoTH Captures'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,858 Cash'
+        - ' &8» &61x &6&lSovereign Bow'
+        - ' &8» &b18x Diamonds'
+        - ' &8» &615x Gold Ingots'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &98x Ender Pearls'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l5 KoTH Captures'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,858 Cash'
+        - ' &8» &61x &6&lSovereign Bow'
+        - ' &8» &b18x Diamonds'
+        - ' &8» &615x Gold Ingots'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &98x Ender Pearls'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l5 KoTH Captures'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$2,858 Cash'
+        - ' &8» &61x &6&lSovereign Bow'
+        - ' &8» &b18x Diamonds'
+        - ' &8» &615x Gold Ingots'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &98x Ender Pearls'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 2858
+      items:
+      - material: BOW
+        amount: 1
+        name: '&6&lSovereign Bow'
+        lore:
+        - '&r'
+        - '&7A royal relic earned by securing the clan''s first territories.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          ARROW_DAMAGE: 8
+          ARROW_KNOCKBACK: 2
+          DURABILITY: 8
+          ARROW_FIRE: 1
+      - material: DIAMOND
+        amount: 18
+      - material: GOLD_INGOT
+        amount: 15
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 7
+      - material: ENDER_PEARL
+        amount: 8
+  6:
+    slot: 37
+    page: 1
+    requirement: 6
+    display:
+      locked:
+        name: '&c&l6 KoTH Captures'
+        lore:
+        - '&7Your clan needs 6 KOTH captures to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$3,337 Cash'
+        - ' &8» &219x Emeralds'
+        - ' &8» &f17x Iron Ingots'
+        - ' &8» &e8x Golden Apples'
+        - ' &8» &d8x Experience Bottles'
+        - ' &8» &d4x Potion of Fire Resistance'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l6 KoTH Captures'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$3,337 Cash'
+        - ' &8» &219x Emeralds'
+        - ' &8» &f17x Iron Ingots'
+        - ' &8» &e8x Golden Apples'
+        - ' &8» &d8x Experience Bottles'
+        - ' &8» &d4x Potion of Fire Resistance'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l6 KoTH Captures'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$3,337 Cash'
+        - ' &8» &219x Emeralds'
+        - ' &8» &f17x Iron Ingots'
+        - ' &8» &e8x Golden Apples'
+        - ' &8» &d8x Experience Bottles'
+        - ' &8» &d4x Potion of Fire Resistance'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l6 KoTH Captures'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$3,337 Cash'
+        - ' &8» &219x Emeralds'
+        - ' &8» &f17x Iron Ingots'
+        - ' &8» &e8x Golden Apples'
+        - ' &8» &d8x Experience Bottles'
+        - ' &8» &d4x Potion of Fire Resistance'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 3337
+      items:
+      - material: EMERALD
+        amount: 19
+      - material: IRON_INGOT
+        amount: 17
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 8
+      - material: EXP_BOTTLE
+        amount: 8
+      - material: POTION
+        data: 8259
+        amount: 4
+  7:
+    slot: 38
+    page: 1
+    requirement: 7
+    display:
+      locked:
+        name: '&c&l7 KoTH Captures'
+        lore:
+        - '&7Your clan needs 7 KOTH captures to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$3,849 Cash'
+        - ' &8» &619x Gold Ingots'
+        - ' &8» &b17x Diamonds'
+        - ' &8» &e9x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l7 KoTH Captures'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$3,849 Cash'
+        - ' &8» &619x Gold Ingots'
+        - ' &8» &b17x Diamonds'
+        - ' &8» &e9x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l7 KoTH Captures'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$3,849 Cash'
+        - ' &8» &619x Gold Ingots'
+        - ' &8» &b17x Diamonds'
+        - ' &8» &e9x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l7 KoTH Captures'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$3,849 Cash'
+        - ' &8» &619x Gold Ingots'
+        - ' &8» &b17x Diamonds'
+        - ' &8» &e9x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 3849
+      items:
+      - material: GOLD_INGOT
+        amount: 19
+      - material: DIAMOND
+        amount: 17
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 9
+  8:
+    slot: 29
+    page: 1
+    requirement: 8
+    display:
+      locked:
+        name: '&c&l8 KoTH Captures'
+        lore:
+        - '&7Your clan needs 8 KOTH captures to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$4,395 Cash'
+        - ' &8» &61x &6&lSovereign Sword'
+        - ' &8» &f20x Iron Ingots'
+        - ' &8» &218x Emeralds'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d10x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l8 KoTH Captures'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$4,395 Cash'
+        - ' &8» &61x &6&lSovereign Sword'
+        - ' &8» &f20x Iron Ingots'
+        - ' &8» &218x Emeralds'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d10x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l8 KoTH Captures'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$4,395 Cash'
+        - ' &8» &61x &6&lSovereign Sword'
+        - ' &8» &f20x Iron Ingots'
+        - ' &8» &218x Emeralds'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d10x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l8 KoTH Captures'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$4,395 Cash'
+        - ' &8» &61x &6&lSovereign Sword'
+        - ' &8» &f20x Iron Ingots'
+        - ' &8» &218x Emeralds'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d10x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 4395
+      items:
+      - material: DIAMOND_SWORD
+        amount: 1
+        name: '&6&lSovereign Sword'
+        lore:
+        - '&r'
+        - '&7A royal relic earned by securing the clan''s first territories.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          DAMAGE_ALL: 8
+          DURABILITY: 8
+      - material: IRON_INGOT
+        amount: 20
+      - material: EMERALD
+        amount: 18
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 3
+      - material: ENDER_PEARL
+        amount: 9
+      - material: EXP_BOTTLE
+        amount: 10
+  9:
+    slot: 20
+    page: 1
+    requirement: 9
+    display:
+      locked:
+        name: '&c&l9 KoTH Captures'
+        lore:
+        - '&7Your clan needs 9 KOTH captures to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$4,969 Cash'
+        - ' &8» &b20x Diamonds'
+        - ' &8» &618x Gold Ingots'
+        - ' &8» &e12x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l9 KoTH Captures'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$4,969 Cash'
+        - ' &8» &b20x Diamonds'
+        - ' &8» &618x Gold Ingots'
+        - ' &8» &e12x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l9 KoTH Captures'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$4,969 Cash'
+        - ' &8» &b20x Diamonds'
+        - ' &8» &618x Gold Ingots'
+        - ' &8» &e12x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l9 KoTH Captures'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$4,969 Cash'
+        - ' &8» &b20x Diamonds'
+        - ' &8» &618x Gold Ingots'
+        - ' &8» &e12x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 4969
+      items:
+      - material: DIAMOND
+        amount: 20
+      - material: GOLD_INGOT
+        amount: 18
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 12
+  10:
+    slot: 11
+    page: 1
+    requirement: 10
+    display:
+      locked:
+        name: '&c&l10 KoTH Captures'
+        lore:
+        - '&7Your clan needs 10 KOTH captures to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$5,570 Cash'
+        - ' &8» &222x Emeralds'
+        - ' &8» &f19x Iron Ingots'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d7x Experience Bottles'
+        - ' &8» &d3x Potion of Swiftness II'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l10 KoTH Captures'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$5,570 Cash'
+        - ' &8» &222x Emeralds'
+        - ' &8» &f19x Iron Ingots'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d7x Experience Bottles'
+        - ' &8» &d3x Potion of Swiftness II'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l10 KoTH Captures'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$5,570 Cash'
+        - ' &8» &222x Emeralds'
+        - ' &8» &f19x Iron Ingots'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d7x Experience Bottles'
+        - ' &8» &d3x Potion of Swiftness II'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l10 KoTH Captures'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$5,570 Cash'
+        - ' &8» &222x Emeralds'
+        - ' &8» &f19x Iron Ingots'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d7x Experience Bottles'
+        - ' &8» &d3x Potion of Swiftness II'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 5570
+      items:
+      - material: EMERALD
+        amount: 22
+      - material: IRON_INGOT
+        amount: 19
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 7
+      - material: ENDER_PEARL
+        amount: 9
+      - material: EXP_BOTTLE
+        amount: 7
+      - material: POTION
+        data: 8226
+        amount: 3
+  11:
+    slot: 2
+    page: 1
+    requirement: 15
+    display:
+      locked:
+        name: '&c&l15 KoTH Captures'
+        lore:
+        - '&7Your clan needs 15 KOTH captures to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$6,198 Cash'
+        - ' &8» &61x &6&lSovereign Helmet'
+        - ' &8» &622x Gold Ingots'
+        - ' &8» &b19x Diamonds'
+        - ' &8» &e8x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l15 KoTH Captures'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$6,198 Cash'
+        - ' &8» &61x &6&lSovereign Helmet'
+        - ' &8» &622x Gold Ingots'
+        - ' &8» &b19x Diamonds'
+        - ' &8» &e8x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l15 KoTH Captures'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$6,198 Cash'
+        - ' &8» &61x &6&lSovereign Helmet'
+        - ' &8» &622x Gold Ingots'
+        - ' &8» &b19x Diamonds'
+        - ' &8» &e8x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l15 KoTH Captures'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$6,198 Cash'
+        - ' &8» &61x &6&lSovereign Helmet'
+        - ' &8» &622x Gold Ingots'
+        - ' &8» &b19x Diamonds'
+        - ' &8» &e8x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 6198
+      items:
+      - material: DIAMOND_HELMET
+        amount: 1
+        name: '&6&lSovereign Helmet'
+        lore:
+        - '&r'
+        - '&7A royal relic earned by securing the clan''s first territories.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 8
+          DURABILITY: 8
+      - material: GOLD_INGOT
+        amount: 22
+      - material: DIAMOND
+        amount: 19
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 8
+  12:
+    slot: 3
+    page: 1
+    requirement: 20
+    display:
+      locked:
+        name: '&c&l20 KoTH Captures'
+        lore:
+        - '&7Your clan needs 20 KOTH captures to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$6,850 Cash'
+        - ' &8» &f23x Iron Ingots'
+        - ' &8» &220x Emeralds'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d9x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l20 KoTH Captures'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$6,850 Cash'
+        - ' &8» &f23x Iron Ingots'
+        - ' &8» &220x Emeralds'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d9x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l20 KoTH Captures'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$6,850 Cash'
+        - ' &8» &f23x Iron Ingots'
+        - ' &8» &220x Emeralds'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d9x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l20 KoTH Captures'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$6,850 Cash'
+        - ' &8» &f23x Iron Ingots'
+        - ' &8» &220x Emeralds'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d9x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 6850
+      items:
+      - material: IRON_INGOT
+        amount: 23
+      - material: EMERALD
+        amount: 20
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 3
+      - material: EXP_BOTTLE
+        amount: 9
+  13:
+    slot: 4
+    page: 1
+    requirement: 25
+    display:
+      locked:
+        name: '&c&l25 KoTH Captures'
+        lore:
+        - '&7Your clan needs 25 KOTH captures to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$7,526 Cash'
+        - ' &8» &b23x Diamonds'
+        - ' &8» &620x Gold Ingots'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &98x Ender Pearls'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l25 KoTH Captures'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$7,526 Cash'
+        - ' &8» &b23x Diamonds'
+        - ' &8» &620x Gold Ingots'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &98x Ender Pearls'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l25 KoTH Captures'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$7,526 Cash'
+        - ' &8» &b23x Diamonds'
+        - ' &8» &620x Gold Ingots'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &98x Ender Pearls'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l25 KoTH Captures'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$7,526 Cash'
+        - ' &8» &b23x Diamonds'
+        - ' &8» &620x Gold Ingots'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &98x Ender Pearls'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 7526
+      items:
+      - material: DIAMOND
+        amount: 23
+      - material: GOLD_INGOT
+        amount: 20
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 10
+      - material: ENDER_PEARL
+        amount: 8
+  14:
+    slot: 13
+    page: 1
+    requirement: 30
+    display:
+      locked:
+        name: '&c&l30 KoTH Captures'
+        lore:
+        - '&7Your clan needs 30 KOTH captures to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$8,222 Cash'
+        - ' &8» &61x &6&lSovereign Chestplate'
+        - ' &8» &224x Emeralds'
+        - ' &8» &f22x Iron Ingots'
+        - ' &8» &e12x Golden Apples'
+        - ' &8» &d12x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l30 KoTH Captures'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$8,222 Cash'
+        - ' &8» &61x &6&lSovereign Chestplate'
+        - ' &8» &224x Emeralds'
+        - ' &8» &f22x Iron Ingots'
+        - ' &8» &e12x Golden Apples'
+        - ' &8» &d12x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l30 KoTH Captures'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$8,222 Cash'
+        - ' &8» &61x &6&lSovereign Chestplate'
+        - ' &8» &224x Emeralds'
+        - ' &8» &f22x Iron Ingots'
+        - ' &8» &e12x Golden Apples'
+        - ' &8» &d12x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l30 KoTH Captures'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$8,222 Cash'
+        - ' &8» &61x &6&lSovereign Chestplate'
+        - ' &8» &224x Emeralds'
+        - ' &8» &f22x Iron Ingots'
+        - ' &8» &e12x Golden Apples'
+        - ' &8» &d12x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 8222
+      items:
+      - material: DIAMOND_CHESTPLATE
+        amount: 1
+        name: '&6&lSovereign Chestplate'
+        lore:
+        - '&r'
+        - '&7A royal relic earned by securing the clan''s first territories.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 8
+          DURABILITY: 8
+      - material: EMERALD
+        amount: 24
+      - material: IRON_INGOT
+        amount: 22
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 12
+      - material: EXP_BOTTLE
+        amount: 12
+  15:
+    slot: 22
+    page: 1
+    requirement: 35
+    display:
+      locked:
+        name: '&c&l35 KoTH Captures'
+        lore:
+        - '&7Your clan needs 35 KOTH captures to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$8,942 Cash'
+        - ' &8» &624x Gold Ingots'
+        - ' &8» &b22x Diamonds'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l35 KoTH Captures'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$8,942 Cash'
+        - ' &8» &624x Gold Ingots'
+        - ' &8» &b22x Diamonds'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l35 KoTH Captures'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$8,942 Cash'
+        - ' &8» &624x Gold Ingots'
+        - ' &8» &b22x Diamonds'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l35 KoTH Captures'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$8,942 Cash'
+        - ' &8» &624x Gold Ingots'
+        - ' &8» &b22x Diamonds'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 8942
+      items:
+      - material: GOLD_INGOT
+        amount: 24
+      - material: DIAMOND
+        amount: 22
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 7
+      - material: ENDER_PEARL
+        amount: 9
+  16:
+    slot: 31
+    page: 1
+    requirement: 40
+    display:
+      locked:
+        name: '&c&l40 KoTH Captures'
+        lore:
+        - '&7Your clan needs 40 KOTH captures to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$9,681 Cash'
+        - ' &8» &f25x Iron Ingots'
+        - ' &8» &223x Emeralds'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d8x Experience Bottles'
+        - ' &8» &d3x Potion of Strength'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l40 KoTH Captures'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$9,681 Cash'
+        - ' &8» &f25x Iron Ingots'
+        - ' &8» &223x Emeralds'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d8x Experience Bottles'
+        - ' &8» &d3x Potion of Strength'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l40 KoTH Captures'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$9,681 Cash'
+        - ' &8» &f25x Iron Ingots'
+        - ' &8» &223x Emeralds'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d8x Experience Bottles'
+        - ' &8» &d3x Potion of Strength'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l40 KoTH Captures'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$9,681 Cash'
+        - ' &8» &f25x Iron Ingots'
+        - ' &8» &223x Emeralds'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d8x Experience Bottles'
+        - ' &8» &d3x Potion of Strength'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 9681
+      items:
+      - material: IRON_INGOT
+        amount: 25
+      - material: EMERALD
+        amount: 23
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 3
+      - material: EXP_BOTTLE
+        amount: 8
+      - material: POTION
+        data: 8257
+        amount: 3
+  17:
+    slot: 40
+    page: 1
+    requirement: 45
+    display:
+      locked:
+        name: '&c&l45 KoTH Captures'
+        lore:
+        - '&7Your clan needs 45 KOTH captures to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$10,440 Cash'
+        - ' &8» &61x &6&lSovereign Leggings'
+        - ' &8» &b25x Diamonds'
+        - ' &8» &623x Gold Ingots'
+        - ' &8» &e9x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l45 KoTH Captures'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$10,440 Cash'
+        - ' &8» &61x &6&lSovereign Leggings'
+        - ' &8» &b25x Diamonds'
+        - ' &8» &623x Gold Ingots'
+        - ' &8» &e9x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l45 KoTH Captures'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$10,440 Cash'
+        - ' &8» &61x &6&lSovereign Leggings'
+        - ' &8» &b25x Diamonds'
+        - ' &8» &623x Gold Ingots'
+        - ' &8» &e9x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l45 KoTH Captures'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$10,440 Cash'
+        - ' &8» &61x &6&lSovereign Leggings'
+        - ' &8» &b25x Diamonds'
+        - ' &8» &623x Gold Ingots'
+        - ' &8» &e9x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 10440
+      items:
+      - material: DIAMOND_LEGGINGS
+        amount: 1
+        name: '&6&lSovereign Leggings'
+        lore:
+        - '&r'
+        - '&7A royal relic earned by securing the clan''s first territories.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 8
+          DURABILITY: 8
+      - material: DIAMOND
+        amount: 25
+      - material: GOLD_INGOT
+        amount: 23
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 9
+  18:
+    slot: 41
+    page: 1
+    requirement: 50
+    display:
+      locked:
+        name: '&c&l50 KoTH Captures'
+        lore:
+        - '&7Your clan needs 50 KOTH captures to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$11,217 Cash'
+        - ' &8» &227x Emerald Blocks'
+        - ' &8» &f24x Iron Ingots'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d10x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l50 KoTH Captures'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$11,217 Cash'
+        - ' &8» &227x Emerald Blocks'
+        - ' &8» &f24x Iron Ingots'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d10x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l50 KoTH Captures'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$11,217 Cash'
+        - ' &8» &227x Emerald Blocks'
+        - ' &8» &f24x Iron Ingots'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d10x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l50 KoTH Captures'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$11,217 Cash'
+        - ' &8» &227x Emerald Blocks'
+        - ' &8» &f24x Iron Ingots'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d10x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 11217
+      items:
+      - material: EMERALD_BLOCK
+        amount: 27
+      - material: IRON_INGOT
+        amount: 24
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 10
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 3
+      - material: ENDER_PEARL
+        amount: 9
+      - material: EXP_BOTTLE
+        amount: 10
+  19:
+    slot: 42
+    page: 1
+    requirement: 55
+    display:
+      locked:
+        name: '&c&l55 KoTH Captures'
+        lore:
+        - '&7Your clan needs 55 KOTH captures to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$12,013 Cash'
+        - ' &8» &627x Gold Ingots'
+        - ' &8» &b24x Diamonds'
+        - ' &8» &e12x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l55 KoTH Captures'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$12,013 Cash'
+        - ' &8» &627x Gold Ingots'
+        - ' &8» &b24x Diamonds'
+        - ' &8» &e12x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l55 KoTH Captures'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$12,013 Cash'
+        - ' &8» &627x Gold Ingots'
+        - ' &8» &b24x Diamonds'
+        - ' &8» &e12x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l55 KoTH Captures'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$12,013 Cash'
+        - ' &8» &627x Gold Ingots'
+        - ' &8» &b24x Diamonds'
+        - ' &8» &e12x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 12013
+      items:
+      - material: GOLD_INGOT
+        amount: 27
+      - material: DIAMOND
+        amount: 24
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 12
+  20:
+    slot: 33
+    page: 1
+    requirement: 60
+    display:
+      locked:
+        name: '&c&l60 KoTH Captures'
+        lore:
+        - '&7Your clan needs 60 KOTH captures to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$12,828 Cash'
+        - ' &8» &61x &6&lSovereign Boots'
+        - ' &8» &f28x Iron Blocks'
+        - ' &8» &225x Emeralds'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &98x Ender Pearls'
+        - ' &8» &d7x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l60 KoTH Captures'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$12,828 Cash'
+        - ' &8» &61x &6&lSovereign Boots'
+        - ' &8» &f28x Iron Blocks'
+        - ' &8» &225x Emeralds'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &98x Ender Pearls'
+        - ' &8» &d7x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l60 KoTH Captures'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$12,828 Cash'
+        - ' &8» &61x &6&lSovereign Boots'
+        - ' &8» &f28x Iron Blocks'
+        - ' &8» &225x Emeralds'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &98x Ender Pearls'
+        - ' &8» &d7x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l60 KoTH Captures'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$12,828 Cash'
+        - ' &8» &61x &6&lSovereign Boots'
+        - ' &8» &f28x Iron Blocks'
+        - ' &8» &225x Emeralds'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &98x Ender Pearls'
+        - ' &8» &d7x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 12828
+      items:
+      - material: DIAMOND_BOOTS
+        amount: 1
+        name: '&6&lSovereign Boots'
+        lore:
+        - '&r'
+        - '&7A royal relic earned by securing the clan''s first territories.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 8
+          PROTECTION_FALL: 7
+          DURABILITY: 8
+      - material: IRON_BLOCK
+        amount: 28
+      - material: EMERALD
+        amount: 25
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 3
+      - material: ENDER_PEARL
+        amount: 8
+      - material: EXP_BOTTLE
+        amount: 7
+  21:
+    slot: 24
+    page: 1
+    requirement: 65
+    display:
+      locked:
+        name: '&c&l65 KoTH Captures'
+        lore:
+        - '&7Your clan needs 65 KOTH captures to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$13,659 Cash'
+        - ' &8» &b28x Diamonds'
+        - ' &8» &625x Gold Ingots'
+        - ' &8» &e8x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l65 KoTH Captures'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$13,659 Cash'
+        - ' &8» &b28x Diamonds'
+        - ' &8» &625x Gold Ingots'
+        - ' &8» &e8x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l65 KoTH Captures'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$13,659 Cash'
+        - ' &8» &b28x Diamonds'
+        - ' &8» &625x Gold Ingots'
+        - ' &8» &e8x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l65 KoTH Captures'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$13,659 Cash'
+        - ' &8» &b28x Diamonds'
+        - ' &8» &625x Gold Ingots'
+        - ' &8» &e8x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 13659
+      items:
+      - material: DIAMOND
+        amount: 28
+      - material: GOLD_INGOT
+        amount: 25
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 8
+  22:
+    slot: 15
+    page: 1
+    requirement: 70
+    display:
+      locked:
+        name: '&c&l70 KoTH Captures'
+        lore:
+        - '&7Your clan needs 70 KOTH captures to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$14,507 Cash'
+        - ' &8» &229x Emerald Blocks'
+        - ' &8» &f27x Iron Ingots'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &d9x Experience Bottles'
+        - ' &8» &d3x Splash Potion of Healing II'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l70 KoTH Captures'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$14,507 Cash'
+        - ' &8» &229x Emerald Blocks'
+        - ' &8» &f27x Iron Ingots'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &d9x Experience Bottles'
+        - ' &8» &d3x Splash Potion of Healing II'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l70 KoTH Captures'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$14,507 Cash'
+        - ' &8» &229x Emerald Blocks'
+        - ' &8» &f27x Iron Ingots'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &d9x Experience Bottles'
+        - ' &8» &d3x Splash Potion of Healing II'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l70 KoTH Captures'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$14,507 Cash'
+        - ' &8» &229x Emerald Blocks'
+        - ' &8» &f27x Iron Ingots'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &d9x Experience Bottles'
+        - ' &8» &d3x Splash Potion of Healing II'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 14507
+      items:
+      - material: EMERALD_BLOCK
+        amount: 29
+      - material: IRON_INGOT
+        amount: 27
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 9
+      - material: EXP_BOTTLE
+        amount: 9
+      - material: POTION
+        data: 24609
+        amount: 3
+  23:
+    slot: 6
+    page: 1
+    requirement: 75
+    display:
+      locked:
+        name: '&c&l75 KoTH Captures'
+        lore:
+        - '&7Your clan needs 75 KOTH captures to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$15,371 Cash'
+        - ' &8» &629x Gold Ingots'
+        - ' &8» &b27x Diamonds'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l75 KoTH Captures'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$15,371 Cash'
+        - ' &8» &629x Gold Ingots'
+        - ' &8» &b27x Diamonds'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l75 KoTH Captures'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$15,371 Cash'
+        - ' &8» &629x Gold Ingots'
+        - ' &8» &b27x Diamonds'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l75 KoTH Captures'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$15,371 Cash'
+        - ' &8» &629x Gold Ingots'
+        - ' &8» &b27x Diamonds'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 15371
+      items:
+      - material: GOLD_INGOT
+        amount: 29
+      - material: DIAMOND
+        amount: 27
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 10
+      - material: ENDER_PEARL
+        amount: 9
+  24:
+    slot: 7
+    page: 1
+    requirement: 80
+    display:
+      locked:
+        name: '&c&l80 KoTH Captures'
+        lore:
+        - '&7Your clan needs 80 KOTH captures to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$16,251 Cash'
+        - ' &8» &f30x Iron Blocks'
+        - ' &8» &228x Emeralds'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d12x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l80 KoTH Captures'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$16,251 Cash'
+        - ' &8» &f30x Iron Blocks'
+        - ' &8» &228x Emeralds'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d12x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l80 KoTH Captures'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$16,251 Cash'
+        - ' &8» &f30x Iron Blocks'
+        - ' &8» &228x Emeralds'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d12x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l80 KoTH Captures'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$16,251 Cash'
+        - ' &8» &f30x Iron Blocks'
+        - ' &8» &228x Emeralds'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d12x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 16251
+      items:
+      - material: IRON_BLOCK
+        amount: 30
+      - material: EMERALD
+        amount: 28
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 3
+      - material: EXP_BOTTLE
+        amount: 12
+  25:
+    slot: 8
+    page: 1
+    requirement: 85
+    display:
+      locked:
+        name: '&c&l85 KoTH Captures'
+        lore:
+        - '&7Your clan needs 85 KOTH captures to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$17,147 Cash'
+        - ' &8» &51x &5&lDominion Helmet'
+        - ' &8» &b30x Diamonds'
+        - ' &8» &628x Gold Blocks'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l85 KoTH Captures'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$17,147 Cash'
+        - ' &8» &51x &5&lDominion Helmet'
+        - ' &8» &b30x Diamonds'
+        - ' &8» &628x Gold Blocks'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l85 KoTH Captures'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$17,147 Cash'
+        - ' &8» &51x &5&lDominion Helmet'
+        - ' &8» &b30x Diamonds'
+        - ' &8» &628x Gold Blocks'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l85 KoTH Captures'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$17,147 Cash'
+        - ' &8» &51x &5&lDominion Helmet'
+        - ' &8» &b30x Diamonds'
+        - ' &8» &628x Gold Blocks'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 17147
+      items:
+      - material: DIAMOND_HELMET
+        amount: 1
+        name: '&5&lDominion Helmet'
+        lore:
+        - '&r'
+        - '&7A conquest relic forged through control of the battlefield.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 10
+          DURABILITY: 10
+      - material: DIAMOND
+        amount: 30
+      - material: GOLD_BLOCK
+        amount: 28
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 7
+      - material: ENDER_PEARL
+        amount: 9
+  26:
+    slot: 17
+    page: 1
+    requirement: 90
+    display:
+      locked:
+        name: '&c&l90 KoTH Captures'
+        lore:
+        - '&7Your clan needs 90 KOTH captures to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$18,058 Cash'
+        - ' &8» &231x Emerald Blocks'
+        - ' &8» &f29x Iron Blocks'
+        - ' &8» &e8x Golden Apples'
+        - ' &8» &d8x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l90 KoTH Captures'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$18,058 Cash'
+        - ' &8» &231x Emerald Blocks'
+        - ' &8» &f29x Iron Blocks'
+        - ' &8» &e8x Golden Apples'
+        - ' &8» &d8x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l90 KoTH Captures'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$18,058 Cash'
+        - ' &8» &231x Emerald Blocks'
+        - ' &8» &f29x Iron Blocks'
+        - ' &8» &e8x Golden Apples'
+        - ' &8» &d8x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l90 KoTH Captures'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$18,058 Cash'
+        - ' &8» &231x Emerald Blocks'
+        - ' &8» &f29x Iron Blocks'
+        - ' &8» &e8x Golden Apples'
+        - ' &8» &d8x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 18058
+      items:
+      - material: EMERALD_BLOCK
+        amount: 31
+      - material: IRON_BLOCK
+        amount: 29
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 8
+      - material: EXP_BOTTLE
+        amount: 8
+  27:
+    slot: 26
+    page: 1
+    requirement: 95
+    display:
+      locked:
+        name: '&c&l95 KoTH Captures'
+        lore:
+        - '&7Your clan needs 95 KOTH captures to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$18,984 Cash'
+        - ' &8» &631x Gold Ingots'
+        - ' &8» &b29x Diamonds'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &d3x Splash Potion of Strength'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l95 KoTH Captures'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$18,984 Cash'
+        - ' &8» &631x Gold Ingots'
+        - ' &8» &b29x Diamonds'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &d3x Splash Potion of Strength'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l95 KoTH Captures'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$18,984 Cash'
+        - ' &8» &631x Gold Ingots'
+        - ' &8» &b29x Diamonds'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &d3x Splash Potion of Strength'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l95 KoTH Captures'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$18,984 Cash'
+        - ' &8» &631x Gold Ingots'
+        - ' &8» &b29x Diamonds'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &d3x Splash Potion of Strength'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 18984
+      items:
+      - material: GOLD_INGOT
+        amount: 31
+      - material: DIAMOND
+        amount: 29
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 9
+      - material: POTION
+        data: 16425
+        amount: 3
+  28:
+    slot: 35
+    page: 1
+    requirement: 100
+    display:
+      locked:
+        name: '&c&l100 KoTH Captures'
+        lore:
+        - '&7Your clan needs 100 KOTH captures to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$19,924 Cash'
+        - ' &8» &51x &5&lDominion Chestplate'
+        - ' &8» &f33x Iron Blocks'
+        - ' &8» &230x Emerald Blocks'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &98x Ender Pearls'
+        - ' &8» &d10x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l100 KoTH Captures'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$19,924 Cash'
+        - ' &8» &51x &5&lDominion Chestplate'
+        - ' &8» &f33x Iron Blocks'
+        - ' &8» &230x Emerald Blocks'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &98x Ender Pearls'
+        - ' &8» &d10x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l100 KoTH Captures'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$19,924 Cash'
+        - ' &8» &51x &5&lDominion Chestplate'
+        - ' &8» &f33x Iron Blocks'
+        - ' &8» &230x Emerald Blocks'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &98x Ender Pearls'
+        - ' &8» &d10x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l100 KoTH Captures'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$19,924 Cash'
+        - ' &8» &51x &5&lDominion Chestplate'
+        - ' &8» &f33x Iron Blocks'
+        - ' &8» &230x Emerald Blocks'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &98x Ender Pearls'
+        - ' &8» &d10x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 19924
+      items:
+      - material: DIAMOND_CHESTPLATE
+        amount: 1
+        name: '&5&lDominion Chestplate'
+        lore:
+        - '&r'
+        - '&7A conquest relic forged through control of the battlefield.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 10
+          DURABILITY: 10
+      - material: IRON_BLOCK
+        amount: 33
+      - material: EMERALD_BLOCK
+        amount: 30
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 3
+      - material: ENDER_PEARL
+        amount: 8
+      - material: EXP_BOTTLE
+        amount: 10
+  29:
+    slot: 44
+    page: 1
+    requirement: 105
+    display:
+      locked:
+        name: '&c&l105 KoTH Captures'
+        lore:
+        - '&7Your clan needs 105 KOTH captures to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$20,879 Cash'
+        - ' &8» &b33x Diamonds'
+        - ' &8» &630x Gold Blocks'
+        - ' &8» &e12x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l105 KoTH Captures'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$20,879 Cash'
+        - ' &8» &b33x Diamonds'
+        - ' &8» &630x Gold Blocks'
+        - ' &8» &e12x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l105 KoTH Captures'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$20,879 Cash'
+        - ' &8» &b33x Diamonds'
+        - ' &8» &630x Gold Blocks'
+        - ' &8» &e12x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l105 KoTH Captures'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$20,879 Cash'
+        - ' &8» &b33x Diamonds'
+        - ' &8» &630x Gold Blocks'
+        - ' &8» &e12x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 20879
+      items:
+      - material: DIAMOND
+        amount: 33
+      - material: GOLD_BLOCK
+        amount: 30
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 12
+  30:
+    slot: 0
+    page: 2
+    requirement: 110
+    display:
+      locked:
+        name: '&c&l110 KoTH Captures'
+        lore:
+        - '&7Your clan needs 110 KOTH captures to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$21,848 Cash'
+        - ' &8» &234x Emerald Blocks'
+        - ' &8» &f31x Iron Ingots'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d7x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l110 KoTH Captures'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$21,848 Cash'
+        - ' &8» &234x Emerald Blocks'
+        - ' &8» &f31x Iron Ingots'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d7x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l110 KoTH Captures'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$21,848 Cash'
+        - ' &8» &234x Emerald Blocks'
+        - ' &8» &f31x Iron Ingots'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d7x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l110 KoTH Captures'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$21,848 Cash'
+        - ' &8» &234x Emerald Blocks'
+        - ' &8» &f31x Iron Ingots'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d7x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 21848
+      items:
+      - material: EMERALD_BLOCK
+        amount: 34
+      - material: IRON_INGOT
+        amount: 31
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 7
+      - material: ENDER_PEARL
+        amount: 9
+      - material: EXP_BOTTLE
+        amount: 7
+  31:
+    slot: 9
+    page: 2
+    requirement: 115
+    display:
+      locked:
+        name: '&c&l115 KoTH Captures'
+        lore:
+        - '&7Your clan needs 115 KOTH captures to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$22,830 Cash'
+        - ' &8» &51x &5&lDominion Sword'
+        - ' &8» &634x Gold Blocks'
+        - ' &8» &b31x Diamond Blocks'
+        - ' &8» &e8x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l115 KoTH Captures'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$22,830 Cash'
+        - ' &8» &51x &5&lDominion Sword'
+        - ' &8» &634x Gold Blocks'
+        - ' &8» &b31x Diamond Blocks'
+        - ' &8» &e8x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l115 KoTH Captures'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$22,830 Cash'
+        - ' &8» &51x &5&lDominion Sword'
+        - ' &8» &634x Gold Blocks'
+        - ' &8» &b31x Diamond Blocks'
+        - ' &8» &e8x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l115 KoTH Captures'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$22,830 Cash'
+        - ' &8» &51x &5&lDominion Sword'
+        - ' &8» &634x Gold Blocks'
+        - ' &8» &b31x Diamond Blocks'
+        - ' &8» &e8x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 22830
+      items:
+      - material: DIAMOND_SWORD
+        amount: 1
+        name: '&5&lDominion Sword'
+        lore:
+        - '&r'
+        - '&7A conquest relic forged through control of the battlefield.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          DAMAGE_ALL: 10
+          FIRE_ASPECT: 2
+          DURABILITY: 10
+      - material: GOLD_BLOCK
+        amount: 34
+      - material: DIAMOND_BLOCK
+        amount: 31
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 8
+  32:
+    slot: 18
+    page: 2
+    requirement: 120
+    display:
+      locked:
+        name: '&c&l120 KoTH Captures'
+        lore:
+        - '&7Your clan needs 120 KOTH captures to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$23,825 Cash'
+        - ' &8» &f35x Iron Blocks'
+        - ' &8» &233x Emerald Blocks'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d9x Experience Bottles'
+        - ' &8» &d4x Splash Potion of Poison'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l120 KoTH Captures'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$23,825 Cash'
+        - ' &8» &f35x Iron Blocks'
+        - ' &8» &233x Emerald Blocks'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d9x Experience Bottles'
+        - ' &8» &d4x Splash Potion of Poison'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l120 KoTH Captures'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$23,825 Cash'
+        - ' &8» &f35x Iron Blocks'
+        - ' &8» &233x Emerald Blocks'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d9x Experience Bottles'
+        - ' &8» &d4x Splash Potion of Poison'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l120 KoTH Captures'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$23,825 Cash'
+        - ' &8» &f35x Iron Blocks'
+        - ' &8» &233x Emerald Blocks'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d9x Experience Bottles'
+        - ' &8» &d4x Splash Potion of Poison'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 23825
+      items:
+      - material: IRON_BLOCK
+        amount: 35
+      - material: EMERALD_BLOCK
+        amount: 33
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 3
+      - material: EXP_BOTTLE
+        amount: 9
+      - material: POTION
+        data: 24580
+        amount: 4
+  33:
+    slot: 27
+    page: 2
+    requirement: 125
+    display:
+      locked:
+        name: '&c&l125 KoTH Captures'
+        lore:
+        - '&7Your clan needs 125 KOTH captures to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$24,835 Cash'
+        - ' &8» &b35x Diamond Blocks'
+        - ' &8» &633x Gold Ingots'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l125 KoTH Captures'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$24,835 Cash'
+        - ' &8» &b35x Diamond Blocks'
+        - ' &8» &633x Gold Ingots'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l125 KoTH Captures'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$24,835 Cash'
+        - ' &8» &b35x Diamond Blocks'
+        - ' &8» &633x Gold Ingots'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l125 KoTH Captures'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$24,835 Cash'
+        - ' &8» &b35x Diamond Blocks'
+        - ' &8» &633x Gold Ingots'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 24835
+      items:
+      - material: DIAMOND_BLOCK
+        amount: 35
+      - material: GOLD_INGOT
+        amount: 33
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 10
+      - material: ENDER_PEARL
+        amount: 9
+  34:
+    slot: 36
+    page: 2
+    requirement: 130
+    display:
+      locked:
+        name: '&c&l130 KoTH Captures'
+        lore:
+        - '&7Your clan needs 130 KOTH captures to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$25,856 Cash'
+        - ' &8» &51x &5&lDominion Bow'
+        - ' &8» &236x Emerald Blocks'
+        - ' &8» &f34x Iron Blocks'
+        - ' &8» &e12x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d12x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l130 KoTH Captures'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$25,856 Cash'
+        - ' &8» &51x &5&lDominion Bow'
+        - ' &8» &236x Emerald Blocks'
+        - ' &8» &f34x Iron Blocks'
+        - ' &8» &e12x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d12x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l130 KoTH Captures'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$25,856 Cash'
+        - ' &8» &51x &5&lDominion Bow'
+        - ' &8» &236x Emerald Blocks'
+        - ' &8» &f34x Iron Blocks'
+        - ' &8» &e12x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d12x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l130 KoTH Captures'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$25,856 Cash'
+        - ' &8» &51x &5&lDominion Bow'
+        - ' &8» &236x Emerald Blocks'
+        - ' &8» &f34x Iron Blocks'
+        - ' &8» &e12x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d12x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 25856
+      items:
+      - material: BOW
+        amount: 1
+        name: '&5&lDominion Bow'
+        lore:
+        - '&r'
+        - '&7A conquest relic forged through control of the battlefield.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          ARROW_DAMAGE: 10
+          ARROW_KNOCKBACK: 2
+          ARROW_FIRE: 1
+          DURABILITY: 10
+          ARROW_INFINITE: 1
+      - material: EMERALD_BLOCK
+        amount: 36
+      - material: IRON_BLOCK
+        amount: 34
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 12
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 3
+      - material: EXP_BOTTLE
+        amount: 12
+  35:
+    slot: 37
+    page: 2
+    requirement: 135
+    display:
+      locked:
+        name: '&c&l135 KoTH Captures'
+        lore:
+        - '&7Your clan needs 135 KOTH captures to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$26,891 Cash'
+        - ' &8» &636x Gold Blocks'
+        - ' &8» &b34x Diamond Blocks'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &98x Ender Pearls'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l135 KoTH Captures'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$26,891 Cash'
+        - ' &8» &636x Gold Blocks'
+        - ' &8» &b34x Diamond Blocks'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &98x Ender Pearls'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l135 KoTH Captures'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$26,891 Cash'
+        - ' &8» &636x Gold Blocks'
+        - ' &8» &b34x Diamond Blocks'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &98x Ender Pearls'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l135 KoTH Captures'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$26,891 Cash'
+        - ' &8» &636x Gold Blocks'
+        - ' &8» &b34x Diamond Blocks'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &98x Ender Pearls'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 26891
+      items:
+      - material: GOLD_BLOCK
+        amount: 36
+      - material: DIAMOND_BLOCK
+        amount: 34
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 7
+      - material: ENDER_PEARL
+        amount: 8
+  36:
+    slot: 38
+    page: 2
+    requirement: 140
+    display:
+      locked:
+        name: '&c&l140 KoTH Captures'
+        lore:
+        - '&7Your clan needs 140 KOTH captures to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$27,937 Cash'
+        - ' &8» &f38x Iron Blocks'
+        - ' &8» &235x Emeralds'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d8x Experience Bottles'
+        - ' &8» &d3x Potion of Regeneration II'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l140 KoTH Captures'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$27,937 Cash'
+        - ' &8» &f38x Iron Blocks'
+        - ' &8» &235x Emeralds'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d8x Experience Bottles'
+        - ' &8» &d3x Potion of Regeneration II'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l140 KoTH Captures'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$27,937 Cash'
+        - ' &8» &f38x Iron Blocks'
+        - ' &8» &235x Emeralds'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d8x Experience Bottles'
+        - ' &8» &d3x Potion of Regeneration II'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l140 KoTH Captures'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$27,937 Cash'
+        - ' &8» &f38x Iron Blocks'
+        - ' &8» &235x Emeralds'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d8x Experience Bottles'
+        - ' &8» &d3x Potion of Regeneration II'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 27937
+      items:
+      - material: IRON_BLOCK
+        amount: 38
+      - material: EMERALD
+        amount: 35
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 3
+      - material: EXP_BOTTLE
+        amount: 8
+      - material: POTION
+        data: 8225
+        amount: 3
+  37:
+    slot: 29
+    page: 2
+    requirement: 145
+    display:
+      locked:
+        name: '&c&l145 KoTH Captures'
+        lore:
+        - '&7Your clan needs 145 KOTH captures to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$28,996 Cash'
+        - ' &8» &51x &5&lDominion Leggings'
+        - ' &8» &b38x Diamond Blocks'
+        - ' &8» &635x Gold Blocks'
+        - ' &8» &e9x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l145 KoTH Captures'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$28,996 Cash'
+        - ' &8» &51x &5&lDominion Leggings'
+        - ' &8» &b38x Diamond Blocks'
+        - ' &8» &635x Gold Blocks'
+        - ' &8» &e9x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l145 KoTH Captures'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$28,996 Cash'
+        - ' &8» &51x &5&lDominion Leggings'
+        - ' &8» &b38x Diamond Blocks'
+        - ' &8» &635x Gold Blocks'
+        - ' &8» &e9x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l145 KoTH Captures'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$28,996 Cash'
+        - ' &8» &51x &5&lDominion Leggings'
+        - ' &8» &b38x Diamond Blocks'
+        - ' &8» &635x Gold Blocks'
+        - ' &8» &e9x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 28996
+      items:
+      - material: DIAMOND_LEGGINGS
+        amount: 1
+        name: '&5&lDominion Leggings'
+        lore:
+        - '&r'
+        - '&7A conquest relic forged through control of the battlefield.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 10
+          DURABILITY: 10
+      - material: DIAMOND_BLOCK
+        amount: 38
+      - material: GOLD_BLOCK
+        amount: 35
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 9
+  38:
+    slot: 20
+    page: 2
+    requirement: 150
+    display:
+      locked:
+        name: '&c&l150 KoTH Captures'
+        lore:
+        - '&7Your clan needs 150 KOTH captures to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$30,068 Cash'
+        - ' &8» &239x Emerald Blocks'
+        - ' &8» &f36x Iron Blocks'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d10x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l150 KoTH Captures'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$30,068 Cash'
+        - ' &8» &239x Emerald Blocks'
+        - ' &8» &f36x Iron Blocks'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d10x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l150 KoTH Captures'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$30,068 Cash'
+        - ' &8» &239x Emerald Blocks'
+        - ' &8» &f36x Iron Blocks'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d10x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l150 KoTH Captures'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$30,068 Cash'
+        - ' &8» &239x Emerald Blocks'
+        - ' &8» &f36x Iron Blocks'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d10x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 30068
+      items:
+      - material: EMERALD_BLOCK
+        amount: 39
+      - material: IRON_BLOCK
+        amount: 36
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 10
+      - material: ENDER_PEARL
+        amount: 9
+      - material: EXP_BOTTLE
+        amount: 10
+  39:
+    slot: 11
+    page: 2
+    requirement: 155
+    display:
+      locked:
+        name: '&c&l155 KoTH Captures'
+        lore:
+        - '&7Your clan needs 155 KOTH captures to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$31,151 Cash'
+        - ' &8» &639x Gold Blocks'
+        - ' &8» &b36x Diamonds'
+        - ' &8» &e12x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l155 KoTH Captures'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$31,151 Cash'
+        - ' &8» &639x Gold Blocks'
+        - ' &8» &b36x Diamonds'
+        - ' &8» &e12x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l155 KoTH Captures'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$31,151 Cash'
+        - ' &8» &639x Gold Blocks'
+        - ' &8» &b36x Diamonds'
+        - ' &8» &e12x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l155 KoTH Captures'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$31,151 Cash'
+        - ' &8» &639x Gold Blocks'
+        - ' &8» &b36x Diamonds'
+        - ' &8» &e12x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 31151
+      items:
+      - material: GOLD_BLOCK
+        amount: 39
+      - material: DIAMOND
+        amount: 36
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 12
+  40:
+    slot: 2
+    page: 2
+    requirement: 160
+    display:
+      locked:
+        name: '&c&l160 KoTH Captures'
+        lore:
+        - '&7Your clan needs 160 KOTH captures to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$32,246 Cash'
+        - ' &8» &51x &5&lDominion Boots'
+        - ' &8» &f40x Iron Blocks'
+        - ' &8» &238x Emerald Blocks'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d7x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l160 KoTH Captures'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$32,246 Cash'
+        - ' &8» &51x &5&lDominion Boots'
+        - ' &8» &f40x Iron Blocks'
+        - ' &8» &238x Emerald Blocks'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d7x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l160 KoTH Captures'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$32,246 Cash'
+        - ' &8» &51x &5&lDominion Boots'
+        - ' &8» &f40x Iron Blocks'
+        - ' &8» &238x Emerald Blocks'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d7x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l160 KoTH Captures'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$32,246 Cash'
+        - ' &8» &51x &5&lDominion Boots'
+        - ' &8» &f40x Iron Blocks'
+        - ' &8» &238x Emerald Blocks'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d7x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 32246
+      items:
+      - material: DIAMOND_BOOTS
+        amount: 1
+        name: '&5&lDominion Boots'
+        lore:
+        - '&r'
+        - '&7A conquest relic forged through control of the battlefield.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 10
+          PROTECTION_FALL: 9
+          DURABILITY: 10
+      - material: IRON_BLOCK
+        amount: 40
+      - material: EMERALD_BLOCK
+        amount: 38
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 3
+      - material: ENDER_PEARL
+        amount: 9
+      - material: EXP_BOTTLE
+        amount: 7
+  41:
+    slot: 3
+    page: 2
+    requirement: 165
+    display:
+      locked:
+        name: '&c&l165 KoTH Captures'
+        lore:
+        - '&7Your clan needs 165 KOTH captures to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$33,352 Cash'
+        - ' &8» &b40x Diamond Blocks'
+        - ' &8» &638x Gold Blocks'
+        - ' &8» &e8x Golden Apples'
+        - ' &8» &d3x Splash Potion of Slowness'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l165 KoTH Captures'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$33,352 Cash'
+        - ' &8» &b40x Diamond Blocks'
+        - ' &8» &638x Gold Blocks'
+        - ' &8» &e8x Golden Apples'
+        - ' &8» &d3x Splash Potion of Slowness'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l165 KoTH Captures'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$33,352 Cash'
+        - ' &8» &b40x Diamond Blocks'
+        - ' &8» &638x Gold Blocks'
+        - ' &8» &e8x Golden Apples'
+        - ' &8» &d3x Splash Potion of Slowness'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l165 KoTH Captures'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$33,352 Cash'
+        - ' &8» &b40x Diamond Blocks'
+        - ' &8» &638x Gold Blocks'
+        - ' &8» &e8x Golden Apples'
+        - ' &8» &d3x Splash Potion of Slowness'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 33352
+      items:
+      - material: DIAMOND_BLOCK
+        amount: 40
+      - material: GOLD_BLOCK
+        amount: 38
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 8
+      - material: POTION
+        data: 24586
+        amount: 3
+  42:
+    slot: 4
+    page: 2
+    requirement: 170
+    display:
+      locked:
+        name: '&c&l170 KoTH Captures'
+        lore:
+        - '&7Your clan needs 170 KOTH captures to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$34,470 Cash'
+        - ' &8» &241x Emerald Blocks'
+        - ' &8» &f39x Iron Blocks'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &d9x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l170 KoTH Captures'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$34,470 Cash'
+        - ' &8» &241x Emerald Blocks'
+        - ' &8» &f39x Iron Blocks'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &d9x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l170 KoTH Captures'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$34,470 Cash'
+        - ' &8» &241x Emerald Blocks'
+        - ' &8» &f39x Iron Blocks'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &d9x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l170 KoTH Captures'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$34,470 Cash'
+        - ' &8» &241x Emerald Blocks'
+        - ' &8» &f39x Iron Blocks'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &d9x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 34470
+      items:
+      - material: EMERALD_BLOCK
+        amount: 41
+      - material: IRON_BLOCK
+        amount: 39
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 9
+      - material: EXP_BOTTLE
+        amount: 9
+  43:
+    slot: 13
+    page: 2
+    requirement: 175
+    display:
+      locked:
+        name: '&c&l175 KoTH Captures'
+        lore:
+        - '&7Your clan needs 175 KOTH captures to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$35,599 Cash'
+        - ' &8» &641x Gold Blocks'
+        - ' &8» &b39x Diamond Blocks'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &98x Ender Pearls'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l175 KoTH Captures'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$35,599 Cash'
+        - ' &8» &641x Gold Blocks'
+        - ' &8» &b39x Diamond Blocks'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &98x Ender Pearls'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l175 KoTH Captures'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$35,599 Cash'
+        - ' &8» &641x Gold Blocks'
+        - ' &8» &b39x Diamond Blocks'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &98x Ender Pearls'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l175 KoTH Captures'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$35,599 Cash'
+        - ' &8» &641x Gold Blocks'
+        - ' &8» &b39x Diamond Blocks'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &98x Ender Pearls'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 35599
+      items:
+      - material: GOLD_BLOCK
+        amount: 41
+      - material: DIAMOND_BLOCK
+        amount: 39
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 10
+      - material: ENDER_PEARL
+        amount: 8
+  44:
+    slot: 22
+    page: 2
+    requirement: 180
+    display:
+      locked:
+        name: '&c&l180 KoTH Captures'
+        lore:
+        - '&7Your clan needs 180 KOTH captures to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$36,740 Cash'
+        - ' &8» &f43x Iron Blocks'
+        - ' &8» &240x Emerald Blocks'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d12x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l180 KoTH Captures'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$36,740 Cash'
+        - ' &8» &f43x Iron Blocks'
+        - ' &8» &240x Emerald Blocks'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d12x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l180 KoTH Captures'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$36,740 Cash'
+        - ' &8» &f43x Iron Blocks'
+        - ' &8» &240x Emerald Blocks'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d12x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l180 KoTH Captures'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$36,740 Cash'
+        - ' &8» &f43x Iron Blocks'
+        - ' &8» &240x Emerald Blocks'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d12x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 36740
+      items:
+      - material: IRON_BLOCK
+        amount: 43
+      - material: EMERALD_BLOCK
+        amount: 40
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 3
+      - material: EXP_BOTTLE
+        amount: 12
+  45:
+    slot: 31
+    page: 2
+    requirement: 185
+    display:
+      locked:
+        name: '&c&l185 KoTH Captures'
+        lore:
+        - '&7Your clan needs 185 KOTH captures to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$37,891 Cash'
+        - ' &8» &b43x Diamond Blocks'
+        - ' &8» &640x Gold Blocks'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d3x Splash Potion of Weakness'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l185 KoTH Captures'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$37,891 Cash'
+        - ' &8» &b43x Diamond Blocks'
+        - ' &8» &640x Gold Blocks'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d3x Splash Potion of Weakness'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l185 KoTH Captures'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$37,891 Cash'
+        - ' &8» &b43x Diamond Blocks'
+        - ' &8» &640x Gold Blocks'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d3x Splash Potion of Weakness'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l185 KoTH Captures'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$37,891 Cash'
+        - ' &8» &b43x Diamond Blocks'
+        - ' &8» &640x Gold Blocks'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d3x Splash Potion of Weakness'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 37891
+      items:
+      - material: DIAMOND_BLOCK
+        amount: 43
+      - material: GOLD_BLOCK
+        amount: 40
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 7
+      - material: ENDER_PEARL
+        amount: 9
+      - material: POTION
+        data: 24584
+        amount: 3
+  46:
+    slot: 40
+    page: 2
+    requirement: 190
+    display:
+      locked:
+        name: '&c&l190 KoTH Captures'
+        lore:
+        - '&7Your clan needs 190 KOTH captures to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$39,053 Cash'
+        - ' &8» &d1x &d&lConqueror Helmet'
+        - ' &8» &244x Emerald Blocks'
+        - ' &8» &f41x Iron Blocks'
+        - ' &8» &e8x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d8x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l190 KoTH Captures'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$39,053 Cash'
+        - ' &8» &d1x &d&lConqueror Helmet'
+        - ' &8» &244x Emerald Blocks'
+        - ' &8» &f41x Iron Blocks'
+        - ' &8» &e8x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d8x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l190 KoTH Captures'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$39,053 Cash'
+        - ' &8» &d1x &d&lConqueror Helmet'
+        - ' &8» &244x Emerald Blocks'
+        - ' &8» &f41x Iron Blocks'
+        - ' &8» &e8x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d8x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l190 KoTH Captures'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$39,053 Cash'
+        - ' &8» &d1x &d&lConqueror Helmet'
+        - ' &8» &244x Emerald Blocks'
+        - ' &8» &f41x Iron Blocks'
+        - ' &8» &e8x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d8x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 39053
+      items:
+      - material: DIAMOND_HELMET
+        amount: 1
+        name: '&d&lConqueror Helmet'
+        lore:
+        - '&r'
+        - '&7A legendary relic reserved for the clan''s greatest dominions.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 12
+          DURABILITY: 12
+      - material: EMERALD_BLOCK
+        amount: 44
+      - material: IRON_BLOCK
+        amount: 41
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 8
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 3
+      - material: EXP_BOTTLE
+        amount: 8
+  47:
+    slot: 41
+    page: 2
+    requirement: 195
+    display:
+      locked:
+        name: '&c&l195 KoTH Captures'
+        lore:
+        - '&7Your clan needs 195 KOTH captures to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$40,224 Cash'
+        - ' &8» &644x Gold Blocks'
+        - ' &8» &b41x Diamond Blocks'
+        - ' &8» &e9x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l195 KoTH Captures'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$40,224 Cash'
+        - ' &8» &644x Gold Blocks'
+        - ' &8» &b41x Diamond Blocks'
+        - ' &8» &e9x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l195 KoTH Captures'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$40,224 Cash'
+        - ' &8» &644x Gold Blocks'
+        - ' &8» &b41x Diamond Blocks'
+        - ' &8» &e9x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l195 KoTH Captures'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$40,224 Cash'
+        - ' &8» &644x Gold Blocks'
+        - ' &8» &b41x Diamond Blocks'
+        - ' &8» &e9x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 40224
+      items:
+      - material: GOLD_BLOCK
+        amount: 44
+      - material: DIAMOND_BLOCK
+        amount: 41
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 9
+  48:
+    slot: 42
+    page: 2
+    requirement: 200
+    display:
+      locked:
+        name: '&c&l200 KoTH Captures'
+        lore:
+        - '&7Your clan needs 200 KOTH captures to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$41,409 Cash'
+        - ' &8» &f45x Iron Blocks'
+        - ' &8» &243x Emerald Blocks'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d10x Experience Bottles'
+        - ' &8» &d3x Splash Potion of Fire Resistance'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l200 KoTH Captures'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$41,409 Cash'
+        - ' &8» &f45x Iron Blocks'
+        - ' &8» &243x Emerald Blocks'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d10x Experience Bottles'
+        - ' &8» &d3x Splash Potion of Fire Resistance'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l200 KoTH Captures'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$41,409 Cash'
+        - ' &8» &f45x Iron Blocks'
+        - ' &8» &243x Emerald Blocks'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d10x Experience Bottles'
+        - ' &8» &d3x Splash Potion of Fire Resistance'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l200 KoTH Captures'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$41,409 Cash'
+        - ' &8» &f45x Iron Blocks'
+        - ' &8» &243x Emerald Blocks'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d10x Experience Bottles'
+        - ' &8» &d3x Splash Potion of Fire Resistance'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 41409
+      items:
+      - material: IRON_BLOCK
+        amount: 45
+      - material: EMERALD_BLOCK
+        amount: 43
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 3
+      - material: ENDER_PEARL
+        amount: 9
+      - material: EXP_BOTTLE
+        amount: 10
+      - material: POTION
+        data: 24579
+        amount: 3
+  49:
+    slot: 33
+    page: 2
+    requirement: 205
+    display:
+      locked:
+        name: '&c&l205 KoTH Captures'
+        lore:
+        - '&7Your clan needs 205 KOTH captures to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$42,601 Cash'
+        - ' &8» &d1x &d&lConqueror Chestplate'
+        - ' &8» &b45x Diamond Blocks'
+        - ' &8» &643x Gold Blocks'
+        - ' &8» &e12x Golden Apples'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l205 KoTH Captures'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$42,601 Cash'
+        - ' &8» &d1x &d&lConqueror Chestplate'
+        - ' &8» &b45x Diamond Blocks'
+        - ' &8» &643x Gold Blocks'
+        - ' &8» &e12x Golden Apples'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l205 KoTH Captures'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$42,601 Cash'
+        - ' &8» &d1x &d&lConqueror Chestplate'
+        - ' &8» &b45x Diamond Blocks'
+        - ' &8» &643x Gold Blocks'
+        - ' &8» &e12x Golden Apples'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l205 KoTH Captures'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$42,601 Cash'
+        - ' &8» &d1x &d&lConqueror Chestplate'
+        - ' &8» &b45x Diamond Blocks'
+        - ' &8» &643x Gold Blocks'
+        - ' &8» &e12x Golden Apples'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 42601
+      items:
+      - material: DIAMOND_CHESTPLATE
+        amount: 1
+        name: '&d&lConqueror Chestplate'
+        lore:
+        - '&r'
+        - '&7A legendary relic reserved for the clan''s greatest dominions.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 12
+          DURABILITY: 12
+      - material: DIAMOND_BLOCK
+        amount: 45
+      - material: GOLD_BLOCK
+        amount: 43
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 12
+  50:
+    slot: 24
+    page: 2
+    requirement: 210
+    display:
+      locked:
+        name: '&c&l210 KoTH Captures'
+        lore:
+        - '&7Your clan needs 210 KOTH captures to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$43,805 Cash'
+        - ' &8» &246x Emerald Blocks'
+        - ' &8» &f44x Iron Blocks'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &98x Ender Pearls'
+        - ' &8» &d7x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l210 KoTH Captures'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$43,805 Cash'
+        - ' &8» &246x Emerald Blocks'
+        - ' &8» &f44x Iron Blocks'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &98x Ender Pearls'
+        - ' &8» &d7x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l210 KoTH Captures'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$43,805 Cash'
+        - ' &8» &246x Emerald Blocks'
+        - ' &8» &f44x Iron Blocks'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &98x Ender Pearls'
+        - ' &8» &d7x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l210 KoTH Captures'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$43,805 Cash'
+        - ' &8» &246x Emerald Blocks'
+        - ' &8» &f44x Iron Blocks'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &98x Ender Pearls'
+        - ' &8» &d7x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 43805
+      items:
+      - material: EMERALD_BLOCK
+        amount: 46
+      - material: IRON_BLOCK
+        amount: 44
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 7
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 3
+      - material: ENDER_PEARL
+        amount: 8
+      - material: EXP_BOTTLE
+        amount: 7
+  51:
+    slot: 15
+    page: 2
+    requirement: 215
+    display:
+      locked:
+        name: '&c&l215 KoTH Captures'
+        lore:
+        - '&7Your clan needs 215 KOTH captures to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$45,019 Cash'
+        - ' &8» &646x Gold Blocks'
+        - ' &8» &b44x Diamond Blocks'
+        - ' &8» &e8x Golden Apples'
+        - ' &8» &d4x Splash Potion of Swiftness II'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l215 KoTH Captures'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$45,019 Cash'
+        - ' &8» &646x Gold Blocks'
+        - ' &8» &b44x Diamond Blocks'
+        - ' &8» &e8x Golden Apples'
+        - ' &8» &d4x Splash Potion of Swiftness II'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l215 KoTH Captures'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$45,019 Cash'
+        - ' &8» &646x Gold Blocks'
+        - ' &8» &b44x Diamond Blocks'
+        - ' &8» &e8x Golden Apples'
+        - ' &8» &d4x Splash Potion of Swiftness II'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l215 KoTH Captures'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$45,019 Cash'
+        - ' &8» &646x Gold Blocks'
+        - ' &8» &b44x Diamond Blocks'
+        - ' &8» &e8x Golden Apples'
+        - ' &8» &d4x Splash Potion of Swiftness II'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 45019
+      items:
+      - material: GOLD_BLOCK
+        amount: 46
+      - material: DIAMOND_BLOCK
+        amount: 44
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 8
+      - material: POTION
+        data: 16418
+        amount: 4
+  52:
+    slot: 6
+    page: 2
+    requirement: 220
+    display:
+      locked:
+        name: '&c&l220 KoTH Captures'
+        lore:
+        - '&7Your clan needs 220 KOTH captures to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$46,243 Cash'
+        - ' &8» &d1x &d&lConqueror Leggings'
+        - ' &8» &f48x Iron Blocks'
+        - ' &8» &245x Emerald Blocks'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d9x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l220 KoTH Captures'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$46,243 Cash'
+        - ' &8» &d1x &d&lConqueror Leggings'
+        - ' &8» &f48x Iron Blocks'
+        - ' &8» &245x Emerald Blocks'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d9x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l220 KoTH Captures'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$46,243 Cash'
+        - ' &8» &d1x &d&lConqueror Leggings'
+        - ' &8» &f48x Iron Blocks'
+        - ' &8» &245x Emerald Blocks'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d9x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l220 KoTH Captures'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$46,243 Cash'
+        - ' &8» &d1x &d&lConqueror Leggings'
+        - ' &8» &f48x Iron Blocks'
+        - ' &8» &245x Emerald Blocks'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d9x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 46243
+      items:
+      - material: DIAMOND_LEGGINGS
+        amount: 1
+        name: '&d&lConqueror Leggings'
+        lore:
+        - '&r'
+        - '&7A legendary relic reserved for the clan''s greatest dominions.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 12
+          DURABILITY: 12
+      - material: IRON_BLOCK
+        amount: 48
+      - material: EMERALD_BLOCK
+        amount: 45
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 3
+      - material: EXP_BOTTLE
+        amount: 9
+  53:
+    slot: 7
+    page: 2
+    requirement: 225
+    display:
+      locked:
+        name: '&c&l225 KoTH Captures'
+        lore:
+        - '&7Your clan needs 225 KOTH captures to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$47,477 Cash'
+        - ' &8» &b48x Diamond Blocks'
+        - ' &8» &645x Gold Blocks'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d3x Splash Potion of Regeneration II'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l225 KoTH Captures'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$47,477 Cash'
+        - ' &8» &b48x Diamond Blocks'
+        - ' &8» &645x Gold Blocks'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d3x Splash Potion of Regeneration II'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l225 KoTH Captures'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$47,477 Cash'
+        - ' &8» &b48x Diamond Blocks'
+        - ' &8» &645x Gold Blocks'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d3x Splash Potion of Regeneration II'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l225 KoTH Captures'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$47,477 Cash'
+        - ' &8» &b48x Diamond Blocks'
+        - ' &8» &645x Gold Blocks'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d3x Splash Potion of Regeneration II'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 47477
+      items:
+      - material: DIAMOND_BLOCK
+        amount: 48
+      - material: GOLD_BLOCK
+        amount: 45
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 10
+      - material: ENDER_PEARL
+        amount: 9
+      - material: POTION
+        data: 24610
+        amount: 3
+  54:
+    slot: 8
+    page: 2
+    requirement: 230
+    display:
+      locked:
+        name: '&c&l230 KoTH Captures'
+        lore:
+        - '&7Your clan needs 230 KOTH captures to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$48,721 Cash'
+        - ' &8» &d1x &d&lConqueror Rod'
+        - ' &8» &249x Emerald Blocks'
+        - ' &8» &f46x Iron Blocks'
+        - ' &8» &e12x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d12x Experience Bottles'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l230 KoTH Captures'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$48,721 Cash'
+        - ' &8» &d1x &d&lConqueror Rod'
+        - ' &8» &249x Emerald Blocks'
+        - ' &8» &f46x Iron Blocks'
+        - ' &8» &e12x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d12x Experience Bottles'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l230 KoTH Captures'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$48,721 Cash'
+        - ' &8» &d1x &d&lConqueror Rod'
+        - ' &8» &249x Emerald Blocks'
+        - ' &8» &f46x Iron Blocks'
+        - ' &8» &e12x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d12x Experience Bottles'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l230 KoTH Captures'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$48,721 Cash'
+        - ' &8» &d1x &d&lConqueror Rod'
+        - ' &8» &249x Emerald Blocks'
+        - ' &8» &f46x Iron Blocks'
+        - ' &8» &e12x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d12x Experience Bottles'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 48721
+      items:
+      - material: FISHING_ROD
+        amount: 1
+        name: '&d&lConqueror Rod'
+        lore:
+        - '&r'
+        - '&7A legendary relic reserved for the clan''s greatest dominions.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          DURABILITY: 12
+      - material: EMERALD_BLOCK
+        amount: 49
+      - material: IRON_BLOCK
+        amount: 46
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 12
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 3
+      - material: EXP_BOTTLE
+        amount: 12
+  55:
+    slot: 17
+    page: 2
+    requirement: 235
+    display:
+      locked:
+        name: '&c&l235 KoTH Captures'
+        lore:
+        - '&7Your clan needs 235 KOTH captures to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$49,974 Cash'
+        - ' &8» &649x Gold Blocks'
+        - ' &8» &b46x Diamond Blocks'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d3x Splash Potion of Invisibility'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l235 KoTH Captures'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$49,974 Cash'
+        - ' &8» &649x Gold Blocks'
+        - ' &8» &b46x Diamond Blocks'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d3x Splash Potion of Invisibility'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l235 KoTH Captures'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$49,974 Cash'
+        - ' &8» &649x Gold Blocks'
+        - ' &8» &b46x Diamond Blocks'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d3x Splash Potion of Invisibility'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l235 KoTH Captures'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$49,974 Cash'
+        - ' &8» &649x Gold Blocks'
+        - ' &8» &b46x Diamond Blocks'
+        - ' &8» &e7x Golden Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d3x Splash Potion of Invisibility'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 49974
+      items:
+      - material: GOLD_BLOCK
+        amount: 49
+      - material: DIAMOND_BLOCK
+        amount: 46
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 7
+      - material: ENDER_PEARL
+        amount: 9
+      - material: POTION
+        data: 24590
+        amount: 3
+  56:
+    slot: 26
+    page: 2
+    requirement: 240
+    display:
+      locked:
+        name: '&c&l240 KoTH Captures'
+        lore:
+        - '&7Your clan needs 240 KOTH captures to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$51,237 Cash'
+        - ' &8» &d1x &d&lConqueror Boots'
+        - ' &8» &f50x Iron Blocks'
+        - ' &8» &248x Emerald Blocks'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d8x Experience Bottles'
+        - ' &8» &d3x Splash Potion of Strength II'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l240 KoTH Captures'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$51,237 Cash'
+        - ' &8» &d1x &d&lConqueror Boots'
+        - ' &8» &f50x Iron Blocks'
+        - ' &8» &248x Emerald Blocks'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d8x Experience Bottles'
+        - ' &8» &d3x Splash Potion of Strength II'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l240 KoTH Captures'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$51,237 Cash'
+        - ' &8» &d1x &d&lConqueror Boots'
+        - ' &8» &f50x Iron Blocks'
+        - ' &8» &248x Emerald Blocks'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d8x Experience Bottles'
+        - ' &8» &d3x Splash Potion of Strength II'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l240 KoTH Captures'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$51,237 Cash'
+        - ' &8» &d1x &d&lConqueror Boots'
+        - ' &8» &f50x Iron Blocks'
+        - ' &8» &248x Emerald Blocks'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &d8x Experience Bottles'
+        - ' &8» &d3x Splash Potion of Strength II'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 51237
+      items:
+      - material: DIAMOND_BOOTS
+        amount: 1
+        name: '&d&lConqueror Boots'
+        lore:
+        - '&r'
+        - '&7A legendary relic reserved for the clan''s greatest dominions.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 12
+          PROTECTION_FALL: 11
+          DURABILITY: 12
+      - material: IRON_BLOCK
+        amount: 50
+      - material: EMERALD_BLOCK
+        amount: 48
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 3
+      - material: EXP_BOTTLE
+        amount: 8
+      - material: POTION
+        data: 24617
+        amount: 3
+  57:
+    slot: 35
+    page: 2
+    requirement: 245
+    display:
+      locked:
+        name: '&c&l245 KoTH Captures'
+        lore:
+        - '&7Your clan needs 245 KOTH captures to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$52,509 Cash'
+        - ' &8» &b50x Diamond Blocks'
+        - ' &8» &648x Gold Blocks'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &98x Ender Pearls'
+        - ' &8» &d3x Splash Potion of Healing II'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l245 KoTH Captures'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$52,509 Cash'
+        - ' &8» &b50x Diamond Blocks'
+        - ' &8» &648x Gold Blocks'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &98x Ender Pearls'
+        - ' &8» &d3x Splash Potion of Healing II'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l245 KoTH Captures'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$52,509 Cash'
+        - ' &8» &b50x Diamond Blocks'
+        - ' &8» &648x Gold Blocks'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &98x Ender Pearls'
+        - ' &8» &d3x Splash Potion of Healing II'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l245 KoTH Captures'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$52,509 Cash'
+        - ' &8» &b50x Diamond Blocks'
+        - ' &8» &648x Gold Blocks'
+        - ' &8» &e9x Golden Apples'
+        - ' &8» &98x Ender Pearls'
+        - ' &8» &d3x Splash Potion of Healing II'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 52509
+      items:
+      - material: DIAMOND_BLOCK
+        amount: 50
+      - material: GOLD_BLOCK
+        amount: 48
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 9
+      - material: ENDER_PEARL
+        amount: 8
+      - material: POTION
+        data: 24609
+        amount: 3
+  58:
+    slot: 44
+    page: 2
+    requirement: 250
+    display:
+      locked:
+        name: '&c&l250 KoTH Captures'
+        lore:
+        - '&7Your clan needs 250 KOTH captures to unlock this!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$53,791 Cash'
+        - ' &8» &d1x &d&lConqueror Sword'
+        - ' &8» &251x Emerald Blocks'
+        - ' &8» &f49x Iron Blocks'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d10x Experience Bottles'
+        - ' &8» &d4x Splash Potion of Poison'
+        - ''
+        - '&c✖ Not unlocked yet.'
+      available:
+        name: '&a&l250 KoTH Captures'
+        lore:
+        - '&7Your clan has unlocked this milestone!'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$53,791 Cash'
+        - ' &8» &d1x &d&lConqueror Sword'
+        - ' &8» &251x Emerald Blocks'
+        - ' &8» &f49x Iron Blocks'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d10x Experience Bottles'
+        - ' &8» &d4x Splash Potion of Poison'
+        - ''
+        - '&eClick to claim rewards!'
+      pending:
+        name: '&e&l250 KoTH Captures'
+        lore:
+        - '&7Your clan has reached this milestone!'
+        - '&cClaim the previous milestone first.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$53,791 Cash'
+        - ' &8» &d1x &d&lConqueror Sword'
+        - ' &8» &251x Emerald Blocks'
+        - ' &8» &f49x Iron Blocks'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d10x Experience Bottles'
+        - ' &8» &d4x Splash Potion of Poison'
+        - ''
+        - '&e⚠ Reward pending.'
+      claimed:
+        name: '&a&l250 KoTH Captures'
+        lore:
+        - '&7Your clan has completed this milestone.'
+        - ''
+        - '&7Rewards:'
+        - ' &8» &a$53,791 Cash'
+        - ' &8» &d1x &d&lConqueror Sword'
+        - ' &8» &251x Emerald Blocks'
+        - ' &8» &f49x Iron Blocks'
+        - ' &8» &e10x Golden Apples'
+        - ' &8» &63x Notch Apples'
+        - ' &8» &99x Ender Pearls'
+        - ' &8» &d10x Experience Bottles'
+        - ' &8» &d4x Splash Potion of Poison'
+        - ''
+        - '&a✔ Rewards claimed!'
+    rewards:
+      commands:
+      - eco give <player> 53791
+      items:
+      - material: DIAMOND_SWORD
+        amount: 1
+        name: '&d&lConqueror Sword'
+        lore:
+        - '&r'
+        - '&7A legendary relic reserved for the clan''s greatest dominions.'
+        - '&r'
+        - '&8Claimed by: &e<player>'
+        enchantments:
+          DAMAGE_ALL: 12
+          FIRE_ASPECT: 2
+          DURABILITY: 12
+      - material: EMERALD_BLOCK
+        amount: 51
+      - material: IRON_BLOCK
+        amount: 49
+      - material: GOLDEN_APPLE
+        data: 0
+        amount: 10
+      - material: GOLDEN_APPLE
+        data: 1
+        amount: 3
+      - material: ENDER_PEARL
+        amount: 9
+      - material: EXP_BOTTLE
+        amount: 10
+      - material: POTION
+        data: 24580
+        amount: 4
