@@ -1,5 +1,7 @@
 package me.gdib.core.kernel;
 
+import java.util.logging.Level;
+
 import java.util.Objects;
 import java.util.Optional;
 import java.util.LinkedHashMap;
@@ -273,8 +275,7 @@ public final class CoreContext {
 		} catch (TimeoutException exception) {
 			plugin.getLogger().severe("Timed out while closing the storage provider after 30 seconds.");
 		} catch (Exception exception) {
-			plugin.getLogger().severe("Failed to close storage provider: " + rootMessage(exception));
-			exception.printStackTrace();
+			plugin.getLogger().log(Level.SEVERE, "Failed to close storage provider: " + rootMessage(exception), exception);
 		}
 	}
 
@@ -348,10 +349,7 @@ public final class CoreContext {
 			plugin.getLogger().info(operation + " completed.");
 
 		} catch (Exception exception) {
-
-			plugin.getLogger().severe(operation + " failed: " + exception.getMessage());
-
-			exception.printStackTrace();
+			plugin.getLogger().log(Level.SEVERE, operation + " failed: " + exception.getMessage(), exception);
 		}
 	}
 

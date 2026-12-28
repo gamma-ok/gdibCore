@@ -512,9 +512,6 @@ permissions:
   gdib.command.spawn.others:
     description: Allows teleporting another player to spawn.
     default: op
-  gdib.spawn.vip:
-    description: Reduces the /spawn cooldown to the configured VIP duration.
-    default: false
   gdib.command.setspawn:
     description: Allows setting dimension spawn locations.
     default: op
@@ -640,9 +637,6 @@ permissions:
     default: op
   gdib.command.cooldown:
     description: Allows accessing cooldown command functions.
-    default: op
-  gdib.command.info:
-    description: Allows viewing gdibCore and server information.
     default: op
   gdib.command.spawns:
     description: Allows viewing spawn commands and information.

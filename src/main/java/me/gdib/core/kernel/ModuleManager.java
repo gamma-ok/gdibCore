@@ -1,5 +1,7 @@
 package me.gdib.core.kernel;
 
+import java.util.logging.Level;
+
 import me.gdib.core.kernel.event.ModuleStateChangeEvent;
 import me.gdib.core.common.event.EventBus;
 import me.gdib.core.common.config.CoreConfig;
@@ -219,10 +221,7 @@ public final class ModuleManager {
 		} catch (Exception exception) {
 
 			changeState(name, ModuleState.FAILED);
-
-			context.getPlugin().getLogger().severe("Failed to disable module: " + name);
-
-			exception.printStackTrace();
+			context.getPlugin().getLogger().log(Level.SEVERE, "Failed to disable module: " + name, exception);
 
 		} finally {
 
@@ -381,10 +380,7 @@ public final class ModuleManager {
 			moduleContext.unsubscribeAll();
 
 		} catch (Exception exception) {
-
-			context.getPlugin().getLogger().severe("Failed to remove event subscriptions for module: " + name);
-
-			exception.printStackTrace();
+			context.getPlugin().getLogger().log(Level.SEVERE, "Failed to remove event subscriptions for module: " + name, exception);
 		}
 
 		// Cancel scheduled tasks.
@@ -393,10 +389,7 @@ public final class ModuleManager {
 			moduleContext.cancelTasks();
 
 		} catch (Exception exception) {
-
-			context.getPlugin().getLogger().severe("Failed to cancel scheduled tasks for module: " + name);
-
-			exception.printStackTrace();
+			context.getPlugin().getLogger().log(Level.SEVERE, "Failed to cancel scheduled tasks for module: " + name, exception);
 		}
 
 		// Unregister module commands.
@@ -405,10 +398,7 @@ public final class ModuleManager {
 			moduleContext.unregisterCommands();
 
 		} catch (Exception exception) {
-
-			context.getPlugin().getLogger().severe("Failed to unregister commands for module: " + name);
-
-			exception.printStackTrace();
+			context.getPlugin().getLogger().log(Level.SEVERE, "Failed to unregister commands for module: " + name, exception);
 		}
 	}
 

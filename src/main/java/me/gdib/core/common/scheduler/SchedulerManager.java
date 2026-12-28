@@ -1,5 +1,7 @@
 package me.gdib.core.common.scheduler;
 
+import java.util.logging.Level;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -135,9 +137,7 @@ public final class SchedulerManager {
 			try {
 				task.cancel();
 			} catch (RuntimeException exception) {
-				plugin.getLogger().severe("Could not cancel scheduled task " + task.getTaskId());
-
-				exception.printStackTrace();
+				plugin.getLogger().log(Level.SEVERE, "Could not cancel scheduled task " + task.getTaskId(), exception);
 			}
 		}
 

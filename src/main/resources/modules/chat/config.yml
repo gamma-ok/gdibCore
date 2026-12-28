@@ -62,7 +62,7 @@ player-tooltip:
     - "&fBalance&7: &a$%gdib_balance_short%"
     - "&fPlaytime&7: &b%gdib_playtime%"
     - " "
-    - "&b▶ &7Click to send a private message"
+    - "&eClick to send a private message"
 
 formats:
   enabled: true

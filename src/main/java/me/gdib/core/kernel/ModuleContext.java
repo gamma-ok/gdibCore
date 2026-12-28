@@ -1,5 +1,7 @@
 package me.gdib.core.kernel;
 
+import java.util.logging.Level;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -114,9 +116,7 @@ public final class ModuleContext {
 			try {
 				subscription.unsubscribe(eventBus);
 			} catch (RuntimeException exception) {
-				getPlugin().getLogger().severe(
-						"Could not unregister an event subscription from module '" + descriptor.getName() + "'.");
-				exception.printStackTrace();
+				getPlugin().getLogger().log(Level.SEVERE, "Could not unregister an event subscription from module '" + descriptor.getName() + "'.", exception);
 			}
 		}
 	}
@@ -237,9 +237,7 @@ public final class ModuleContext {
 			try {
 				schedulerManager.cancelTask(taskId);
 			} catch (RuntimeException exception) {
-				getPlugin().getLogger().severe(
-						"Could not cancel scheduled task " + taskId + " from module '" + descriptor.getName() + "'.");
-				exception.printStackTrace();
+				getPlugin().getLogger().log(Level.SEVERE, "Could not cancel scheduled task " + taskId + " from module '" + descriptor.getName() + "'.", exception);
 			}
 		}
 
@@ -292,9 +290,7 @@ public final class ModuleContext {
 			try {
 				commandManager.unregisterCommand(commandName);
 			} catch (RuntimeException exception) {
-				getPlugin().getLogger().severe("Could not unregister command '" + commandName + "' from module '"
-						+ descriptor.getName() + "'.");
-				exception.printStackTrace();
+				getPlugin().getLogger().log(Level.SEVERE, "Could not unregister command '" + commandName + "' from module '" + descriptor.getName() + "'.", exception);
 			}
 		}
 

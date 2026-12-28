@@ -1,5 +1,7 @@
 package me.gdib.core;
 
+import java.util.logging.Level;
+
 import org.bukkit.plugin.java.JavaPlugin;
 
 import me.gdib.core.kernel.CoreContext;
@@ -116,10 +118,7 @@ public class CorePlugin extends JavaPlugin {
 			getLogger().info("gdibCore has been enabled successfully!");
 
 		} catch (Exception exception) {
-
-			getLogger().severe("An error occurred while initializing gdibCore.");
-
-			exception.printStackTrace();
+			getLogger().log(Level.SEVERE, "An error occurred while initializing gdibCore.", exception);
 
 			getServer().getPluginManager().disablePlugin(this);
 		}
@@ -210,10 +209,7 @@ public class CorePlugin extends JavaPlugin {
 				getLogger().info("Core context shut down successfully.");
 
 			} catch (Exception exception) {
-
-				getLogger().severe("An error occurred while shutting down gdibCore.");
-
-				exception.printStackTrace();
+				getLogger().log(Level.SEVERE, "An error occurred while shutting down gdibCore.", exception);
 
 			} finally {
 

@@ -8,8 +8,8 @@ settings:
     lore:
       - "&7KoTH&8: &f<koth> &8┃ &7ID&8: &f<id>"
       - " "
-      - "&7Left-Click to set point 1."
-      - "&7Right-Click to set point 2."
+      - "&7Left-click to set point 1."
+      - "&7Right-click to set point 2."
 rewards:
   distribute-to-clan: false
   claim:

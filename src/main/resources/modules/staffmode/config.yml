@@ -5,13 +5,13 @@ staff-list:
   info:
     lore:
       - "&8&m--------------------"
-      - "&7Staff: &f%player%"
-      - "&7Rank: &f%luckperms_prefix%"
+      - "&fStaff&7: &b%player%"
+      - "&fRank&7: %luckperms_prefix%"
       - ""
-      - "&7StaffMode: <staffmode_status>"
-      - "&7StaffChat: <staffchat_status>"
-      - "&7SocialSpy: <socialspy_status>"
-      - "&7Vanish: <vanish_status>"
+      - "&fStaffMode&7: <staffmode_status>"
+      - "&fStaffChat&7: <staffchat_status>"
+      - "&fSocialSpy&7: <socialspy_status>"
+      - "&fVanish&7: <vanish_status>"
       - "&8&m--------------------"
       - "&eClick to teleport"
 
