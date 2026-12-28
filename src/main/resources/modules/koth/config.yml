@@ -6,10 +6,10 @@ settings:
     material: "GOLD_AXE"
     name: "&6KoTH Selection Wand"
     lore:
-      - "&fKoTH&7: &b<koth> &8┃ &fID&7: &b<id>"
+      - "&7KoTH&8: &f<koth> &8┃ &7ID&8: &f<id>"
       - " "
-      - "&7Left-Click to set point 1"
-      - "&7Right-Click to set point 2"
+      - "&7Left-Click to set point 1."
+      - "&7Right-Click to set point 2."
 rewards:
   distribute-to-clan: false
   claim:

@@ -21,7 +21,7 @@ public final class KothListener implements Listener {
     @EventHandler public void onInteract(PlayerInteractEvent event){if(event.getClickedBlock()==null||!manager.isSelectionWand(event.getPlayer(),event.getItem()))return;Action action=event.getAction();if(action!=Action.LEFT_CLICK_BLOCK&&action!=Action.RIGHT_CLICK_BLOCK)return;event.setCancelled(true);manager.selectPoint(event.getPlayer(),event.getClickedBlock().getLocation(),action==Action.LEFT_CLICK_BLOCK);}
     @EventHandler public void onDeath(PlayerDeathEvent event){manager.onQuit(event.getEntity());}
     @EventHandler public void onJoin(PlayerJoinEvent event){manager.onJoin(event.getPlayer());}
-    @EventHandler public void onQuit(PlayerQuitEvent event){manager.onQuit(event.getPlayer());}
+    @EventHandler public void onQuit(PlayerQuitEvent event){manager.onQuit(event.getPlayer());manager.onWandDisconnect(event.getPlayer());}
     @EventHandler public void onTeleport(PlayerTeleportEvent event) {
         // Any teleport cancels an in-progress capture, including teleports that
         // begin and end inside the same KoTH region.

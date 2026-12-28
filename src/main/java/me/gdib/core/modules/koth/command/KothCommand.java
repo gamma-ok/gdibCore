@@ -64,6 +64,8 @@ public final class KothCommand implements CoreCommand {
         case "loot": return "/koth loot <name>";
         case "start": return "/koth start <name> [capture] [max]";
         case "stop": return "/koth stop <name>";
+        case "time": return "/koth time <set|add|remove> <name> <capture|maximum> <duration>";
+        case "points": return "/koth points <set|reset> <name> [amount]";
         case "teleport": case "tp": return "/koth teleport <name>";
         case "information": case "info": case "show": return "/koth information <name>";
         case "list": return "/koth list [page]";
@@ -79,6 +81,7 @@ public final class KothCommand implements CoreCommand {
             if (scheduleAction == null) return "/koth schedule [list|create|delete]";
             if ("create".equalsIgnoreCase(scheduleAction)) return "/koth schedule create <name> <day> <HH:MM> [capture] [max]";
             if ("delete".equalsIgnoreCase(scheduleAction)) return "/koth schedule delete <id>";
+            if ("edit".equalsIgnoreCase(scheduleAction)) return "/koth schedule edit <id> <day|time|capture|maximum> <value>";
             return "/koth schedule list";
         case "claim": return "/koth claim";
         default: return getUsage();
@@ -206,6 +209,10 @@ public final class KothCommand implements CoreCommand {
             case "show":
                 return showInformation(sender, context.getArgument(1));
 
+            case "time":
+                return handleTime(sender, context);
+            case "points":
+                return handlePoints(sender, context);
             case "schedule":
                 return handleSchedule(sender, context);
 
@@ -219,6 +226,7 @@ public final class KothCommand implements CoreCommand {
             sendKoTHError(sender, "invalid-number");
             return CommandResult.SUCCESS;
         } catch (IllegalArgumentException | IllegalStateException exception) {
+            if ("Missing KoTH name.".equals(exception.getMessage())) return CommandResult.USAGE_ERROR;
             sendKoTHError(sender, exception.getMessage());
             return CommandResult.SUCCESS;
         }
@@ -229,21 +237,30 @@ public final class KothCommand implements CoreCommand {
         String path;
         if ("invalid-name".equals(reason)) path = "koth.errors.invalid-name";
         else if ("name-taken".equals(reason)) path = "koth.errors.name-taken";
-        else if ("Unknown KoTH.".equals(reason) || "Unknown KoTH".equals(reason)) path = "koth.errors.unknown-koth";
-        else if ("Missing KoTH name.".equals(reason)) path = "koth.errors.missing-name";
+        else if ("Unknown KoTH.".equals(reason) || "Unknown KoTH".equals(reason)) path = "koth.errors.koth-not-found";
         else if ("This KoTH has no configured region.".equals(reason)) path = "koth.errors.no-region";
         else if ("KoTH must be enabled and have a configured region.".equals(reason)) path = "koth.errors.disabled";
-        else if ("KoTH integrations are still initializing. Try again shortly.".equals(reason)) path = "koth.errors.integrations-loading";
+        else if ("KoTH integrations are still initializing. Try again shortly.".equals(reason)) path = "koth.errors.loading";
         else if ("This KoTH is already active.".equals(reason)) path = "koth.errors.active";
         else if ("Maximum duration must be greater than or equal to capture duration.".equals(reason)) path = "koth.errors.invalid-duration";
+        else if ("Invalid KoTH duration.".equals(reason)) path = "koth.errors.invalid-number";
+        else if ("No event is currently active for this KoTH.".equals(reason)) path = "koth.errors.no-active-event";
+        else if ("No player is currently capturing this KoTH.".equals(reason)) path = "koth.errors.no-active-capture";
+        else if ("Invalid KoTH points.".equals(reason)) path = "koth.errors.invalid-points";
+        else if ("Invalid schedule property.".equals(reason)) path = "koth.errors.invalid-schedule-property";
         else if ("The active KoTH limit has been reached.".equals(reason)) path = "koth.errors.active-limit";
         else if ("Invalid day or time. Use MONDAY-SUNDAY, DAILY and HH:MM.".equals(reason)) path = "koth.errors.invalid-schedule";
         else if ("This schedule already exists.".equals(reason)) path = "koth.errors.duplicate-schedule";
-        else if ("Unknown schedule ID.".equals(reason)) path = "koth.errors.unknown-schedule";
-        else if ("Unknown reward command ID.".equals(reason)) path = "koth.errors.invalid-reward-command";
-        else if ("Page does not exist.".equals(reason)) path = "koth.errors.page-not-found";
+        else if ("Unknown schedule ID.".equals(reason)) {
+            sender.sendMessage(messages.get("koth.errors.unknown-id", Collections.singletonMap("type", "schedule")));
+            return;
+        } else if ("Unknown reward command ID.".equals(reason)) {
+            sender.sendMessage(messages.get("koth.errors.unknown-id", Collections.singletonMap("type", "reward command")));
+            return;
+        }
+        else if ("Page does not exist.".equals(reason)) path = "general.page-not-found";
         else if ("invalid-number".equals(reason)) path = "koth.errors.invalid-number";
-        else path = "koth.errors.unknown-koth";
+        else path = "koth.errors.koth-not-found";
         sender.sendMessage(messages.get(path));
     }
 
@@ -257,7 +274,7 @@ public final class KothCommand implements CoreCommand {
         }
         int maxPage = messages.getSequentialPageCount("koth.help", "page-");
         if (page < 1 || page > maxPage) {
-            sender.sendMessage(messages.get("koth.errors.invalid-page"));
+            sender.sendMessage(messages.get("general.page-not-found"));
             return CommandResult.SUCCESS;
         }
         for (String line : messages.getList("koth.help.page-" + page)) sender.sendMessage(line);
@@ -341,8 +358,8 @@ public final class KothCommand implements CoreCommand {
         values.put("y", center == null ? "-" : String.valueOf(center.getBlockY()));
         values.put("z", center == null ? "-" : String.valueOf(center.getBlockZ()));
         values.put("world", center == null ? "Unknown" : center.getWorld().getName());
-        values.put("capture-duration", formatDuration(event == null ? koth.getCaptureSeconds() : event.captureSeconds));
-        values.put("max-duration", formatDuration(event == null ? koth.getMaxDurationSeconds() : event.maxDurationSeconds));
+        values.put("capture_duration", formatDuration(event == null ? koth.getCaptureSeconds() : event.captureSeconds));
+        values.put("max_duration", formatDuration(event == null ? koth.getMaxDurationSeconds() : event.maxDurationSeconds));
         boolean hasCapturer = event != null && event.capturer != null;
         Player capturer = hasCapturer ? Bukkit.getPlayer(event.capturer) : null;
         values.put("player", capturer == null ? "Unknown" : capturer.getName());
@@ -352,7 +369,7 @@ public final class KothCommand implements CoreCommand {
         }
         me.gdib.core.modules.clans.model.Clan clan = clans == null || !hasCapturer ? null
                 : clans.getClanByMember(event.capturer).orElse(null);
-        values.put("clan-name", clan == null ? "&cNone" : clan.getName());
+        values.put("clan_name", clan == null ? "&cNone" : clan.getName());
         values.put("clan-tag", clan == null || clan.getTag() == null || clan.getTag().trim().isEmpty()
                 ? "&cNone" : clan.getTag());
         values.put("clan-display", clan == null ? "&cNone"
@@ -360,9 +377,9 @@ public final class KothCommand implements CoreCommand {
         values.put("clan-tab", capturer == null || clan == null ? "&cNone"
                 : manager.parsePlaceholders(capturer, "%gdib_clans_tab%"));
         if (event != null && event.capturer != null)
-            values.put("capture-time", formatDuration(Math.max(0L, (event.captureEndsAt - System.currentTimeMillis() + 999L) / 1000L)));
+            values.put("capture_time", formatDuration(Math.max(0L, (event.captureEndsAt - System.currentTimeMillis() + 999L) / 1000L)));
         if (event != null)
-            values.put("event-time", formatDuration(Math.max(0L, (event.endsAt - System.currentTimeMillis() + 999L) / 1000L)));
+            values.put("event_time", formatDuration(Math.max(0L, (event.endsAt - System.currentTimeMillis() + 999L) / 1000L)));
 
         for (String raw : messages.getList("koth.information.format")) {
             if (raw.startsWith("{?") && raw.contains("}")) {
@@ -371,8 +388,8 @@ public final class KothCommand implements CoreCommand {
                 String line = raw.substring(close + 1);
                 boolean show = "capturer".equals(condition) ? hasCapturer
                         : "clan".equals(condition) ? clan != null
-                        : "capture-time".equals(condition) ? hasCapturer
-                        : "event-time".equals(condition) ? event != null : false;
+                        : "capture_time".equals(condition) ? hasCapturer
+                        : "event_time".equals(condition) ? event != null : false;
                 if (!show) continue;
                 sendParsed(sender, line, values, capturer);
             } else sendParsed(sender, raw, values, capturer);
@@ -415,6 +432,53 @@ public final class KothCommand implements CoreCommand {
         return String.join(" ", parts);
     }
 
+    private CommandResult handleTime(CommandSender sender, CommandContext context) {
+        if (!sender.hasPermission("gdibcore.koth.manage")) return CommandResult.NO_PERMISSION;
+        if (context.getArgumentCount() != 5) return CommandResult.USAGE_ERROR;
+        String action = context.getArgument(1);
+        String type = context.getArgument(3);
+        if (action == null || type == null) return CommandResult.USAGE_ERROR;
+        int duration = Integer.parseInt(context.getArgument(4));
+        if (duration < 1) throw new IllegalArgumentException("Invalid KoTH duration.");
+        KothDefinition koth = required(context.getArgument(2));
+        manager.changeTime(koth, type, action, duration);
+        Map<String,String> values = new HashMap<>();
+        values.put("koth", koth.getName());
+        values.put("type", type.toLowerCase(Locale.ROOT));
+        values.put("action", action.toLowerCase(Locale.ROOT));
+        values.put("duration", formatDuration(duration));
+        sender.sendMessage(messages.get("koth.time.updated", values));
+        return CommandResult.SUCCESS;
+    }
+
+    private CommandResult handlePoints(CommandSender sender, CommandContext context) {
+        if (!sender.hasPermission("gdibcore.koth.manage")) return CommandResult.NO_PERMISSION;
+        String action = context.getArgument(1);
+        if ("set".equalsIgnoreCase(action)) {
+            if (context.getArgumentCount() != 4) return CommandResult.USAGE_ERROR;
+            KothDefinition koth = required(context.getArgument(2));
+            double amount;
+            try { amount = Double.parseDouble(context.getArgument(3)); }
+            catch (NumberFormatException exception) { throw new IllegalArgumentException("Invalid KoTH points."); }
+            if (Double.isNaN(amount) || Double.isInfinite(amount) || amount < 0.0)
+                throw new IllegalArgumentException("Invalid KoTH points.");
+            koth.setCustomClanPoints(amount);
+            Map<String,String> values = new HashMap<>();
+            values.put("koth", koth.getName());
+            values.put("amount", String.format(Locale.US, "%.2f", amount));
+            sender.sendMessage(messages.get("koth.points.set", values));
+            return CommandResult.SUCCESS;
+        }
+        if ("reset".equalsIgnoreCase(action)) {
+            if (context.getArgumentCount() != 3) return CommandResult.USAGE_ERROR;
+            KothDefinition koth = required(context.getArgument(2));
+            koth.resetCustomClanPoints();
+            sender.sendMessage(messages.get("koth.points.reset", Collections.singletonMap("koth", koth.getName())));
+            return CommandResult.SUCCESS;
+        }
+        return CommandResult.USAGE_ERROR;
+    }
+
     private CommandResult handleSchedule(CommandSender sender, CommandContext context) {
         String action = context.getArgument(1);
         if (action == null) {
@@ -443,6 +507,17 @@ public final class KothCommand implements CoreCommand {
             sender.sendMessage(messages.get("koth.schedule.created", Collections.singletonMap("id", String.valueOf(created.id))));
             return CommandResult.SUCCESS;
         }
+        if ("edit".equalsIgnoreCase(action)) {
+            if (context.getArgumentCount() != 5) return CommandResult.USAGE_ERROR;
+            int id = Integer.parseInt(context.getArgument(2));
+            KothScheduleManager.Schedule edited = schedules.edit(id, context.getArgument(3), context.getArgument(4));
+            Map<String,String> values = new HashMap<>();
+            values.put("id", String.valueOf(edited.id));
+            values.put("property", context.getArgument(3));
+            values.put("value", context.getArgument(4));
+            sender.sendMessage(messages.get("koth.schedule.edited", values));
+            return CommandResult.SUCCESS;
+        }
         if ("delete".equalsIgnoreCase(action)) {
             if (context.getArgument(2) == null) return CommandResult.USAGE_ERROR;
             int id = Integer.parseInt(context.getArgument(2));
@@ -468,6 +543,10 @@ public final class KothCommand implements CoreCommand {
                     values.put("koth", koth == null ? "Unknown" : koth.getName());
                     values.put("day", schedule.day);
                     values.put("time", schedule.time);
+                    values.put("capture_duration", formatDuration(schedule.captureSeconds > 0 ? schedule.captureSeconds
+                            : (koth == null ? 0 : koth.getCaptureSeconds())));
+                    values.put("max_duration", formatDuration(schedule.maxDurationSeconds > 0 ? schedule.maxDurationSeconds
+                            : (koth == null ? 0 : koth.getMaxDurationSeconds())));
                     values.put("remaining", schedule.getNextRun() == null ? "Unknown" :
                             formatRemaining(Math.max(0L, java.time.Duration.between(java.time.ZonedDateTime.now(), schedule.getNextRun()).getSeconds())));
                     sender.sendMessage(messages.get(path + ".entry", values));
@@ -525,11 +604,11 @@ public final class KothCommand implements CoreCommand {
             if (sender.hasPermission("gdibcore.koth.manage")) options.add("rename");
             if (sender.hasPermission("gdibcore.koth.delete")) options.add("delete");
             if (sender.hasPermission("gdibcore.koth.manage"))
-                options.addAll(Arrays.asList("enable", "disable", "start", "stop", "wand"));
+                options.addAll(Arrays.asList("enable", "disable", "start", "stop", "wand", "time", "points"));
             if (sender.hasPermission("gdibcore.koth.rewards")) options.addAll(Arrays.asList("rewards", "cmd"));
             if (sender.hasPermission("gdibcore.koth.loot")) options.add("loot");
-            if (sender.hasPermission("gdibcore.koth.teleport")) options.add("teleport");
-            if (sender.hasPermission("gdibcore.koth.information")) options.add("information");
+            if (sender.hasPermission("gdibcore.koth.teleport")) options.addAll(Arrays.asList("teleport", "tp"));
+            if (sender.hasPermission("gdibcore.koth.information")) options.addAll(Arrays.asList("information", "info", "show"));
             if (sender.hasPermission("gdibcore.koth.schedule.view") || sender.hasPermission("gdibcore.koth.schedule"))
                 options.add("schedule");
             if (sender.hasPermission("gdibcore.koth.list")) options.add("list");
@@ -537,14 +616,14 @@ public final class KothCommand implements CoreCommand {
             return options;
         }
         if (context.getArgumentCount() == 2 && Arrays.asList("delete", "enable", "disable", "start", "stop", "wand",
-                "rewards", "loot", "teleport", "information", "rename").contains(context.getArgument(0).toLowerCase(Locale.ROOT))) {
+                "rewards", "loot", "teleport", "tp", "information", "info", "show", "rename").contains(context.getArgument(0).toLowerCase(Locale.ROOT))) {
             List<String> names = new ArrayList<>();
             for (KothDefinition koth : manager.getDefinitions()) names.add(koth.getName());
             return names;
         }
         if (context.getArgumentCount() == 2 && "schedule".equalsIgnoreCase(context.getArgument(0))) {
             List<String> options = new ArrayList<>();
-            if (sender.hasPermission("gdibcore.koth.schedule")) options.addAll(Arrays.asList("list", "create", "delete"));
+            if (sender.hasPermission("gdibcore.koth.schedule")) options.addAll(Arrays.asList("list", "create", "edit", "delete"));
             return options;
         }
         if (context.getArgumentCount() == 2 && "cmd".equalsIgnoreCase(context.getArgument(0)))
@@ -564,6 +643,31 @@ public final class KothCommand implements CoreCommand {
         if (context.getArgumentCount() == 4 && "schedule".equalsIgnoreCase(context.getArgument(0))
                 && "create".equalsIgnoreCase(context.getArgument(1)))
             return Arrays.asList("MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY", "SUNDAY", "DAILY");
+        if (context.getArgumentCount() == 3 && "schedule".equalsIgnoreCase(context.getArgument(0))
+                && "edit".equalsIgnoreCase(context.getArgument(1))) {
+            List<String> ids = new ArrayList<>();
+            for (KothScheduleManager.Schedule schedule : schedules.getAll()) ids.add(String.valueOf(schedule.id));
+            return ids;
+        }
+        if (context.getArgumentCount() == 4 && "schedule".equalsIgnoreCase(context.getArgument(0))
+                && "edit".equalsIgnoreCase(context.getArgument(1)))
+            return Arrays.asList("day", "time", "capture", "maximum");
+        if (context.getArgumentCount() == 2 && "time".equalsIgnoreCase(context.getArgument(0)))
+            return Arrays.asList("set", "add", "remove");
+        if (context.getArgumentCount() == 3 && "time".equalsIgnoreCase(context.getArgument(0))) {
+            List<String> names = new ArrayList<>();
+            for (KothDefinition koth : manager.getDefinitions()) names.add(koth.getName());
+            return names;
+        }
+        if (context.getArgumentCount() == 4 && "time".equalsIgnoreCase(context.getArgument(0)))
+            return Arrays.asList("capture", "maximum");
+        if (context.getArgumentCount() == 2 && "points".equalsIgnoreCase(context.getArgument(0)))
+            return Arrays.asList("set", "reset");
+        if (context.getArgumentCount() == 3 && "points".equalsIgnoreCase(context.getArgument(0))) {
+            List<String> names = new ArrayList<>();
+            for (KothDefinition koth : manager.getDefinitions()) names.add(koth.getName());
+            return names;
+        }
         return Collections.emptyList();
     }
 }

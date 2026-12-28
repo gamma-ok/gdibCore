@@ -57,8 +57,8 @@ public final class DeathMessageListener implements Listener {
             Map<String, String> values = new LinkedHashMap<>();
             values.put("killer", killer.getName());
             values.put("player", victim.getName());
-            values.put("killer-kills", stats == null ? "0" : stats.getPlaceholder(killer.getUniqueId(), "kills"));
-            values.put("player-kills", stats == null ? "0" : stats.getPlaceholder(victim.getUniqueId(), "kills"));
+            values.put("killer_kills", stats == null ? "0" : stats.getPlaceholder(killer.getUniqueId(), "kills"));
+            values.put("player_kills", stats == null ? "0" : stats.getPlaceholder(victim.getUniqueId(), "kills"));
             if (hasItem)
                 values.put("item", getItemName(killer.getItemInHand()));
 

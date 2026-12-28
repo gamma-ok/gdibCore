@@ -182,7 +182,11 @@ public final class MilestonesProgressListener implements Listener {
 	private void sendUnlock(Player player, String category, int id) {
 		java.util.Map<String, String> values = new java.util.HashMap<>();
 		values.put("milestone", String.valueOf(id));
-		values.put("category", category);
+		String categoryName = messages.get("milestones.categories." + category);
+        if (categoryName == null || categoryName.trim().isEmpty()
+                || categoryName.startsWith("&cMissing message:"))
+            categoryName = category;
+        values.put("category", categoryName);
 		for (String line : messages.getList("milestones.progress.unlocked"))
 			player.sendMessage(messages.format(line, values));
 	}

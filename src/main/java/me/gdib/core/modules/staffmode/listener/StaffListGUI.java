@@ -62,10 +62,10 @@ public final class StaffListGUI implements Listener {
 				String rank = resolveRank(target);
 				for (String raw : config.getStringList("staff-list.info.lore")) {
 					String line = raw.replace("%player%", target.getName()).replace("%luckperms_prefix%", rank)
-							.replace("<staffmode-status>", status(staff.isInStaffMode(target)))
-							.replace("<staffchat-status>", status(staffChat.isEnabled(target)))
-							.replace("<socialspy-status>", status(spy.isEnabled(target)))
-							.replace("<vanish-status>", status(vanish.isVanished(target)));
+							.replace("<staffmode_status>", status(staff.isInStaffMode(target)))
+							.replace("<staffchat_status>", status(staffChat.isEnabled(target)))
+							.replace("<socialspy_status>", status(spy.isEnabled(target)))
+							.replace("<vanish_status>", status(vanish.isVanished(target)));
 					lines.add(ChatColor.translateAlternateColorCodes('&', line));
 				}
 				// Minecraft 1.8 displays the item name as the first tooltip line.

@@ -995,7 +995,7 @@ public final class ClanCommand implements CoreCommand {
 			try {
 				page = Integer.parseInt(c.getArgument(1));
 			} catch (NumberFormatException ex) {
-				send(player, "clans.errors.page-out-of-range");
+				send(player, "general.page-not-found");
 				return CommandResult.SUCCESS;
 			}
 		}
@@ -1009,7 +1009,7 @@ public final class ClanCommand implements CoreCommand {
 		int pageSize = 10;
 		int max = Math.max(1, (ordered.size() + pageSize - 1) / pageSize);
 		if (page < 1 || page > max) {
-			send(player, "clans.errors.page-out-of-range");
+			send(player, "general.page-not-found");
 			return CommandResult.SUCCESS;
 		}
 		int start = (page - 1) * pageSize;
@@ -1077,13 +1077,13 @@ public final class ClanCommand implements CoreCommand {
 			try {
 				page = Integer.parseInt(c.getArgument(1));
 			} catch (NumberFormatException ex) {
-				send(player, "clans.errors.page-out-of-range");
+				send(player, "general.page-not-found");
 				return CommandResult.SUCCESS;
 			}
 		}
 		int maxPage = messages.getSequentialPageCount("clans", "help-");
 		if (page < 1 || page > maxPage) {
-			send(player, "clans.errors.page-out-of-range");
+			send(player, "general.page-not-found");
 			return CommandResult.SUCCESS;
 		}
 		List<String> lines = messages.getList("clans.help-" + page);
@@ -1098,7 +1098,7 @@ public final class ClanCommand implements CoreCommand {
 				"leader", memberDisplay(clan, clan.getLeaderId()), "points",
 				String.format(Locale.US, "%.2f", clan.getPoints()), "position", clanPosition(clan), "pvp",
 				messages.get(clan.isPvpEnabled() ? "status.enabled" : "status.disabled"), "kills", clan.getKills(),
-				"deaths", clan.getDeaths(), "kdr", ratio(clan.getKills(), clan.getDeaths()), "koth-captures",
+				"deaths", clan.getDeaths(), "kdr", ratio(clan.getKills(), clan.getDeaths()), "koth_captures",
 				clan.getKothCaptures(), "level", clan.getLevel(), "xp", clan.getLevelXp(), "level_xp",
 				clan.getLevelXp(), "level_xp_required", clanXpRequired(clan), "next_level", clan.getLevel() + 1,
 				"level_progress", clanProgressPercent(clan), "level_progress_bar", clanProgressBar(clan), "xp_to_next",

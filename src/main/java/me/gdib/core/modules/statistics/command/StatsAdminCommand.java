@@ -118,7 +118,7 @@ public final class StatsAdminCommand implements CoreCommand {
 			return CommandResult.SUCCESS;
 		}
 		if (!"set".equals(action) && !"add".equals(action) && !"remove".equals(action)) {
-			senderMessage(context.getSender(), "statistic.errors.invalid-action", "action", action);
+			senderMessage(context.getSender(), "general.invalid-action", "action", action);
 			return CommandResult.SUCCESS;
 		}
 		long amount;

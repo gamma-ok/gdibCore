@@ -8,6 +8,8 @@ general:
   confirmation-expired: "&c✖ &cThe confirmation has expired. &7Run the command again."
   invalid-number: "&c✖ &cInvalid number. &7Enter a valid amount."
   invalid-argument: "&c✖ &cInvalid argument."
+  invalid-action: "&c✖ &cInvalid action&8: &e<action>&c. &7Use &fset&7, &fadd &7or &fremove&7."
+  page-not-found: "&c✖ &cThat page does not exist."
   invalid-leaderboard-type: "&c✖ &cUnknown leaderboard type&8: &e<type>&c. &7Available types&8: &b<available>&7."
 
 spawns:
@@ -56,8 +58,8 @@ combat:
 
 death:
   no-killer: "%luckperms_prefix%<player>&7[&a%gdib_kills%&7] &ehas died."
-  killer-with-item: "&a&lNEW KILL! %luckperms_prefix% <killer>&7[&a<killer-kills>&7] &fhas killed %luckperms_prefix% <player>&7[&c<player-kills>&7] &fusing &a<item>"
-  killer-without-item: "&a&lNEW KILL! %luckperms_prefix% <killer>&7[&a<killer-kills>&7] &fhas killed %luckperms_prefix% <player>&7[&c<player-kills>&7]"
+  killer-with-item: "&a&lNEW KILL! %luckperms_prefix% <killer>&7[&a<killer_kills>&7] &fhas killed %luckperms_prefix% <player>&7[&c<player_kills>&7] &fusing &a<item>"
+  killer-without-item: "&a&lNEW KILL! %luckperms_prefix% <killer>&7[&a<killer_kills>&7] &fhas killed %luckperms_prefix% <player>&7[&c<player_kills>&7]"
 
   causes:
     fall: "%luckperms_prefix%<player>&7[&a%gdib_kills%&7] &efell from a high place."
@@ -197,7 +199,6 @@ statistic:
     loading: "&e⚠ &eStatistics are still loading. &7Please try again in a moment."
     leaderboard-disabled: "&c✖ &cThe leaderboard is currently disabled."
     invalid-stat: "&c✖ &cUnknown or non-editable statistic&8: &e<stat>&c."
-    invalid-action: "&c✖ &cInvalid action&8: &e<action>&c. &7Use &fset&7, &fadd &7or &fremove&7."
 
 status:
   enabled: "&aEnabled"
@@ -373,7 +374,6 @@ utilities:
     warmup: "&b▶ &7Teleporting in &b<time> seconds&7. &8(&7Don't move&8)"
     warmup-cancelled: "&c✖ &cTeleport cancelled &8┃ &7You moved or took damage."
     warmup-cancelled-other: "&c✖ &b<player> &7moved or took damage, so the teleport was cancelled."
-    warmup-already-active: "&c✖ &cYou already have a teleport in progress."
     warmup-failed: "&c✖ &cTeleport warmup is currently unavailable."
     warmup-completed: "&a✔ &7You have been teleported to &b<player>&7."
     arrived: "&a✔ &b<player> &7has teleported to you."
@@ -467,7 +467,6 @@ clans:
       leader-rank-required: "&c✖ &cThe clan leader must keep the leader rank. &7Transfer leadership before changing this rank."
       cannot-kick-leader: "&c✖ &cYou cannot kick the clan leader. &7Transfer leadership to another member first."
       invalid-stat: "&c✖ &cUnknown or non-editable clan statistic&8: &e<stat>&c."
-      invalid-action: "&c✖ &cInvalid action&8: &e<action>&c. &7Use &fset&7, &fadd &7or &fremove&7."
       member-capacity-below-current: "&c✖ &cClan capacity cannot be lower than its current member count&8: &e<members>&c members, &e<slots> &cslots."
       invalid-slots-action: "&c✖ &cInvalid slots action. &7Use &fadd&7, &fremove &7or &fset&7."
       member-capacity-invalid: "&c✖ &cThe requested clan capacity is invalid."
@@ -676,7 +675,7 @@ clans:
       - " "
       - " &b▶ &fKills&7: &a<kills> &8┃ &fDeaths&7: &c<deaths> &8┃ &fKDR&7: &b<kdr>"
       - " &b▶ &fBest Killstreak&7: &b<killstreak_value> &8(&7<killstreak_player>&8)"
-      - " &b▶ &fKoTH Captures&7: &b<koth-captures>"
+      - " &b▶ &fKoTH Captures&7: &b<koth_captures>"
       - " &b▶ &fPoints&7: &b<points>"
       - " "
       - " &b▶ &fLevel&7: &b<level> &8[<level_progress_bar>&8]"
@@ -775,7 +774,6 @@ clans:
     invalid-rank: "&c✖ &cUnknown clan rank."
     cannot-target-self: "&c✖ &cYou cannot perform this action on yourself."
     cannot-target-higher-rank: "&c✖ &cYou cannot perform this action on a member with an equal or higher rank."
-    page-out-of-range: "&c✖ &cThat page does not exist."
     clan-loading: "&e⚠ &eClan data is still loading. &7Please try again in a moment."
     invalid-state: "&c✖ &cThat action cannot be performed in the clan's current state."
     no-pending-requests: "&c✖ &cYou do not have any pending clan invitations or alliance requests."
@@ -805,6 +803,12 @@ chat:
     format: "&c&lCHATSPY &8┃ &e<player> &8[&c<module>&8] &8» &f<content>"
 
 milestones:
+  categories:
+    kills: "Kills"
+    levels: "Levels"
+    killstreak: "Killstreak"
+    playtime: "Playtime"
+    koth-captures: "KoTH Captures"
   progress:
     unlocked:
       - " "
@@ -872,25 +876,24 @@ milestones:
 
 koth:
   errors:
-    invalid-page: "&c✖ &cInvalid page. &7Use a page from &e1 &7to &e4&7."
     invalid-name: "&c✖ &cInvalid KoTH name. &7Use 1-32 letters, numbers, _ or -."
     name-taken: "&c✖ &cA KoTH with that name already exists."
-    unknown-koth: "&c✖ &cUnknown KoTH."
-    missing-name: "&c✖ &cYou must specify a KoTH name."
+    koth-not-found: "&c✖ &cThe specified koth could not be found."
     different-world: "&c✖ &cBoth region points must be in the same world."
-    invalid-region: "&c✖ &cThis KoTH does not have a configured region."
     active: "&c✖ &cThis KoTH is already active."
     disabled: "&c✖ &cEnable this KoTH and set its region first."
-    integrations-loading: "&e⚠ &eKoTH is still loading. &7Try again shortly."
+    loading: "&e⚠ &eKoTH is still initializing. &7Try again shortly."
     active-limit: "&c✖ &cThe active KoTH limit has been reached."
     invalid-duration: "&c✖ &cMax duration must be at least the capture duration."
     invalid-number: "&c✖ &cInvalid number. &7Enter a valid duration or ID."
+    no-active-event: "&c✖ &cThere is no active event for this KoTH."
+    no-active-capture: "&c✖ &cNo player is currently capturing this KoTH, so its capture timer cannot be changed."
+    invalid-points: "&c✖ &cInvalid points amount. &7Enter a non-negative number."
+    invalid-schedule-property: "&c✖ &cInvalid schedule property. &7Use day, time, capture or maximum."
     invalid-schedule: "&c✖ &cInvalid schedule. &7Use a day (or DAILY) and HH:MM."
     duplicate-schedule: "&c✖ &cThis schedule already exists."
-    unknown-schedule: "&c✖ &cUnknown schedule ID."
-    invalid-reward-command: "&c✖ &cUnknown reward command ID."
+    unknown-id: "&c✖ &cUnknown <type> ID."
     no-region: "&c✖ &cThis KoTH has no configured region."
-    page-not-found: "&c✖ &cThat page does not exist."
   create:
     success: "&a✔ &7Created KoTH &e<koth>&7."
   delete:
@@ -934,9 +937,8 @@ koth:
       - "%gdib_clans_tab%%luckperms_prefix% <player> &7has captured &e<koth>&7!"
       - " "
   wand:
-    received: "&b▶ &7Left-click for point 1, right-click for point 2."
-    point-1: "&a✔ &7Point 1 selected."
-    point-1-required: "&c✖ &cSelect point 1 first."
+    received: "&a✔ &7You received the KoTH selection wand."
+    point-select: "&a✔ &7Point &e<point> &7set at &b<x>, <y>, <z>&7."
     region-saved: "&a✔ &7Region saved for &e<koth>&7."
   teleport:
     success: "&a✔ &7Teleported to &e<koth>&7."
@@ -961,14 +963,14 @@ koth:
       - " &b▶ &fName&7: &b<koth> &8┃ &fID&7: &b<id>"
       - " &b▶ &fStatus&7: <status> &8┃ &fRunning&7: <running>"
       - "{?capturer} &b▶ &fCapturer&7: &b<player>"
-      - "{?clan} &b▶ &fClan&7: &b<clan-name>"
+      - "{?clan} &b▶ &fClan&7: &b<clan_name>"
       - " "
       - " &b▶ &fCoordinates&7: &b<x>, <y>, <z> &8(&7<world>&8)"
       - " "
-      - " &b▶ &fCapture Duration&7: &b<capture-duration>"
-      - "{?capture-time} &b▶ &fCapture Time Left&7: &b<capture-time>"
-      - " &b▶ &fMax Duration&7: &b<max-duration>"
-      - "{?event-time} &b▶ &fEvent Time Left&7: &b<event-time>"
+      - " &b▶ &fCapture Duration&7: &b<capture_duration>"
+      - "{?capture_time} &b▶ &fCapture Time Left&7: &b<capture_time>"
+      - " &b▶ &fMax Duration&7: &b<max_duration>"
+      - "{?event_time} &b▶ &fEvent Time Left&7: &b<event_time>"
       - "&8&m------------------------------"
   list:
     format:
@@ -981,9 +983,15 @@ koth:
       - "&8&m------------------------------"
     entry: " &b#<pos> &f<koth>&7: <status>"
     empty: "&c✖ &cThere are no registered koths yet."
+  time:
+    updated: "&a✔ &7Updated &e<type> &7time for &e<koth>&7 using &e<action> &7(&b<duration>&7)."
+  points:
+    set: "&a✔ &7KoTH &e<koth> &7now awards &b<amount> &7clan points."
+    reset: "&a✔ &7KoTH &e<koth> &7now uses the default clan points."
   schedule:
     created: "&a✔ &7Schedule &e#<id> &7created."
     deleted: "&a✔ &7Schedule deleted."
+    edited: "&a✔ &7Schedule &e#<id> &7updated: &e<property>&7 = &b<value>&7."
     upcoming:
       format:
         - "&8&m------------------------------"
@@ -992,7 +1000,7 @@ koth:
         - "{entries}"
         - " "
         - "&8&m------------------------------"
-      entry: " &b▶ &f<koth>&7: &b<day> &7at &b<time> &8(&7in &b<remaining>&8)"
+      entry: " &b▶ &f<koth>&7: &b<day> &7at &b<time> &8(&7in &b<remaining>&8) &8┃ &7Capture: &b<capture_duration> &8┃ &7Maximum: &b<max_duration>"
       empty: "&c✖ &cThere are no upcoming koth events yet."
     list:
       format:
@@ -1002,10 +1010,9 @@ koth:
         - "{entries}"
         - " "
         - "&8&m------------------------------"
-      entry: " &b#<id> &f<koth>&7: &b<day> &7at &b<time>"
+      entry: " &b#<id> &f<koth>&7: &b<day> &7at &b<time> &8┃ &7Capture: &b<capture_duration> &8┃ &7Maximum: &b<max_duration>"
       empty: "&c✖ &cThere are no koth schedules yet."
   claim:
-    loading: "&e⚠ &eKoTH rewards are still loading. &7Try again shortly."
     disabled: "&c✖ &cKoTH reward claiming is disabled."
     empty: "&b▶ &7You have no pending KoTH rewards."
     success: "&a✔ &7KoTH reward claimed."
@@ -1076,7 +1083,11 @@ koth:
       - " &7▶ &b/koth schedule &7- &fView upcoming events."
       - " &7▶ &b/koth schedule list &7- &fView all schedules."
       - " &7▶ &b/koth schedule create <name> <day> <HH:MM> [capture] [max] &7- &fCreate schedule."
+      - " &7▶ &b/koth schedule edit <id> <property> <value> &7- &fEdit a schedule."
       - " &7▶ &b/koth schedule delete <id> &7- &fDelete a schedule."
+      - " &7▶ &b/koth time <set|add|remove> <name> <capture|maximum> <seconds> &7- &fAdjust event times."
+      - " &7▶ &b/koth points set <name> <amount> &7- &fSet custom clan points."
+      - " &7▶ &b/koth points reset <name> &7- &fUse default clan points."
       - " "
       - "&7Available days&8: &bmonday&7, &btuesday&7, &bwednesday&7,"
       - "&bthursday&7, &bfriday&7, &bsaturday&7, &bsunday&7, &bdaily"

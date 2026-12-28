@@ -21,7 +21,16 @@ public final class KothManager {
     private final Map<Integer,KothEvent> events = new LinkedHashMap<>();
 
     private final Map<UUID,KothDefinition> wandSelections = new HashMap<>();
-    private final Map<UUID,org.bukkit.Location> firstPoints = new HashMap<>();
+    private final Map<UUID, WandPoints> wandPoints = new HashMap<>();
+
+    private static final class WandPoints {
+        private org.bukkit.Location point1;
+        private org.bukkit.Location point2;
+        private WandPoints(org.bukkit.Location point1, org.bukkit.Location point2) {
+            this.point1 = point1 == null ? null : point1.clone();
+            this.point2 = point2 == null ? null : point2.clone();
+        }
+    }
     private KothRewardService rewardService;
     private ScoreboardContextService lastScoreboardService;
     private me.gdib.core.modules.lunarclient.marker.LocationMarkerManager lastMarkerService;
@@ -76,7 +85,8 @@ public final class KothManager {
         org.bukkit.inventory.meta.ItemMeta meta=item.getItemMeta();
         meta.setDisplayName(org.bukkit.ChatColor.translateAlternateColorCodes('&',cfg.getString("settings.wand.name","&6&lKoTH Selection Wand").replace("<koth>",definition.getName()).replace("<id>",String.valueOf(definition.getId()))));
         java.util.List<String> lore=new java.util.ArrayList<>();for(String line:cfg.getStringList("settings.wand.lore"))lore.add(org.bukkit.ChatColor.translateAlternateColorCodes('&',line.replace("<koth>",definition.getName()).replace("<id>",String.valueOf(definition.getId()))));meta.setLore(lore);item.setItemMeta(meta);
-        Map<Integer,org.bukkit.inventory.ItemStack> leftovers=player.getInventory().addItem(item);for(org.bukkit.inventory.ItemStack leftover:leftovers.values())player.getWorld().dropItemNaturally(player.getLocation(),leftover);wandSelections.put(player.getUniqueId(),definition);firstPoints.remove(player.getUniqueId());
+        Map<Integer,org.bukkit.inventory.ItemStack> leftovers=player.getInventory().addItem(item);for(org.bukkit.inventory.ItemStack leftover:leftovers.values())player.getWorld().dropItemNaturally(player.getLocation(),leftover);wandSelections.put(player.getUniqueId(),definition);
+        wandPoints.put(player.getUniqueId(), new WandPoints(definition.getPoint1(), definition.getPoint2()));
     }
     public boolean isSelectionWand(Player player, org.bukkit.inventory.ItemStack item) {
         if(player==null||item==null||!wandSelections.containsKey(player.getUniqueId())||!item.hasItemMeta()||!item.getItemMeta().hasDisplayName())return false;
@@ -84,11 +94,39 @@ public final class KothManager {
         return expected.equals(item.getItemMeta().getDisplayName());
     }
     public void selectPoint(Player player, org.bukkit.Location location, boolean first) {
-        KothDefinition definition=wandSelections.get(player.getUniqueId());if(definition==null||location==null)return;
-        if(first){firstPoints.put(player.getUniqueId(),location.clone());messages.send(player, messages.get("koth.wand.point-1"));return;}
-        org.bukkit.Location point1=firstPoints.get(player.getUniqueId());if(point1==null){messages.send(player, messages.get("koth.wand.point-1-required"));return;}
-        if(!point1.getWorld().equals(location.getWorld())){messages.send(player, messages.get("koth.errors.different-world"));return;}
-        definition.setRegion(point1,location);firstPoints.remove(player.getUniqueId());wandSelections.remove(player.getUniqueId());messages.send(player, "koth.wand.region-saved", Collections.singletonMap("koth", definition.getName()));
+        if (player == null || location == null || location.getWorld() == null) return;
+        UUID playerId = player.getUniqueId();
+        KothDefinition definition = wandSelections.get(playerId);
+        if (definition == null) return;
+
+        WandPoints points = wandPoints.computeIfAbsent(playerId, id -> new WandPoints(null, null));
+        if (first) points.point1 = location.clone();
+        else points.point2 = location.clone();
+
+        Map<String, String> values = new HashMap<>();
+        values.put("point", first ? "1" : "2");
+        values.put("x", String.valueOf(location.getBlockX()));
+        values.put("y", String.valueOf(location.getBlockY()));
+        values.put("z", String.valueOf(location.getBlockZ()));
+        messages.send(player, "koth.wand.point-select", values);
+
+        if (points.point1 == null || points.point2 == null) return;
+        if (points.point1.getWorld() == null || points.point2.getWorld() == null
+                || !points.point1.getWorld().equals(points.point2.getWorld())) {
+            messages.send(player, "koth.errors.different-world");
+            return;
+        }
+
+        definition.setRegion(points.point1, points.point2);
+        messages.send(player, "koth.wand.region-saved", Collections.singletonMap("koth", definition.getName()));
+    }
+
+    /** Clears temporary wand state when the player disconnects. */
+    public void onWandDisconnect(Player player) {
+        if (player == null) return;
+        UUID playerId = player.getUniqueId();
+        wandSelections.remove(playerId);
+        wandPoints.remove(playerId);
     }
 
     public KothDefinition create(String name){ if(name==null||!name.matches("[A-Za-z0-9_-]{1,32}"))throw new IllegalArgumentException("invalid-name"); if(getByName(name)!=null)throw new IllegalArgumentException("name-taken"); int id=nextId++; File f=new File(directory,name.toLowerCase(Locale.ROOT)+".yml"); YamlConfiguration y=new YamlConfiguration(); y.set("id",id); y.set("name",name); y.set("enabled",false); y.set("capture.duration",180); y.set("capture.max-duration",1800); y.set("rewards.items",new ArrayList<>()); y.set("rewards.commands",new LinkedHashMap<>()); try{y.save(f);}catch(IOException e){throw new IllegalStateException(e);} KothDefinition k=new KothDefinition(id,name,f,y); definitions.put(id,k); persistIds(); return k; }
@@ -102,11 +140,11 @@ public final class KothManager {
             throw new IllegalArgumentException("name-taken");
         k.rename(newName, destination);
         if (isActive(k.getId()) && getMarkers() != null)
-            getMarkers().setLocation("koth-" + k.getId(), "koth", k.getName(), k.getCenter());
+            getMarkers().setLocation("koth-" + k.getId(), "koth", k.getName(), k.getWaypointLocation());
         return k;
     }
 
-    public void delete(KothDefinition k){ if(k==null)return; stop(k.getId(),false); wandSelections.values().removeIf(v->v.getId()==k.getId()); definitions.remove(k.getId()); if(!k.getFile().delete())context.getPlugin().getLogger().warning("[KoTH] Could not delete arena file "+k.getFile()); }
+    public void delete(KothDefinition k){ if(k==null)return; stop(k.getId(),false); wandSelections.values().removeIf(v->v.getId()==k.getId()); wandPoints.keySet().removeIf(id -> !wandSelections.containsKey(id)); definitions.remove(k.getId()); if(!k.getFile().delete())context.getPlugin().getLogger().warning("[KoTH] Could not delete arena file "+k.getFile()); }
     public void start(KothDefinition k,int capture,int max){
         if(k==null||!k.isEnabled()||!k.hasRegion())throw new IllegalStateException("KoTH must be enabled and have a configured region.");
         if(!isReadyForEvents())throw new IllegalStateException("KoTH integrations are still initializing. Try again shortly.");
@@ -115,7 +153,7 @@ public final class KothManager {
         org.bukkit.configuration.file.FileConfiguration cfg=context.getModuleConfig().getConfig();
         if(cfg.getBoolean("settings.active-limit.enabled",false)&&events.size()>=Math.max(1,cfg.getInt("settings.active-limit.amount",2)))throw new IllegalStateException("The active KoTH limit has been reached.");
         long now=System.currentTimeMillis(); KothEvent e=new KothEvent(k,now,capture,max); events.put(k.getId(),e);
-        if(getMarkers()!=null)getMarkers().setLocation("koth-"+k.getId(),"koth",k.getName(),k.getCenter());
+        if(getMarkers()!=null)getMarkers().setLocation("koth-"+k.getId(),"koth",k.getName(),k.getWaypointLocation());
         broadcastTemplate("koth.start.broadcast", Collections.singletonMap("koth", k.getName()));playSound("start",null);
         for(Player p:Bukkit.getOnlinePlayers())if(k.contains(p.getLocation()))beginCapture(e,p); updateContexts();
     }
@@ -135,7 +173,7 @@ public final class KothManager {
                 me.gdib.core.modules.clans.config.ClansConfig clanConfig=context.getOptionalService(me.gdib.core.modules.clans.config.ClansConfig.class).orElse(null);
                 try {
                     if (clans != null && clanConfig != null) {
-                        final double points = clanConfig.getKothPoints();
+                        final double points = e.definition.hasCustomClanPoints() ? e.definition.getCustomClanPoints() : clanConfig.getKothPoints();
                         final long xp = clanConfig.getKothXp();
                         clans.recordKothCapture(winner.getUniqueId(), points, xp, clanConfig.getBaseXp(), clanConfig.getIncreasePerLevel())
                             .whenComplete((levels, error) -> {
@@ -210,7 +248,7 @@ public final class KothManager {
         me.gdib.core.modules.lunarclient.marker.LocationMarkerManager currentMarkers=getMarkers();
         if(currentMarkers!=lastMarkerService){lastMarkerService=currentMarkers;if(currentMarkers!=null)syncMarkers(currentMarkers);}
     }
-    private void syncMarkers(me.gdib.core.modules.lunarclient.marker.LocationMarkerManager markerManager){if(markerManager==null)return;for(KothEvent event:events.values())markerManager.setLocation("koth-"+event.definition.getId(),"koth",event.definition.getName(),event.definition.getCenter());}
+    private void syncMarkers(me.gdib.core.modules.lunarclient.marker.LocationMarkerManager markerManager){if(markerManager==null)return;for(KothEvent event:events.values())markerManager.setLocation("koth-"+event.definition.getId(),"koth",event.definition.getName(),event.definition.getWaypointLocation());}
     private me.gdib.core.modules.lunarclient.marker.LocationMarkerManager getMarkers(){return context.getOptionalService(me.gdib.core.modules.lunarclient.marker.LocationMarkerManager.class).orElse(null);}
     private void updateContexts(){ScoreboardContextService scoreboards=context.getOptionalService(ScoreboardContextService.class).orElse(null);lastScoreboardService=scoreboards;if(scoreboards!=null)applyScoreboardContexts(scoreboards);}
     private void applyScoreboardContexts(ScoreboardContextService scoreboards){boolean active=!events.isEmpty();for(Player p:Bukkit.getOnlinePlayers()){if(active)scoreboards.activate(p,ScoreboardContext.KOTH);else scoreboards.deactivate(p,ScoreboardContext.KOTH);}}
@@ -249,5 +287,45 @@ public final class KothManager {
     } public Collection<KothDefinition> getDefinitions(){return Collections.unmodifiableCollection(definitions.values());} public Collection<KothEvent> getEvents(){return Collections.unmodifiableCollection(events.values());}
     public KothEvent getLatestEvent(){return events.values().stream().max(Comparator.comparingLong(e->e.startedAt)).orElse(null);}
     public void persistIds(){YamlConfiguration y=YamlConfiguration.loadConfiguration(idsFile);y.set("ids.next-koth-id",nextId);if(!y.contains("ids.next-schedule-id"))y.set("ids.next-schedule-id",1);try{y.save(idsFile);}catch(IOException e){context.getPlugin().getLogger().warning("[KoTH] Could not save ID counters: "+e.getMessage());}}
-    public static final class KothEvent { public final KothDefinition definition; public final long startedAt,endsAt; public final int captureSeconds,maxDurationSeconds; public UUID capturer; public long captureEndsAt; KothEvent(KothDefinition d,long start,int capture,int max){definition=d;startedAt=start;captureSeconds=capture;maxDurationSeconds=max;endsAt=start+max*1000L;} }
+    public void changeTime(KothDefinition definition, String type, String action, int duration) {
+        if (definition == null || duration < 1) throw new IllegalArgumentException("Invalid KoTH duration.");
+        boolean capture = "capture".equalsIgnoreCase(type);
+        if (!capture && !"maximum".equalsIgnoreCase(type)) throw new IllegalArgumentException("Invalid KoTH time type.");
+        if (!"set".equalsIgnoreCase(action) && !"add".equalsIgnoreCase(action) && !"remove".equalsIgnoreCase(action))
+            throw new IllegalArgumentException("Invalid KoTH time action.");
+
+        KothEvent event = events.get(definition.getId());
+        if (event == null) throw new IllegalArgumentException("No event is currently active for this KoTH.");
+        if (capture && event.capturer == null)
+            throw new IllegalArgumentException("No player is currently capturing this KoTH.");
+
+        long now = System.currentTimeMillis();
+        long currentRemaining = capture ? event.captureEndsAt - now : event.endsAt - now;
+        long delta = duration * 1000L;
+        long updatedRemaining;
+        if ("set".equalsIgnoreCase(action)) updatedRemaining = delta;
+        else if ("add".equalsIgnoreCase(action)) updatedRemaining = currentRemaining + delta;
+        else updatedRemaining = currentRemaining - delta;
+
+        if (updatedRemaining < 1000L || updatedRemaining > Integer.MAX_VALUE * 1000L)
+            throw new IllegalArgumentException("Invalid KoTH duration.");
+
+        // Only adjust the active event's deadline. Definition defaults and event configuration
+        // snapshots remain untouched, so this command never changes persistent YAML settings.
+        if (capture) event.captureEndsAt = now + updatedRemaining;
+        else event.endsAt = now + updatedRemaining;
+    }
+
+    public static final class KothEvent {
+        public final KothDefinition definition;
+        public final long startedAt;
+        public long endsAt;
+        public int captureSeconds, maxDurationSeconds;
+        public UUID capturer;
+        public long captureEndsAt;
+        KothEvent(KothDefinition d, long start, int capture, int max) {
+            definition = d; startedAt = start; captureSeconds = capture;
+            maxDurationSeconds = max; endsAt = start + max * 1000L;
+        }
+    }
 }

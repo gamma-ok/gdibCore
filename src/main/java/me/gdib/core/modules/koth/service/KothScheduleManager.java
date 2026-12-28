@@ -103,6 +103,67 @@ public final class KothScheduleManager {
         return schedule;
     }
 
+    public Schedule edit(int id, String property, String value) {
+        Schedule schedule = schedules.get(id);
+        if (schedule == null) throw new IllegalArgumentException("Unknown schedule ID.");
+        String key = property == null ? "" : property.toLowerCase(Locale.ROOT);
+        String newDay = schedule.day;
+        String newTime = schedule.time;
+        int newCapture = schedule.captureSeconds;
+        int newMaximum = schedule.maxDurationSeconds;
+        try {
+            switch (key) {
+            case "day":
+                newDay = value == null ? "" : value.toUpperCase(Locale.ROOT);
+                if (!validDay(newDay)) throw new IllegalArgumentException("Invalid day or time. Use MONDAY-SUNDAY, DAILY and HH:MM.");
+                break;
+            case "time":
+                newTime = value;
+                if (!validTime(newTime)) throw new IllegalArgumentException("Invalid day or time. Use MONDAY-SUNDAY, DAILY and HH:MM.");
+                break;
+            case "capture":
+                newCapture = Integer.parseInt(value);
+                if (newCapture < 1) throw new IllegalArgumentException("Invalid KoTH duration.");
+                if (newMaximum == 0) {
+                    KothDefinition koth = koths.get(schedule.kothId);
+                    newMaximum = koth == null ? 0 : koth.getMaxDurationSeconds();
+                }
+                if (newMaximum < newCapture)
+                    throw new IllegalArgumentException("Maximum duration must be greater than or equal to capture duration.");
+                break;
+            case "maximum":
+                newMaximum = Integer.parseInt(value);
+                if (newMaximum < 1) throw new IllegalArgumentException("Invalid KoTH duration.");
+                if (newCapture == 0) {
+                    KothDefinition koth = koths.get(schedule.kothId);
+                    newCapture = koth == null ? 0 : koth.getCaptureSeconds();
+                }
+                if (newMaximum < newCapture)
+                    throw new IllegalArgumentException("Maximum duration must be greater than or equal to capture duration.");
+                break;
+            default:
+                throw new IllegalArgumentException("Invalid schedule property.");
+            }
+        } catch (NumberFormatException exception) {
+            throw new IllegalArgumentException("Invalid KoTH duration.");
+        }
+        for (Schedule other : schedules.values()) {
+            if (other.id != id && other.kothId == schedule.kothId
+                    && other.day.equals(newDay) && other.time.equals(newTime))
+                throw new IllegalArgumentException("This schedule already exists.");
+        }
+        if ((newCapture == 0) != (newMaximum == 0) || newCapture < 0 || newMaximum < 0
+                || (newCapture > 0 && newMaximum < newCapture))
+            throw new IllegalArgumentException("Maximum duration must be greater than or equal to capture duration.");
+        schedule.day = newDay;
+        schedule.time = newTime;
+        schedule.captureSeconds = newCapture;
+        schedule.maxDurationSeconds = newMaximum;
+        schedule.nextRun = null;
+        save(schedule);
+        return schedule;
+    }
+
     public boolean delete(int id) {
         Schedule schedule = schedules.remove(id);
         if (schedule == null) return false;
@@ -235,10 +296,10 @@ public final class KothScheduleManager {
     public static final class Schedule {
         public final int id;
         public final int kothId;
-        public final String day;
-        public final String time;
-        public final int captureSeconds;
-        public final int maxDurationSeconds;
+        public String day;
+        public String time;
+        public int captureSeconds;
+        public int maxDurationSeconds;
         private ZonedDateTime nextRun;
 
         private Schedule(int id, int kothId, String day, String time, int captureSeconds, int maxDurationSeconds) {

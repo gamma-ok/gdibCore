@@ -19,8 +19,8 @@ import me.gdib.core.modules.cooldowns.service.CooldownService;
  */
 public final class ScoreboardCooldownProvider {
 
-	public static final String SECTION_TOKEN = "<scoreboard-cooldowns>";
-	public static final String ENTRIES_TOKEN = "<cooldown-entries>";
+	public static final String SECTION_TOKEN = "<scoreboard_cooldowns>";
+	public static final String ENTRIES_TOKEN = "<cooldown_entries>";
 
 	private final CooldownService cooldownService;
 	private final CooldownsConfig cooldownsConfig;

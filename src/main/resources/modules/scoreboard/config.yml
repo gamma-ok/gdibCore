@@ -45,5 +45,5 @@ cooldown-section:
   lines:
     - " "
     - "&b&lCooldowns"
-    - "<cooldown-entries>"
+    - "<cooldown_entries>"
     - " "

@@ -82,10 +82,10 @@ public final class StaffModeModule extends AbstractModule {
 		placeholders = context.getService(PlaceholderManager.class);
 		placeholders.register("staff_online", player -> Integer
 				.toString((int) Bukkit.getOnlinePlayers().stream().filter(p -> p.hasPermission("gdib.staff")).count()));
-		placeholders.register("staffchat-status", player -> status(messages, staffChat.isEnabled(player)));
-		placeholders.register("vanish-status", player -> status(messages, vanish.isVanished(player)));
-		placeholders.register("socialspy-status", player -> status(messages, socialSpy.isEnabled(player)));
-		placeholders.register("staffmode-status", player -> status(messages, staffMode.isInStaffMode(player)));
+		placeholders.register("staffchat_status", player -> status(messages, staffChat.isEnabled(player)));
+		placeholders.register("vanish_status", player -> status(messages, vanish.isVanished(player)));
+		placeholders.register("socialspy_status", player -> status(messages, socialSpy.isEnabled(player)));
+		placeholders.register("staffmode_status", player -> status(messages, staffMode.isInStaffMode(player)));
 		context.registerCommand(new StaffModeToggleCommand(staffMode, "staffmode", messages, combat));
 		context.registerCommand(new StaffModeToggleCommand(staffMode, "modmode", messages, combat));
 		context.registerCommand(staffChat);
@@ -143,8 +143,8 @@ public final class StaffModeModule extends AbstractModule {
 		context.unregisterService(StaffSocialSpyService.class);
 		context.unregisterService(StaffFreezeService.class);
 		if (placeholders != null) {
-			for (String key : Arrays.asList("staff_online", "staffchat-status", "vanish-status", "socialspy-status",
-					"staffmode-status"))
+			for (String key : Arrays.asList("staff_online", "staffchat_status", "vanish_status", "socialspy_status",
+					"staffmode_status"))
 				placeholders.unregister(key);
 			placeholders = null;
 		}

@@ -140,7 +140,7 @@ public final class ClanAdminCommand implements CoreCommand {
 				try {
 					page = Integer.parseInt(context.getArgument(1));
 				} catch (NumberFormatException ex) {
-					send(sender, "clans.errors.page-out-of-range");
+					send(sender, "general.page-not-found");
 					return CommandResult.SUCCESS;
 				}
 			}
@@ -347,7 +347,7 @@ public final class ClanAdminCommand implements CoreCommand {
 			return CommandResult.SUCCESS;
 		}
 		if (!Arrays.asList("set", "add", "remove").contains(action)) {
-			send(c.getSender(), "clans.admin.errors.invalid-action", map("action", action));
+			send(c.getSender(), "general.invalid-action", map("action", action));
 			return CommandResult.SUCCESS;
 		}
 		double amount;
@@ -508,7 +508,7 @@ public final class ClanAdminCommand implements CoreCommand {
 	private CommandResult help(CommandSender sender, int page) {
 		int maxPage = messages.getSequentialPageCount("clans.admin", "help-");
 		if (page < 1 || page > maxPage) {
-			send(sender, "clans.errors.page-out-of-range");
+			send(sender, "general.page-not-found");
 			return CommandResult.SUCCESS;
 		}
 		for (String line : messages.getList("clans.admin.help-" + page))

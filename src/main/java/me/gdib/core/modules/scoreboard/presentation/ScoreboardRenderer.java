@@ -251,14 +251,14 @@ public final class ScoreboardRenderer {
 			if (configuredLine == null) {
 				fixedRows++;
 			} else if (!ScoreboardCooldownProvider.SECTION_TOKEN.equalsIgnoreCase(configuredLine.trim())
-					&& !"<cooldown-entries>".equalsIgnoreCase(configuredLine.trim())) {
+					&& !"<cooldown_entries>".equalsIgnoreCase(configuredLine.trim())) {
 				fixedRows++;
 			}
 		}
 		int cooldownRowBudget = Math.max(0, MAX_LINES - fixedRows);
 
 		for (String line : source) {
-			if ("<scoreboard-footer>".equalsIgnoreCase(line.trim())) {
+			if ("<scoreboard_footer>".equalsIgnoreCase(line.trim())) {
 				result.add(new RenderedLine(footer, true));
 				continue;
 			}
@@ -270,7 +270,7 @@ public final class ScoreboardRenderer {
 				}
 				continue;
 			}
-			if ("<cooldown-entries>".equalsIgnoreCase(line.trim())) {
+			if ("<cooldown_entries>".equalsIgnoreCase(line.trim())) {
 				// This token is only meaningful inside cooldown-section.lines.
 				// It is not a standalone board line.
 				continue;
