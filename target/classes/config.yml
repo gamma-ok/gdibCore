@@ -38,6 +38,7 @@ modules:
   chat: true
   item-cleaner: true
   milestones: true
+  koth: true
 
 item-cleaner:
   automatic:

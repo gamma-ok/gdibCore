@@ -281,6 +281,11 @@ commands:
   enchant:
     description: Enchant the held item.
     usage: /enchant <enchantment> [level]
+  koth:
+    description: KoTH arena and event management.
+    usage: /koth help [page]
+    aliases: [kingofthehill]
+
 permissions:
   gdib.command.balance:
     description: Allows viewing your own balance.
@@ -680,3 +685,41 @@ permissions:
   gdib.command.milestonesadmin:
     description: Allows inspecting and resetting milestones.
     default: op
+
+  gdibcore.koth.admin:
+    description: Allows access to the KoTH administrative help.
+    default: op
+    children:
+      gdibcore.koth.create: true
+      gdibcore.koth.delete: true
+      gdibcore.koth.manage: true
+      gdibcore.koth.rewards: true
+      gdibcore.koth.schedule: true
+      gdibcore.koth.schedule.view: true
+      gdibcore.koth.teleport: true
+      gdibcore.koth.claim: true
+      gdibcore.koth.loot: true
+      gdibcore.koth.information: true
+      gdibcore.koth.list: true
+  gdibcore.koth.create:
+    default: op
+  gdibcore.koth.delete:
+    default: op
+  gdibcore.koth.manage:
+    default: op
+  gdibcore.koth.rewards:
+    default: op
+  gdibcore.koth.schedule:
+    default: op
+  gdibcore.koth.teleport:
+    default: op
+  gdibcore.koth.claim:
+    default: true
+  gdibcore.koth.loot:
+    default: true
+  gdibcore.koth.information:
+    default: true
+  gdibcore.koth.list:
+    default: true
+  gdibcore.koth.schedule.view:
+    default: true

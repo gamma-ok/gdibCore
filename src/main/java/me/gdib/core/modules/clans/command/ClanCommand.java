@@ -1081,7 +1081,8 @@ public final class ClanCommand implements CoreCommand {
 				return CommandResult.SUCCESS;
 			}
 		}
-		if (page < 1 || page > 4) {
+		int maxPage = messages.getSequentialPageCount("clans", "help-");
+		if (page < 1 || page > maxPage) {
 			send(player, "clans.errors.page-out-of-range");
 			return CommandResult.SUCCESS;
 		}

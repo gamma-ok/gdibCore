@@ -39,6 +39,23 @@ public final class MessageManager {
 		return format(result);
 	}
 
+
+	/**
+	 * Counts consecutively configured numbered message pages (for example,
+	 * help-1, help-2 or page-1, page-2) below a message section.
+	 */
+	public int getSequentialPageCount(String sectionPath, String keyPrefix) {
+		Objects.requireNonNull(sectionPath, "Message section cannot be null");
+		Objects.requireNonNull(keyPrefix, "Page key prefix cannot be null");
+		if (messages == null) return 0;
+		org.bukkit.configuration.ConfigurationSection section = messages.getConfigurationSection(sectionPath);
+		if (section == null) return 0;
+		java.util.Set<String> keys = section.getKeys(false);
+		int count = 0;
+		while (keys.contains(keyPrefix + (count + 1))) count++;
+		return count;
+	}
+
 	public String get(String path) {
 		Objects.requireNonNull(path, "Message path cannot be null");
 		String value = messages == null ? null : messages.getString(path);

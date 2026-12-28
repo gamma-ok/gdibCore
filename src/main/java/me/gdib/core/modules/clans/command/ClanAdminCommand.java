@@ -506,7 +506,8 @@ public final class ClanAdminCommand implements CoreCommand {
 	}
 
 	private CommandResult help(CommandSender sender, int page) {
-		if (page < 1 || page > 3) {
+		int maxPage = messages.getSequentialPageCount("clans.admin", "help-");
+		if (page < 1 || page > maxPage) {
 			send(sender, "clans.errors.page-out-of-range");
 			return CommandResult.SUCCESS;
 		}

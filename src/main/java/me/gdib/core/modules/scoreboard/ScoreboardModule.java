@@ -77,6 +77,10 @@ public final class ScoreboardModule extends AbstractModule {
 		if (!boardIdsToLoad.contains("staffmode")) {
 			boardIdsToLoad.add("staffmode");
 		}
+		// KoTH is contextual and must never enter the normal rotation.
+		if (!boardIdsToLoad.contains("koth")) {
+			boardIdsToLoad.add("koth");
+		}
 
 		for (String boardId : boardIdsToLoad) {
 			String path = "modules/scoreboard/boards/" + boardId + ".yml";
@@ -100,7 +104,7 @@ public final class ScoreboardModule extends AbstractModule {
 			// StaffMode is loaded as a contextual board above, but must never be
 			// selected by the normal global rotation. Otherwise it can remain as
 			// the fallback board after the StaffMode context is deactivated.
-			if (!"staffmode".equalsIgnoreCase(configuredId) && boards.containsKey(configuredId)) {
+			if (!"staffmode".equalsIgnoreCase(configuredId) && !"koth".equalsIgnoreCase(configuredId) && boards.containsKey(configuredId)) {
 				validBoardIds.add(configuredId);
 			}
 		}
@@ -333,7 +337,7 @@ public final class ScoreboardModule extends AbstractModule {
 		if (dynamicRefreshTaskId >= 0) {
 			return;
 		}
-		dynamicRefreshTaskId = context.runTimer(this::refreshDynamicPlaceholders, 20L, 20L);
+		dynamicRefreshTaskId = context.runTimer(this::refreshDynamicPlaceholders, 1L, 10L);
 	}
 
 	private void refreshDynamicPlaceholders() {

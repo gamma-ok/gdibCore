@@ -4,6 +4,7 @@ statistics:
   assists: true
   killstreak: true
   best-killstreak: true
+  koth-captures: true
 
 leaderboard:
   enabled: true
@@ -34,6 +35,9 @@ experience:
       cooldown:
         enabled: true
         duration: 3
+    koth-capture:
+      enabled: true
+      xp: 200
   penalties:
     death:
       enabled: true
@@ -44,3 +48,4 @@ progress-bar:
   total-blocks: 20
   completed-color: "&a"
   incomplete-color: "&7"
+

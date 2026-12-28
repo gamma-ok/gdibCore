@@ -31,6 +31,7 @@ spawns:
     - " "
     - " &7▶ &b/setspawn [world|nether|end] &7- &fSet a dimension spawn."
     - " &7▶ &b/setexit <nether|end> &7- &fSet a portal exit destination."
+    - " &7▶ &b/spawns &7- &fShow this help page."
     - "&8&m------------------------------"
 
 worlds:
@@ -69,7 +70,7 @@ death:
     other: "%luckperms_prefix%<player>&7[&a%gdib_kills%&7] &edied."
 
 item-cleaner:
-  warning: "&e&lITEM CLEANER &8┃ &7Items removed in &c<time>s&7."
+  warning: "&e&lITEM CLEANER &8┃ &7Items removed in &c<time> seconds&7."
   cleaned: "&e&lITEM CLEANER &8┃ &7Removed &a<amount> &7ground items."
   no-items: "&c✖ &cThere are no ground items to remove."
   commands:
@@ -106,14 +107,14 @@ cooldowns:
     not-active: "&c✖ &cThat cooldown is not active."
     invalid-action: "&c✖ &cUnknown cooldown&8: &e<action>&c."
   check:
-    header: "&b▶ &fActive cooldowns for &b<player>&8:"
-    entry: " &8▪ &f<action> &8» &e<time>s &7remaining"
+    header: "&b▶ &fActive cooldowns for &b<player>&7:"
+    entry: " &8▪ &b<action> &8» &e<time> seconds &7remaining"
     empty: "&a✔ &e<player> &7has no active cooldowns."
 
 statistic:
   level-up:
     - " "
-    - "    &6★ &a&l    LEVEL UP!    &6★"
+    - "    &6★    &a&lLEVEL UP!    &6★"
     - "&7You have reached level &a&l<level>"
     - "&7Next level&8: &e<next_level> &8(&e<xp_to_next> XP&8)"
     - " "
@@ -139,6 +140,7 @@ statistic:
     - " &b▶ &fKills&7: &a<kills> &8┃ &fDeaths&7: &c<deaths> &8┃ &fAssists&7: &e<assists>"
     - " &b▶ &fKDR&7: &b<kdr>"
     - " &b▶ &fKillstreak&7: &b<killstreak> &8(&7Best&8: &b<best_killstreak>&8)"
+    - " &b▶ &fKoTH Captures&7: &b<koth_captures>"
     - " "
     - " &b▶ &fLevel&7: &b<level> &8[<level_progress_bar>&8]"
     - " &b▶ &fNext Level&7: &b<next_level> &8(&b<level_progress>%&8)"
@@ -166,7 +168,7 @@ statistic:
     - " &7▶ &b/leaderboard <type> &7- &fView the top 10 players."
     - " "
     - "&7Available types&8: &bkills&7, &bdeaths&7, &bassists&7, &bkdr&7,"
-    - "&bkillstreak&7, &bbest-killstreak&7, &blevel"
+    - "&bkillstreak&7, &bbest-killstreak&7, &blevel&7, &bkoth-captures"
     - "&8&m------------------------------"
 
   admin-help:
@@ -177,11 +179,11 @@ statistic:
     - " "
     - " &7▶ &b/statsadmin <player> <stat> set <amount> &7- &fSet a stat."
     - " &7▶ &b/statsadmin <player> <stat> add <amount> &7- &fAdd to a stat."
-    - " &7▶ &b/statsadmin <player> <stat> remove <amount> &7- &fSubtract from a stat."
+    - " &7▶ &b/statsadmin <player> <stat> remove <amount> &7- &fRemove a stat."
     - " &7▶ &b/statsadmin reset <player> [stat] &7- &fReset stats."
     - " "
-    - "&7Available types&8: &bkills&7, &bdeaths&7, &bassists&7,"
-    - "&bkillstreak&7, &bbest-killstreak&7, &blevel"
+    - "&7Available types&8: &bkills&7, &bdeaths&7, &bassists&7, &bkillstreak&7,"
+    - "&bbest-killstreak&7, &blevel&7, &bkoth-captures"
     - "&8&m------------------------------"
 
   admin:
@@ -200,6 +202,10 @@ statistic:
 status:
   enabled: "&aEnabled"
   disabled: "&cDisabled"
+
+running:
+  in-progress: "&aIn Progress"
+  not-started: "&cNot Started"
 
 staffmode:
   enabled: "&a✔ &7Staff mode &aenabled&7."
@@ -467,7 +473,7 @@ clans:
       member-capacity-invalid: "&c✖ &cThe requested clan capacity is invalid."
     help-1:
       - "&8&m------------------------------"
-      - "&b&lClans Admin Commands"
+      - "&b&lClans Admin Commands &7(Page 1/4)"
       - " "
       - " &f<> &7= &fRequired &7┃ &f[] &7= &fOptional"
       - " "
@@ -480,27 +486,43 @@ clans:
       - "&8&m------------------------------"
     help-2:
       - "&8&m------------------------------"
-      - "&b&lClans Admin Commands"
+      - "&b&lClans Admin Commands &7(Page 2/4)"
       - " "
       - " &f<> &7= &fRequired &7┃ &f[] &7= &fOptional"
       - " "
+      - " &7▶ &b/clanadmin ally <clan> <target> &7- &fForce alliance."
+      - " &7▶ &b/clanadmin break ally <clan> <target> &7- &fEnd alliance."
       - " &7▶ &b/clanadmin add <clan> <player> &7- &fAdd a member."
       - " &7▶ &b/clanadmin kick <clan> <player> &7- &fRemove a member."
-      - " &7▶ &b/clanadmin setrank <clan> <player> <rank> &7- &fSet rank."
-      - " &7▶ &b/clanadmin ally <clan> <target> &7- &fForce alliance."
       - " "
       - "&7To view other pages, use &b/clanadmin help <page>"
       - "&8&m------------------------------"
     help-3:
       - "&8&m------------------------------"
-      - "&b&lClans Admin Commands"
+      - "&b&lClans Admin Commands &7(Page 3/4)"
       - " "
       - " &f<> &7= &fRequired &7┃ &f[] &7= &fOptional"
       - " "
-      - " &7▶ &b/clanadmin break ally <clan> <target> &7- &fEnd alliance."
-      - " &7▶ &b/clanadmin stats <clan> <stat> <set|add|remove> <amount> &7- &fModify clan stats."
+      - " &7▶ &b/clanadmin setrank <clan> <player> <rank> &7- &fSet rank."
+      - " &7▶ &b/clanadmin slots <clan> set <amount> &7- &fSet slots."
+      - " &7▶ &b/clanadmin slots <clan> add <amount> &7- &fAdd slots."
+      - " &7▶ &b/clanadmin slots <clan> remove <amount> &7- &fRemove slots."
+      - " "
+      - "&7To view other pages, use &b/clanadmin help <page>"
+      - "&8&m------------------------------"
+    help-4:
+      - "&8&m------------------------------"
+      - "&b&lClans Admin Commands &7(Page 4/4)"
+      - " "
+      - " &f<> &7= &fRequired &7┃ &f[] &7= &fOptional"
+      - " "
+      - " &7▶ &b/clanadmin stats <clan> <stat> set <amount> &7- &fSet a stat."
+      - " &7▶ &b/clanadmin stats <clan> <stat> add <amount> &7- &fAdd a stat."
+      - " &7▶ &b/clanadmin stats <clan> <stat> remove <amount> &7- &fRemove a stat."
       - " &7▶ &b/clanadmin reset <clan> [stat] &7- &fReset stats."
-      - " &7▶ &b/clanadmin slots <clan> <add|remove|set> <amount> &7- &fManage member slots."
+      - " "
+      - "&7Available stats&8: &bkills&7, &bdeaths&7, &bbest-killstreak&7,"
+      - "&bkoth-captures&7, &bpoints&7, &blevel"
       - " "
       - "&7To view other pages, use &b/clanadmin help <page>"
       - "&8&m------------------------------"
@@ -604,14 +626,20 @@ clans:
   progression:
     kill:
       - " "
-      - "    &a▲    &a+<points> points &8┃ &a+<xp> XP    &a▲"
+      - "    &a▲    &a&l+<points> points &8┃ &a&l+<xp> XP    &a▲"
       - "&e<player> &7eliminated an enemy."
       - "&7Clan totals&8: &b<total_points> points"
       - " "
     death:
       - " "
-      - "    &c▼    &c-<points> points &8┃ &c-<xp> XP    &c▼"
+      - "    &c▼    &c&l-<points> points &8┃ &c&l-<xp> XP    &c▼"
       - "&e<player> &7was killed by an enemy."
+      - "&7Clan totals&8: &b<total_points> points"
+      - " "
+    koth-capture:
+      - " "
+      - "    &6▲    &a&l+<points> points &8┃ &a&l+<xp> XP    &6▲"
+      - "&e<player> &7captured the KoTH &6&l<koth>&7!"
       - "&7Clan totals&8: &b<total_points> points"
       - " "
     level-up:
@@ -681,7 +709,7 @@ clans:
 
   help-1:
     - "&8&m------------------------------"
-    - "&b&lClans Commands"
+    - "&b&lClans Commands &7(Page 1/4)"
     - " "
     - " &f<> &7= &fRequired &7┃ &f[] &7= &fOptional"
     - " "
@@ -697,12 +725,12 @@ clans:
 
   help-2:
     - "&8&m------------------------------"
-    - "&b&lClans Commands"
+    - "&b&lClans Commands &7(Page 2/4)"
     - " "
     - " &f<> &7= &fRequired &7┃ &f[] &7= &fOptional"
     - " "
     - " &7▶ &b/clan uninvite <player> &7- &fCancel an invitation."
-    - " &7▶ &b/clan accept <clan|player> &7- &fAccept an invitation."
+    - " &7▶ &b/clan accept <clan> &7- &fAccept an invitation."
     - " &7▶ &b/clan deny &7- &fDecline the latest request."
     - " &7▶ &b/clan kick <player> &7- &fRemove a clan member."
     - " &7▶ &b/clan promote <player> &7- &fPromote a member."
@@ -713,14 +741,14 @@ clans:
 
   help-3:
     - "&8&m------------------------------"
-    - "&b&lClans Commands"
+    - "&b&lClans Commands &7(Page 3/4)"
     - " "
     - " &f<> &7= &fRequired &7┃ &f[] &7= &fOptional"
     - " "
     - " &7▶ &b/clan setleader <player> &7- &fTransfer clan leadership."
-    - " &7▶ &b/clan ally <clan|player> &7- &fRequest or accept an alliance."
-    - " &7▶ &b/clan unally <clan|player> &7- &fCancel an alliance request."
-    - " &7▶ &b/clan break ally <clan|player> &7- &fBreak an alliance."
+    - " &7▶ &b/clan ally <clan> &7- &fRequest or accept an alliance."
+    - " &7▶ &b/clan unally <clan> &7- &fCancel an alliance request."
+    - " &7▶ &b/clan break ally <clan> &7- &fBreak an alliance."
     - " &7▶ &b/clan chat &7- &fToggle clan chat."
     - " &7▶ &b/clan chat ally &7- &fToggle ally chat."
     - " "
@@ -729,7 +757,7 @@ clans:
 
   help-4:
     - "&8&m------------------------------"
-    - "&b&lClans Commands"
+    - "&b&lClans Commands &7(Page 4/4)"
     - " "
     - " &f<> &7= &fRequired &7┃ &f[] &7= &fOptional"
     - " "
@@ -792,8 +820,8 @@ milestones:
     pending: "&e⚠ &eReward pending &8┃ &7Claim the previous milestone first."
     locked: "&c✖ &cMilestone locked &8┃ &7Requirement not reached."
     already-claimed: "&c✖ &cAlready claimed &8┃ &7You have already collected this reward."
-    clan-not-eligible: "&c✖ &cClan milestone unavailable &8┃ &7Your clan unlocked this milestone before you joined."
-    clan-eligibility-revoked: "&c✖ &cClan milestone unavailable &8┃ &7You left the clan after this milestone was unlocked."
+    clan-not-eligible: "&c✖ &cNot eligible &8┃ &7Your clan unlocked this before you joined."
+    clan-eligibility-revoked: "&c✖ &cNot eligible &8┃ &7You left the clan after it unlocked."
 
   kill-rewards:
     money: "&a▲ &7You received &a<money> &7for eliminating &e<victim>&7."
@@ -811,21 +839,22 @@ milestones:
   admin:
     help:
       - "&8&m------------------------------"
-      - "&b&lMilestones Admin Commands"
+      - "&b&lMilestones Commands"
       - " "
       - " &f<> &7= &fRequired &7┃ &f[] &7= &fOptional"
       - " "
-      - " &7▶ &b/milestones check <player|clan> <category> <milestone> &7- &fCheck progress."
-      - " &7▶ &b/milestones reset <player|clan> <category> [milestone] &7- &fReset a category."
-      - " &7▶ &b/milestones reset <player> <player|clan|all> &7- &fReset by scope."
+      - " &7▶ &b/milestones check <target> <category> <milestone> &7- &fView."
+      - " &7▶ &b/milestones reset <target> <category> [milestone] &7- &fReset."
+      - " &7▶ &b/milestones reset <player> <scope> &7- &fReset scope."
       - " "
-      - " &7Player categories&8: &bkills&7, &blevels&7, &bkillstreak&7, &bplaytime"
-      - " &7Clan categories&8: &bkills&7, &blevels&7, &bkillstreak&7, &bkoth-captures"
+      - "&7Player categories&8: &bkills&7, &blevels&7, &bkillstreak&7, &bplaytime"
+      - "&7Clan categories&8: &bkills&7, &blevels&7, &bkillstreak&7, &bkoth-captures"
+      - "&7Scope&8: &bplayer&7, &bclan&7, &ball"
       - "&8&m------------------------------"
 
     check:
       header: "&b▶ &fMilestone progress for &b<target>&8:"
-      entry: " &8▪ &f<milestone> &8» &e<progress>&7/&e<requirement> &8┃ &f<state>"
+      entry: " &8▪ &b<milestone> &8» &e<progress>&7/&e<requirement> &8┃ &b<state>"
       not-found: "&c✖ &cThe specified milestone does not exist."
 
     reset:
@@ -838,3 +867,219 @@ milestones:
       invalid-action: "&c✖ &cInvalid milestone action. &7Use &fcheck &7or &freset&7."
       ambiguous-profile: "&c✖ &cAmbiguous reward profile &8┃ &7Check permissions."
       reset-failed: "&c✖ &cReset failed &8┃ &7See console for details."
+
+
+
+koth:
+  errors:
+    invalid-page: "&c✖ &cInvalid page. &7Use a page from &e1 &7to &e4&7."
+    invalid-name: "&c✖ &cInvalid KoTH name. &7Use 1-32 letters, numbers, _ or -."
+    name-taken: "&c✖ &cA KoTH with that name already exists."
+    unknown-koth: "&c✖ &cUnknown KoTH."
+    missing-name: "&c✖ &cYou must specify a KoTH name."
+    different-world: "&c✖ &cBoth region points must be in the same world."
+    invalid-region: "&c✖ &cThis KoTH does not have a configured region."
+    active: "&c✖ &cThis KoTH is already active."
+    disabled: "&c✖ &cEnable this KoTH and set its region first."
+    integrations-loading: "&e⚠ &eKoTH is still loading. &7Try again shortly."
+    active-limit: "&c✖ &cThe active KoTH limit has been reached."
+    invalid-duration: "&c✖ &cMax duration must be at least the capture duration."
+    invalid-number: "&c✖ &cInvalid number. &7Enter a valid duration or ID."
+    invalid-schedule: "&c✖ &cInvalid schedule. &7Use a day (or DAILY) and HH:MM."
+    duplicate-schedule: "&c✖ &cThis schedule already exists."
+    unknown-schedule: "&c✖ &cUnknown schedule ID."
+    invalid-reward-command: "&c✖ &cUnknown reward command ID."
+    no-region: "&c✖ &cThis KoTH has no configured region."
+    page-not-found: "&c✖ &cThat page does not exist."
+  create:
+    success: "&a✔ &7Created KoTH &e<koth>&7."
+  delete:
+    success: "&a✔ &7KoTH &e<koth> &7has been deleted."
+  rename:
+    success: "&a✔ &7KoTH &e<old> &7has been renamed to &e<koth>&7."
+  enable:
+    success: "&a✔ &7KoTH &e<koth> &7has been &aenabled&7."
+  disable:
+    success: "&c✖ &7KoTH &e<koth> &7has been &cdisabled&7."
+  start:
+    success: "&a✔ &7Event started for &e<koth>&7."
+    broadcast:
+      - " "
+      - "    &6★    &6&lKOTH STARTED    &6★"
+      - "&7The KoTH &e<koth> &7has started!"
+      - "&7Capture it before the event ends."
+      - " "
+  stop:
+    success: "&a✔ &7Event stopped for &e<koth>&7."
+    broadcast:
+      - " "
+      - "    &c★    &c&lKOTH ENDED    &c★"
+      - "&7The KoTH &e<koth> &7has ended."
+      - " "
+  capture:
+    started:
+      - " "
+      - "    &6★    &6&lKOTH CAPTURE    &6★"
+      - "&7You are capturing &e<koth>&7!"
+      - "&7Stay inside the region until it completes."
+      - " "
+    cancelled:
+      - " "
+      - "    &c✖    &c&lCAPTURE CANCELLED    &c✖"
+      - "&7Your capture of &e<koth> &7has been cancelled."
+      - " "
+    completed:
+      - " "
+      - "    &6★    &6&lKOTH CAPTURED    &6★"
+      - "%gdib_clans_tab%%luckperms_prefix% <player> &7has captured &e<koth>&7!"
+      - " "
+  wand:
+    received: "&b▶ &7Left-click for point 1, right-click for point 2."
+    point-1: "&a✔ &7Point 1 selected."
+    point-1-required: "&c✖ &cSelect point 1 first."
+    region-saved: "&a✔ &7Region saved for &e<koth>&7."
+  teleport:
+    success: "&a✔ &7Teleported to &e<koth>&7."
+  rewards:
+    command-added: "&a✔ &7Reward command added with ID &e<id>&7."
+    command-removed: "&a✔ &7Reward command removed."
+    format:
+      - "&8&m------------------------------"
+      - "&b&lKoTH Reward Commands"
+      - " "
+      - "{entries}"
+      - " "
+      - "&8&m------------------------------"
+    entry: " &b#<id> &f<koth>&7: &b<command>"
+    empty: "&c✖ &cThere are no reward commands for this koth yet."
+    saved: "&a✔ &7KoTH rewards for &e<koth> &7have been saved."
+  information:
+    format:
+      - "&8&m------------------------------"
+      - "&b&lKoTH Information"
+      - " "
+      - " &b▶ &fName&7: &b<koth> &8┃ &fID&7: &b<id>"
+      - " &b▶ &fStatus&7: <status> &8┃ &fRunning&7: <running>"
+      - "{?capturer} &b▶ &fCapturer&7: &b<player>"
+      - "{?clan} &b▶ &fClan&7: &b<clan-name>"
+      - " "
+      - " &b▶ &fCoordinates&7: &b<x>, <y>, <z> &8(&7<world>&8)"
+      - " "
+      - " &b▶ &fCapture Duration&7: &b<capture-duration>"
+      - "{?capture-time} &b▶ &fCapture Time Left&7: &b<capture-time>"
+      - " &b▶ &fMax Duration&7: &b<max-duration>"
+      - "{?event-time} &b▶ &fEvent Time Left&7: &b<event-time>"
+      - "&8&m------------------------------"
+  list:
+    format:
+      - "&8&m------------------------------"
+      - "&b&lKoTH List &7(Page <page>/<max>)"
+      - " "
+      - "{entries}"
+      - " "
+      - "&7To view other pages, use &b/koth list <page>"
+      - "&8&m------------------------------"
+    entry: " &b#<pos> &f<koth>&7: <status>"
+    empty: "&c✖ &cThere are no registered koths yet."
+  schedule:
+    created: "&a✔ &7Schedule &e#<id> &7created."
+    deleted: "&a✔ &7Schedule deleted."
+    upcoming:
+      format:
+        - "&8&m------------------------------"
+        - "&b&lUpcoming KoTH Events"
+        - " "
+        - "{entries}"
+        - " "
+        - "&8&m------------------------------"
+      entry: " &b▶ &f<koth>&7: &b<day> &7at &b<time> &8(&7in &b<remaining>&8)"
+      empty: "&c✖ &cThere are no upcoming koth events yet."
+    list:
+      format:
+        - "&8&m------------------------------"
+        - "&b&lKoTH Schedules"
+        - " "
+        - "{entries}"
+        - " "
+        - "&8&m------------------------------"
+      entry: " &b#<id> &f<koth>&7: &b<day> &7at &b<time>"
+      empty: "&c✖ &cThere are no koth schedules yet."
+  claim:
+    loading: "&e⚠ &eKoTH rewards are still loading. &7Try again shortly."
+    disabled: "&c✖ &cKoTH reward claiming is disabled."
+    empty: "&b▶ &7You have no pending KoTH rewards."
+    success: "&a✔ &7KoTH reward claimed."
+    failed: "&c✖ &cClaim failed &8┃ &7Check inventory space or contact staff."
+  join:
+    active:
+      - "&8&m------------------------------"
+      - "&b&lActive KOTH Events"
+      - " "
+      - "{entries}"
+      - "&8&m------------------------------"
+    entry:
+      - " &b▶ &fName&7: &b<koth>"
+      - " &b▶ &fCoords&7: &b<coords>"
+      - " &b▶ &fEnds in&7: &b<time>"
+      - " "
+  help:
+    page-1:
+      - "&8&m------------------------------"
+      - "&b&lKoTH Commands &7(Page 1/4)"
+      - " "
+      - " &f<> &7= &fRequired &7┃ &f[] &7= &fOptional"
+      - " "
+      - " &7▶ &b/koth create <name> &7- &fCreate a KoTH."
+      - " &7▶ &b/koth delete <name> &7- &fDelete a KoTH."
+      - " &7▶ &b/koth rename <name> <new> &7- &fRename a KoTH."
+      - " &7▶ &b/koth wand <name> &7- &fGet the region wand."
+      - " &7▶ &b/koth enable <name> &7- &fEnable a KoTH."
+      - " &7▶ &b/koth disable <name> &7- &fDisable a KoTH."
+      - " "
+      - "&7To view other pages, use &b/koth help <page>"
+      - "&8&m------------------------------"
+    page-2:
+      - "&8&m------------------------------"
+      - "&b&lKoTH Commands &7(Page 2/4)"
+      - " "
+      - " &f<> &7= &fRequired &7┃ &f[] &7= &fOptional"
+      - " "
+      - " &7▶ &b/koth start <name> [capture] [max] &7- &fStart an event."
+      - " &7▶ &b/koth stop <name> &7- &fStop an event."
+      - " &7▶ &b/koth teleport <name> &7- &fTeleport to a KoTH."
+      - " &7▶ &b/koth information <name> &7- &fView KoTH info."
+      - " &7▶ &b/koth list [page] &7- &fList KoTHs."
+      - " "
+      - "&7To view other pages, use &b/koth help <page>"
+      - "&8&m------------------------------"
+    page-3:
+      - "&8&m------------------------------"
+      - "&b&lKoTH Commands &7(Page 3/4)"
+      - " "
+      - " &f<> &7= &fRequired &7┃ &f[] &7= &fOptional"
+      - " "
+      - " &7▶ &b/koth rewards <name> &7- &fEdit rewards."
+      - " &7▶ &b/koth loot <name> &7- &fView rewards."
+      - " &7▶ &b/koth claim &7- &fClaim pending rewards."
+      - " &7▶ &b/koth cmd add <name> <command> &7- &fAdd a command."
+      - " &7▶ &b/koth cmd remove <name> <id> &7- &fRemove a command."
+      - " &7▶ &b/koth cmd list <name> &7- &fList reward commands."
+      - " "
+      - "&7To view other pages, use &b/koth help <page>"
+      - "&8&m------------------------------"
+    page-4:
+      - "&8&m------------------------------"
+      - "&b&lKoTH Commands &7(Page 4/4)"
+      - " "
+      - " &f<> &7= &fRequired &7┃ &f[] &7= &fOptional"
+      - " "
+      - " &7▶ &b/koth schedule &7- &fView upcoming events."
+      - " &7▶ &b/koth schedule list &7- &fView all schedules."
+      - " &7▶ &b/koth schedule create <name> <day> <HH:MM> [capture] [max] &7- &fCreate schedule."
+      - " &7▶ &b/koth schedule delete <id> &7- &fDelete a schedule."
+      - " "
+      - "&7Available days&8: &bmonday&7, &btuesday&7, &bwednesday&7,"
+      - "&bthursday&7, &bfriday&7, &bsaturday&7, &bsunday&7, &bdaily"
+      - " "
+      - "&7To view other pages, use &b/koth help <page>"
+      - "&8&m------------------------------"

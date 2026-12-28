@@ -37,6 +37,7 @@ public final class StatsService {
 	private final Map<UUID, Map<UUID, DamageContribution>> contributions = new HashMap<>();
 	private final Map<String, Long> arrowCooldowns = new HashMap<>();
 	private final Map<UUID, String> pendingNames = new HashMap<>();
+	private final Map<UUID, PendingKothCapture> pendingKothCaptures = new HashMap<>();
 	private final Map<String, List<PlayerStats>> leaderboardCache = new HashMap<>();
 	private boolean leaderboardCacheDirty = true;
 	private volatile boolean ready;
@@ -68,6 +69,17 @@ public final class StatsService {
 			persist(stats);
 		}
 		pendingNames.clear();
+		for (Map.Entry<UUID, PendingKothCapture> entry : new HashMap<>(pendingKothCaptures).entrySet()) {
+			PendingKothCapture pending = entry.getValue();
+			PlayerStats stats = getOrCreate(entry.getKey(), pending.name);
+			if (config.isKothCapturesEnabled()) stats.addKothCaptures(pending.count);
+			persist(stats);
+			long xp = config.getKothCaptureXp();
+			long totalXp = xp > 0 && pending.count > Long.MAX_VALUE / xp ? Long.MAX_VALUE : xp * pending.count;
+			awardXp(entry.getKey(), totalXp);
+			notifyStatsChanged(stats);
+		}
+		pendingKothCaptures.clear();
 		for (Player player : Bukkit.getOnlinePlayers()) {
 			PlayerStats stats = getOrCreate(player.getUniqueId(), player.getName());
 			stats.setName(player.getName());
@@ -216,6 +228,23 @@ public final class StatsService {
 		}
 	}
 
+	/** Records an individual KoTH capture and grants its configured PvP progression XP. */
+	public void recordKothCapture(Player player) {
+		if (closed || player == null) return;
+		if (!isReady()) {
+			UUID id = player.getUniqueId();
+			pendingNames.put(id, player.getName());
+			pendingKothCaptures.compute(id, (key, previous) -> new PendingKothCapture(player.getName(), previous == null ? 1L : previous.count + 1L));
+			return;
+		}
+		PlayerStats stats = getOrCreate(player.getUniqueId(), player.getName());
+		if (config.isKothCapturesEnabled()) stats.addKothCapture();
+		persist(stats);
+		awardXp(player, config.getKothCaptureXp());
+		invalidateLeaderboards();
+		notifyStatsChanged(stats);
+	}
+
 	public void awardXp(Player player, long amount) {
 		if (player == null)
 			return;
@@ -295,6 +324,8 @@ public final class StatsService {
 			return config.isKillstreakEnabled() ? String.valueOf(stats.getKillstreak()) : "0";
 		case "best_killstreak":
 			return config.isBestKillstreakEnabled() ? String.valueOf(stats.getBestKillstreak()) : "0";
+		case "koth_captures":
+			return config.isKothCapturesEnabled() ? String.valueOf(stats.getKothCaptures()) : "0";
 		case "kdr":
 			return config.isKillsEnabled() && config.isDeathsEnabled() ? formatKdr(stats) : "0";
 		case "level":
@@ -347,7 +378,7 @@ public final class StatsService {
 
 	private void rebuildLeaderboardCache() {
 		leaderboardCache.clear();
-		for (String type : new String[] { "kills", "deaths", "assists", "kdr", "killstreak", "best-killstreak", "level" }) {
+		for (String type : new String[] { "kills", "deaths", "assists", "kdr", "killstreak", "best-killstreak", "level", "koth-captures" }) {
 			List<PlayerStats> result = new ArrayList<>();
 			for (PlayerStats stats : records.values()) {
 				if (leaderboardScore(stats, type) > 0.0D)
@@ -380,6 +411,9 @@ public final class StatsService {
 			case "level":
 				comparator = Comparator.comparingInt(PlayerStats::getLevel).reversed();
 				break;
+			case "koth-captures":
+				comparator = Comparator.comparingLong(PlayerStats::getKothCaptures).reversed();
+				break;
 			default:
 				continue;
 			}
@@ -409,6 +443,8 @@ public final class StatsService {
 			return config.isBestKillstreakEnabled() ? stats.getBestKillstreak() : 0;
 		case "level":
 			return stats.getLevel();
+		case "koth-captures":
+			return config.isKothCapturesEnabled() ? stats.getKothCaptures() : 0;
 		default:
 			return 0;
 		}
@@ -430,6 +466,8 @@ public final class StatsService {
 			return config.isBestKillstreakEnabled();
 		case "level":
 			return true;
+		case "koth-captures":
+			return config.isKothCapturesEnabled();
 		default:
 			return false;
 		}
@@ -471,6 +509,8 @@ public final class StatsService {
 			return String.valueOf(stats.getBestKillstreak());
 		case "level":
 			return String.valueOf(getLevel(stats).getLevel());
+		case "koth-captures":
+			return String.valueOf(stats.getKothCaptures());
 		default:
 			return "0";
 		}
@@ -606,4 +646,10 @@ public final class StatsService {
 		private long lastDamageAt;
 		private String name = "Unknown";
 	}
+	private static final class PendingKothCapture {
+		private final String name;
+		private final long count;
+		private PendingKothCapture(String name, long count) { this.name = name; this.count = count; }
+	}
+
 }

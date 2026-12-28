@@ -116,6 +116,16 @@ C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\itemc
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\itemcleaner\ItemCleanerManager.java
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\itemcleaner\ItemCleanerModule.java
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\itemcleaner\ItemCleanerTask.java
+C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\koth\command\KothCommand.java
+C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\koth\KothModule.java
+C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\koth\listener\KothListener.java
+C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\koth\model\KothDefinition.java
+C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\koth\service\KothClaimMenuManager.java
+C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\koth\service\KothManager.java
+C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\koth\service\KothRewardMenuManager.java
+C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\koth\service\KothRewardService.java
+C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\koth\service\KothScheduleManager.java
+C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\koth\storage\KothRewardDeliveryJournal.java
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\lunarclient\condition\ConditionRegistry.java
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\lunarclient\condition\NametagCondition.java
 C:\Users\User\Documents\GitHub\gdibCore\src\main\java\me\gdib\core\modules\lunarclient\config\LunarClientConfig.java

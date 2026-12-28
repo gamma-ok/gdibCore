@@ -78,7 +78,7 @@ public final class ItemCleanerCommand implements CoreCommand {
 		}
 
 		if (!"clear".equalsIgnoreCase(context.getArgument(0))) {
-			send(sender, "general.invalid-argument");
+			sendHelp(sender);
 			return CommandResult.SUCCESS;
 		}
 

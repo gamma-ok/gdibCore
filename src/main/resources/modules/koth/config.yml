@@ -1,0 +1,45 @@
+settings:
+  active-limit:
+    enabled: false
+    amount: 2
+  wand:
+    material: "GOLD_AXE"
+    name: "&6KoTH Selection Wand"
+    lore:
+      - "&fKoTH&7: &b<koth> &8┃ &fID&7: &b<id>"
+      - " "
+      - "&7Left-Click to set point 1"
+      - "&7Right-Click to set point 2"
+rewards:
+  distribute-to-clan: false
+  claim:
+    enabled: false
+    expiration: 1800
+menus:
+  claim:
+    title: "&8Pending KoTH Rewards"
+    rows: 3
+  rewards:
+    title: "&8KoTH Rewards: &b<koth>"
+    rows: 3
+  loot:
+    title: "&8KoTH Loot: &b<koth>"
+    rows: 3
+display:
+  sounds:
+    start:
+      enabled: true
+      sound: "ENDERDRAGON_GROWL"
+    capture-start:
+      enabled: true
+      sound: "NOTE_PLING"
+    capture-cancel:
+      enabled: true
+      sound: "NOTE_BASS"
+    captured:
+      enabled: true
+      sound: "LEVEL_UP"
+    end:
+      enabled: true
+      sound: "WITHER_DEATH"
+

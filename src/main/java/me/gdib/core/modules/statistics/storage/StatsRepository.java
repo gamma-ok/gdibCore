@@ -45,6 +45,7 @@ public final class StatsRepository {
 					stats.setStat("assists", yaml.getLong("assists"));
 					stats.setStat("killstreak", yaml.getLong("killstreak"));
 					stats.setStat("best-killstreak", yaml.getLong("best-killstreak"));
+					stats.setStat("koth-captures", yaml.getLong("koth-captures", 0L));
 					boolean legacyProgression = !yaml.contains("progression.level");
 					if (!legacyProgression) {
 						stats.setProgression(Math.max(1, yaml.getInt("progression.level", 1)),
@@ -83,6 +84,7 @@ public final class StatsRepository {
 		yaml.set("assists", stats.getAssists());
 		yaml.set("killstreak", stats.getKillstreak());
 		yaml.set("best-killstreak", stats.getBestKillstreak());
+		yaml.set("koth-captures", stats.getKothCaptures());
 		yaml.set("progression.level", stats.getLevel());
 		yaml.set("progression.level-xp", stats.getLevelXp());
 		return storage.save(PREFIX + stats.getUniqueId().toString(), yaml.saveToString());

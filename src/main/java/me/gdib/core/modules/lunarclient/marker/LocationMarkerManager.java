@@ -28,6 +28,7 @@ public final class LocationMarkerManager {
 	private final boolean globalWaypointsEnabled;
 	private final Map<String, LocationMarker> markers = new LinkedHashMap<>();
 	private final Map<UUID, Map<String, SentWaypoint>> sentByViewer = new HashMap<>();
+	private boolean shutdown;
 
 	public LocationMarkerManager(ApolloIntegration apollo, WaypointConfig configuration, boolean globalBeamEnabled,
 			boolean globalWaypointsEnabled) {
@@ -44,20 +45,37 @@ public final class LocationMarkerManager {
 	 * Registers or updates a marker using its matching waypoints.yml definition.
 	 */
 	public void setLocation(String id, Location location) {
-		if (id == null || id.trim().isEmpty()) {
-			throw new IllegalArgumentException("Marker id cannot be null or empty");
+		setLocation(id, id, location);
+	}
+
+	/** Publishes a unique marker id using a shared visual waypoint definition. */
+	public void setLocation(String markerId, String definitionId, Location location) {
+		setLocation(markerId, definitionId, null, location);
+	}
+
+	public void setLocation(String markerId, String definitionId, String displayName, Location location) {
+		if (shutdown) return;
+		if (markerId == null || markerId.trim().isEmpty() || definitionId == null || definitionId.trim().isEmpty()) {
+			throw new IllegalArgumentException("Marker and definition ids cannot be null or empty");
 		}
-		String key = id.toLowerCase(java.util.Locale.ROOT);
-		WaypointDefinition definition = configuration.get(key);
+		String key = markerId.toLowerCase(java.util.Locale.ROOT);
+		WaypointDefinition definition = configuration.get(definitionId.toLowerCase(java.util.Locale.ROOT));
 		if (location == null || definition == null || !definition.isEnabled()) {
 			removeLocation(key);
 			return;
+		}
+		if (displayName != null) {
+			String resolvedName = definition.getName().replace("<name>", displayName);
+			definition = new WaypointDefinition(definition.getId(), definition.isEnabled(), resolvedName,
+					definition.getColor(), definition.isBeamEnabled(), definition.isWaypointEnabled(),
+					definition.isShowDistance(), definition.isHighlightBlock());
 		}
 		markers.put(key, new LocationMarker(definition, location));
 		syncOnlinePlayers();
 	}
 
 	public void removeLocation(String id) {
+		if (shutdown) return;
 		if (id == null)
 			return;
 		String key = id.toLowerCase(java.util.Locale.ROOT);
@@ -70,7 +88,7 @@ public final class LocationMarkerManager {
 	 * players are synchronized after Apollo completes its registration handshake.
 	 */
 	public void syncOnlinePlayers() {
-		if (!apollo.isWaypointAvailable())
+		if (shutdown || !apollo.isWaypointAvailable())
 			return;
 
 		Set<UUID> activeViewers = new HashSet<>();
@@ -137,6 +155,8 @@ public final class LocationMarkerManager {
 	}
 
 	public void shutdown() {
+		if (shutdown) return;
+		shutdown = true;
 		for (Map.Entry<UUID, Map<String, SentWaypoint>> viewerEntry : sentByViewer.entrySet()) {
 			Object apolloViewer = apollo.getApolloPlayer(viewerEntry.getKey());
 			if (apolloViewer == null)

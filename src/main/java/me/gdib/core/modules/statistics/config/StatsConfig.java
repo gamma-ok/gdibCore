@@ -4,7 +4,9 @@ import org.bukkit.configuration.file.FileConfiguration;
 
 /** Immutable, validated view of the Stats module configuration. */
 public final class StatsConfig {
-	private final boolean kills, deaths, assists, killstreak, bestKillstreak;
+	private final boolean kills, deaths, assists, killstreak, bestKillstreak, kothCaptures;
+	private final boolean kothCaptureXpEnabled;
+	private final long kothCaptureXp;
 	private final boolean leaderboard, killstreakBroadcast, lostBroadcast;
 	private final int minimumStreak, broadcastInterval, assistWindowSeconds;
 	private final boolean deathPenaltyEnabled;
@@ -19,6 +21,9 @@ public final class StatsConfig {
 		assists = c.getBoolean("statistics.assists", true);
 		killstreak = c.getBoolean("statistics.killstreak", true);
 		bestKillstreak = c.getBoolean("statistics.best-killstreak", true);
+		kothCaptures = c.getBoolean("statistics.koth-captures", true);
+		kothCaptureXpEnabled = c.getBoolean("experience.rewards.koth-capture.enabled", true);
+		kothCaptureXp = nonNegative(c.getLong("experience.rewards.koth-capture.xp", 200L), "koth-capture.xp", warning);
 		leaderboard = c.getBoolean("leaderboard.enabled", true);
 
 		killstreakBroadcast = c.getBoolean("killstreak.broadcast.enabled", true);
@@ -59,6 +64,10 @@ public final class StatsConfig {
 	public boolean isKillsEnabled() {
 		return kills;
 	}
+
+	public boolean isKothCapturesEnabled() { return kothCaptures; }
+	public boolean isKothCaptureXpEnabled() { return kothCaptureXpEnabled; }
+	public long getKothCaptureXp() { return kothCaptureXpEnabled ? kothCaptureXp : 0L; }
 
 	public boolean isDeathsEnabled() {
 		return deaths;

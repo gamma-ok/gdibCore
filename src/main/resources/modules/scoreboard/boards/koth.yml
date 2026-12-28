@@ -1,0 +1,12 @@
+lines:
+  - "&7%server_date%"
+  - ""
+  - "&b&lKoTH Information"
+  - " &b&l┃ &fName&7: &b%koth_name%"
+  - " &b&l┃ &fCapper&7: &b%koth_capper%"
+  - " &b&l┃ &fClan&7: &b%koth_clan_tag%"
+  - " &b&l┃ &fCoords&7: &b%koth_coords%"
+  - " &b&l┃ &fTime&7: &b%koth_capture_time%"
+  - " &b&l┃ &fMax Time&7: &b%koth_max_time%"
+  - "<scoreboard-cooldowns>"
+  - "<scoreboard-footer>"

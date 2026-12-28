@@ -36,7 +36,7 @@ public final class LeaderboardCommand implements CoreCommand {
 
 	@Override
 	public String getUsage() {
-		return "§cUsage: /leaderboard <kills|deaths|assists|kdr|killstreak|best-killstreak|level>";
+		return "§cUsage: /leaderboard <kills|deaths|assists|kdr|killstreak|best-killstreak|level|koth-captures>";
 	}
 
 	@Override
@@ -116,6 +116,8 @@ public final class LeaderboardCommand implements CoreCommand {
 			return config.isKillsEnabled() && config.isDeathsEnabled();
 		case "level":
 			return true;
+		case "koth-captures":
+			return config.isKothCapturesEnabled();
 		default:
 			return false;
 		}
@@ -136,6 +138,7 @@ public final class LeaderboardCommand implements CoreCommand {
 		if (config.isBestKillstreakEnabled())
 			types.add("best-killstreak");
 		types.add("level");
+		if (config.isKothCapturesEnabled()) types.add("koth-captures");
 		return String.join(", ", types);
 	}
 
@@ -150,8 +153,26 @@ public final class LeaderboardCommand implements CoreCommand {
 			return "KDR";
 		case "best-killstreak":
 			return "Best Killstreak";
+		case "koth-captures":
+			return "KoTH Captures";
 		default:
 			return type.substring(0, 1).toUpperCase(Locale.ROOT) + type.substring(1);
 		}
 	}
+	@Override
+	public List<String> tabComplete(me.gdib.core.common.command.CommandContext context) {
+		if (context.getArgumentCount() != 1 || !context.getSender().hasPermission("gdib.command.leaderboard"))
+			return java.util.Collections.emptyList();
+		java.util.ArrayList<String> options = new java.util.ArrayList<>();
+		if (config.isKillsEnabled()) options.add("kills");
+		if (config.isDeathsEnabled()) options.add("deaths");
+		if (config.isAssistsEnabled()) options.add("assists");
+		if (config.isKillsEnabled() && config.isDeathsEnabled()) options.add("kdr");
+		if (config.isKillstreakEnabled()) options.add("killstreak");
+		if (config.isBestKillstreakEnabled()) options.add("best-killstreak");
+		options.add("level");
+		if (config.isKothCapturesEnabled()) options.add("koth-captures");
+		return options;
+	}
+
 }

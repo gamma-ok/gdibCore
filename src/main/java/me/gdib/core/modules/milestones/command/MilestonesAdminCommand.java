@@ -112,7 +112,9 @@ public final class MilestonesAdminCommand implements CoreCommand {
 			return check(context);
 		if ("reset".equals(sub))
 			return reset(context);
-		return CommandResult.USAGE_ERROR;
+		for (String line : messages.getList("milestones.admin.help"))
+			sender.sendMessage(line);
+		return CommandResult.SUCCESS;
 	}
 
 	@Override

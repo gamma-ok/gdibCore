@@ -6,7 +6,7 @@ import java.util.UUID;
 public final class PlayerStats {
     private final UUID uniqueId;
     private String name;
-    private long kills, deaths, assists, killstreak, bestKillstreak, levelXp;
+    private long kills, deaths, assists, killstreak, bestKillstreak, levelXp, kothCaptures;
     private int level = 1;
 
     public PlayerStats(UUID uniqueId, String name) {
@@ -23,6 +23,9 @@ public final class PlayerStats {
     public long getBestKillstreak() { return bestKillstreak; }
     public int getLevel() { return level; }
     public long getLevelXp() { return levelXp; }
+    public long getKothCaptures() { return kothCaptures; }
+    public void addKothCapture() { addKothCaptures(1L); }
+    public void addKothCaptures(long amount) { if(amount>0) kothCaptures = safeAdd(kothCaptures, amount); }
     public void setProgression(int level, long levelXp) {
         if (level < 1 || levelXp < 0L) throw new IllegalArgumentException("Invalid player progression");
         this.level = level;
@@ -42,6 +45,7 @@ public final class PlayerStats {
         case "assists": assists = value; break;
         case "killstreak": killstreak = value; break;
         case "best-killstreak": bestKillstreak = value; break;
+        case "koth-captures": kothCaptures = value; break;
         default: throw new IllegalArgumentException("Unsupported stat: " + stat);
         }
     }
@@ -52,9 +56,10 @@ public final class PlayerStats {
         case "assists": return assists;
         case "killstreak": return killstreak;
         case "best-killstreak": return bestKillstreak;
+        case "koth-captures": return kothCaptures;
         default: throw new IllegalArgumentException("Unsupported stat: " + stat);
         }
     }
-    public void resetAll() { kills = deaths = assists = killstreak = bestKillstreak = levelXp = 0L; level = 1; }
+    public void resetAll() { kills = deaths = assists = killstreak = bestKillstreak = levelXp = kothCaptures = 0L; level = 1; }
     private static long safeAdd(long a, long b) { return Long.MAX_VALUE - a < b ? Long.MAX_VALUE : a + b; }
 }

@@ -18,6 +18,7 @@ import me.gdib.core.modules.combat.CombatModule;
 import me.gdib.core.modules.worlds.WorldsModule;
 import me.gdib.core.modules.staffmode.StaffModeModule;
 import me.gdib.core.modules.lunarclient.LunarClientModule;
+import me.gdib.core.modules.koth.KothModule;
 import me.gdib.core.modules.statistics.StatisticModule;
 import me.gdib.core.modules.clans.ClansModule;
 import me.gdib.core.modules.chat.ChatModule;
@@ -164,6 +165,9 @@ public class CorePlugin extends JavaPlugin {
 
 		// Lunar Client consumes TAB presentation and optional staff/world services.
 		context.getModuleManager().registerModule(new LunarClientModule());
+
+		// KoTH is registered after its optional Lunar Client and progression providers.
+		context.getModuleManager().registerModule(new KothModule());
 	}
 
 	@Override

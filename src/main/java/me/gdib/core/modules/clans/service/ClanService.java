@@ -37,6 +37,7 @@ public final class ClanService {
 	private final Set<UUID> pendingClanWrites = new HashSet<>();
 	private final Set<String> pendingNames = new HashSet<>();
 	private final Set<UUID> pendingPlayers = new HashSet<>();
+	private final List<PendingKothCapture> pendingKothCaptures = new ArrayList<>();
 	private final Set<CompletableFuture<?>> pendingWrites = java.util.concurrent.ConcurrentHashMap.newKeySet();
 	private final Set<java.util.function.BiConsumer<UUID, UUID>> memberRemovalListeners = new java.util.LinkedHashSet<>();
 	private final Set<java.util.function.Consumer<Clan>> progressionListeners = new java.util.LinkedHashSet<>();
@@ -87,6 +88,7 @@ public final class ClanService {
 			accepted++;
 		}
 		ready = true;
+		flushQueuedKothCaptures();
 		return accepted;
 	}
 
@@ -521,12 +523,39 @@ public final class ClanService {
 		return Optional.empty();
 	}
 
+	private void flushQueuedKothCaptures() {
+		if (!ready || closed || pendingKothCaptures.isEmpty()) return;
+		List<PendingKothCapture> queued = new ArrayList<>(pendingKothCaptures);
+		pendingKothCaptures.clear();
+		applyQueuedKothCaptures(queued, 0);
+	}
+
+	private void applyQueuedKothCaptures(List<PendingKothCapture> queued, int index) {
+		if (index >= queued.size() || closed) return;
+		PendingKothCapture pending = queued.get(index);
+		try {
+			recordKothCapture(pending.playerId, pending.points, pending.xp, pending.baseXp, pending.increasePerLevel)
+					.whenComplete((ignored, error) -> {
+					if (closed) return;
+					try { Bukkit.getScheduler().runTask(plugin, () -> {
+						if (error != null) logger.warning("[Clans] Could not apply queued KoTH capture: " + error.getMessage());
+						applyQueuedKothCaptures(queued, index + 1);
+					}); } catch (RuntimeException ignoredScheduling) { logger.warning("[Clans] Could not resume queued KoTH captures after shutdown."); }
+				});
+		} catch (RuntimeException exception) {
+			logger.warning("[Clans] Could not apply queued KoTH capture: " + exception.getMessage());
+			Bukkit.getScheduler().runTask(plugin, () -> applyQueuedKothCaptures(queued, index + 1));
+		}
+	}
+
 	/** Records a KOTH capture for the capturing player's clan. */
 	public CompletableFuture<Integer> recordKothCapture(UUID playerId, double points, long xp, long baseXp,
 			long increasePerLevel) {
-		requireReady();
 		requireMainThread();
+		if (closed) throw new IllegalStateException("Clan service is closed");
+		if (!ready) { pendingKothCaptures.add(new PendingKothCapture(playerId, points, xp, baseXp, increasePerLevel)); return CompletableFuture.completedFuture(0); }
 		Clan current = getClanByMember(playerId).orElse(null);
+		if (current != null && pendingClanWrites.contains(current.getUniqueId())) { pendingKothCaptures.add(new PendingKothCapture(playerId, points, xp, baseXp, increasePerLevel)); return CompletableFuture.completedFuture(0); }
 		if (current == null)
 			return CompletableFuture.completedFuture(0);
 		requireNoPending(current.getUniqueId());
@@ -927,6 +956,7 @@ public final class ClanService {
 			pendingClanWrites.remove(first.getUniqueId());
 			pendingClanWrites.remove(second.getUniqueId());
 			pendingWrites.remove(result);
+			flushQueuedKothCaptures();
 			throw ex;
 		}
 		writes.whenComplete((ignored, error) -> runSync(() -> {
@@ -935,6 +965,7 @@ public final class ClanService {
 			pendingWrites.remove(result);
 			if (error != null) {
 				result.completeExceptionally(error);
+				flushQueuedKothCaptures();
 				return;
 			}
 			if (closed) {
@@ -944,6 +975,7 @@ public final class ClanService {
 			clans.put(firstCopy.getUniqueId(), firstCopy);
 			clans.put(secondCopy.getUniqueId(), secondCopy);
 			result.complete(null);
+			flushQueuedKothCaptures();
 		}, result));
 		return result;
 	}
@@ -971,6 +1003,7 @@ public final class ClanService {
 			pendingWrites.remove(result);
 			if (error != null) {
 				result.completeExceptionally(error);
+				flushQueuedKothCaptures();
 				return;
 			}
 			if (closed) {
@@ -981,6 +1014,7 @@ public final class ClanService {
 			if (afterCommit != null)
 				afterCommit.run();
 			result.complete(null);
+			flushQueuedKothCaptures();
 		}, result));
 		return result;
 	}
@@ -1092,4 +1126,9 @@ public final class ClanService {
 			pending.add(loadFuture);
 		return CompletableFuture.allOf(pending.toArray(new CompletableFuture<?>[0])).handle((r, e) -> null);
 	}
+	private static final class PendingKothCapture {
+		private final UUID playerId; private final double points; private final long xp, baseXp, increasePerLevel;
+		private PendingKothCapture(UUID playerId, double points, long xp, long baseXp, long increasePerLevel) { this.playerId=playerId; this.points=points; this.xp=xp; this.baseXp=baseXp; this.increasePerLevel=increasePerLevel; }
+	}
+
 }

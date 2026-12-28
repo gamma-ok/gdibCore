@@ -25,10 +25,10 @@ public final class StatisticModule extends AbstractModule {
 	private static final String[] PLACEHOLDERS = { "gdib_kills", "gdib_deaths", "gdib_assists", "gdib_killstreak",
 			"gdib_best_killstreak", "gdib_kdr", "gdib_level", "gdib_next_level", "gdib_level_progress",
 			"gdib_level_progress_bar", "gdib_xp", "gdib_level_xp", "gdib_level_xp_required", "gdib_xp_to_next",
-			"gdib_level_tag" };
+			"gdib_level_tag", "gdib_koth_captures" };
 
 	private static final String[] LEADERBOARD_TYPES = { "kills", "deaths", "assists", "kdr", "killstreak",
-			"best-killstreak", "level" };
+			"best-killstreak", "level", "koth-captures" };
 
 	private StatsConfig configuration;
 	private LevelsConfig levelsConfiguration;

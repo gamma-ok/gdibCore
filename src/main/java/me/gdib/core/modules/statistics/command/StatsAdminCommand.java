@@ -181,11 +181,11 @@ public final class StatsAdminCommand implements CoreCommand {
 		}
 		if (count == 2) {
 			if ("reset".equalsIgnoreCase(context.getArgument(0))) return knownPlayers();
-			return java.util.Arrays.asList("kills", "deaths", "assists", "killstreak", "best-killstreak", "level");
+			return java.util.Arrays.asList("kills", "deaths", "assists", "killstreak", "best-killstreak", "level", "koth-captures");
 		}
 		if (count == 3) {
 			if ("reset".equalsIgnoreCase(context.getArgument(0)))
-				return java.util.Arrays.asList("kills", "deaths", "assists", "killstreak", "best-killstreak", "level");
+				return java.util.Arrays.asList("kills", "deaths", "assists", "killstreak", "best-killstreak", "level", "koth-captures");
 			return java.util.Arrays.asList("set", "add", "remove");
 		}
 		if (count == 4 && !"reset".equalsIgnoreCase(context.getArgument(0)))
@@ -232,7 +232,7 @@ public final class StatsAdminCommand implements CoreCommand {
 
 	private boolean isEditable(String stat) {
 		return "kills".equals(stat) || "deaths".equals(stat) || "assists".equals(stat) || "killstreak".equals(stat)
-				|| "best-killstreak".equals(stat) || "level".equals(stat);
+				|| "best-killstreak".equals(stat) || "koth-captures".equals(stat) || "level".equals(stat);
 	}
 
 	private String normalizeStat(String value) {
