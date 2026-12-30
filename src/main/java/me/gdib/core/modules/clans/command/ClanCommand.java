@@ -1094,7 +1094,7 @@ public final class ClanCommand implements CoreCommand {
 
 	private Map<String, String> clanPlaceholders(Clan clan) {
 		Map<String, String> values = map("clan", clan.getName(), "online", onlineCount(clan), "total",
-				clan.getMemberCount(), "date", new SimpleDateFormat("MM/dd/yyyy").format(new Date(clan.getCreatedAt())),
+				clan.getMemberCount(), "date", new SimpleDateFormat(config.getDateFormat(), Locale.US).format(new Date(clan.getCreatedAt())),
 				"leader", memberDisplay(clan, clan.getLeaderId()), "points",
 				String.format(Locale.US, "%.2f", clan.getPoints()), "position", clanPosition(clan), "pvp",
 				messages.get(clan.isPvpEnabled() ? "status.enabled" : "status.disabled"), "kills", clan.getKills(),

@@ -1,4 +1,10 @@
 settings:
+  defaults:
+    capture:
+      duration: 180
+      max-duration: 1800
+  input:
+    timeout: 15
   active-limit:
     enabled: false
     amount: 2

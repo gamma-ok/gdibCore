@@ -1,0 +1,261 @@
+gui:
+  filler:
+    enabled: true
+    material: STAINED_GLASS_PANE
+    data: 15
+    name: " "
+    lore: []
+
+  manage:
+    title: "&8KoTH Manage (<page>/<max>)"
+    rows: 6
+    items:
+      koth:
+        material: BEACON
+        data: 0
+        name: "&b&l<name> KoTH"
+        lore:
+          - " "
+          - " &b▶ &fID&7: &b<id>"
+          - " &b▶ &fStatus&7: <status>"
+          - " &b▶ &fRunning&7: <running>"
+          - " "
+          - "&eClick to manage this KoTH."
+        action: manage-koth
+      close:
+        slot: 49
+        material: BARRIER
+        data: 0
+        name: "&c&lClose"
+        lore:
+          - "&7Click to close this menu."
+        action: close
+      previous:
+        slot: 45
+        material: ARROW
+        data: 0
+        name: "&e&lPrevious Page"
+        lore:
+          - "&7Go to the previous page."
+        action: previous-page
+      next:
+        slot: 53
+        material: ARROW
+        data: 0
+        name: "&e&lNext Page"
+        lore:
+          - "&7Go to the next page."
+        action: next-page
+
+  settings:
+    title: "&8KoTH &b<name> &8Settings"
+    rows: 3
+    items:
+      status:
+        slot: 10
+        material: REDSTONE_TORCH_ON
+        data: 0
+        name: "&b&lKoTH Status"
+        lore:
+          - " "
+          - " &b▶ &fStatus&7: <status>"
+          - " "
+          - "&eClick to change KoTH status."
+        action: toggle-status
+      rename:
+        slot: 11
+        material: NAME_TAG
+        data: 0
+        name: "&b&lKoTH Rename"
+        lore:
+          - " "
+          - " &b▶ &fName&7: &b<name>"
+          - " "
+          - "&eClick to change KoTH name."
+        action: rename
+      region:
+        slot: 12
+        material: MAP
+        data: 0
+        name: "&b&lKoTH Region"
+        lore:
+          - " "
+          - " &b▶ &fWorld&7: &b<world>"
+          - " &b▶ &fPoint 1&7: &b<point_1>"
+          - " &b▶ &fPoint 2&7: &b<point_2>"
+          - " &b▶ &fCenter&7: &b<center>"
+          - " "
+          - "&eLeft-click to teleport to KoTH."
+          - "&eRight-click to get the region wand."
+        left-click: teleport
+        right-click: give-wand
+      time:
+        slot: 13
+        material: WATCH
+        data: 0
+        name: "&b&lKoTH Time"
+        lore:
+          - " "
+          - " &b▶ &fCapture&7: &b<capture_duration>"
+          - " &b▶ &fMaximum&7: &b<max_duration>"
+          - " "
+          - "&eLeft-click to change capture time."
+          - "&eRight-click to change maximum time."
+        left-click: edit-capture-duration
+        right-click: edit-maximum-duration
+      rewards:
+        slot: 14
+        material: CHEST
+        data: 0
+        name: "&b&lKoTH Rewards"
+        lore:
+          - " "
+          - " &b▶ &fItems&7: &b<item_rewards>"
+          - " &b▶ &fCommands&7: &b<command_rewards>"
+          - " "
+          - "&eLeft-click to manage item rewards."
+          - "&eRight-click to manage command rewards."
+        left-click: open-item-rewards
+        right-click: open-command-rewards
+      points:
+        slot: 15
+        material: EMERALD
+        data: 0
+        name: "&b&lKoTH Points"
+        lore:
+          - " "
+          - " &b▶ &fCapture points&7: &b<points> &7(&b<type>&7)"
+          - " "
+          - "&eLeft-click to change capture points."
+          - "&eRight-click to reset capture points."
+        left-click: edit-points
+        right-click: reset-points
+      schedule:
+        slot: 16
+        material: DIODE
+        data: 0
+        name: "&b&lKoTH Schedule"
+        lore:
+          - " "
+          - " &b▶ &fSchedules&7: &b<schedules>"
+          - " "
+          - "&eClick to manage KoTH schedules."
+        action: open-schedule-list
+      back:
+        slot: 18
+        material: ARROW
+        data: 0
+        name: "&e&lBack"
+        lore:
+          - "&7Return to the KoTH list."
+        action: back
+      close:
+        slot: 26
+        material: BARRIER
+        data: 0
+        name: "&c&lClose"
+        lore:
+          - "&7Click to close this menu."
+        action: close
+
+  reward-commands:
+    title: "&8KoTH Reward Commands (<page>/<max>)"
+    rows: 6
+    items:
+      command:
+        material: PAPER
+        data: 0
+        name: "&b&lReward Command #<id>"
+        lore:
+          - " "
+          - " &b▶ &fCommand&7:"
+          - " &b<command>"
+          - " "
+          - "&eLeft-click to edit this command."
+          - "&cRight-click to delete this command."
+        left-click: edit-command
+        right-click: delete-command
+      close:
+        slot: 49
+        material: BARRIER
+        data: 0
+        name: "&c&lClose"
+        lore:
+          - "&7Click to close this menu."
+        action: close
+      back:
+        slot: 45
+        material: ARROW
+        data: 0
+        name: "&e&lBack"
+        lore:
+          - "&7Return to KoTH settings."
+        action: back
+      previous:
+        slot: 45
+        material: ARROW
+        data: 0
+        name: "&e&lPrevious Page"
+        lore:
+          - "&7Go to the previous page."
+        action: previous-page
+      next:
+        slot: 53
+        material: ARROW
+        data: 0
+        name: "&e&lNext Page"
+        lore:
+          - "&7Go to the next page."
+        action: next-page
+
+  schedule-list:
+    title: "&8KoTH Schedule List (<page>/<max>)"
+    rows: 6
+    items:
+      schedule:
+        material: PAPER
+        data: 0
+        name: "&b&lSchedule #<id>"
+        lore:
+          - " "
+          - " &b▶ &fDay&7: &b<day>"
+          - " &b▶ &fTime&7: &b<time>"
+          - " &b▶ &fCapture&7: &b<capture_duration>"
+          - " &b▶ &fMaximum&7: &b<max_duration>"
+          - " "
+          - "&eLeft-click to edit this schedule."
+          - "&cRight-click to delete this schedule."
+        left-click: edit-schedule
+        right-click: delete-schedule
+      close:
+        slot: 49
+        material: BARRIER
+        data: 0
+        name: "&c&lClose"
+        lore:
+          - "&7Click to close this menu."
+        action: close
+      back:
+        slot: 45
+        material: ARROW
+        data: 0
+        name: "&e&lBack"
+        lore:
+          - "&7Return to KoTH settings."
+        action: back
+      previous:
+        slot: 45
+        material: ARROW
+        data: 0
+        name: "&e&lPrevious Page"
+        lore:
+          - "&7Go to the previous page."
+        action: previous-page
+      next:
+        slot: 53
+        material: ARROW
+        data: 0
+        name: "&e&lNext Page"
+        lore:
+          - "&7Go to the next page."
+        action: next-page

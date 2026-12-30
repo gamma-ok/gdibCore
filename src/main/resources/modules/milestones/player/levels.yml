@@ -1,6 +1,6 @@
 title: '&8Player Level Milestones'
 rows: 6
-pagination:
+navigation:
   enabled: true
   pages: 2
   previous:
@@ -9,13 +9,14 @@ pagination:
     name: '&e&lPrevious Page'
     lore:
     - '&7Go to the previous page.'
+    action: previous-page
   next:
     slot: 53
     material: ARROW
     name: '&e&lNext Page'
     lore:
     - '&7Go to the next page.'
-navigation:
+    action: next-page
   back:
     slot: 45
     material: ARROW

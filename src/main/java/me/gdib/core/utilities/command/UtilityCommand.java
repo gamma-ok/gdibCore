@@ -298,13 +298,25 @@ public final class UtilityCommand implements CoreCommand {
 		List<String> lore = meta.hasLore() ? new ArrayList<>(meta.getLore()) : new ArrayList<String>();
 
 		if ("clear".equals(action)) {
-			if (a.length != 1)
-				return CommandResult.USAGE_ERROR;
-			if (meta.hasLore())
-				meta.setLore(null);
-			item.setItemMeta(meta);
-			p.setItemInHand(item);
-			send(s, "utilities.itemlore.cleared");
+			if (a.length == 1) {
+				if (meta.hasLore()) meta.setLore(null);
+				item.setItemMeta(meta);
+				p.setItemInHand(item);
+				send(s, "utilities.itemlore.cleared");
+				return CommandResult.SUCCESS;
+			}
+			if (a.length != 2) return CommandResult.USAGE_ERROR;
+			final int lineNumber;
+			try { lineNumber = Integer.parseInt(a[1]); }
+			catch (NumberFormatException ex) { send(s, "utilities.itemlore.invalid-line-number"); return CommandResult.SUCCESS; }
+			if (lineNumber < 1 || lineNumber > lore.size()) {
+				send(s, "utilities.itemlore.line-not-found", "line", String.valueOf(lineNumber));
+				return CommandResult.SUCCESS;
+			}
+			lore.remove(lineNumber - 1);
+			meta.setLore(lore.isEmpty() ? null : lore);
+			item.setItemMeta(meta); p.setItemInHand(item);
+			send(s, "utilities.itemlore.line-cleared", "line", String.valueOf(lineNumber));
 			return CommandResult.SUCCESS;
 		}
 
@@ -1259,7 +1271,7 @@ public final class UtilityCommand implements CoreCommand {
 		case "itemrename":
 			return "§cUsage: /itemrename <name>";
 		case "itemlore":
-			return "§cUsage: /itemlore [add] <text> | /itemlore set <line> <text> | /itemlore clear";
+			return "§cUsage: /itemlore [add] <text> | /itemlore set <line> <text> | /itemlore clear [line]";
 		case "enderchest":
 			return "§cUsage: /enderchest [player]";
 		case "checkinv":

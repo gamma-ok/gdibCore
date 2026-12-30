@@ -206,9 +206,9 @@ public final class MilestonesMenuListener implements Listener {
 		}
 		Collections.sort(ids);
 
-		String pagination = "pagination";
-		boolean paginationEnabled = category.getBoolean(pagination + ".enabled", true);
-		int configuredPages = Math.max(1, category.getInt(pagination + ".pages", 1));
+		String navigation = "navigation";
+		boolean paginationEnabled = category.getBoolean(navigation + ".enabled", true);
+		int configuredPages = Math.max(1, category.getInt(navigation + ".pages", 1));
 		int pages = paginationEnabled ? configuredPages : 1;
 		int current = Math.max(0, Math.min(page.page, pages - 1));
 
@@ -237,10 +237,10 @@ public final class MilestonesMenuListener implements Listener {
 		// The same two slots are reused for navigation. On the first page they show
 		// Back + Next, on intermediate pages Previous + Next, and on the last page
 		// Previous + Close. A single-page category shows Back + Close.
-		String previousPath = pagination + ".previous";
-		String nextPath = pagination + ".next";
-		String backPath = "navigation.back";
-		String closePath = "navigation.close";
+		String previousPath = navigation + ".previous";
+		String nextPath = navigation + ".next";
+		String backPath = navigation + ".back";
+		String closePath = navigation + ".close";
 		int leftSlot = category.getInt(previousPath + ".slot", category.getInt(backPath + ".slot", 45));
 		int rightSlot = category.getInt(nextPath + ".slot", category.getInt(closePath + ".slot", 53));
 
@@ -412,8 +412,8 @@ public final class MilestonesMenuListener implements Listener {
 		if (page.type.equals("category")) {
 			FileConfiguration category = categoryConfig(page.scope, page.category);
 			ConfigurationSection defs = category.getConfigurationSection("milestones");
-			boolean paginationEnabled = category.getBoolean("pagination.enabled", true);
-			int pages = paginationEnabled ? Math.max(1, category.getInt("pagination.pages", 1)) : 1;
+			boolean paginationEnabled = category.getBoolean("navigation.enabled", true);
+			int pages = paginationEnabled ? Math.max(1, category.getInt("navigation.pages", 1)) : 1;
 			int current = Math.max(0, Math.min(page.page, pages - 1));
 			if (defs != null)
 				for (String key : defs.getKeys(false)) {
@@ -464,23 +464,22 @@ public final class MilestonesMenuListener implements Listener {
 						player.sendMessage(messages.get("milestones.rewards.locked"));
 					return;
 				}
-			String pagination = "pagination";
-			int leftSlot = category.getInt(pagination + ".previous.slot", category.getInt("navigation.back.slot", 45));
-			int rightSlot = category.getInt(pagination + ".next.slot", category.getInt("navigation.close.slot", 53));
+			String navigation = "navigation";
+			int leftSlot = category.getInt(navigation + ".previous.slot", category.getInt(navigation + ".back.slot", 45));
+			int rightSlot = category.getInt(navigation + ".next.slot", category.getInt(navigation + ".close.slot", 53));
 
 			if (slot == leftSlot) {
-				if (current == 0)
-					back(player);
-				else
+				String action = category.getString(current == 0 ? "navigation.back.action" : "navigation.previous.action", "");
+				if ("back".equalsIgnoreCase(action)) back(player);
+				else if ("previous-page".equalsIgnoreCase(action) && current > 0)
 					open(player, new MenuPage("category", page.scope, page.owner, page.category, current - 1), false);
 				return;
 			}
 			if (slot == rightSlot) {
-				if (current == pages - 1) {
-					player.closeInventory();
-					active.remove(player.getUniqueId());
-					history.remove(player.getUniqueId());
-				} else {
+				String action = category.getString(current == pages - 1 ? "navigation.close.action" : "navigation.next.action", "");
+				if ("close".equalsIgnoreCase(action)) {
+					player.closeInventory(); active.remove(player.getUniqueId()); history.remove(player.getUniqueId());
+				} else if ("next-page".equalsIgnoreCase(action) && current < pages - 1) {
 					open(player, new MenuPage("category", page.scope, page.owner, page.category, current + 1), false);
 				}
 				return;

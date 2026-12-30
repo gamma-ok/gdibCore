@@ -5,8 +5,8 @@ items:
     material: COMPASS
     name: "&dPhase Mode"
     lore:
-      - "&7Right-click to phase through blocks."
       - "&7Left-click to boost forward."
+      - "&7Right-click to phase through blocks."
 
   inspect:
     enabled: true

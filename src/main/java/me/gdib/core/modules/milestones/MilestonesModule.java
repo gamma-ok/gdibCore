@@ -384,15 +384,15 @@ public final class MilestonesModule extends AbstractModule {
 
 			// Navigation uses two shared slots: Back/Previous on the left and
 			// Next/Close on the right. Overview remains independent.
-			String pagination = "pagination";
-			boolean paginationEnabled = category.getBoolean(pagination + ".enabled", true);
-			int pages = Math.max(1, category.getInt(pagination + ".pages", 1));
+			String navigation = "navigation";
+			boolean paginationEnabled = category.getBoolean(navigation + ".enabled", true);
+			int pages = Math.max(1, category.getInt(navigation + ".pages", 1));
 			if (!paginationEnabled)
 				pages = 1;
 
-			int leftSlot = category.getInt(pagination + ".previous.slot", category.getInt("navigation.back.slot", 45));
-			int rightSlot = category.getInt(pagination + ".next.slot", category.getInt("navigation.close.slot", 53));
-			int overviewSlot = category.getInt("navigation.overview.slot", 49);
+			int leftSlot = category.getInt(navigation + ".previous.slot", category.getInt(navigation + ".back.slot", 45));
+			int rightSlot = category.getInt(navigation + ".next.slot", category.getInt(navigation + ".close.slot", 53));
+			int overviewSlot = category.getInt(navigation + ".overview.slot", 49);
 
 			if (leftSlot < 45 || leftSlot > 53 || rightSlot < 45 || rightSlot > 53 || leftSlot == rightSlot
 					|| overviewSlot < 45 || overviewSlot > 53 || overviewSlot == leftSlot
@@ -401,14 +401,14 @@ public final class MilestonesModule extends AbstractModule {
 			}
 
 			for (String control : Arrays.asList("back", "overview", "close")) {
-				String path = "navigation." + control;
+				String path = navigation + "." + control;
 				validateMaterial(category.getString(path + ".material"), file + "." + path + ".material");
 			}
 			if (paginationEnabled) {
-				validateMaterial(category.getString(pagination + ".previous.material"),
-						file + "." + pagination + ".previous.material");
-				validateMaterial(category.getString(pagination + ".next.material"),
-						file + "." + pagination + ".next.material");
+				for (String control : Arrays.asList("previous", "next")) {
+					String path = navigation + "." + control;
+					validateMaterial(category.getString(path + ".material"), file + "." + path + ".material");
+				}
 			}
 
 			org.bukkit.configuration.ConfigurationSection definitions = category.getConfigurationSection("milestones");

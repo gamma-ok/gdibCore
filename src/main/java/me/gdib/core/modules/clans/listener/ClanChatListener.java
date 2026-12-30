@@ -74,7 +74,7 @@ public final class ClanChatListener implements Listener {
 		clear(event.getPlayer().getUniqueId());
 	}
 
-	@EventHandler(priority = EventPriority.HIGHEST)
+	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
 	public void onChat(AsyncPlayerChatEvent event) {
 		UUID playerId = event.getPlayer().getUniqueId();
 		Mode mode = modes.get(playerId);

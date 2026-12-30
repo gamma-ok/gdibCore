@@ -112,6 +112,49 @@ public final class KothScheduleManager {
 		return schedule;
 	}
 
+	/**
+	 * Updates only the scheduled day and time, preserving any duration overrides.
+	 */
+	public Schedule editDateTime(int id, String day, String time) {
+		Schedule schedule = schedules.get(id);
+		if (schedule == null)
+			throw new IllegalArgumentException("Unknown schedule ID.");
+		return update(schedule, day, time, schedule.captureSeconds, schedule.maxDurationSeconds);
+	}
+
+	/**
+	 * Replaces all editable schedule values in one validated and persisted update.
+	 */
+	public Schedule editComplete(int id, String day, String time, int captureSeconds, int maxDurationSeconds) {
+		Schedule schedule = schedules.get(id);
+		if (schedule == null)
+			throw new IllegalArgumentException("Unknown schedule ID.");
+		return update(schedule, day, time, captureSeconds, maxDurationSeconds);
+	}
+
+	private Schedule update(Schedule schedule, String day, String time, int captureSeconds, int maxDurationSeconds) {
+		String normalizedDay = day == null ? "" : day.toUpperCase(Locale.ROOT);
+		if (!validDay(normalizedDay) || !validTime(time))
+			throw new IllegalArgumentException("Invalid day or time. Use MONDAY-SUNDAY, DAILY and HH:MM.");
+		if ((captureSeconds == 0) != (maxDurationSeconds == 0) || captureSeconds < 0 || maxDurationSeconds < 0
+				|| (captureSeconds > 0 && maxDurationSeconds < captureSeconds))
+			throw new IllegalArgumentException("Maximum duration must be greater than or equal to capture duration.");
+
+		for (Schedule other : schedules.values()) {
+			if (other.id != schedule.id && other.kothId == schedule.kothId && other.day.equals(normalizedDay)
+					&& other.time.equals(time))
+				throw new IllegalArgumentException("This schedule already exists.");
+		}
+
+		schedule.day = normalizedDay;
+		schedule.time = time;
+		schedule.captureSeconds = captureSeconds;
+		schedule.maxDurationSeconds = maxDurationSeconds;
+		schedule.nextRun = null;
+		save(schedule);
+		return schedule;
+	}
+
 	public Schedule edit(int id, String property, String value) {
 		Schedule schedule = schedules.get(id);
 		if (schedule == null)
@@ -222,7 +265,7 @@ public final class KothScheduleManager {
 
 	public List<Schedule> getAll() {
 		List<Schedule> result = new ArrayList<>(schedules.values());
-		result.sort(Comparator.comparing((Schedule schedule) -> schedule.day).thenComparing(schedule -> schedule.time));
+		result.sort(Comparator.comparingInt(schedule -> schedule.id));
 		return Collections.unmodifiableList(result);
 	}
 

@@ -16,6 +16,8 @@ import me.gdib.core.kernel.AbstractModule;
 import me.gdib.core.kernel.ModuleContext;
 import me.gdib.core.kernel.ModuleDescriptor;
 import me.gdib.core.modules.koth.command.KothCommand;
+import me.gdib.core.modules.koth.gui.KothMenuManager;
+import me.gdib.core.common.config.ConfigManager;
 import me.gdib.core.modules.koth.listener.KothListener;
 import me.gdib.core.modules.koth.service.KothClaimMenuManager;
 import me.gdib.core.modules.koth.service.KothManager;
@@ -32,6 +34,8 @@ public final class KothModule extends AbstractModule {
 	private KothRewardMenuManager rewardMenus;
 	private KothRewardService rewardService;
 	private KothClaimMenuManager claimMenus;
+	private KothMenuManager menuManager;
+	private ConfigManager configManager;
 	private KothListener listener;
 	private PlaceholderManager placeholders;
 	private final List<String> ownedPlaceholders = new ArrayList<>();
@@ -58,15 +62,18 @@ public final class KothModule extends AbstractModule {
 
 		claimMenus = new KothClaimMenuManager(context, rewardService);
 		rewardMenus = new KothRewardMenuManager(context);
+		MessageManager messages = context.getService(MessageManager.class);
+		configManager = context.getService(ConfigManager.class);
+		menuManager = new KothMenuManager(context, manager, schedules, rewardMenus, messages);
 		listener = new KothListener(manager);
 		Bukkit.getPluginManager().registerEvents(listener, context.getPlugin());
 		Bukkit.getPluginManager().registerEvents(rewardMenus, context.getPlugin());
 		Bukkit.getPluginManager().registerEvents(claimMenus, context.getPlugin());
+		Bukkit.getPluginManager().registerEvents(menuManager, context.getPlugin());
 
 		context.registerService(KothManager.class, manager);
 		context.registerService(KothScheduleManager.class, schedules);
-		MessageManager messages = context.getService(MessageManager.class);
-		context.registerCommand(new KothCommand(manager, schedules, rewardMenus, claimMenus, messages));
+		context.registerCommand(new KothCommand(manager, schedules, rewardMenus, claimMenus, menuManager, messages));
 
 		placeholders = context.getService(PlaceholderManager.class);
 		registerPlaceholder("koth_name", player -> latestName());
@@ -183,6 +190,16 @@ public final class KothModule extends AbstractModule {
 			claimMenus.shutdown();
 			HandlerList.unregisterAll(claimMenus);
 			claimMenus = null;
+		}
+		if (menuManager != null) {
+			menuManager.shutdown();
+			HandlerList.unregisterAll(menuManager);
+			menuManager = null;
+		}
+		if (configManager != null) {
+			if (configManager.isLoaded(KothMenuManager.MENU_FILE))
+				configManager.unloadConfig(KothMenuManager.MENU_FILE);
+			configManager = null;
 		}
 		if (placeholders != null) {
 			for (String key : ownedPlaceholders)

@@ -79,6 +79,7 @@ combat:
   protect-allies: true
 
 information:
+  date-format: "MM/dd/yyyy"
   member-list:
     tooltip-enabled: true
     online-color: "&a"

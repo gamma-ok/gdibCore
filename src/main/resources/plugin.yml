@@ -157,7 +157,7 @@ commands:
     aliases: [rename]
   itemlore:
     description: Add, replace or clear the held item's lore.
-    usage: /itemlore [add|set] <text> | /itemlore clear
+    usage: /itemlore [add] <text> | /itemlore set <line> <text> | /itemlore clear [line]
     aliases: [lore]
   enderchest:
     description: Open your or another player's Ender Chest.

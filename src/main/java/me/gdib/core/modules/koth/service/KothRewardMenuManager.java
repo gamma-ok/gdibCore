@@ -26,13 +26,17 @@ public final class KothRewardMenuManager implements Listener {
 	}
 
 	public void open(Player player, KothDefinition koth, boolean editable) {
+		open(player, koth, editable, null);
+	}
+
+	public void open(Player player, KothDefinition koth, boolean editable, Runnable closeCallback) {
 		FileConfiguration c = context.getModuleConfig().getConfig();
 		String path = editable ? "menus.rewards" : "menus.loot";
 		int rows = Math.max(1, Math.min(6, c.getInt(path + ".rows", 6)));
 		String title = c.getString(path + ".title", editable ? "&8KoTH Rewards: <koth>" : "&8KoTH Loot: <koth>")
 				.replace("<koth>", koth.getName());
 		String formatted = ChatColor.translateAlternateColorCodes('&', title);
-		MenuHolder holder = new MenuHolder(koth, editable);
+		MenuHolder holder = new MenuHolder(koth, editable, closeCallback);
 		Inventory inv = Bukkit.createInventory(holder, rows * 9, formatted);
 		holder.inventory = inv;
 		List<?> items = koth.getYaml().getList("rewards.items", Collections.emptyList());
@@ -67,13 +71,30 @@ public final class KothRewardMenuManager implements Listener {
 		if (!(e.getInventory().getHolder() instanceof MenuHolder))
 			return;
 		MenuHolder h = (MenuHolder) e.getInventory().getHolder();
-		open.remove(e.getPlayer().getUniqueId());
+		if (h.closed)
+			return;
+		h.closed = true;
+		if (open.get(e.getPlayer().getUniqueId()) == h)
+			open.remove(e.getPlayer().getUniqueId());
+
+		// Persist exactly once for this inventory close.
 		save(h);
+
 		if (h.editable && !h.suppressMessage) {
 			me.gdib.core.common.message.MessageManager messages = context
 					.getService(me.gdib.core.common.message.MessageManager.class);
 			e.getPlayer().sendMessage(
 					messages.get("koth.rewards.saved", Collections.singletonMap("koth", h.koth.getName())));
+		}
+
+		// Opening another inventory inside InventoryCloseEvent can recursively trigger
+		// InventoryCloseEvent on Bukkit 1.8. Defer navigation until the next tick.
+		if (!h.suppressMessage && h.closeCallback != null) {
+			Player player = (Player) e.getPlayer();
+			Bukkit.getScheduler().runTask(context.getPlugin(), () -> {
+				if (player.isOnline())
+					h.closeCallback.run();
+			});
 		}
 	}
 
@@ -118,13 +139,16 @@ public final class KothRewardMenuManager implements Listener {
 	private static final class MenuHolder implements InventoryHolder {
 		private final KothDefinition koth;
 		private final boolean editable;
+		private final Runnable closeCallback;
 		private Inventory inventory;
 		private boolean suppressMessage;
+		private boolean closed;
 		private final List<ItemStack> overflow = new ArrayList<>();
 
-		private MenuHolder(KothDefinition k, boolean e) {
+		private MenuHolder(KothDefinition k, boolean e, Runnable closeCallback) {
 			koth = k;
 			editable = e;
+			this.closeCallback = closeCallback;
 		}
 
 		public Inventory getInventory() {

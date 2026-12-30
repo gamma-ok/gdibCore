@@ -13,7 +13,7 @@ staff-list:
       - "&fSocialSpy&7: <socialspy_status>"
       - "&fVanish&7: <vanish_status>"
       - "&8&m--------------------"
-      - "&eClick to teleport"
+      - "&eClick to teleport."
 
 freeze:
   allowed-commands:

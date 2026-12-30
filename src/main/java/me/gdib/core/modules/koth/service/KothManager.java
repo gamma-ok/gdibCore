@@ -72,7 +72,8 @@ public final class KothManager {
 				int id = y.getInt("id", -1);
 				if (id < 1 || definitions.containsKey(id))
 					continue;
-				KothDefinition k = new KothDefinition(id, y.getString("name", f.getName()), f, y);
+				KothDefinition k = new KothDefinition(id, y.getString("name", f.getName()), f, y,
+						defaultCaptureSeconds(), defaultMaxDurationSeconds());
 				definitions.put(id, k);
 				nextId = Math.max(nextId, id + 1);
 			} catch (RuntimeException ex) {
@@ -198,6 +199,15 @@ public final class KothManager {
 		wandPoints.remove(playerId);
 	}
 
+	private int defaultCaptureSeconds() {
+		return Math.max(1, context.getModuleConfig().getConfig().getInt("settings.defaults.capture.duration", 180));
+	}
+
+	private int defaultMaxDurationSeconds() {
+		return Math.max(defaultCaptureSeconds(),
+				context.getModuleConfig().getConfig().getInt("settings.defaults.capture.max-duration", 1800));
+	}
+
 	public KothDefinition create(String name) {
 		if (name == null || !name.matches("[A-Za-z0-9_-]{1,32}"))
 			throw new IllegalArgumentException("invalid-name");
@@ -209,8 +219,10 @@ public final class KothManager {
 		y.set("id", id);
 		y.set("name", name);
 		y.set("enabled", false);
-		y.set("capture.duration", 180);
-		y.set("capture.max-duration", 1800);
+		int defaultCapture = defaultCaptureSeconds();
+		int defaultMaximum = defaultMaxDurationSeconds();
+		y.set("capture.duration", defaultCapture);
+		y.set("capture.max-duration", defaultMaximum);
 		y.set("rewards.items", new ArrayList<>());
 		y.set("rewards.commands", new LinkedHashMap<>());
 		try {
@@ -218,7 +230,7 @@ public final class KothManager {
 		} catch (IOException e) {
 			throw new IllegalStateException(e);
 		}
-		KothDefinition k = new KothDefinition(id, name, f, y);
+		KothDefinition k = new KothDefinition(id, name, f, y, defaultCapture, defaultMaximum);
 		definitions.put(id, k);
 		persistIds();
 		return k;

@@ -16,11 +16,15 @@ public final class KothDefinition {
 	private String worldName;
 	private Location point1, point2;
 	private int captureSeconds, maxDurationSeconds;
+	private final int defaultCaptureSeconds, defaultMaxDurationSeconds;
 	private File file;
 	private final FileConfiguration yaml;
 
-	public KothDefinition(int id, String name, File file, FileConfiguration yaml) {
+	public KothDefinition(int id, String name, File file, FileConfiguration yaml, int defaultCaptureSeconds,
+			int defaultMaxDurationSeconds) {
 		this.id = id;
+		this.defaultCaptureSeconds = Math.max(1, defaultCaptureSeconds);
+		this.defaultMaxDurationSeconds = Math.max(this.defaultCaptureSeconds, defaultMaxDurationSeconds);
 		this.name = name;
 		this.file = file;
 		this.yaml = yaml;
@@ -35,6 +39,16 @@ public final class KothDefinition {
 		point2 = readPoint("region.point-2");
 		captureSeconds = Math.max(1, yaml.getInt("capture.duration", 180));
 		maxDurationSeconds = Math.max(captureSeconds, yaml.getInt("capture.max-duration", 1800));
+
+		// Defaults belong to the module configuration, never to an individual arena
+		// file.
+		boolean legacyDefaults = yaml.contains("capture.default-duration")
+				|| yaml.contains("capture.default-max-duration");
+		if (legacyDefaults) {
+			yaml.set("capture.default-duration", null);
+			yaml.set("capture.default-max-duration", null);
+			save();
+		}
 	}
 
 	private Location readPoint(String path) {
@@ -198,6 +212,14 @@ public final class KothDefinition {
 
 	public int getMaxDurationSeconds() {
 		return maxDurationSeconds;
+	}
+
+	public int getDefaultCaptureSeconds() {
+		return defaultCaptureSeconds;
+	}
+
+	public int getDefaultMaxDurationSeconds() {
+		return defaultMaxDurationSeconds;
 	}
 
 	public String getWorldName() {

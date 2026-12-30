@@ -21,6 +21,7 @@ import me.gdib.core.common.command.CommandResult;
 import me.gdib.core.common.command.CoreCommand;
 import me.gdib.core.common.message.MessageManager;
 import me.gdib.core.modules.koth.model.KothDefinition;
+import me.gdib.core.modules.koth.gui.KothMenuManager;
 import me.gdib.core.modules.koth.service.KothClaimMenuManager;
 import me.gdib.core.modules.koth.service.KothManager;
 import me.gdib.core.modules.koth.service.KothRewardMenuManager;
@@ -35,14 +36,16 @@ public final class KothCommand implements CoreCommand {
 	private final KothScheduleManager schedules;
 	private final KothRewardMenuManager rewardMenus;
 	private final KothClaimMenuManager claimMenus;
+	private final KothMenuManager menuManager;
 	private final MessageManager messages;
 
 	public KothCommand(KothManager manager, KothScheduleManager schedules, KothRewardMenuManager rewardMenus,
-			KothClaimMenuManager claimMenus, MessageManager messages) {
+			KothClaimMenuManager claimMenus, KothMenuManager menuManager, MessageManager messages) {
 		this.manager = manager;
 		this.schedules = schedules;
 		this.rewardMenus = rewardMenus;
 		this.claimMenus = claimMenus;
+		this.menuManager = menuManager;
 		this.messages = messages;
 	}
 
@@ -102,17 +105,21 @@ public final class KothCommand implements CoreCommand {
 			return "/koth information <name>";
 		case "list":
 			return "/koth list [page]";
+		case "manage":
+			return "/koth manage [name]";
 		case "cmd":
 			String action = context.getArgument(1);
 			if (action == null)
-				return "/koth cmd <add|remove|list> <name> [command|id]";
+				return "/koth cmd <add|edit|remove|list> <name> [id] [command]";
 			if ("add".equalsIgnoreCase(action))
 				return "/koth cmd add <name> <command>";
 			if ("remove".equalsIgnoreCase(action))
 				return "/koth cmd remove <name> <id>";
+			if ("edit".equalsIgnoreCase(action))
+				return "/koth cmd edit <name> <id> <command>";
 			if ("list".equalsIgnoreCase(action))
 				return "/koth cmd list <name>";
-			return "/koth cmd <add|remove|list> <name> [command|id]";
+			return "/koth cmd <add|edit|remove|list> <name> [id] [command]";
 		case "schedule":
 			String scheduleAction = context.getArgument(1);
 			if (scheduleAction == null)
@@ -287,6 +294,23 @@ public final class KothCommand implements CoreCommand {
 			case "list":
 				return listKoths(sender, context.getArgument(1));
 
+			case "manage": {
+				if (!sender.hasPermission("gdibcore.koth.manage"))
+					return CommandResult.NO_PERMISSION;
+				if (!(sender instanceof Player))
+					return CommandResult.ERROR;
+				if (context.getArgumentCount() > 2)
+					return CommandResult.USAGE_ERROR;
+				Player player = (Player) sender;
+				if (context.getArgument(1) == null) {
+					menuManager.openManage(player);
+				} else {
+					KothDefinition koth = required(context.getArgument(1));
+					menuManager.openSettings(player, koth);
+				}
+				return CommandResult.SUCCESS;
+			}
+
 			default:
 				return showHelp(sender, null);
 			}
@@ -320,7 +344,7 @@ public final class KothCommand implements CoreCommand {
 		else if ("Maximum duration must be greater than or equal to capture duration.".equals(reason))
 			path = "koth.errors.invalid-duration";
 		else if ("Invalid KoTH duration.".equals(reason))
-			path = "koth.errors.invalid-number";
+			path = "general.invalid-number";
 		else if ("No event is currently active for this KoTH.".equals(reason))
 			path = "koth.errors.no-active-event";
 		else if ("No player is currently capturing this KoTH.".equals(reason))
@@ -345,7 +369,7 @@ public final class KothCommand implements CoreCommand {
 		} else if ("Page does not exist.".equals(reason))
 			path = "general.page-not-found";
 		else if ("invalid-number".equals(reason))
-			path = "koth.errors.invalid-number";
+			path = "general.invalid-number";
 		else
 			path = "koth.errors.koth-not-found";
 		sender.sendMessage(messages.get(path));
@@ -397,6 +421,24 @@ public final class KothCommand implements CoreCommand {
 			koth.save();
 			sender.sendMessage(messages.get("koth.rewards.command-added",
 					java.util.Collections.singletonMap("id", String.valueOf(id))));
+			return CommandResult.SUCCESS;
+		}
+
+		if ("edit".equalsIgnoreCase(action)) {
+			if (context.getArgumentCount() < 5)
+				return CommandResult.USAGE_ERROR;
+			String id = context.getArgument(3);
+			if (id == null || !yaml.contains("rewards.commands." + id))
+				throw new IllegalArgumentException("Unknown reward command ID.");
+			StringBuilder replacement = new StringBuilder();
+			for (int index = 4; index < context.getArgumentCount(); index++) {
+				if (replacement.length() > 0)
+					replacement.append(' ');
+				replacement.append(context.getArgument(index));
+			}
+			yaml.set("rewards.commands." + id, replacement.toString());
+			koth.save();
+			sender.sendMessage(messages.get("koth.rewards.command-updated", Collections.singletonMap("id", id)));
 			return CommandResult.SUCCESS;
 		}
 
@@ -753,7 +795,7 @@ public final class KothCommand implements CoreCommand {
 			if (sender.hasPermission("gdibcore.koth.delete"))
 				options.add("delete");
 			if (sender.hasPermission("gdibcore.koth.manage"))
-				options.addAll(Arrays.asList("enable", "disable", "start", "stop", "wand", "time", "points"));
+				options.addAll(Arrays.asList("enable", "disable", "start", "stop", "wand", "time", "points", "manage"));
 			if (sender.hasPermission("gdibcore.koth.rewards"))
 				options.addAll(Arrays.asList("rewards", "cmd"));
 			if (sender.hasPermission("gdibcore.koth.loot"))
@@ -772,7 +814,7 @@ public final class KothCommand implements CoreCommand {
 		}
 		if (context.getArgumentCount() == 2 && Arrays
 				.asList("delete", "enable", "disable", "start", "stop", "wand", "rewards", "loot", "teleport", "tp",
-						"information", "info", "show", "rename")
+						"information", "info", "show", "rename", "manage")
 				.contains(context.getArgument(0).toLowerCase(Locale.ROOT))) {
 			List<String> names = new ArrayList<>();
 			for (KothDefinition koth : manager.getDefinitions())
@@ -786,14 +828,33 @@ public final class KothCommand implements CoreCommand {
 			return options;
 		}
 		if (context.getArgumentCount() == 2 && "cmd".equalsIgnoreCase(context.getArgument(0)))
-			return sender.hasPermission("gdibcore.koth.rewards") ? Arrays.asList("add", "remove", "list")
+			return sender.hasPermission("gdibcore.koth.rewards") ? Arrays.asList("add", "edit", "remove", "list")
 					: Collections.emptyList();
-		if (context.getArgumentCount() == 3 && "cmd".equalsIgnoreCase(context.getArgument(0))
-				&& Arrays.asList("add", "remove", "list").contains(context.getArgument(1).toLowerCase(Locale.ROOT))) {
+		if (context.getArgumentCount() == 3 && "cmd".equalsIgnoreCase(context.getArgument(0)) && Arrays
+				.asList("add", "edit", "remove", "list").contains(context.getArgument(1).toLowerCase(Locale.ROOT))) {
 			List<String> names = new ArrayList<>();
 			for (KothDefinition koth : manager.getDefinitions())
 				names.add(koth.getName());
 			return names;
+		}
+		if (context.getArgumentCount() == 4 && "cmd".equalsIgnoreCase(context.getArgument(0))
+				&& ("edit".equalsIgnoreCase(context.getArgument(1)) || "remove".equalsIgnoreCase(context.getArgument(1))
+						|| "list".equalsIgnoreCase(context.getArgument(1)))) {
+			KothDefinition koth = manager.getByName(context.getArgument(2));
+			if (koth == null)
+				return Collections.emptyList();
+			ConfigurationSection commands = koth.getYaml().getConfigurationSection("rewards.commands");
+			if (commands == null)
+				return Collections.emptyList();
+			List<String> ids = new ArrayList<>(commands.getKeys(false));
+			ids.sort(Comparator.comparingInt(id -> {
+				try {
+					return Integer.parseInt(id);
+				} catch (NumberFormatException ex) {
+					return Integer.MAX_VALUE;
+				}
+			}));
+			return ids;
 		}
 		if (context.getArgumentCount() == 3 && "schedule".equalsIgnoreCase(context.getArgument(0))
 				&& "create".equalsIgnoreCase(context.getArgument(1))) {
