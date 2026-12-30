@@ -190,15 +190,15 @@ gui:
   category:
     states:
       locked:
-        material: STAINED_GLASS_PANE
-        data: 14
-      available:
-        material: STAINED_GLASS_PANE
-        data: 4
-      pending:
-        material: STAINED_GLASS_PANE
+        material: INK_SACK
         data: 1
+      available:
+        material: INK_SACK
+        data: 11
+      pending:
+        material: INK_SACK
+        data: 14
       claimed:
-        material: STAINED_GLASS_PANE
-        data: 5
+        material: INK_SACK
+        data: 2
 

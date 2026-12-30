@@ -382,24 +382,26 @@ public final class MilestonesModule extends AbstractModule {
 			if (category.getInt("rows", 0) != 6)
 				throw new IllegalStateException("[Milestones] Category inventory must have six rows: " + file);
 
-			// Navigation uses two shared slots: Back/Previous on the left and
-			// Next/Close on the right. Overview remains independent.
+			// Back/Previous, Next, Close and Overview use independent slots.
 			String navigation = "navigation";
 			boolean paginationEnabled = category.getBoolean(navigation + ".enabled", true);
 			int pages = Math.max(1, category.getInt(navigation + ".pages", 1));
 			if (!paginationEnabled)
 				pages = 1;
 
-			int leftSlot = category.getInt(navigation + ".previous.slot", category.getInt(navigation + ".back.slot", 45));
-			int rightSlot = category.getInt(navigation + ".next.slot", category.getInt(navigation + ".close.slot", 53));
-			int overviewSlot = category.getInt(navigation + ".overview.slot", 49);
+			int leftSlot = category.getInt(navigation + ".previous.slot",
+						category.getInt(navigation + ".back.slot", 45));
+			int nextSlot = category.getInt(navigation + ".next.slot", 53);
+			int closeSlot = category.getInt(navigation + ".close.slot", 49);
+			int overviewSlot = category.getInt(navigation + ".overview.slot", 4);
 
-			if (leftSlot < 45 || leftSlot > 53 || rightSlot < 45 || rightSlot > 53 || leftSlot == rightSlot
-					|| overviewSlot < 45 || overviewSlot > 53 || overviewSlot == leftSlot
-					|| overviewSlot == rightSlot) {
+			if (leftSlot < 45 || leftSlot > 53 || nextSlot < 45 || nextSlot > 53
+					|| closeSlot < 45 || closeSlot > 53 || overviewSlot < 0
+			        || overviewSlot >= category.getInt("rows", 6) * 9
+					|| leftSlot == nextSlot || leftSlot == closeSlot || nextSlot == closeSlot
+					|| overviewSlot == leftSlot || overviewSlot == nextSlot || overviewSlot == closeSlot) {
 				throw new IllegalStateException("[Milestones] Invalid category navigation slots in " + file);
 			}
-
 			for (String control : Arrays.asList("back", "overview", "close")) {
 				String path = navigation + "." + control;
 				validateMaterial(category.getString(path + ".material"), file + "." + path + ".material");
@@ -442,7 +444,7 @@ public final class MilestonesModule extends AbstractModule {
 
 				java.util.Set<Integer> pageSlots = occupiedByPage.computeIfAbsent(page,
 						ignored -> new java.util.HashSet<>());
-				if (!pageSlots.add(slot))
+				if (slot == overviewSlot || !pageSlots.add(slot))
 					throw new IllegalStateException(
 							"[Milestones] Duplicated milestone slot " + slot + " on page " + page + " in " + file);
 

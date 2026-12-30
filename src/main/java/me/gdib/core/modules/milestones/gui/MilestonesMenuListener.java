@@ -124,7 +124,7 @@ public final class MilestonesMenuListener implements Listener {
 				renderCategory(player, inventory, page, menu);
 			else
 				renderStatic(player, inventory, page, menu);
-			fillEmptySlots(inventory, menu);
+			fillEmptySlots(inventory, menu, page.type.equals("category"));
 		} finally {
 			activeClaimant.remove();
 		}
@@ -139,7 +139,7 @@ public final class MilestonesMenuListener implements Listener {
 
 	private final Map<UUID, MenuPage> active = new HashMap<>();
 
-	private void fillEmptySlots(Inventory inventory, FileConfiguration menu) {
+	private void fillEmptySlots(Inventory inventory, FileConfiguration menu, boolean categoryMenu) {
 		if (!menu.getBoolean("gui.filler.enabled", false))
 			return;
 		Material material = material(menu.getString("gui.filler.material", "STAINED_GLASS_PANE"));
@@ -159,9 +159,21 @@ public final class MilestonesMenuListener implements Listener {
 			}
 			filler.setItemMeta(meta);
 		}
-		for (int slot = 0; slot < inventory.getSize(); slot++)
-			if (inventory.getItem(slot) == null)
-				inventory.setItem(slot, filler.clone());
+		for (int slot = 0; slot < inventory.getSize(); slot++) {
+			if (inventory.getItem(slot) != null)
+				continue;
+			// Category inventories reserve the central 4x7 area for milestones.
+			// Empty milestone positions must remain empty (notably on partial pages).
+			if (categoryMenu && !isCategoryBorderSlot(slot))
+				continue;
+			inventory.setItem(slot, filler.clone());
+		}
+	}
+
+	private boolean isCategoryBorderSlot(int slot) {
+		int row = slot / 9;
+		int column = slot % 9;
+		return row == 0 || row == 5 || column == 0 || column == 8;
 	}
 
 	private void renderStatic(Player player, Inventory inventory, MenuPage page, FileConfiguration menu) {
@@ -234,15 +246,15 @@ public final class MilestonesMenuListener implements Listener {
 			}
 		}
 
-		// The same two slots are reused for navigation. On the first page they show
-		// Back + Next, on intermediate pages Previous + Next, and on the last page
-		// Previous + Close. A single-page category shows Back + Close.
+		// Navigation controls use independent slots: Back/Previous on the left,
+		// Next on the right, and Close remains visible on every page.
 		String previousPath = navigation + ".previous";
 		String nextPath = navigation + ".next";
 		String backPath = navigation + ".back";
 		String closePath = navigation + ".close";
 		int leftSlot = category.getInt(previousPath + ".slot", category.getInt(backPath + ".slot", 45));
-		int rightSlot = category.getInt(nextPath + ".slot", category.getInt(closePath + ".slot", 53));
+		int nextSlot = category.getInt(nextPath + ".slot", 53);
+		int closeSlot = category.getInt(closePath + ".slot", 49);
 
 		if (current == 0) {
 			ItemStack back = configuredItem(category, backPath, player.getName(), record);
@@ -254,19 +266,19 @@ public final class MilestonesMenuListener implements Listener {
 				inventory.setItem(leftSlot, previous);
 		}
 
-		if (current == pages - 1) {
-			ItemStack close = configuredItem(category, closePath, player.getName(), record);
-			if (close != null && rightSlot >= 45 && rightSlot < inventory.getSize())
-				inventory.setItem(rightSlot, close);
-		} else {
+		if (current < pages - 1) {
 			ItemStack next = configuredItem(category, nextPath, player.getName(), record);
-			if (next != null && rightSlot >= 45 && rightSlot < inventory.getSize())
-				inventory.setItem(rightSlot, next);
+			if (next != null && nextSlot >= 45 && nextSlot < inventory.getSize())
+				inventory.setItem(nextSlot, next);
 		}
 
+		ItemStack close = configuredItem(category, closePath, player.getName(), record);
+		if (close != null && closeSlot >= 45 && closeSlot < inventory.getSize())
+			inventory.setItem(closeSlot, close);
+
 		String overviewPath = "navigation.overview";
-		int overviewSlot = category.getInt(overviewPath + ".slot", 49);
-		if (overviewSlot >= 45 && overviewSlot < inventory.getSize()) {
+		int overviewSlot = category.getInt(overviewPath + ".slot", 4);
+		if (overviewSlot >= 0 && overviewSlot < inventory.getSize()) {
 			ItemStack overview = configuredItem(category, overviewPath, player.getName(), record);
 			if (overview != null)
 				inventory.setItem(overviewSlot, overview);
@@ -465,23 +477,33 @@ public final class MilestonesMenuListener implements Listener {
 					return;
 				}
 			String navigation = "navigation";
-			int leftSlot = category.getInt(navigation + ".previous.slot", category.getInt(navigation + ".back.slot", 45));
-			int rightSlot = category.getInt(navigation + ".next.slot", category.getInt(navigation + ".close.slot", 53));
+			int leftSlot = category.getInt(navigation + ".previous.slot",
+					category.getInt(navigation + ".back.slot", 45));
+			int nextSlot = category.getInt(navigation + ".next.slot", 53);
+			int closeSlot = category.getInt(navigation + ".close.slot", 49);
 
+			if (slot == closeSlot) {
+				String action = category.getString(navigation + ".close.action", "close");
+				if ("close".equalsIgnoreCase(action)) {
+					player.closeInventory();
+					active.remove(player.getUniqueId());
+					history.remove(player.getUniqueId());
+				}
+				return;
+			}
 			if (slot == leftSlot) {
-				String action = category.getString(current == 0 ? "navigation.back.action" : "navigation.previous.action", "");
-				if ("back".equalsIgnoreCase(action)) back(player);
+				String action = category.getString(current == 0 ? navigation + ".back.action"
+						: navigation + ".previous.action", "");
+				if ("back".equalsIgnoreCase(action))
+					back(player);
 				else if ("previous-page".equalsIgnoreCase(action) && current > 0)
 					open(player, new MenuPage("category", page.scope, page.owner, page.category, current - 1), false);
 				return;
 			}
-			if (slot == rightSlot) {
-				String action = category.getString(current == pages - 1 ? "navigation.close.action" : "navigation.next.action", "");
-				if ("close".equalsIgnoreCase(action)) {
-					player.closeInventory(); active.remove(player.getUniqueId()); history.remove(player.getUniqueId());
-				} else if ("next-page".equalsIgnoreCase(action) && current < pages - 1) {
+			if (slot == nextSlot) {
+				String action = category.getString(navigation + ".next.action", "");
+				if ("next-page".equalsIgnoreCase(action) && current < pages - 1)
 					open(player, new MenuPage("category", page.scope, page.owner, page.category, current + 1), false);
-				}
 				return;
 			}
 		} else {

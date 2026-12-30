@@ -2,7 +2,7 @@ title: '&8Player Playtime Milestones'
 rows: 6
 navigation:
   enabled: true
-  pages: 2
+  pages: 3
   previous:
     slot: 45
     material: ARROW
@@ -25,7 +25,7 @@ navigation:
       - '&7Return to the category menu.'
     action: back
   overview:
-    slot: 49
+    slot: 4
     material: SKULL_ITEM
     data: 3
     name: '&e&lMilestones Overview'
@@ -37,7 +37,7 @@ navigation:
       - '&7Available: &a<claimable>'
       - '&7Pending: &e<pending>'
   close:
-    slot: 53
+    slot: 49
     material: BARRIER
     name: '&c&lClose'
     lore:
@@ -45,7 +45,7 @@ navigation:
     action: close
 milestones:
   1:
-    slot: 0
+    slot: 10
     page: 1
     requirement: 300
     display:
@@ -104,7 +104,7 @@ milestones:
         - material: DIAMOND
           amount: 7
   2:
-    slot: 9
+    slot: 11
     page: 1
     requirement: 600
     display:
@@ -176,7 +176,7 @@ milestones:
         - material: EMERALD
           amount: 8
   3:
-    slot: 18
+    slot: 12
     page: 1
     requirement: 900
     display:
@@ -235,7 +235,7 @@ milestones:
         - material: IRON_INGOT
           amount: 5
   4:
-    slot: 27
+    slot: 13
     page: 1
     requirement: 1200
     display:
@@ -314,7 +314,7 @@ milestones:
         - material: GOLD_INGOT
           amount: 6
   5:
-    slot: 36
+    slot: 14
     page: 1
     requirement: 1800
     display:
@@ -397,7 +397,7 @@ milestones:
         - material: DIAMOND
           amount: 7
   6:
-    slot: 37
+    slot: 15
     page: 1
     requirement: 2700
     display:
@@ -469,7 +469,7 @@ milestones:
         - material: EMERALD
           amount: 8
   7:
-    slot: 38
+    slot: 16
     page: 1
     requirement: 3600
     display:
@@ -528,7 +528,7 @@ milestones:
         - material: IRON_INGOT
           amount: 5
   8:
-    slot: 29
+    slot: 19
     page: 1
     requirement: 5400
     display:
@@ -681,7 +681,7 @@ milestones:
         - material: DIAMOND
           amount: 7
   10:
-    slot: 11
+    slot: 21
     page: 1
     requirement: 10800
     display:
@@ -753,7 +753,7 @@ milestones:
         - material: EMERALD
           amount: 8
   11:
-    slot: 2
+    slot: 22
     page: 1
     requirement: 14400
     display:
@@ -834,7 +834,7 @@ milestones:
         - material: IRON_INGOT
           amount: 9
   12:
-    slot: 3
+    slot: 23
     page: 1
     requirement: 18000
     display:
@@ -913,7 +913,7 @@ milestones:
         - material: GOLD_INGOT
           amount: 10
   13:
-    slot: 4
+    slot: 24
     page: 1
     requirement: 25200
     display:
@@ -972,7 +972,7 @@ milestones:
         - material: DIAMOND
           amount: 11
   14:
-    slot: 13
+    slot: 25
     page: 1
     requirement: 36000
     display:
@@ -1066,7 +1066,7 @@ milestones:
         - material: EMERALD
           amount: 7
   15:
-    slot: 22
+    slot: 28
     page: 1
     requirement: 50400
     display:
@@ -1132,7 +1132,7 @@ milestones:
         - material: IRON_INGOT
           amount: 8
   16:
-    slot: 31
+    slot: 29
     page: 1
     requirement: 64800
     display:
@@ -1211,7 +1211,7 @@ milestones:
         - material: GOLD_INGOT
           amount: 9
   17:
-    slot: 40
+    slot: 30
     page: 1
     requirement: 86400
     display:
@@ -1292,7 +1292,7 @@ milestones:
         - material: DIAMOND
           amount: 10
   18:
-    slot: 41
+    slot: 31
     page: 1
     requirement: 108000
     display:
@@ -1364,7 +1364,7 @@ milestones:
         - material: EMERALD
           amount: 11
   19:
-    slot: 42
+    slot: 32
     page: 1
     requirement: 144000
     display:
@@ -1525,7 +1525,7 @@ milestones:
         - material: GOLD_BLOCK
           amount: 3
   21:
-    slot: 24
+    slot: 34
     page: 1
     requirement: 216000
     display:
@@ -1584,7 +1584,7 @@ milestones:
         - material: DIAMOND_BLOCK
           amount: 4
   22:
-    slot: 15
+    slot: 37
     page: 1
     requirement: 270000
     display:
@@ -1656,7 +1656,7 @@ milestones:
         - material: EMERALD_BLOCK
           amount: 3
   23:
-    slot: 6
+    slot: 38
     page: 1
     requirement: 324000
     display:
@@ -1721,7 +1721,7 @@ milestones:
         - material: IRON_BLOCK
           amount: 4
   24:
-    slot: 7
+    slot: 39
     page: 1
     requirement: 396000
     display:
@@ -1807,7 +1807,7 @@ milestones:
         - material: GOLD_BLOCK
           amount: 3
   25:
-    slot: 8
+    slot: 40
     page: 1
     requirement: 468000
     display:
@@ -1882,7 +1882,7 @@ milestones:
         - material: DIAMOND_BLOCK
           amount: 4
   26:
-    slot: 17
+    slot: 41
     page: 1
     requirement: 540000
     display:
@@ -1960,7 +1960,7 @@ milestones:
         - material: EMERALD_BLOCK
           amount: 3
   27:
-    slot: 26
+    slot: 42
     page: 1
     requirement: 630000
     display:
@@ -2019,7 +2019,7 @@ milestones:
         - material: IRON_BLOCK
           amount: 4
   28:
-    slot: 35
+    slot: 43
     page: 1
     requirement: 720000
     display:
@@ -2114,8 +2114,8 @@ milestones:
         - material: GOLD_BLOCK
           amount: 3
   29:
-    slot: 44
-    page: 1
+    slot: 10
+    page: 2
     requirement: 810000
     display:
       locked:
@@ -2179,7 +2179,7 @@ milestones:
         - material: DIAMOND_BLOCK
           amount: 4
   30:
-    slot: 0
+    slot: 11
     page: 2
     requirement: 900000
     display:
@@ -2251,7 +2251,7 @@ milestones:
         - material: EMERALD_BLOCK
           amount: 3
   31:
-    slot: 9
+    slot: 12
     page: 2
     requirement: 990000
     display:
@@ -2326,7 +2326,7 @@ milestones:
         - material: IRON_BLOCK
           amount: 4
   32:
-    slot: 18
+    slot: 13
     page: 2
     requirement: 1080000
     display:
@@ -2411,7 +2411,7 @@ milestones:
         - material: GOLD_BLOCK
           amount: 5
   33:
-    slot: 27
+    slot: 14
     page: 2
     requirement: 1260000
     display:
@@ -2470,7 +2470,7 @@ milestones:
         - material: DIAMOND_BLOCK
           amount: 4
   34:
-    slot: 36
+    slot: 15
     page: 2
     requirement: 1440000
     display:
@@ -2566,7 +2566,7 @@ milestones:
         - material: EMERALD_BLOCK
           amount: 5
   35:
-    slot: 37
+    slot: 16
     page: 2
     requirement: 1620000
     display:
@@ -2631,7 +2631,7 @@ milestones:
         - material: IRON_BLOCK
           amount: 4
   36:
-    slot: 38
+    slot: 19
     page: 2
     requirement: 1800000
     display:
@@ -2710,7 +2710,7 @@ milestones:
         - material: GOLD_BLOCK
           amount: 5
   37:
-    slot: 29
+    slot: 20
     page: 2
     requirement: 1980000
     display:
@@ -2786,7 +2786,7 @@ milestones:
         - material: DIAMOND_BLOCK
           amount: 4
   38:
-    slot: 20
+    slot: 21
     page: 2
     requirement: 2160000
     display:
@@ -2864,7 +2864,7 @@ milestones:
         - material: EMERALD_BLOCK
           amount: 5
   39:
-    slot: 11
+    slot: 22
     page: 2
     requirement: 2340000
     display:
@@ -2930,7 +2930,7 @@ milestones:
         - material: IRON_BLOCK
           amount: 4
   40:
-    slot: 2
+    slot: 23
     page: 2
     requirement: 2520000
     display:
@@ -3024,7 +3024,7 @@ milestones:
         - material: GOLD_BLOCK
           amount: 5
   41:
-    slot: 3
+    slot: 24
     page: 2
     requirement: 2700000
     display:
@@ -3089,7 +3089,7 @@ milestones:
         - material: DIAMOND_BLOCK
           amount: 4
   42:
-    slot: 4
+    slot: 25
     page: 2
     requirement: 2880000
     display:
@@ -3161,7 +3161,7 @@ milestones:
         - material: EMERALD_BLOCK
           amount: 5
   43:
-    slot: 13
+    slot: 28
     page: 2
     requirement: 3060000
     display:
@@ -3220,7 +3220,7 @@ milestones:
         - material: IRON_BLOCK
           amount: 4
   44:
-    slot: 22
+    slot: 29
     page: 2
     requirement: 3240000
     display:
@@ -3305,7 +3305,7 @@ milestones:
         - material: GOLD_BLOCK
           amount: 5
   45:
-    slot: 31
+    slot: 30
     page: 2
     requirement: 3420000
     display:
@@ -3364,7 +3364,7 @@ milestones:
         - material: DIAMOND_BLOCK
           amount: 4
   46:
-    slot: 40
+    slot: 31
     page: 2
     requirement: 3600000
     display:
@@ -3455,7 +3455,7 @@ milestones:
         - material: EMERALD_BLOCK
           amount: 5
   47:
-    slot: 41
+    slot: 32
     page: 2
     requirement: 3780000
     display:
@@ -3527,7 +3527,7 @@ milestones:
         - material: IRON_BLOCK
           amount: 4
   48:
-    slot: 42
+    slot: 33
     page: 2
     requirement: 3960000
     display:
@@ -3606,7 +3606,7 @@ milestones:
         - material: GOLD_BLOCK
           amount: 5
   49:
-    slot: 33
+    slot: 34
     page: 2
     requirement: 4140000
     display:
@@ -3681,7 +3681,7 @@ milestones:
         - material: DIAMOND_BLOCK
           amount: 4
   50:
-    slot: 24
+    slot: 37
     page: 2
     requirement: 4320000
     display:
@@ -3759,7 +3759,7 @@ milestones:
         - material: EMERALD_BLOCK
           amount: 5
   51:
-    slot: 15
+    slot: 38
     page: 2
     requirement: 4680000
     display:
@@ -3818,7 +3818,7 @@ milestones:
         - material: IRON_BLOCK
           amount: 4
   52:
-    slot: 6
+    slot: 39
     page: 2
     requirement: 5040000
     display:
@@ -3913,7 +3913,7 @@ milestones:
         - material: GOLD_BLOCK
           amount: 5
   53:
-    slot: 7
+    slot: 40
     page: 2
     requirement: 5400000
     display:
@@ -3985,7 +3985,7 @@ milestones:
         - material: DIAMOND_BLOCK
           amount: 4
   54:
-    slot: 8
+    slot: 41
     page: 2
     requirement: 5760000
     display:
@@ -4073,7 +4073,7 @@ milestones:
         - material: EMERALD_BLOCK
           amount: 5
   55:
-    slot: 17
+    slot: 42
     page: 2
     requirement: 6120000
     display:
@@ -4132,7 +4132,7 @@ milestones:
         - material: IRON_BLOCK
           amount: 4
   56:
-    slot: 26
+    slot: 43
     page: 2
     requirement: 6480000
     display:
@@ -4234,8 +4234,8 @@ milestones:
         - material: GOLD_BLOCK
           amount: 5
   57:
-    slot: 35
-    page: 2
+    slot: 10
+    page: 3
     requirement: 6840000
     display:
       locked:
@@ -4293,8 +4293,8 @@ milestones:
         - material: DIAMOND_BLOCK
           amount: 4
   58:
-    slot: 44
-    page: 2
+    slot: 11
+    page: 3
     requirement: 7200000
     display:
       locked:

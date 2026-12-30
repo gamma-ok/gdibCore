@@ -2,7 +2,7 @@ title: '&8Player Level Milestones'
 rows: 6
 navigation:
   enabled: true
-  pages: 2
+  pages: 3
   previous:
     slot: 45
     material: ARROW
@@ -25,7 +25,7 @@ navigation:
       - '&7Return to the category menu.'
     action: back
   overview:
-    slot: 49
+    slot: 4
     material: SKULL_ITEM
     data: 3
     name: '&e&lMilestones Overview'
@@ -37,7 +37,7 @@ navigation:
       - '&7Available: &a<claimable>'
       - '&7Pending: &e<pending>'
   close:
-    slot: 53
+    slot: 49
     material: BARRIER
     name: '&c&lClose'
     lore:
@@ -45,7 +45,7 @@ navigation:
     action: close
 milestones:
   1:
-    slot: 0
+    slot: 10
     page: 1
     requirement: 5
     display:
@@ -111,7 +111,7 @@ milestones:
           data: 0
           amount: 5
   2:
-    slot: 9
+    slot: 11
     page: 1
     requirement: 10
     display:
@@ -190,7 +190,7 @@ milestones:
           data: 8226
           amount: 3
   3:
-    slot: 18
+    slot: 12
     page: 1
     requirement: 15
     display:
@@ -255,7 +255,7 @@ milestones:
         - material: ENDER_PEARL
           amount: 6
   4:
-    slot: 27
+    slot: 13
     page: 1
     requirement: 20
     display:
@@ -334,7 +334,7 @@ milestones:
         - material: EXP_BOTTLE
           amount: 4
   5:
-    slot: 36
+    slot: 14
     page: 1
     requirement: 25
     display:
@@ -424,7 +424,7 @@ milestones:
         - material: ENDER_PEARL
           amount: 6
   6:
-    slot: 37
+    slot: 15
     page: 1
     requirement: 30
     display:
@@ -496,7 +496,7 @@ milestones:
         - material: EXP_BOTTLE
           amount: 6
   7:
-    slot: 38
+    slot: 16
     page: 1
     requirement: 35
     display:
@@ -569,7 +569,7 @@ milestones:
           data: 8257
           amount: 2
   8:
-    slot: 29
+    slot: 19
     page: 1
     requirement: 40
     display:
@@ -729,7 +729,7 @@ milestones:
           data: 0
           amount: 5
   10:
-    slot: 11
+    slot: 21
     page: 1
     requirement: 50
     display:
@@ -800,7 +800,7 @@ milestones:
         - material: EXP_BOTTLE
           amount: 6
   11:
-    slot: 2
+    slot: 22
     page: 1
     requirement: 55
     display:
@@ -882,7 +882,7 @@ milestones:
           data: 0
           amount: 7
   12:
-    slot: 3
+    slot: 23
     page: 1
     requirement: 60
     display:
@@ -961,7 +961,7 @@ milestones:
           data: 16425
           amount: 2
   13:
-    slot: 4
+    slot: 24
     page: 1
     requirement: 65
     display:
@@ -1033,7 +1033,7 @@ milestones:
         - material: ENDER_PEARL
           amount: 6
   14:
-    slot: 13
+    slot: 25
     page: 1
     requirement: 70
     display:
@@ -1121,7 +1121,7 @@ milestones:
         - material: EXP_BOTTLE
           amount: 6
   15:
-    slot: 22
+    slot: 28
     page: 1
     requirement: 75
     display:
@@ -1186,7 +1186,7 @@ milestones:
         - material: ENDER_PEARL
           amount: 6
   16:
-    slot: 31
+    slot: 29
     page: 1
     requirement: 80
     display:
@@ -1265,7 +1265,7 @@ milestones:
         - material: EXP_BOTTLE
           amount: 4
   17:
-    slot: 40
+    slot: 30
     page: 1
     requirement: 85
     display:
@@ -1354,7 +1354,7 @@ milestones:
           data: 24609
           amount: 2
   18:
-    slot: 41
+    slot: 31
     page: 1
     requirement: 90
     display:
@@ -1432,7 +1432,7 @@ milestones:
         - material: EXP_BOTTLE
           amount: 6
   19:
-    slot: 42
+    slot: 32
     page: 1
     requirement: 95
     display:
@@ -1593,7 +1593,7 @@ milestones:
         - material: EXP_BOTTLE
           amount: 4
   21:
-    slot: 24
+    slot: 34
     page: 1
     requirement: 105
     display:
@@ -1659,7 +1659,7 @@ milestones:
           data: 0
           amount: 5
   22:
-    slot: 15
+    slot: 37
     page: 1
     requirement: 110
     display:
@@ -1731,7 +1731,7 @@ milestones:
           data: 24580
           amount: 2
   23:
-    slot: 6
+    slot: 38
     page: 1
     requirement: 115
     display:
@@ -1803,7 +1803,7 @@ milestones:
         - material: ENDER_PEARL
           amount: 6
   24:
-    slot: 7
+    slot: 39
     page: 1
     requirement: 120
     display:
@@ -1882,7 +1882,7 @@ milestones:
         - material: EXP_BOTTLE
           amount: 4
   25:
-    slot: 8
+    slot: 40
     page: 1
     requirement: 125
     display:
@@ -1970,7 +1970,7 @@ milestones:
         - material: ENDER_PEARL
           amount: 6
   26:
-    slot: 17
+    slot: 41
     page: 1
     requirement: 130
     display:
@@ -2042,7 +2042,7 @@ milestones:
         - material: EXP_BOTTLE
           amount: 6
   27:
-    slot: 26
+    slot: 42
     page: 1
     requirement: 135
     display:
@@ -2108,7 +2108,7 @@ milestones:
           data: 24610
           amount: 2
   28:
-    slot: 35
+    slot: 43
     page: 1
     requirement: 140
     display:
@@ -2208,8 +2208,8 @@ milestones:
         - material: EXP_BOTTLE
           amount: 4
   29:
-    slot: 44
-    page: 1
+    slot: 10
+    page: 2
     requirement: 145
     display:
       locked:
@@ -2274,7 +2274,7 @@ milestones:
           data: 0
           amount: 5
   30:
-    slot: 0
+    slot: 11
     page: 2
     requirement: 150
     display:
@@ -2352,7 +2352,7 @@ milestones:
         - material: EXP_BOTTLE
           amount: 6
   31:
-    slot: 9
+    slot: 12
     page: 2
     requirement: 155
     display:
@@ -2434,7 +2434,7 @@ milestones:
           data: 0
           amount: 7
   32:
-    slot: 18
+    slot: 13
     page: 2
     requirement: 160
     display:
@@ -2513,7 +2513,7 @@ milestones:
           data: 24586
           amount: 3
   33:
-    slot: 27
+    slot: 14
     page: 2
     requirement: 165
     display:
@@ -2585,7 +2585,7 @@ milestones:
         - material: ENDER_PEARL
           amount: 7
   34:
-    slot: 36
+    slot: 15
     page: 2
     requirement: 170
     display:
@@ -2674,7 +2674,7 @@ milestones:
         - material: EXP_BOTTLE
           amount: 6
   35:
-    slot: 37
+    slot: 16
     page: 2
     requirement: 175
     display:
@@ -2739,7 +2739,7 @@ milestones:
         - material: ENDER_PEARL
           amount: 6
   36:
-    slot: 38
+    slot: 19
     page: 2
     requirement: 180
     display:
@@ -2818,7 +2818,7 @@ milestones:
         - material: EXP_BOTTLE
           amount: 4
   37:
-    slot: 29
+    slot: 20
     page: 2
     requirement: 185
     display:
@@ -2907,7 +2907,7 @@ milestones:
           data: 24584
           amount: 2
   38:
-    slot: 20
+    slot: 21
     page: 2
     requirement: 190
     display:
@@ -2985,7 +2985,7 @@ milestones:
         - material: EXP_BOTTLE
           amount: 6
   39:
-    slot: 11
+    slot: 22
     page: 2
     requirement: 195
     display:
@@ -3051,7 +3051,7 @@ milestones:
           data: 0
           amount: 7
   40:
-    slot: 2
+    slot: 23
     page: 2
     requirement: 200
     display:
@@ -3146,7 +3146,7 @@ milestones:
         - material: EXP_BOTTLE
           amount: 4
   41:
-    slot: 3
+    slot: 24
     page: 2
     requirement: 205
     display:
@@ -3212,7 +3212,7 @@ milestones:
           data: 0
           amount: 5
   42:
-    slot: 4
+    slot: 25
     page: 2
     requirement: 210
     display:
@@ -3284,7 +3284,7 @@ milestones:
           data: 24579
           amount: 2
   43:
-    slot: 13
+    slot: 28
     page: 2
     requirement: 215
     display:
@@ -3356,7 +3356,7 @@ milestones:
         - material: ENDER_PEARL
           amount: 6
   44:
-    slot: 22
+    slot: 29
     page: 2
     requirement: 220
     display:
@@ -3435,7 +3435,7 @@ milestones:
         - material: EXP_BOTTLE
           amount: 4
   45:
-    slot: 31
+    slot: 30
     page: 2
     requirement: 225
     display:
@@ -3507,7 +3507,7 @@ milestones:
         - material: ENDER_PEARL
           amount: 6
   46:
-    slot: 40
+    slot: 31
     page: 2
     requirement: 230
     display:
@@ -3595,7 +3595,7 @@ milestones:
         - material: EXP_BOTTLE
           amount: 6
   47:
-    slot: 41
+    slot: 32
     page: 2
     requirement: 235
     display:
@@ -3668,7 +3668,7 @@ milestones:
           data: 24590
           amount: 2
   48:
-    slot: 42
+    slot: 33
     page: 2
     requirement: 240
     display:
@@ -3746,7 +3746,7 @@ milestones:
         - material: EXP_BOTTLE
           amount: 4
   49:
-    slot: 33
+    slot: 34
     page: 2
     requirement: 245
     display:
@@ -3831,7 +3831,7 @@ milestones:
           data: 0
           amount: 5
   50:
-    slot: 24
+    slot: 37
     page: 2
     requirement: 250
     display:
@@ -3916,7 +3916,7 @@ milestones:
         - material: EXP_BOTTLE
           amount: 6
   51:
-    slot: 15
+    slot: 38
     page: 2
     requirement: 255
     display:
@@ -3975,7 +3975,7 @@ milestones:
         - material: DIAMOND_BLOCK
           amount: 19
   52:
-    slot: 6
+    slot: 39
     page: 2
     requirement: 260
     display:
@@ -4077,7 +4077,7 @@ milestones:
           data: 24617
           amount: 2
   53:
-    slot: 7
+    slot: 40
     page: 2
     requirement: 265
     display:
@@ -4149,7 +4149,7 @@ milestones:
         - material: ENDER_PEARL
           amount: 6
   54:
-    slot: 8
+    slot: 41
     page: 2
     requirement: 270
     display:
@@ -4237,7 +4237,7 @@ milestones:
         - material: EXP_BOTTLE
           amount: 6
   55:
-    slot: 17
+    slot: 42
     page: 2
     requirement: 275
     display:
@@ -4309,7 +4309,7 @@ milestones:
         - material: ENDER_PEARL
           amount: 6
   56:
-    slot: 26
+    slot: 43
     page: 2
     requirement: 280
     display:
@@ -4405,8 +4405,8 @@ milestones:
         - material: EXP_BOTTLE
           amount: 4
   57:
-    slot: 35
-    page: 2
+    slot: 10
+    page: 3
     requirement: 285
     display:
       locked:
@@ -4484,8 +4484,8 @@ milestones:
           data: 16418
           amount: 3
   58:
-    slot: 44
-    page: 2
+    slot: 11
+    page: 3
     requirement: 290
     display:
       locked:
