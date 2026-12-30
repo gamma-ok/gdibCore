@@ -369,8 +369,8 @@ public final class KothMenuManager implements Listener {
 			// Schedule entries own their duration placeholders; do not replace them with
 			// KoTH defaults first.
 			if (schedule == null) {
-				value = value.replace("<capture_duration>", koth.getCaptureSeconds() + "s");
-				value = value.replace("<max_duration>", koth.getMaxDurationSeconds() + "s");
+				value = value.replace("<capture_duration>", String.valueOf(koth.getCaptureSeconds()));
+				value = value.replace("<max_duration>", String.valueOf(koth.getMaxDurationSeconds()));
 			}
 			ConfigurationSection commandSection = koth.getYaml().getConfigurationSection("rewards.commands");
 			int commandCount = commandSection == null ? 0 : commandSection.getKeys(false).size();
