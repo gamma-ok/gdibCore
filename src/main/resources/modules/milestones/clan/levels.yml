@@ -1105,7 +1105,8 @@ milestones:
         lore:
         - '&r'
         - '&8Arcanum Set'
-        - '&7Enchanted armor shaped by shared progress.'
+        - '&7Enchanted armor shaped'
+        - '&7by shared progress.'
         - '&r'
         - '&8Claimed by: &e<player>'
         enchantments:
@@ -1954,7 +1955,8 @@ milestones:
         lore:
         - '&r'
         - '&8Aegis Prime Set'
-        - '&7A radiant helm designed to shield its bearer.'
+        - '&7A radiant helm designed'
+        - '&7to shield its bearer.'
         - '&r'
         - '&8Claimed by: &e<player>'
         enchantments:
@@ -2188,7 +2190,8 @@ milestones:
         lore:
         - '&r'
         - '&8Aegis Prime Set'
-        - '&7A guardian''s focus channeling steadfast power.'
+        - '&7A guardian''s focus'
+        - '&7channeling steadfast power.'
         - '&r'
         - '&8Claimed by: &e<player>'
         enchantments:
@@ -2420,7 +2423,8 @@ milestones:
         lore:
         - '&r'
         - '&8Aegis Prime Set'
-        - '&7Prime armor built around an unbroken defense.'
+        - '&7Prime armor built around'
+        - '&7an unbroken defense.'
         - '&r'
         - '&8Claimed by: &e<player>'
         enchantments:
@@ -2657,7 +2661,8 @@ milestones:
         lore:
         - '&r'
         - '&8Aegis Prime Set'
-        - '&7A balanced blade forged for the clan''s guardian.'
+        - '&7A balanced blade forged'
+        - '&7for the clan''s guardian.'
         - '&r'
         - '&8Claimed by: &e<player>'
         enchantments:
@@ -2890,7 +2895,8 @@ milestones:
         lore:
         - '&r'
         - '&8Aegis Prime Set'
-        - '&7Protective guards made for tireless defense.'
+        - '&7Protective guards made'
+        - '&7for tireless defense.'
         - '&r'
         - '&8Claimed by: &e<player>'
         enchantments:
@@ -3127,7 +3133,8 @@ milestones:
         lore:
         - '&r'
         - '&8Aegis Prime Set'
-        - '&7Aegis greaves that keep the guardian moving.'
+        - '&7Aegis greaves that keep'
+        - '&7the guardian moving.'
         - '&r'
         - '&8Claimed by: &e<player>'
         enchantments:
@@ -3579,7 +3586,8 @@ milestones:
         lore:
         - '&r'
         - '&8Celestial Set'
-        - '&7A celestial crown touched by the highest stars.'
+        - '&7A celestial crown touched'
+        - '&7by the highest stars.'
         - '&r'
         - '&8Claimed by: &e<player>'
         enchantments:
@@ -3814,7 +3822,8 @@ milestones:
         lore:
         - '&r'
         - '&8Celestial Set'
-        - '&7A starforged bow aimed beyond mortal reach.'
+        - '&7A starforged bow aimed'
+        - '&7beyond mortal reach.'
         - '&r'
         - '&8Claimed by: &e<player>'
         enchantments:
@@ -4055,7 +4064,8 @@ milestones:
         lore:
         - '&r'
         - '&8Celestial Set'
-        - '&7Astral armor reflecting the clan''s ascension.'
+        - '&7Astral armor reflecting'
+        - '&7the clan''s ascension.'
         - '&r'
         - '&8Claimed by: &e<player>'
         enchantments:
@@ -4221,7 +4231,8 @@ milestones:
         lore:
         - '&r'
         - '&8Celestial Set'
-        - '&7Starlit guards forged for an exalted champion.'
+        - '&7Starlit guards forged'
+        - '&7for an exalted champion.'
         - '&r'
         - '&8Claimed by: &e<player>'
         enchantments:
@@ -4385,7 +4396,8 @@ milestones:
         lore:
         - '&r'
         - '&8Celestial Set'
-        - '&7Celestial boots made to stride above all rivals.'
+        - '&7Celestial boots made to'
+        - '&7stride above all rivals.'
         - '&r'
         - '&8Claimed by: &e<player>'
         enchantments:
@@ -4564,7 +4576,8 @@ milestones:
         lore:
         - '&r'
         - '&8Celestial Set'
-        - '&7A heavenly blade marking the clan''s peak.'
+        - '&7A heavenly blade'
+        - '&7marking the clan''s peak.'
         - '&r'
         - '&8Claimed by: &e<player>'
         enchantments:

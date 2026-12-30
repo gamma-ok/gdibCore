@@ -399,7 +399,8 @@ milestones:
         lore:
         - '&r'
         - '&8Warlord Set'
-        - '&7A marksman''s weapon built for decisive strikes.'
+        - '&7A marksman''s weapon built'
+        - '&7for decisive strikes.'
         - '&r'
         - '&8Claimed by: &e<player>'
         enchantments:
@@ -853,7 +854,8 @@ milestones:
         lore:
         - '&r'
         - '&8Warlord Set'
-        - '&7A battle helm bearing the warlord''s crest.'
+        - '&7A battle helm bearing'
+        - '&7the warlord''s crest.'
         - '&r'
         - '&8Claimed by: &e<player>'
         enchantments:
@@ -1302,7 +1304,8 @@ milestones:
         lore:
         - '&r'
         - '&8Warlord Set'
-        - '&7Armor forged to withstand the fiercest clashes.'
+        - '&7Armor forged to withstand'
+        - '&7the fiercest clashes.'
         - '&r'
         - '&8Claimed by: &e<player>'
         enchantments:
@@ -1893,7 +1896,8 @@ milestones:
         lore:
         - '&r'
         - '&8Bloodfang Set'
-        - '&7A savage helm crowned with fang-like steel.'
+        - '&7A savage helm crowned'
+        - '&7with fang-like steel.'
         - '&r'
         - '&8Claimed by: &e<player>'
         enchantments:
@@ -2125,7 +2129,8 @@ milestones:
         lore:
         - '&r'
         - '&8Bloodfang Set'
-        - '&7A brutal grip that commands the battlefield.'
+        - '&7A brutal grip that'
+        - '&7commands the battlefield.'
         - '&r'
         - '&8Claimed by: &e<player>'
         enchantments:
@@ -2799,7 +2804,8 @@ milestones:
         lore:
         - '&r'
         - '&8Bloodfang Set'
-        - '&7A crimson blade hungry for the next clash.'
+        - '&7A crimson blade hungry'
+        - '&7for the next clash.'
         - '&r'
         - '&8Claimed by: &e<player>'
         enchantments:
@@ -3026,7 +3032,8 @@ milestones:
         lore:
         - '&r'
         - '&8Bloodfang Set'
-        - '&7Predator''s greaves made to pursue every foe.'
+        - '&7Predator''s greaves made'
+        - '&7to pursue every foe.'
         - '&r'
         - '&8Claimed by: &e<player>'
         enchantments:
@@ -3250,7 +3257,8 @@ milestones:
         lore:
         - '&r'
         - '&8Bloodfang Set'
-        - '&7A hunting bow tuned for merciless precision.'
+        - '&7A hunting bow tuned for'
+        - '&7merciless precision.'
         - '&r'
         - '&8Claimed by: &e<player>'
         enchantments:
@@ -3476,7 +3484,8 @@ milestones:
         lore:
         - '&r'
         - '&8Nightreaper Set'
-        - '&7A silent bow that strikes from the shadows.'
+        - '&7A silent bow that'
+        - '&7strikes from the shadows.'
         - '&r'
         - '&8Claimed by: &e<player>'
         enchantments:
@@ -4084,7 +4093,8 @@ milestones:
         lore:
         - '&r'
         - '&8Nightreaper Set'
-        - '&7A grim helm veiling its wearer''s presence.'
+        - '&7A grim helm veiling'
+        - '&7its wearer''s presence.'
         - '&r'
         - '&8Claimed by: &e<player>'
         enchantments:

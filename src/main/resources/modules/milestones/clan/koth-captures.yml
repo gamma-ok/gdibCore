@@ -638,7 +638,8 @@ milestones:
         lore:
         - '&r'
         - '&8Sovereign Set'
-        - '&7A monarch''s blade that seals each conquest.'
+        - '&7A monarch''s blade that'
+        - '&7seals each conquest.'
         - '&r'
         - '&8Claimed by: &e<player>'
         enchantments:
@@ -875,7 +876,8 @@ milestones:
         lore:
         - '&r'
         - '&8Sovereign Set'
-        - '&7A crown-like helm for the ruling champion.'
+        - '&7A crown-like helm for'
+        - '&7the ruling champion.'
         - '&r'
         - '&8Claimed by: &e<player>'
         enchantments:
@@ -1105,7 +1107,8 @@ milestones:
         lore:
         - '&r'
         - '&8Sovereign Set'
-        - '&7Regal armor guarding the clan''s sovereign.'
+        - '&7Regal armor guarding'
+        - '&7the clan''s sovereign.'
         - '&r'
         - '&8Claimed by: &e<player>'
         enchantments:
@@ -1340,7 +1343,8 @@ milestones:
         lore:
         - '&r'
         - '&8Sovereign Set'
-        - '&7Royal guards worn by the land''s protector.'
+        - '&7Royal guards worn by'
+        - '&7the land''s protector.'
         - '&r'
         - '&8Claimed by: &e<player>'
         enchantments:
@@ -1581,7 +1585,8 @@ milestones:
         lore:
         - '&r'
         - '&8Sovereign Set'
-        - '&7Sovereign greaves made to patrol every border.'
+        - '&7Sovereign greaves made'
+        - '&7to patrol every border.'
         - '&r'
         - '&8Claimed by: &e<player>'
         enchantments:
@@ -1961,7 +1966,8 @@ milestones:
         lore:
         - '&r'
         - '&8Dominion Set'
-        - '&7A dominion helm marking its wearer''s command.'
+        - '&7A dominion helm marking'
+        - '&7its wearer''s command.'
         - '&r'
         - '&8Claimed by: &e<player>'
         enchantments:
@@ -2198,7 +2204,8 @@ milestones:
         lore:
         - '&r'
         - '&8Dominion Set'
-        - '&7Battle plate built to hold conquered ground.'
+        - '&7Battle plate built to'
+        - '&7hold conquered ground.'
         - '&r'
         - '&8Claimed by: &e<player>'
         enchantments:
@@ -2670,7 +2677,8 @@ milestones:
         lore:
         - '&r'
         - '&8Dominion Set'
-        - '&7A field bow made to control distant ground.'
+        - '&7A field bow made to'
+        - '&7control distant ground.'
         - '&r'
         - '&8Claimed by: &e<player>'
         enchantments:
@@ -3145,7 +3153,8 @@ milestones:
         lore:
         - '&r'
         - '&8Dominion Set'
-        - '&7Marching boots made to claim new territory.'
+        - '&7Marching boots made to'
+        - '&7claim new territory.'
         - '&r'
         - '&8Claimed by: &e<player>'
         enchantments:
@@ -3608,7 +3617,8 @@ milestones:
         lore:
         - '&r'
         - '&8Conqueror Set'
-        - '&7A victor''s helm earned through great campaigns.'
+        - '&7A victor''s helm earned'
+        - '&7through great campaigns.'
         - '&r'
         - '&8Claimed by: &e<player>'
         enchantments:

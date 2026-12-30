@@ -399,7 +399,8 @@ milestones:
           lore:
             - '&r'
             - '&8Duelist Set'
-            - '&7A steady first bow for measured arena shots.'
+            - '&7A steady first bow for'
+            - '&7measured arena shots.'
             - '&r'
             - '&8Claimed by: &e<player>'
           enchantments:
@@ -623,7 +624,8 @@ milestones:
           lore:
             - '&r'
             - '&8Duelist Set'
-            - '&7A balanced blade for close-range exchanges.'
+            - '&7A balanced blade for'
+            - '&7close-range exchanges.'
             - '&r'
             - '&8Claimed by: &e<player>'
           enchantments:
@@ -853,7 +855,8 @@ milestones:
           lore:
             - '&r'
             - '&8Duelist Set'
-            - '&7A fighter''s helm bearing the first mark of honor.'
+            - '&7A fighter''s helm bearing'
+            - '&7the first mark of honor.'
             - '&r'
             - '&8Claimed by: &e<player>'
           enchantments:
@@ -1074,7 +1077,8 @@ milestones:
           lore:
             - '&r'
             - '&8Duelist Set'
-            - '&7Light diamond greaves for quick arena footwork.'
+            - '&7Light diamond greaves'
+            - '&7for quick arena footwork.'
             - '&r'
             - '&8Claimed by: &e<player>'
           enchantments:
@@ -1302,7 +1306,8 @@ milestones:
           lore:
             - '&r'
             - '&8Duelist Set'
-            - '&7A light cuirass made for the opening clashes.'
+            - '&7A light cuirass made'
+            - '&7for the opening clashes.'
             - '&r'
             - '&8Claimed by: &e<player>'
           enchantments:
@@ -1525,7 +1530,8 @@ milestones:
           lore:
             - '&r'
             - '&8Duelist Set'
-            - '&7Reinforced legguards for drawn-out duels.'
+            - '&7Reinforced legguards'
+            - '&7for drawn-out duels.'
             - '&r'
             - '&8Claimed by: &e<player>'
           enchantments:
@@ -1893,7 +1899,8 @@ milestones:
           lore:
             - '&r'
             - '&8Champion Set'
-            - '&7A hardened helm for veterans of the arena.'
+            - '&7A hardened helm for'
+            - '&7veterans of the arena.'
             - '&r'
             - '&8Claimed by: &e<player>'
           enchantments:
@@ -2125,7 +2132,8 @@ milestones:
           lore:
             - '&r'
             - '&8Champion Set'
-            - '&7A tactical rod for keeping every opponent at range.'
+            - '&7A tactical rod for keeping'
+            - '&7every opponent at range.'
             - '&r'
             - '&8Claimed by: &e<player>'
           enchantments:
@@ -2344,7 +2352,8 @@ milestones:
           lore:
             - '&r'
             - '&8Champion Set'
-            - '&7A champion''s breastplate built to absorb heavy blows.'
+            - '&7A champion''s breastplate'
+            - '&7built to absorb heavy blows.'
             - '&r'
             - '&8Claimed by: &e<player>'
           enchantments:
@@ -2568,7 +2577,8 @@ milestones:
           lore:
             - '&r'
             - '&8Champion Set'
-            - '&7Diamond legguards shaped for seasoned fighters.'
+            - '&7Diamond legguards shaped'
+            - '&7for seasoned fighters.'
             - '&r'
             - '&8Claimed by: &e<player>'
           enchantments:
@@ -2799,7 +2809,8 @@ milestones:
           lore:
             - '&r'
             - '&8Champion Set'
-            - '&7A veteran''s weapon honed through countless contests.'
+            - '&7A veteran''s weapon honed'
+            - '&7through countless contests.'
             - '&r'
             - '&8Claimed by: &e<player>'
           enchantments:
@@ -3026,7 +3037,8 @@ milestones:
           lore:
             - '&r'
             - '&8Champion Set'
-            - '&7Sturdy boots for a champion who never retreats.'
+            - '&7Sturdy boots for a champion'
+            - '&7who never retreats.'
             - '&r'
             - '&8Claimed by: &e<player>'
           enchantments:
@@ -3250,7 +3262,8 @@ milestones:
           lore:
             - '&r'
             - '&8Champion Set'
-            - '&7A versatile longbow for champions of ranged combat.'
+            - '&7A versatile longbow for'
+            - '&7champions of ranged combat.'
             - '&r'
             - '&8Claimed by: &e<player>'
           enchantments:
@@ -3476,7 +3489,8 @@ milestones:
           lore:
             - '&r'
             - '&8Abyssal Set'
-            - '&7A dark longbow that rains arrows across the field.'
+            - '&7A dark longbow that rains'
+            - '&7arrows across the field.'
             - '&r'
             - '&8Claimed by: &e<player>'
           enchantments:
@@ -3703,7 +3717,8 @@ milestones:
           lore:
             - '&r'
             - '&8Abyssal Set'
-            - '&7A heavy cuirass tempered for the harshest battles.'
+            - '&7A heavy cuirass tempered'
+            - '&7for the harshest battles.'
             - '&r'
             - '&8Claimed by: &e<player>'
           enchantments:
@@ -3932,7 +3947,8 @@ milestones:
           lore:
             - '&r'
             - '&8Abyssal Set'
-            - '&7A shadow-forged edge carried by relentless warriors.'
+            - '&7A shadow-forged edge carried'
+            - '&7by relentless warriors.'
             - '&r'
             - '&8Claimed by: &e<player>'
           enchantments:
@@ -4084,7 +4100,8 @@ milestones:
           lore:
             - '&r'
             - '&8Abyssal Set'
-            - '&7A grim helm reserved for the final arena trials.'
+            - '&7A grim helm reserved for'
+            - '&7the final arena trials.'
             - '&r'
             - '&8Claimed by: &e<player>'
           enchantments:
@@ -4243,7 +4260,8 @@ milestones:
           lore:
             - '&r'
             - '&8Abyssal Set'
-            - '&7Abyss-touched guards for an unyielding combatant.'
+            - '&7Abyss-touched guards for'
+            - '&7an unyielding combatant.'
             - '&r'
             - '&8Claimed by: &e<player>'
           enchantments:
@@ -4404,7 +4422,8 @@ milestones:
           lore:
             - '&r'
             - '&8Abyssal Set'
-            - '&7Deep-forged boots built for tireless pursuit.'
+            - '&7Deep-forged boots built'
+            - '&7for tireless pursuit.'
             - '&r'
             - '&8Claimed by: &e<player>'
           enchantments:

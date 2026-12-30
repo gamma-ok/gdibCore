@@ -384,7 +384,8 @@ milestones:
           lore:
             - '&r'
             - '&8Wayfarer Set'
-            - '&7A traveler''s longbow for threats beyond the trail.'
+            - '&7A traveler''s longbow for'
+            - '&7threats beyond the trail.'
             - '&r'
             - '&8Claimed by: &e<player>'
           enchantments:
@@ -611,7 +612,8 @@ milestones:
           lore:
             - '&r'
             - '&8Wayfarer Set'
-            - '&7A road-worn blade for the journey ahead.'
+            - '&7A road-worn blade for'
+            - '&7the journey ahead.'
             - '&r'
             - '&8Claimed by: &e<player>'
           enchantments:
@@ -823,7 +825,8 @@ milestones:
           lore:
             - '&r'
             - '&8Wayfarer Set'
-            - '&7A light helm that protects through distant travels.'
+            - '&7A light helm that protects'
+            - '&7through distant travels.'
             - '&r'
             - '&8Claimed by: &e<player>'
           enchantments:
@@ -1055,7 +1058,8 @@ milestones:
           lore:
             - '&r'
             - '&8Wayfarer Set'
-            - '&7A sturdy cuirass for journeys without rest.'
+            - '&7A sturdy cuirass for'
+            - '&7journeys without rest.'
             - '&r'
             - '&8Claimed by: &e<player>'
           enchantments:
@@ -1281,7 +1285,8 @@ milestones:
           lore:
             - '&r'
             - '&8Wayfarer Set'
-            - '&7Flexible guards for miles still left to travel.'
+            - '&7Flexible guards for miles'
+            - '&7still left to travel.'
             - '&r'
             - '&8Claimed by: &e<player>'
           enchantments:
@@ -1513,7 +1518,8 @@ milestones:
           lore:
             - '&r'
             - '&8Wayfarer Set'
-            - '&7Trail boots made for crossing faraway lands.'
+            - '&7Trail boots made for'
+            - '&7crossing faraway lands.'
             - '&r'
             - '&8Claimed by: &e<player>'
           enchantments:
@@ -1871,7 +1877,8 @@ milestones:
           lore:
             - '&r'
             - '&8Chronarch Set'
-            - '&7A timeworn helm preserved through countless eras.'
+            - '&7A timeworn helm preserved'
+            - '&7through countless eras.'
             - '&r'
             - '&8Claimed by: &e<player>'
           enchantments:
@@ -2103,7 +2110,8 @@ milestones:
           lore:
             - '&r'
             - '&8Chronarch Set'
-            - '&7An ancient breastplate guarding its bearer through ages.'
+            - '&7An ancient breastplate guarding'
+            - '&7its bearer through ages.'
             - '&r'
             - '&8Claimed by: &e<player>'
           enchantments:
@@ -2315,7 +2323,8 @@ milestones:
           lore:
             - '&r'
             - '&8Chronarch Set'
-            - '&7Legguards that have endured battles across generations.'
+            - '&7Legguards that have endured'
+            - '&7battles across generations.'
             - '&r'
             - '&8Claimed by: &e<player>'
           enchantments:
@@ -2554,7 +2563,8 @@ milestones:
           lore:
             - '&r'
             - '&8Chronarch Set'
-            - '&7Greaves carrying the resolve of those before you.'
+            - '&7Greaves carrying the'
+            - '&7resolve of those before you.'
             - '&r'
             - '&8Claimed by: &e<player>'
           enchantments:
@@ -2774,7 +2784,8 @@ milestones:
           lore:
             - '&r'
             - '&8Chronarch Set'
-            - '&7A timeless edge with a history of victories.'
+            - '&7A timeless edge with a'
+            - '&7history of victories.'
             - '&r'
             - '&8Claimed by: &e<player>'
           enchantments:
@@ -3014,7 +3025,8 @@ milestones:
           lore:
             - '&r'
             - '&8Chronarch Set'
-            - '&7A balanced rod rewarding patience and perfect timing.'
+            - '&7A balanced rod rewarding'
+            - '&7patience and perfect timing.'
             - '&r'
             - '&8Claimed by: &e<player>'
           enchantments:
@@ -3441,7 +3453,8 @@ milestones:
           lore:
             - '&r'
             - '&8Evernight Set'
-            - '&7A midnight bow that finds its mark without warning.'
+            - '&7A midnight bow that finds'
+            - '&7its mark without warning.'
             - '&r'
             - '&8Claimed by: &e<player>'
           enchantments:
@@ -3670,7 +3683,8 @@ milestones:
           lore:
             - '&r'
             - '&8Evernight Set'
-            - '&7A dusk-dark helm shielding its wearer from harm.'
+            - '&7A dusk-dark helm shielding'
+            - '&7its wearer from harm.'
             - '&r'
             - '&8Claimed by: &e<player>'
           enchantments:
@@ -3902,7 +3916,8 @@ milestones:
           lore:
             - '&r'
             - '&8Evernight Set'
-            - '&7A night-forged cuirass with formidable endurance.'
+            - '&7A night-forged cuirass'
+            - '&7with formidable endurance.'
             - '&r'
             - '&8Claimed by: &e<player>'
           enchantments:
@@ -4062,7 +4077,8 @@ milestones:
           lore:
             - '&r'
             - '&8Evernight Set'
-            - '&7Shadowbound guards strengthened by the deep night.'
+            - '&7Shadowbound guards'
+            - '&7strengthened by the deep night.'
             - '&r'
             - '&8Claimed by: &e<player>'
           enchantments:
@@ -4222,7 +4238,8 @@ milestones:
           lore:
             - '&r'
             - '&8Evernight Set'
-            - '&7Silent greaves made for swift, quiet movement.'
+            - '&7Silent greaves made for'
+            - '&7swift, quiet movement.'
             - '&r'
             - '&8Claimed by: &e<player>'
           enchantments:
@@ -4377,7 +4394,8 @@ milestones:
           lore:
             - '&r'
             - '&8Evernight Set'
-            - '&7A feared blade that closes the longest journey.'
+            - '&7A feared blade that closes'
+            - '&7the longest journey.'
             - '&r'
             - '&8Claimed by: &e<player>'
           enchantments:

@@ -399,7 +399,8 @@ milestones:
         lore:
         - '&r'
         - '&8Stormguard Set'
-        - '&7A stormbound bow charged for distant strikes.'
+        - '&7A stormbound bow charged'
+        - '&7for distant strikes.'
         - '&r'
         - '&8Claimed by: &e<player>'
         enchantments:
@@ -638,7 +639,8 @@ milestones:
         lore:
         - '&r'
         - '&8Stormguard Set'
-        - '&7A thunderous blade that breaks the charge.'
+        - '&7A thunderous blade'
+        - '&7that breaks the charge.'
         - '&r'
         - '&8Claimed by: &e<player>'
         enchantments:
@@ -875,7 +877,8 @@ milestones:
         lore:
         - '&r'
         - '&8Stormguard Set'
-        - '&7A storm helm crowned with crackling force.'
+        - '&7A storm helm crowned'
+        - '&7with crackling force.'
         - '&r'
         - '&8Claimed by: &e<player>'
         enchantments:
@@ -1105,7 +1108,8 @@ milestones:
         lore:
         - '&r'
         - '&8Stormguard Set'
-        - '&7A sturdy cuirass built to weather the storm.'
+        - '&7A sturdy cuirass built'
+        - '&7to weather the storm.'
         - '&r'
         - '&8Claimed by: &e<player>'
         enchantments:
@@ -1340,7 +1344,8 @@ milestones:
         lore:
         - '&r'
         - '&8Stormguard Set'
-        - '&7Storm-forged guards that brace every advance.'
+        - '&7Storm-forged guards that'
+        - '&7brace every advance.'
         - '&r'
         - '&8Claimed by: &e<player>'
         enchantments:
@@ -1581,7 +1586,8 @@ milestones:
         lore:
         - '&r'
         - '&8Stormguard Set'
-        - '&7Swift greaves that carry the storm forward.'
+        - '&7Swift greaves that'
+        - '&7carry the storm forward.'
         - '&r'
         - '&8Claimed by: &e<player>'
         enchantments:
@@ -1961,7 +1967,8 @@ milestones:
         lore:
         - '&r'
         - '&8Ironclad Set'
-        - '&7A reinforced helm with an unyielding crest.'
+        - '&7A reinforced helm with'
+        - '&7an unyielding crest.'
         - '&r'
         - '&8Claimed by: &e<player>'
         enchantments:
@@ -2198,7 +2205,8 @@ milestones:
         lore:
         - '&r'
         - '&8Ironclad Set'
-        - '&7A fortress of steel against every assault.'
+        - '&7A fortress of steel'
+        - '&7against every assault.'
         - '&r'
         - '&8Claimed by: &e<player>'
         enchantments:
@@ -2670,7 +2678,8 @@ milestones:
         lore:
         - '&r'
         - '&8Ironclad Set'
-        - '&7A steadfast bow for measured counterstrikes.'
+        - '&7A steadfast bow for'
+        - '&7measured counterstrikes.'
         - '&r'
         - '&8Claimed by: &e<player>'
         enchantments:
@@ -2911,7 +2920,8 @@ milestones:
         lore:
         - '&r'
         - '&8Ironclad Set'
-        - '&7Ironbound guards that hold the front line.'
+        - '&7Ironbound guards that'
+        - '&7hold the front line.'
         - '&r'
         - '&8Claimed by: &e<player>'
         enchantments:
@@ -3608,7 +3618,8 @@ milestones:
         lore:
         - '&r'
         - '&8Ravager Set'
-        - '&7A fearsome helm made for the final charge.'
+        - '&7A fearsome helm made'
+        - '&7for the final charge.'
         - '&r'
         - '&8Claimed by: &e<player>'
         enchantments:
@@ -3846,7 +3857,8 @@ milestones:
         lore:
         - '&r'
         - '&8Ravager Set'
-        - '&7Ravager plate forged for brutal encounters.'
+        - '&7Ravager plate forged'
+        - '&7for brutal encounters.'
         - '&r'
         - '&8Claimed by: &e<player>'
         enchantments:
@@ -4261,7 +4273,8 @@ milestones:
         lore:
         - '&r'
         - '&8Ravager Set'
-        - '&7A crushing grip for relentless domination.'
+        - '&7A crushing grip for'
+        - '&7relentless domination.'
         - '&r'
         - '&8Claimed by: &e<player>'
         enchantments:
@@ -4617,7 +4630,8 @@ milestones:
         lore:
         - '&r'
         - '&8Ravager Set'
-        - '&7A savage blade designed to overwhelm foes.'
+        - '&7A savage blade designed'
+        - '&7to overwhelm foes.'
         - '&r'
         - '&8Claimed by: &e<player>'
         enchantments:

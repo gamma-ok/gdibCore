@@ -200,5 +200,5 @@ gui:
         data: 14
       claimed:
         material: INK_SACK
-        data: 2
+        data: 10
 

@@ -406,7 +406,8 @@ milestones:
           lore:
             - '&r'
             - '&8Vanguard Set'
-            - '&7A measured longbow for champions on the rise.'
+            - '&7A measured longbow for'
+            - '&7champions on the rise.'
             - '&r'
             - '&8Claimed by: &e<player>'
           enchantments:
@@ -645,7 +646,8 @@ milestones:
           lore:
             - '&r'
             - '&8Vanguard Set'
-            - '&7A dependable edge for disciplined combatants.'
+            - '&7A dependable edge for'
+            - '&7disciplined combatants.'
             - '&r'
             - '&8Claimed by: &e<player>'
           enchantments:
@@ -868,7 +870,8 @@ milestones:
           lore:
             - '&r'
             - '&8Vanguard Set'
-            - '&7A watchful helm that begins the vanguard defense.'
+            - '&7A watchful helm that begins'
+            - '&7the vanguard defense.'
             - '&r'
             - '&8Claimed by: &e<player>'
           enchantments:
@@ -1105,7 +1108,8 @@ milestones:
           lore:
             - '&r'
             - '&8Vanguard Set'
-            - '&7A reinforced cuirass for holding the front line.'
+            - '&7A reinforced cuirass for'
+            - '&7holding the front line.'
             - '&r'
             - '&8Claimed by: &e<player>'
           enchantments:
@@ -1337,7 +1341,8 @@ milestones:
           lore:
             - '&r'
             - '&8Vanguard Set'
-            - '&7Balanced leg armor that favors agile movement.'
+            - '&7Balanced leg armor that'
+            - '&7favors agile movement.'
             - '&r'
             - '&8Claimed by: &e<player>'
           enchantments:
@@ -1574,7 +1579,8 @@ milestones:
           lore:
             - '&r'
             - '&8Vanguard Set'
-            - '&7Sure-footed greaves for every new challenge.'
+            - '&7Sure-footed greaves for'
+            - '&7every new challenge.'
             - '&r'
             - '&8Claimed by: &e<player>'
           enchantments:
@@ -1954,7 +1960,8 @@ milestones:
           lore:
             - '&r'
             - '&8Aegis Set'
-            - '&7A polished helm shaped for a steadfast guardian.'
+            - '&7A polished helm shaped'
+            - '&7for a steadfast guardian.'
             - '&r'
             - '&8Claimed by: &e<player>'
           enchantments:
@@ -2056,7 +2063,8 @@ milestones:
           - ' &8» &a$14,600 Cash'
           - ' &8» &614x Gold Ingots'
           - ' &8» &b13x Diamonds'
-          - ' &8» &d2x Splash Potion of Regeneration II'
+          - ' &8» &d2x Splash Potion'
+          - '     &dof Regeneration II'
           - ''
           - '&c✖ Not unlocked yet.'
       available:
@@ -2068,7 +2076,8 @@ milestones:
           - ' &8» &a$14,600 Cash'
           - ' &8» &614x Gold Ingots'
           - ' &8» &b13x Diamonds'
-          - ' &8» &d2x Splash Potion of Regeneration II'
+          - ' &8» &d2x Splash Potion'
+          - '     &dof Regeneration II'
           - ''
           - '&eClick to claim rewards!'
       pending:
@@ -2081,7 +2090,8 @@ milestones:
           - ' &8» &a$14,600 Cash'
           - ' &8» &614x Gold Ingots'
           - ' &8» &b13x Diamonds'
-          - ' &8» &d2x Splash Potion of Regeneration II'
+          - ' &8» &d2x Splash Potion'
+          - '     &dof Regeneration II'
           - ''
           - '&e⚠ Reward pending.'
       claimed:
@@ -2093,7 +2103,8 @@ milestones:
           - ' &8» &a$14,600 Cash'
           - ' &8» &614x Gold Ingots'
           - ' &8» &b13x Diamonds'
-          - ' &8» &d2x Splash Potion of Regeneration II'
+          - ' &8» &d2x Splash Potion'
+          - '     &dof Regeneration II'
           - ''
           - '&a✔ Rewards claimed!'
     rewards:
@@ -2188,7 +2199,8 @@ milestones:
           lore:
             - '&r'
             - '&8Aegis Set'
-            - '&7A finely weighted rod for precise battlefield control.'
+            - '&7A finely weighted rod for'
+            - '&7precise battlefield control.'
             - '&r'
             - '&8Claimed by: &e<player>'
           enchantments:
@@ -2420,7 +2432,8 @@ milestones:
           lore:
             - '&r'
             - '&8Aegis Set'
-            - '&7Aegis plate built to weather the fiercest clashes.'
+            - '&7Aegis plate built to weather'
+            - '&7the fiercest clashes.'
             - '&r'
             - '&8Claimed by: &e<player>'
           enchantments:
@@ -2657,7 +2670,8 @@ milestones:
           lore:
             - '&r'
             - '&8Aegis Set'
-            - '&7A refined blade with a clean, decisive edge.'
+            - '&7A refined blade with a'
+            - '&7clean, decisive edge.'
             - '&r'
             - '&8Claimed by: &e<player>'
           enchantments:
@@ -2890,7 +2904,8 @@ milestones:
           lore:
             - '&r'
             - '&8Aegis Set'
-            - '&7Sturdy guards made for prolonged engagements.'
+            - '&7Sturdy guards made for'
+            - '&7prolonged engagements.'
             - '&r'
             - '&8Claimed by: &e<player>'
           enchantments:
@@ -3127,7 +3142,8 @@ milestones:
           lore:
             - '&r'
             - '&8Aegis Set'
-            - '&7Reinforced boots for stable and deliberate advances.'
+            - '&7Reinforced boots for stable'
+            - '&7and deliberate advances.'
             - '&r'
             - '&8Claimed by: &e<player>'
           enchantments:
@@ -3227,7 +3243,8 @@ milestones:
           - ' &8» &218x Emerald Blocks'
           - ' &8» &f17x Iron Blocks'
           - ' &8» &d6x Experience Bottles'
-          - ' &8» &d2x Splash Potion of Fire Resistance'
+          - ' &8» &d2x Splash Potion'
+          - '     &dof Fire Resistance'
           - ''
           - '&c✖ Not unlocked yet.'
       available:
@@ -3240,7 +3257,8 @@ milestones:
           - ' &8» &218x Emerald Blocks'
           - ' &8» &f17x Iron Blocks'
           - ' &8» &d6x Experience Bottles'
-          - ' &8» &d2x Splash Potion of Fire Resistance'
+          - ' &8» &d2x Splash Potion'
+          - '     &dof Fire Resistance'
           - ''
           - '&eClick to claim rewards!'
       pending:
@@ -3254,7 +3272,8 @@ milestones:
           - ' &8» &218x Emerald Blocks'
           - ' &8» &f17x Iron Blocks'
           - ' &8» &d6x Experience Bottles'
-          - ' &8» &d2x Splash Potion of Fire Resistance'
+          - ' &8» &d2x Splash Potion'
+          - '     &dof Fire Resistance'
           - ''
           - '&e⚠ Reward pending.'
       claimed:
@@ -3267,7 +3286,8 @@ milestones:
           - ' &8» &218x Emerald Blocks'
           - ' &8» &f17x Iron Blocks'
           - ' &8» &d6x Experience Bottles'
-          - ' &8» &d2x Splash Potion of Fire Resistance'
+          - ' &8» &d2x Splash Potion'
+          - '     &dof Fire Resistance'
           - ''
           - '&a✔ Rewards claimed!'
     rewards:
@@ -3579,7 +3599,8 @@ milestones:
           lore:
             - '&r'
             - '&8Voidborne Set'
-            - '&7A shadow-wrought helm with exceptional resilience.'
+            - '&7A shadow-wrought helm with'
+            - '&7exceptional resilience.'
             - '&r'
             - '&8Claimed by: &e<player>'
           enchantments:
@@ -3814,7 +3835,8 @@ milestones:
           lore:
             - '&r'
             - '&8Voidborne Set'
-            - '&7A master-crafted bow tuned for exacting shots.'
+            - '&7A master-crafted bow'
+            - '&7tuned for exacting shots.'
             - '&r'
             - '&8Claimed by: &e<player>'
           enchantments:
@@ -4055,7 +4077,8 @@ milestones:
           lore:
             - '&r'
             - '&8Voidborne Set'
-            - '&7An imposing breastplate for the final trials.'
+            - '&7An imposing breastplate'
+            - '&7for the final trials.'
             - '&r'
             - '&8Claimed by: &e<player>'
           enchantments:
@@ -4221,7 +4244,8 @@ milestones:
           lore:
             - '&r'
             - '&8Voidborne Set'
-            - '&7Void-forged guards built to endure relentless combat.'
+            - '&7Void-forged guards built to'
+            - '&7endure relentless combat.'
             - '&r'
             - '&8Claimed by: &e<player>'
           enchantments:
@@ -4385,7 +4409,8 @@ milestones:
           lore:
             - '&r'
             - '&8Voidborne Set'
-            - '&7A resilient pair made to withstand every fall.'
+            - '&7A resilient pair made'
+            - '&7to withstand every fall.'
             - '&r'
             - '&8Claimed by: &e<player>'
           enchantments:
@@ -4564,7 +4589,8 @@ milestones:
           lore:
             - '&r'
             - '&8Voidborne Set'
-            - '&7The culminating blade of the Voidborne legacy.'
+            - '&7The culminating blade'
+            - '&7of the Voidborne legacy.'
             - '&r'
             - '&8Claimed by: &e<player>'
           enchantments:
